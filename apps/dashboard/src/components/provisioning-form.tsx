@@ -504,9 +504,7 @@ export function ProvisioningForm({
     (interval: PaymentInterval): number | null => {
       const base = selectedPlan?.prices.find((p) => p.interval === interval);
       if (!base) return null;
-      return (
-        base.amount + (priceFor(selectedPostgres, interval)?.amount ?? 0)
-      );
+      return base.amount + (priceFor(selectedPostgres, interval)?.amount ?? 0);
     },
     [selectedPlan, selectedPostgres],
   );
@@ -556,26 +554,52 @@ export function ProvisioningForm({
         toast.success("Branch creation initiated!");
         router.push(`/projects/${projectId}/${formData.branch_name}/dashboard`);
       } else {
-        const res = await fetch(managed_hosting_url + "/api/v1/projects", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: formData.name,
-            region: formData.region,
-            plan_id: selectedPlan.id,
-            postgres_id: formData.postgres_id,
-          }),
-          credentials: "include",
-        });
-        if (!res.ok) {
-          const err = await res.json().catch(() => ({}));
-          throw new Error(
-            err.error || err.message || "Project creation failed",
-          );
+        console.log(selectedPlan.id);
+        console.log(formData.postgres_id);
+        const lineItems: CreateCheckoutRequest["lineItems"] = [
+          {
+            priceId: `${selectedPlan.id}_${paymentInterval}ely`,
+          },
+        ];
+
+        const includedPostgres = selectedPlan.postgres.filter(
+          (p) => p.included === true,
+        );
+        if (includedPostgres[0].id !== formData.postgres_id) {
+          console.log("not included");
+          lineItems.push({
+            priceId: `${formData.postgres_id}_${paymentInterval}ly`,
+          });
         }
-        const result = await res.json();
-        toast.success("Project creation initiated!");
-        router.push(`/projects/${result.project_id}/main/dashboard`);
+
+        const res = await client.createCheckout({
+          createCheckoutRequest: {
+            lineItems,
+            cancelUrl: "http://localhost:3000/cancelled",
+            successUrl: "http://localhost:3000/success",
+          },
+        });
+        router.push(res.url);
+        // const res = await fetch(managed_hosting_url + "/api/v1/projects", {
+        //   method: "POST",
+        //   headers: { "Content-Type": "application/json" },
+        //   body: JSON.stringify({
+        //     name: formData.name,
+        //     region: formData.region,
+        //     plan_id: selectedPlan.id,
+        //     postgres_id: formData.postgres_id,
+        //   }),
+        //   credentials: "include",
+        // });
+        // if (!res.ok) {
+        //   const err = await res.json().catch(() => ({}));
+        //   throw new Error(
+        //     err.error || err.message || "Project creation failed",
+        //   );
+        // }
+        // const result = await res.json();
+        // toast.success("Project creation initiated!");
+        // router.push(`/projects/${result.project_id}/main/dashboard`);
       }
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Unknown error");
