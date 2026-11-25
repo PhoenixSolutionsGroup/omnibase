@@ -103,7 +103,6 @@ type PlansResponse = {
 type PaymentInterval = Price["interval"];
 
 type FormData = {
-  name: string;
   branch_name: string;
 };
 
@@ -422,10 +421,10 @@ export function ProvisioningForm({
   const isBranchMode = mode === "branch";
 
   const [formData, setFormData] = React.useState<FormData>({
-    name: isBranchMode ? projectName || "" : "",
     branch_name: "",
   });
 
+  const name = searchParams.get("name") ?? "";
   const tierId = searchParams.get("tier") ?? "";
   const regionId = searchParams.get("region") ?? "";
   const postgresId = searchParams.get("postgres") ?? "";
@@ -433,17 +432,19 @@ export function ProvisioningForm({
 
   const setQuery = React.useCallback(
     (updates: Record<string, string | null>) => {
-      const params = new URLSearchParams(searchParams.toString());
+      const params = new URLSearchParams(window.location.search);
       for (const [key, value] of Object.entries(updates)) {
         if (value) params.set(key, value);
         else params.delete(key);
       }
       const query = params.toString();
-      router.replace(query ? `${pathname}?${query}` : pathname, {
-        scroll: false,
-      });
+      window.history.replaceState(
+        null,
+        "",
+        query ? `${pathname}?${query}` : pathname,
+      );
     },
-    [pathname, router, searchParams],
+    [pathname],
   );
 
   const managed_hosting_url = process.env.NEXT_PUBLIC_MANAGED_HOSTING_API_URL;
@@ -684,10 +685,8 @@ export function ProvisioningForm({
                 <Input
                   id="name"
                   placeholder="my-awesome-app"
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
+                  value={name}
+                  onChange={(e) => setQuery({ name: e.target.value || null })}
                   required
                 />
               </div>
