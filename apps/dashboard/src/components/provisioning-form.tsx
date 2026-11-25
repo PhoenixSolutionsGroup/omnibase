@@ -558,7 +558,7 @@ export function ProvisioningForm({
         console.log(formData.postgres_id);
         const lineItems: CreateCheckoutRequest["lineItems"] = [
           {
-            priceId: `${selectedPlan.id}_${paymentInterval}ely`,
+            priceId: `${selectedPlan.id}_${paymentInterval}ly`,
           },
         ];
 
