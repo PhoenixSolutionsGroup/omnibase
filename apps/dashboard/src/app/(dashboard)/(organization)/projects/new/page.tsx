@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Metadata } from "next";
 import { ProvisioningForm } from "@/components/provisioning-form";
 
@@ -15,7 +16,9 @@ export default function NewProjectPage() {
           Deploy a new project to OmniBase managed infrastructure.
         </p>
       </div>
-      <ProvisioningForm mode="project" />
+      <Suspense fallback={null}>
+        <ProvisioningForm mode="project" />
+      </Suspense>
     </div>
   );
 }

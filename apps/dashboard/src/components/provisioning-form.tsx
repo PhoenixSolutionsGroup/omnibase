@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   Loader2,
   Server,
@@ -105,9 +105,6 @@ type PaymentInterval = Price["interval"];
 type FormData = {
   name: string;
   branch_name: string;
-  plan_id: string;
-  region: string;
-  postgres_id: string; // option id, "" = none selected
 };
 
 interface ProvisioningFormProps {
@@ -414,6 +411,8 @@ export function ProvisioningForm({
   projectName,
 }: ProvisioningFormProps) {
   const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [loading, setLoading] = React.useState(true);
   const [submitting, setSubmitting] = React.useState(false);
   const [plans, setPlans] = React.useState<Plan[]>([]);
@@ -425,10 +424,27 @@ export function ProvisioningForm({
   const [formData, setFormData] = React.useState<FormData>({
     name: isBranchMode ? projectName || "" : "",
     branch_name: "",
-    plan_id: "",
-    region: "",
-    postgres_id: "",
   });
+
+  const tierId = searchParams.get("tier") ?? "";
+  const regionId = searchParams.get("region") ?? "";
+  const postgresId = searchParams.get("postgres") ?? "";
+  const availabilitySelected = searchParams.get("availability") === "true";
+
+  const setQuery = React.useCallback(
+    (updates: Record<string, string | null>) => {
+      const params = new URLSearchParams(searchParams.toString());
+      for (const [key, value] of Object.entries(updates)) {
+        if (value) params.set(key, value);
+        else params.delete(key);
+      }
+      const query = params.toString();
+      router.replace(query ? `${pathname}?${query}` : pathname, {
+        scroll: false,
+      });
+    },
+    [pathname, router, searchParams],
+  );
 
   const managed_hosting_url = process.env.NEXT_PUBLIC_MANAGED_HOSTING_API_URL;
   if (!managed_hosting_url) {
@@ -454,16 +470,6 @@ export function ProvisioningForm({
           regions: t.regions ?? [],
         }));
         setPlans(tiers);
-
-        const firstPlan = tiers[0];
-        if (firstPlan) {
-          setFormData((prev) => ({
-            ...prev,
-            plan_id: firstPlan.id,
-            region: firstPlan.regions[0]?.id ?? "",
-            postgres_id: defaultPostgres(firstPlan),
-          }));
-        }
       } catch (e) {
         toast.error(
           "Failed to load plans" + (e instanceof Error ? `: ${e.message}` : ""),
@@ -475,9 +481,38 @@ export function ProvisioningForm({
     fetchPlans();
   }, [managed_hosting_url]);
 
+  React.useEffect(() => {
+    if (plans.length === 0) return;
+
+    const plan = plans.find((p) => p.id === tierId) ?? plans[0];
+    const updates: Record<string, string | null> = {};
+
+    if (plan.id !== tierId) {
+      updates.tier = plan.id;
+    }
+
+    const region = plan.regions.some((r) => r.id === regionId)
+      ? regionId
+      : (plan.regions[0]?.id ?? "");
+    if (region !== regionId) {
+      updates.region = region || null;
+    }
+
+    const postgres = plan.postgres.some((o) => o.id === postgresId)
+      ? postgresId
+      : defaultPostgres(plan);
+    if (postgres !== postgresId) {
+      updates.postgres = postgres || null;
+    }
+
+    if (Object.keys(updates).length > 0) {
+      setQuery(updates);
+    }
+  }, [plans, tierId, regionId, postgresId, setQuery]);
+
   const selectedPlan = React.useMemo(
-    () => plans.find((p) => p.id === formData.plan_id) ?? null,
-    [plans, formData.plan_id],
+    () => plans.find((p) => p.id === tierId) ?? null,
+    [plans, tierId],
   );
 
   const selectedPrice = React.useMemo(
@@ -493,11 +528,9 @@ export function ProvisioningForm({
 
   const postgresOptions = selectedPlan?.postgres ?? [];
 
-  const selectedPostgres = postgresOptions.find(
-    (o) => o.id === formData.postgres_id,
-  );
+  const selectedPostgres = postgresOptions.find((o) => o.id === postgresId);
 
-  const selectedRegion = availableRegions.find((r) => r.id === formData.region);
+  const selectedRegion = availableRegions.find((r) => r.id === regionId);
 
   // Plan price + selected add-ons, for a given interval.
   const totalFor = React.useCallback(
@@ -513,15 +546,15 @@ export function ProvisioningForm({
   const monthlyTotal = totalFor("month");
 
   const selectPlan = (plan: Plan) => {
-    setFormData((prev) => ({
-      ...prev,
-      plan_id: plan.id,
-      region: plan.regions.some((r) => r.id === prev.region)
-        ? prev.region
-        : (plan.regions[0]?.id ?? ""),
-      // Options belong to a tier, so reset them when the tier changes.
-      postgres_id: defaultPostgres(plan),
-    }));
+    const region = plan.regions.some((r) => r.id === regionId)
+      ? regionId
+      : (plan.regions[0]?.id ?? "");
+    setQuery({
+      tier: plan.id,
+      region: region || null,
+      postgres: defaultPostgres(plan) || null,
+      availability: null,
+    });
   };
 
   async function handleSubmit(e: React.FormEvent) {
@@ -540,9 +573,9 @@ export function ProvisioningForm({
             body: JSON.stringify({
               project_id: projectId,
               branch_name: formData.branch_name,
-              region: formData.region,
+              region: regionId,
               plan_id: selectedPlan.id,
-              postgres_id: formData.postgres_id,
+              postgres_id: postgresId,
             }),
             credentials: "include",
           },
@@ -555,7 +588,7 @@ export function ProvisioningForm({
         router.push(`/projects/${projectId}/${formData.branch_name}/dashboard`);
       } else {
         console.log(selectedPlan.id);
-        console.log(formData.postgres_id);
+        console.log(postgresId);
         const lineItems: CreateCheckoutRequest["lineItems"] = [
           {
             priceId: `${selectedPlan.id}_${paymentInterval}ly`,
@@ -565,17 +598,17 @@ export function ProvisioningForm({
         const includedPostgres = selectedPlan.postgres.filter(
           (p) => p.included === true,
         );
-        if (includedPostgres[0].id !== formData.postgres_id) {
+        if (includedPostgres[0].id !== postgresId) {
           console.log("not included");
           lineItems.push({
-            priceId: `${formData.postgres_id}_${paymentInterval}ly`,
+            priceId: `${postgresId}_${paymentInterval}ly`,
           });
         }
 
         const res = await client.createCheckout({
           createCheckoutRequest: {
             lineItems,
-            cancelUrl: "http://localhost:3000/cancelled",
+            cancelUrl: window.location.href,
             successUrl: "http://localhost:3000/success",
           },
         });
@@ -669,7 +702,7 @@ export function ProvisioningForm({
           </div>
 
           <RadioGroup
-            value={formData.plan_id}
+            value={tierId}
             onValueChange={(planId) => {
               const plan = plans.find((p) => p.id === planId);
               if (plan) selectPlan(plan);
@@ -732,10 +765,8 @@ export function ProvisioningForm({
           </div>
 
           <RadioGroup
-            value={formData.region}
-            onValueChange={(value) =>
-              setFormData((prev) => ({ ...prev, region: value }))
-            }
+            value={regionId}
+            onValueChange={(value) => setQuery({ region: value || null })}
             className="grid grid-cols-1 md:grid-cols-2 gap-2"
           >
             {availableRegions.map((region) => (
@@ -760,10 +791,8 @@ export function ProvisioningForm({
             <OptionGroup
               idPrefix="postgres"
               options={postgresOptions}
-              value={formData.postgres_id}
-              onChange={(id) =>
-                setFormData((prev) => ({ ...prev, postgres_id: id }))
-              }
+              value={postgresId}
+              onChange={(id) => setQuery({ postgres: id || null })}
               interval={paymentInterval}
             />
           </div>
@@ -788,7 +817,7 @@ export function ProvisioningForm({
                 </div>
               }
               description="Managed failover and automatic recovery are not available yet."
-              checked={false}
+              checked={availabilitySelected}
               disabled
             />
           </div>
@@ -867,10 +896,7 @@ export function ProvisioningForm({
               <Button
                 type="submit"
                 disabled={
-                  submitting ||
-                  !formData.plan_id ||
-                  !formData.postgres_id ||
-                  !formData.region
+                  submitting || !tierId || !postgresId || !regionId
                 }
                 size="lg"
                 className="w-full"
