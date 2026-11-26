@@ -588,52 +588,32 @@ export function ProvisioningForm({
         toast.success("Branch creation initiated!");
         router.push(`/projects/${projectId}/${formData.branch_name}/dashboard`);
       } else {
-        console.log(selectedPlan.id);
-        console.log(postgresId);
-        const lineItems: CreateCheckoutRequest["lineItems"] = [
-          {
-            priceId: `${selectedPlan.id}_${paymentInterval}ly`,
-          },
-        ];
-
-        const includedPostgres = selectedPlan.postgres.filter(
-          (p) => p.included === true,
-        );
-        if (includedPostgres[0].id !== postgresId) {
-          console.log("not included");
-          lineItems.push({
-            priceId: `${postgresId}_${paymentInterval}ly`,
-          });
+        if (!name.trim()) {
+          throw new Error("Project name is required");
         }
 
-        const res = await client.createCheckout({
-          createCheckoutRequest: {
-            lineItems,
-            cancelUrl: window.location.href,
-            successUrl: "http://localhost:3000/success",
-          },
+        const res = await fetch(managed_hosting_url + "/api/v1/projects", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            plan_id: selectedPlan.id,
+            region: regionId,
+            postgres_id: postgresId,
+            interval: paymentInterval,
+            success_url: `${window.location.origin}/projects/{project_id}/main/dashboard`,
+            cancel_url: window.location.href,
+          }),
+          credentials: "include",
         });
-        router.push(res.url);
-        // const res = await fetch(managed_hosting_url + "/api/v1/projects", {
-        //   method: "POST",
-        //   headers: { "Content-Type": "application/json" },
-        //   body: JSON.stringify({
-        //     name: formData.name,
-        //     region: formData.region,
-        //     plan_id: selectedPlan.id,
-        //     postgres_id: formData.postgres_id,
-        //   }),
-        //   credentials: "include",
-        // });
-        // if (!res.ok) {
-        //   const err = await res.json().catch(() => ({}));
-        //   throw new Error(
-        //     err.error || err.message || "Project creation failed",
-        //   );
-        // }
-        // const result = await res.json();
-        // toast.success("Project creation initiated!");
-        // router.push(`/projects/${result.project_id}/main/dashboard`);
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(
+            err.error || err.message || "Project creation failed",
+          );
+        }
+        const { redirect_url } = await res.json();
+        router.push(redirect_url);
       }
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Unknown error");
@@ -894,9 +874,7 @@ export function ProvisioningForm({
             <div className="flex">
               <Button
                 type="submit"
-                disabled={
-                  submitting || !tierId || !postgresId || !regionId
-                }
+                disabled={submitting || !tierId || !postgresId || !regionId}
                 size="lg"
                 className="w-full"
               >
