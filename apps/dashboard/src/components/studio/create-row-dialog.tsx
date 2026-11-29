@@ -9,10 +9,22 @@ import { cn } from "@/lib/utils";
 import { CheckboxCard } from "../ui/checkbox-card";
 import { DatePicker } from "../ui/date-picker";
 
+interface CreateColumn {
+	name: string;
+	type: string;
+	format?: string;
+	isNullable?: boolean;
+	defaultValue?: string | null;
+}
+
+function isRequired(col: CreateColumn): boolean {
+	return col.isNullable === false && !col.defaultValue;
+}
+
 interface CreateRowDialogProps {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
-	columns: { name: string; type: string; format?: string }[];
+	columns: CreateColumn[];
 	project: {
 		project_id: string;
 		branch_name: string;
@@ -109,7 +121,10 @@ export function CreateRowDialog({
 							{columns.map((col) => (
 								<div key={col.name} className="grid gap-2">
 									<Label>
-										{col.name}{" "}
+										{col.name}
+										{isRequired(col) && (
+											<span className="text-destructive">*</span>
+										)}{" "}
 										<span className="text-xs text-muted-foreground">
 											({col.type})
 										</span>

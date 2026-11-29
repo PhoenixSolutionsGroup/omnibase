@@ -1,5 +1,6 @@
 "use client";
 
+import { format } from "date-fns";
 import {
 	ArrowDown,
 	ArrowUp,
@@ -70,6 +71,8 @@ interface ColumnDefinition {
 	type: string;
 	format?: string;
 	isPrimaryKey?: boolean;
+	isNullable?: boolean;
+	defaultValue?: string | null;
 }
 
 interface TableViewerProps {
@@ -747,6 +750,8 @@ export function TableViewer({
 															>
 																{String(cellValue)}
 															</a>
+														) : col.type === "timestamptz" ? (
+															<span>{format(cellValue, "PPP")}</span>
 														) : (
 															String(cellValue)
 														)}
