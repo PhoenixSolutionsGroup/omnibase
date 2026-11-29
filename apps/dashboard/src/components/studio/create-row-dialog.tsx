@@ -1,12 +1,13 @@
-import { X } from "lucide-react";
+import { FileKey, X } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { insertTableRow } from "@/app/(dashboard)/(project)/projects/[project_id]/[project_branch]/studio/actions";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { CheckboxCard } from "../ui/checkbox-card";
+import { DatePicker } from "../ui/date-picker";
 
 interface CreateRowDialogProps {
 	open: boolean;
@@ -68,6 +69,10 @@ export function CreateRowDialog({
 		setFormData((prev) => ({ ...prev, [col]: value }));
 	};
 
+	const generateUniqueId = (col: string): void => {
+		handleChange(col, crypto.randomUUID());
+	};
+
 	return (
 		<>
 			{open && (
@@ -109,22 +114,42 @@ export function CreateRowDialog({
 											({col.type})
 										</span>
 									</Label>
-									{col.type === "boolean" ? (
-										<div className="flex items-center space-x-2">
-											<Checkbox
+									{col.type === "bool" ? (
+										<div className="flex">
+											<CheckboxCard
+												id={`create-field-${col.name}`}
+												title={col.name}
+												className="w-auto!"
+												size="sm"
 												checked={formData[col.name] === true}
 												onCheckedChange={(c) =>
 													handleChange(col.name, c === true)
 												}
-												id={`create-field-${col.name}`}
 												data-testid={`create-field-${col.name}`}
 											/>
-											<label
-												htmlFor={`create-field-${col.name}`}
-												className="text-sm font-medium leading-none"
+										</div>
+									) : col.type === "timestamptz" ? (
+										<div className="flex justify-start">
+											<DatePicker />
+										</div>
+									) : col.type === "uuid" ? (
+										<div className="flex justify-start gap-2">
+											<Input
+												value={String(
+													typeof formData[col.name] === "string"
+														? formData[col.name]
+														: "",
+												)}
+												onChange={(e) => handleChange(col.name, e.target.value)}
+												placeholder={col.format || col.type}
+												data-testid={`create-field-${col.name}`}
+											/>
+											<Button
+												variant="outline"
+												onClick={() => generateUniqueId(col.name)}
 											>
-												{col.name}
-											</label>
+												<FileKey /> Generate
+											</Button>
 										</div>
 									) : (
 										<Input

@@ -21,6 +21,7 @@ type Props = {
 	onCheckedChange?: (checked: boolean) => void;
 	className?: string;
 	disabled?: boolean;
+	size: "sm" | "md";
 };
 
 export const CheckboxCard = ({
@@ -33,6 +34,7 @@ export const CheckboxCard = ({
 	onCheckedChange,
 	className,
 	disabled,
+	size = "md",
 }: Props) => {
 	return (
 		<FieldLabel
@@ -43,7 +45,10 @@ export const CheckboxCard = ({
 				className,
 			)}
 		>
-			<Field orientation="horizontal">
+			<Field
+				orientation="horizontal"
+				className={cn(size === "sm" ? "p-1!" : "")}
+			>
 				<Checkbox
 					id={id}
 					name={id}
