@@ -416,7 +416,7 @@ export function TableViewer({
 					/>
 
 					<DropdownMenu>
-						<DropdownMenuTrigger data-testid="column-visibility-toggle">
+						<DropdownMenuTrigger data-testid="column-visibility-toggle" asChild>
 							<Button size="sm" variant="outline">
 								<Columns3 />
 								Columns
@@ -653,7 +653,7 @@ export function TableViewer({
 											})}
 											<TableCell>
 												<DropdownMenu>
-													<DropdownMenuTrigger>
+													<DropdownMenuTrigger asChild>
 														<Button variant="ghost">
 															<MoreHorizontal className="h-4 w-4" />
 														</Button>
@@ -671,7 +671,7 @@ export function TableViewer({
 															className="text-destructive"
 															onClick={() => {
 																setSelectedRows(new Set([getRowId(row)]));
-																setDeleteDialogOpen(true);
+																setTimeout(() => setDeleteDialogOpen(true), 0);
 															}}
 														>
 															Delete
