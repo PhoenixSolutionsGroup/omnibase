@@ -1,4 +1,4 @@
-import { FileKey, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { insertTableRow } from "@/app/(dashboard)/(project)/projects/[project_id]/[project_branch]/studio/actions";
@@ -81,10 +81,6 @@ export function CreateRowDialog({
 		setFormData((prev) => ({ ...prev, [col]: value }));
 	};
 
-	const generateUniqueId = (col: string): void => {
-		handleChange(col, crypto.randomUUID());
-	};
-
 	return (
 		<>
 			{open && (
@@ -146,25 +142,6 @@ export function CreateRowDialog({
 									) : col.type === "timestamptz" ? (
 										<div className="flex justify-start">
 											<DatePicker />
-										</div>
-									) : col.type === "uuid" ? (
-										<div className="flex justify-start gap-2">
-											<Input
-												value={String(
-													typeof formData[col.name] === "string"
-														? formData[col.name]
-														: "",
-												)}
-												onChange={(e) => handleChange(col.name, e.target.value)}
-												placeholder={col.format || col.type}
-												data-testid={`create-field-${col.name}`}
-											/>
-											<Button
-												variant="outline"
-												onClick={() => generateUniqueId(col.name)}
-											>
-												<FileKey /> Generate
-											</Button>
 										</div>
 									) : (
 										<Input
