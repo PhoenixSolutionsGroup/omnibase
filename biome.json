@@ -73,6 +73,12 @@
 			"assist": {
 				"enabled": false
 			}
+		},
+		{
+			"includes": ["docker/auth/auth.tmpl.yml"],
+			"formatter": {
+				"enabled": false
+			}
 		}
 	]
 }

@@ -28,7 +28,8 @@ selfservice:
       enabled: true
     oidc:
       enabled: true
-      config: providers:{{OIDC_PROVIDERS}}
+      config:
+        providers:{{OIDC_PROVIDERS}}
 
   flows:
     error:
