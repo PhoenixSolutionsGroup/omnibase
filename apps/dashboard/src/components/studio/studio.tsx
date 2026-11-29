@@ -148,8 +148,8 @@ export default function Studio({ project }: StudioProps) {
 
 	return (
 		<div className="flex h-full flex-col">
-			<div className="flex-1 flex overflow-hidden">
-				<div className="w-64 border-r bg-muted/10">
+			<div className="flex-1 flex flex-col md:flex-row overflow-hidden">
+				<div className="w-full border-b md:border-b-0 md:w-64 md:border-r bg-muted/10">
 					<SchemaBrowser
 						schemas={schemas}
 						onSelectTable={handleSelectTable}

@@ -60,6 +60,7 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
+import { Input } from "../ui/input";
 import { CreateRowDialog } from "./create-row-dialog";
 import { FilterBuilder, type FilterItem } from "./filter-builder";
 import { RLSViewer } from "./rls-viewer";
@@ -110,9 +111,6 @@ const DropdownMenuCheckboxItem = ({
 	);
 };
 
-const buttonGhostIcon =
-	"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-8 w-8 p-0";
-
 export function TableViewer({
 	tableName,
 	tableDefinition,
@@ -123,6 +121,7 @@ export function TableViewer({
 	const [page, setPage] = useState(0);
 	const [pageSize, setPageSize] = useState(20);
 	const [total, setTotal] = useState(0);
+	const [pageInput, setPageInput] = useState<string>("1");
 	const [sort, setSort] = useState<{
 		column: string;
 		order: "asc" | "desc";
@@ -134,6 +133,10 @@ export function TableViewer({
 	const storageKey = `studio-columns-${tableDefinition.schemaName}-${tableName}`;
 	const storageKeyWidths = `studio-column-widths-${tableDefinition.schemaName}-${tableName}`;
 	const storageKeyOrder = `studio-column-order-${tableDefinition.schemaName}-${tableName}`;
+
+	useEffect(() => {
+		setPageInput(String(page + 1));
+	}, [page]);
 
 	const [visibleColumns, setVisibleColumns] = useState<Set<string>>(() => {
 		if (typeof window !== "undefined") {
@@ -482,10 +485,23 @@ export function TableViewer({
 		}
 	};
 
+	const totalPages = Math.max(1, Math.ceil(total / pageSize));
+
+	const commitPageInput = () => {
+		const parsed = Number.parseInt(pageInput, 10);
+		if (Number.isNaN(parsed)) {
+			setPageInput(String(page + 1));
+			return;
+		}
+		const target = Math.min(Math.max(parsed, 1), totalPages);
+		setPage(target - 1);
+		setPageInput(String(target));
+	};
+
 	return (
-		<div className="flex h-full flex-col" data-testid="table-viewer">
+		<div className="flex h-full flex-col " data-testid="table-viewer">
 			{/* Toolbar */}
-			<div className="flex items-center justify-between px-3 h-14 border-b gap-2">
+			<div className="flex items-center justify-between px-3 h-14 border-b gap-2 overflow-scroll">
 				<div className="flex items-center gap-2">
 					<h3 className="font-semibold text-lg">{tableName}</h3>
 					<Badge variant="outline">{total} rows</Badge>
@@ -739,7 +755,7 @@ export function TableViewer({
 											})}
 											<TableCell>
 												<DropdownMenu>
-													<DropdownMenuTrigger className={buttonGhostIcon}>
+													<DropdownMenuTrigger>
 														<MoreHorizontal className="h-4 w-4" />
 													</DropdownMenuTrigger>
 													<DropdownMenuContent align="end">
@@ -767,15 +783,55 @@ export function TableViewer({
 
 			{/* Pagination */}
 			<div
-				className="flex items-center justify-between p-2 border-t text-sm bg-background px-4"
+				className="flex items-center justify-between p-2 border-t text-sm bg-background px-4 overflow-scroll"
 				data-testid="pagination"
 			>
-				<div className="flex items-center gap-4">
-					<div className="text-muted-foreground">
-						{total === 0
-							? "No rows"
-							: `Showing ${page * pageSize + 1} to ${Math.min((page + 1) * pageSize, total)} of ${total}`}
-					</div>
+				<div className="text-muted-foreground">
+					{total === 0
+						? "No rows"
+						: `Showing ${page * pageSize + 1} to ${Math.min((page + 1) * pageSize, total)} of ${total}`}
+				</div>
+
+				<div className="flex gap-1 items-center">
+					<Button
+						variant="ghost"
+						onClick={() => setPage((p) => Math.max(0, p - 1))}
+						disabled={page === 0}
+					>
+						<ChevronLeft className="h-4 w-4" />
+					</Button>
+
+					<Input
+						className="h-8 w-12 text-center"
+						inputMode="numeric"
+						aria-label="Page number"
+						data-testid="page-input"
+						value={pageInput}
+						onChange={(e) => setPageInput(e.target.value.replace(/\D/g, ""))}
+						onKeyDown={(e) => {
+							if (e.key === "Enter") {
+								e.currentTarget.blur();
+							}
+						}}
+						onBlur={commitPageInput}
+						onFocus={(e) => e.currentTarget.select()}
+					/>
+					<span className="whitespace-nowrap text-muted-foreground">
+						of {totalPages}
+					</span>
+					<Button
+						variant="ghost"
+						onClick={() => setPage((p) => p + 1)}
+						disabled={(page + 1) * pageSize >= total}
+					>
+						<ChevronRight className="h-4 w-4" />
+					</Button>
+				</div>
+
+				<div className="flex items-center gap-2">
+					<span className="text-muted-foreground whitespace-nowrap">
+						Rows per page
+					</span>
 					<Select
 						value={String(pageSize)}
 						onValueChange={(v) => {
@@ -783,7 +839,7 @@ export function TableViewer({
 							setPage(0);
 						}}
 					>
-						<SelectTrigger className="h-8 w-25" data-testid="page-size-select">
+						<SelectTrigger className="h-8 w-20" data-testid="page-size-select">
 							<SelectValue />
 						</SelectTrigger>
 						<SelectContent>
@@ -793,25 +849,6 @@ export function TableViewer({
 							<SelectItem value="100">100</SelectItem>
 						</SelectContent>
 					</Select>
-				</div>
-				<div className="flex items-center gap-2">
-					<Button
-						variant="outline"
-						size="sm"
-						onClick={() => setPage((p) => Math.max(0, p - 1))}
-						disabled={page === 0}
-					>
-						<ChevronLeft className="h-4 w-4" />
-					</Button>
-					<span className="min-w-5 text-center">{page + 1}</span>
-					<Button
-						variant="outline"
-						size="sm"
-						onClick={() => setPage((p) => p + 1)}
-						disabled={(page + 1) * pageSize >= total}
-					>
-						<ChevronRight className="h-4 w-4" />
-					</Button>
 				</div>
 			</div>
 
