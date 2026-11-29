@@ -61,9 +61,9 @@ import {
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 import { Input } from "../ui/input";
-import { CreateRowDialog } from "./create-row-dialog";
 import { FilterBuilder, type FilterItem } from "./filter-builder";
 import { RLSViewer } from "./rls-viewer";
+import { RowDialog } from "./row-dialog";
 
 interface ColumnDefinition {
 	name: string;
@@ -245,7 +245,8 @@ export function TableViewer({
 		return tableDefinition.columns.filter((c) => visibleColumns.has(c.name));
 	}, [visibleColumns, tableDefinition.columns]);
 
-	const [createOpen, setCreateOpen] = useState(false);
+	const [rowDialogOpen, setRowDialogOpen] = useState(false);
+	const [editRow, setEditRow] = useState<Record<string, unknown> | null>(null);
 	const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 	const [_showRLS, _setShowRLS] = useState(true);
 
@@ -445,7 +446,10 @@ export function TableViewer({
 					<Button
 						size="sm"
 						className="gap-1"
-						onClick={() => setCreateOpen(true)}
+						onClick={() => {
+							setEditRow(null);
+							setRowDialogOpen(true);
+						}}
 						data-testid="add-row-button"
 					>
 						<Plus className="h-4 w-4" /> New Row
@@ -461,6 +465,12 @@ export function TableViewer({
 							variant="outline"
 							size="sm"
 							className="gap-1"
+							disabled={selectedRows.size !== 1}
+							onClick={() => {
+								const row = data.find((r) => selectedRows.has(getRowId(r)));
+								setEditRow(row ?? null);
+								setRowDialogOpen(true);
+							}}
 							data-testid="bulk-update-button"
 						>
 							Edit ({selectedRows.size})
@@ -632,7 +642,9 @@ export function TableViewer({
 																{String(cellValue)}
 															</a>
 														) : col.type === "timestamptz" ? (
-															<span>{format(cellValue, "PPP")}</span>
+															<span>
+																{format(cellValue, "yyyy-MM-dd HH:mm")}
+															</span>
 														) : (
 															String(cellValue)
 														)}
@@ -642,10 +654,19 @@ export function TableViewer({
 											<TableCell>
 												<DropdownMenu>
 													<DropdownMenuTrigger>
-														<MoreHorizontal className="h-4 w-4" />
+														<Button variant="ghost">
+															<MoreHorizontal className="h-4 w-4" />
+														</Button>
 													</DropdownMenuTrigger>
 													<DropdownMenuContent align="end">
-														<DropdownMenuItem>Edit</DropdownMenuItem>
+														<DropdownMenuItem
+															onClick={() => {
+																setEditRow(row);
+																setRowDialogOpen(true);
+															}}
+														>
+															Edit
+														</DropdownMenuItem>
 														<DropdownMenuItem
 															className="text-destructive"
 															onClick={() => {
@@ -745,14 +766,15 @@ export function TableViewer({
 			/>
 
 			{/* Dialogs */}
-			<CreateRowDialog
-				open={createOpen}
-				onOpenChange={setCreateOpen}
+			<RowDialog
+				open={rowDialogOpen}
+				onOpenChange={setRowDialogOpen}
 				columns={tableDefinition.columns}
 				project={project}
 				tableName={tableName}
 				schemaName={tableDefinition.schemaName}
 				onSuccess={fetchTableData}
+				row={editRow}
 			/>
 
 			<Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
