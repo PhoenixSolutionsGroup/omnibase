@@ -9,7 +9,6 @@ import {
 	ChevronLeft,
 	ChevronRight,
 	Columns3,
-	GripVertical,
 	Loader2,
 	MoreHorizontal,
 	Plus,
@@ -135,7 +134,6 @@ export function TableViewer({
 	// Columns visibility state - load from localStorage if available
 	const storageKey = `studio-columns-${tableDefinition.schemaName}-${tableName}`;
 	const storageKeyWidths = `studio-column-widths-${tableDefinition.schemaName}-${tableName}`;
-	const storageKeyOrder = `studio-column-order-${tableDefinition.schemaName}-${tableName}`;
 
 	useEffect(() => {
 		setPageInput(String(page + 1));
@@ -168,22 +166,8 @@ export function TableViewer({
 		},
 	);
 
-	// Column order state - load from localStorage
-	const [columnOrder, setColumnOrder] = useState<string[]>(() => {
-		if (typeof window !== "undefined") {
-			const saved = localStorage.getItem(storageKeyOrder);
-			if (saved) {
-				try {
-					return JSON.parse(saved);
-				} catch {}
-			}
-		}
-		return tableDefinition.columns.map((c) => c.name);
-	});
-
-	// Reload column widths and order when table changes
+	// Reload column widths when table changes
 	useEffect(() => {
-		// Reload widths from localStorage
 		const savedWidths = localStorage.getItem(storageKeyWidths);
 		if (savedWidths) {
 			try {
@@ -194,27 +178,7 @@ export function TableViewer({
 		} else {
 			setColumnWidths({});
 		}
-
-		// Reload order from localStorage
-		const savedOrder = localStorage.getItem(storageKeyOrder);
-		const defaultOrder = tableDefinition.columns.map((c) => c.name);
-		if (savedOrder) {
-			try {
-				const parsed = JSON.parse(savedOrder) as string[];
-				// Validate and sync with current columns
-				const currentColumns = new Set(defaultOrder);
-				const validOrder = parsed.filter((name) => currentColumns.has(name));
-				const newColumns = defaultOrder.filter(
-					(name) => !parsed.includes(name),
-				);
-				setColumnOrder([...validOrder, ...newColumns]);
-			} catch {
-				setColumnOrder(defaultOrder);
-			}
-		} else {
-			setColumnOrder(defaultOrder);
-		}
-	}, [storageKeyWidths, storageKeyOrder, tableDefinition.columns]);
+	}, [storageKeyWidths]);
 
 	// Persist column visibility to localStorage
 	useEffect(() => {
@@ -229,21 +193,12 @@ export function TableViewer({
 		localStorage.setItem(storageKeyWidths, JSON.stringify(columnWidths));
 	}, [columnWidths, storageKeyWidths]);
 
-	// Persist column order to localStorage
-	useEffect(() => {
-		localStorage.setItem(storageKeyOrder, JSON.stringify(columnOrder));
-	}, [columnOrder, storageKeyOrder]);
-
 	// Column resize state
 	const [resizing, setResizing] = useState<{
 		column: string;
 		startX: number;
 		startWidth: number;
 	} | null>(null);
-
-	// Column drag state
-	const [draggingColumn, setDraggingColumn] = useState<string | null>(null);
-	const [dragOverColumn, setDragOverColumn] = useState<string | null>(null);
 
 	// Handle column resize
 	const handleResizeStart = useCallback(
@@ -286,68 +241,9 @@ export function TableViewer({
 		};
 	}, [resizing]);
 
-	// Handle column drag and drop
-	const handleDragStart = useCallback(
-		(e: React.DragEvent, columnName: string) => {
-			e.dataTransfer.effectAllowed = "move";
-			e.dataTransfer.setData("text/plain", columnName);
-			setDraggingColumn(columnName);
-		},
-		[],
-	);
-
-	const handleDragOver = useCallback(
-		(e: React.DragEvent, columnName: string) => {
-			e.preventDefault();
-			e.dataTransfer.dropEffect = "move";
-			if (columnName !== draggingColumn) {
-				setDragOverColumn(columnName);
-			}
-		},
-		[draggingColumn],
-	);
-
-	const handleDragLeave = useCallback(() => {
-		setDragOverColumn(null);
-	}, []);
-
-	const handleDrop = useCallback((e: React.DragEvent, targetColumn: string) => {
-		e.preventDefault();
-		const sourceColumn = e.dataTransfer.getData("text/plain");
-
-		if (sourceColumn && sourceColumn !== targetColumn) {
-			setColumnOrder((prev) => {
-				const newOrder = [...prev];
-				const sourceIdx = newOrder.indexOf(sourceColumn);
-				const targetIdx = newOrder.indexOf(targetColumn);
-
-				if (sourceIdx !== -1 && targetIdx !== -1) {
-					newOrder.splice(sourceIdx, 1);
-					newOrder.splice(targetIdx, 0, sourceColumn);
-				}
-
-				return newOrder;
-			});
-		}
-
-		setDraggingColumn(null);
-		setDragOverColumn(null);
-	}, []);
-
-	const handleDragEnd = useCallback(() => {
-		setDraggingColumn(null);
-		setDragOverColumn(null);
-	}, []);
-
-	// Get ordered and visible columns
-	const getOrderedVisibleColumns = useCallback(() => {
-		return columnOrder
-			.filter((name) => visibleColumns.has(name))
-			.flatMap((name) => {
-				const column = tableDefinition.columns.find((c) => c.name === name);
-				return column ? [column] : [];
-			});
-	}, [columnOrder, visibleColumns, tableDefinition.columns]);
+	const getVisibleColumns = useCallback(() => {
+		return tableDefinition.columns.filter((c) => visibleColumns.has(c.name));
+	}, [visibleColumns, tableDefinition.columns]);
 
 	const [createOpen, setCreateOpen] = useState(false);
 	const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -608,27 +504,16 @@ export function TableViewer({
 											data-testid="select-all-checkbox"
 										/>
 									</TableHead>
-									{getOrderedVisibleColumns().map((col) => (
+									{getVisibleColumns().map((col) => (
 										<TableHead
 											key={col.name}
-											className={cn(
-												"whitespace-nowrap relative group select-none",
-												draggingColumn === col.name && "opacity-50",
-												dragOverColumn === col.name &&
-													"border-l-2 border-l-primary",
-											)}
+											className="whitespace-nowrap relative group select-none"
 											style={{
 												width: columnWidths[col.name]
 													? `${columnWidths[col.name]}px`
 													: "300px",
 												minWidth: "200px",
 											}}
-											draggable
-											onDragStart={(e) => handleDragStart(e, col.name)}
-											onDragOver={(e) => handleDragOver(e, col.name)}
-											onDragLeave={handleDragLeave}
-											onDrop={(e) => handleDrop(e, col.name)}
-											onDragEnd={handleDragEnd}
 											data-testid={`column-header-${col.name}`}
 											aria-sort={
 												sort?.column === col.name
@@ -639,10 +524,6 @@ export function TableViewer({
 											}
 										>
 											<div className="flex items-center">
-												<GripVertical
-													className="h-4 w-4 text-muted-foreground/50 cursor-grab opacity-0 group-hover:opacity-100 transition-opacity mr-1 shrink-0"
-													data-testid={`drag-handle-${col.name}`}
-												/>
 												<button
 													type="button"
 													className="flex items-center gap-1 cursor-pointer hover:text-primary flex-1 min-w-0 bg-transparent p-0 text-left font-inherit"
@@ -719,7 +600,7 @@ export function TableViewer({
 													data-testid={`row-checkbox-${idx}`}
 												/>
 											</TableCell>
-											{getOrderedVisibleColumns().map((col) => {
+											{getVisibleColumns().map((col) => {
 												const isForeignKey =
 													col.name.endsWith("_id") && !col.isPrimaryKey;
 												const cellValue = row[col.name];
