@@ -2,12 +2,12 @@
 
 All URIs are relative to _https://api.omnibase.tech_
 
-| Method                                                                        | HTTP request                               | Description                                       |
-| ----------------------------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------- |
-| [**GenerateDatabaseTypes**](V1DatabaseAPI.md#GenerateDatabaseTypes)           | **Get** /api/v1/database/typegen           | Generate type definitions for the database schema |
-| [**GetDatabaseMigrationStatus**](V1DatabaseAPI.md#GetDatabaseMigrationStatus) | **Get** /api/v1/database/migrations/status | Get the status of applied migrations              |
-| [**RollbackDatabaseMigrations**](V1DatabaseAPI.md#RollbackDatabaseMigrations) | **Post** /api/v1/database/migrations/down  | Roll back database migrations                     |
-| [**UploadDatabaseMigrations**](V1DatabaseAPI.md#UploadDatabaseMigrations)     | **Post** /api/v1/database/migrations       | Apply database migrations                         |
+| Method                                                                        | HTTP request                                | Description                                       |
+| ----------------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------- |
+| [**GenerateDatabaseTypes**](V1DatabaseAPI.md#GenerateDatabaseTypes)           | **Get** /api/v1/database/typegen            | Generate type definitions for the database schema |
+| [**GetDatabaseMigrationStatus**](V1DatabaseAPI.md#GetDatabaseMigrationStatus) | **Post** /api/v1/database/migrations/status | Get applied and pending migrations                |
+| [**RollbackDatabaseMigrations**](V1DatabaseAPI.md#RollbackDatabaseMigrations) | **Post** /api/v1/database/migrations/down   | Roll back database migrations                     |
+| [**UploadDatabaseMigrations**](V1DatabaseAPI.md#UploadDatabaseMigrations)     | **Post** /api/v1/database/migrations        | Apply database migrations                         |
 
 ## GenerateDatabaseTypes
 
@@ -73,9 +73,9 @@ Other parameters are passed through a pointer to a apiGenerateDatabaseTypesReque
 
 ## GetDatabaseMigrationStatus
 
-> []AppliedMigration GetDatabaseMigrationStatus(ctx).Execute()
+> StatusResult GetDatabaseMigrationStatus(ctx).Migrations(migrations).Execute()
 
-Get the status of applied migrations
+Get applied and pending migrations
 
 ### Example
 
@@ -90,30 +90,33 @@ import (
 )
 
 func main() {
+	migrations := os.NewFile(1234, "some_file") // *os.File | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.V1DatabaseAPI.GetDatabaseMigrationStatus(context.Background()).Execute()
+	resp, r, err := apiClient.V1DatabaseAPI.GetDatabaseMigrationStatus(context.Background()).Migrations(migrations).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `V1DatabaseAPI.GetDatabaseMigrationStatus``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetDatabaseMigrationStatus`: []AppliedMigration
+	// response from `GetDatabaseMigrationStatus`: StatusResult
 	fmt.Fprintf(os.Stdout, "Response from `V1DatabaseAPI.GetDatabaseMigrationStatus`: %v\n", resp)
 }
 ```
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
-
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetDatabaseMigrationStatusRequest struct via the builder pattern
 
+| Name           | Type         | Description | Notes |
+| -------------- | ------------ | ----------- | ----- |
+| **migrations** | ***os.File** |             |
+
 ### Return type
 
-[**[]AppliedMigration**](AppliedMigration.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -121,7 +124,7 @@ Other parameters are passed through a pointer to a apiGetDatabaseMigrationStatus
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: multipart/form-data
 - **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

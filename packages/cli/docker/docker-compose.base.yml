@@ -232,6 +232,9 @@ services:
       # Database (via pgbouncer)
       - DB_HOST=pgbouncer
       - DB_PORT=6432
+      - DB_DIRECT_HOST=postgres
+      - DB_DIRECT_PORT=5432
+      - DB_DIRECT_SSLMODE=disable
       - DB_USER=postgres
       - DB_PASSWORD=postgres
       - DB_NAME=db

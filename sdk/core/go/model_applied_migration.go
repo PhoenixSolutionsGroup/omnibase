@@ -15,6 +15,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"time"
 )
 
 // checks if the AppliedMigration type satisfies the MappedNullable interface at compile time
@@ -22,8 +23,13 @@ var _ MappedNullable = &AppliedMigration{}
 
 // AppliedMigration struct for AppliedMigration
 type AppliedMigration struct {
-	Dirty   bool  `json:"dirty"`
-	Version int64 `json:"version"`
+	Applied     int64      `json:"applied"`
+	Description string     `json:"description"`
+	Error       *string    `json:"error,omitempty"`
+	ExecutedAt  *time.Time `json:"executed_at,omitempty"`
+	Total       int64      `json:"total"`
+	Type        string     `json:"type"`
+	Version     string     `json:"version"`
 }
 
 type _AppliedMigration AppliedMigration
@@ -32,9 +38,12 @@ type _AppliedMigration AppliedMigration
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAppliedMigration(dirty bool, version int64) *AppliedMigration {
+func NewAppliedMigration(applied int64, description string, total int64, type_ string, version string) *AppliedMigration {
 	this := AppliedMigration{}
-	this.Dirty = dirty
+	this.Applied = applied
+	this.Description = description
+	this.Total = total
+	this.Type = type_
 	this.Version = version
 	return &this
 }
@@ -47,34 +56,170 @@ func NewAppliedMigrationWithDefaults() *AppliedMigration {
 	return &this
 }
 
-// GetDirty returns the Dirty field value
-func (o *AppliedMigration) GetDirty() bool {
+// GetApplied returns the Applied field value
+func (o *AppliedMigration) GetApplied() int64 {
 	if o == nil {
-		var ret bool
+		var ret int64
 		return ret
 	}
 
-	return o.Dirty
+	return o.Applied
 }
 
-// GetDirtyOk returns a tuple with the Dirty field value
+// GetAppliedOk returns a tuple with the Applied field value
 // and a boolean to check if the value has been set.
-func (o *AppliedMigration) GetDirtyOk() (*bool, bool) {
+func (o *AppliedMigration) GetAppliedOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Dirty, true
+	return &o.Applied, true
 }
 
-// SetDirty sets field value
-func (o *AppliedMigration) SetDirty(v bool) {
-	o.Dirty = v
+// SetApplied sets field value
+func (o *AppliedMigration) SetApplied(v int64) {
+	o.Applied = v
+}
+
+// GetDescription returns the Description field value
+func (o *AppliedMigration) GetDescription() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value
+// and a boolean to check if the value has been set.
+func (o *AppliedMigration) GetDescriptionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Description, true
+}
+
+// SetDescription sets field value
+func (o *AppliedMigration) SetDescription(v string) {
+	o.Description = v
+}
+
+// GetError returns the Error field value if set, zero value otherwise.
+func (o *AppliedMigration) GetError() string {
+	if o == nil || IsNil(o.Error) {
+		var ret string
+		return ret
+	}
+	return *o.Error
+}
+
+// GetErrorOk returns a tuple with the Error field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AppliedMigration) GetErrorOk() (*string, bool) {
+	if o == nil || IsNil(o.Error) {
+		return nil, false
+	}
+	return o.Error, true
+}
+
+// HasError returns a boolean if a field has been set.
+func (o *AppliedMigration) HasError() bool {
+	if o != nil && !IsNil(o.Error) {
+		return true
+	}
+
+	return false
+}
+
+// SetError gets a reference to the given string and assigns it to the Error field.
+func (o *AppliedMigration) SetError(v string) {
+	o.Error = &v
+}
+
+// GetExecutedAt returns the ExecutedAt field value if set, zero value otherwise.
+func (o *AppliedMigration) GetExecutedAt() time.Time {
+	if o == nil || IsNil(o.ExecutedAt) {
+		var ret time.Time
+		return ret
+	}
+	return *o.ExecutedAt
+}
+
+// GetExecutedAtOk returns a tuple with the ExecutedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AppliedMigration) GetExecutedAtOk() (*time.Time, bool) {
+	if o == nil || IsNil(o.ExecutedAt) {
+		return nil, false
+	}
+	return o.ExecutedAt, true
+}
+
+// HasExecutedAt returns a boolean if a field has been set.
+func (o *AppliedMigration) HasExecutedAt() bool {
+	if o != nil && !IsNil(o.ExecutedAt) {
+		return true
+	}
+
+	return false
+}
+
+// SetExecutedAt gets a reference to the given time.Time and assigns it to the ExecutedAt field.
+func (o *AppliedMigration) SetExecutedAt(v time.Time) {
+	o.ExecutedAt = &v
+}
+
+// GetTotal returns the Total field value
+func (o *AppliedMigration) GetTotal() int64 {
+	if o == nil {
+		var ret int64
+		return ret
+	}
+
+	return o.Total
+}
+
+// GetTotalOk returns a tuple with the Total field value
+// and a boolean to check if the value has been set.
+func (o *AppliedMigration) GetTotalOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Total, true
+}
+
+// SetTotal sets field value
+func (o *AppliedMigration) SetTotal(v int64) {
+	o.Total = v
+}
+
+// GetType returns the Type field value
+func (o *AppliedMigration) GetType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value
+// and a boolean to check if the value has been set.
+func (o *AppliedMigration) GetTypeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Type, true
+}
+
+// SetType sets field value
+func (o *AppliedMigration) SetType(v string) {
+	o.Type = v
 }
 
 // GetVersion returns the Version field value
-func (o *AppliedMigration) GetVersion() int64 {
+func (o *AppliedMigration) GetVersion() string {
 	if o == nil {
-		var ret int64
+		var ret string
 		return ret
 	}
 
@@ -83,7 +228,7 @@ func (o *AppliedMigration) GetVersion() int64 {
 
 // GetVersionOk returns a tuple with the Version field value
 // and a boolean to check if the value has been set.
-func (o *AppliedMigration) GetVersionOk() (*int64, bool) {
+func (o *AppliedMigration) GetVersionOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -91,7 +236,7 @@ func (o *AppliedMigration) GetVersionOk() (*int64, bool) {
 }
 
 // SetVersion sets field value
-func (o *AppliedMigration) SetVersion(v int64) {
+func (o *AppliedMigration) SetVersion(v string) {
 	o.Version = v
 }
 
@@ -105,7 +250,16 @@ func (o AppliedMigration) MarshalJSON() ([]byte, error) {
 
 func (o AppliedMigration) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["dirty"] = o.Dirty
+	toSerialize["applied"] = o.Applied
+	toSerialize["description"] = o.Description
+	if !IsNil(o.Error) {
+		toSerialize["error"] = o.Error
+	}
+	if !IsNil(o.ExecutedAt) {
+		toSerialize["executed_at"] = o.ExecutedAt
+	}
+	toSerialize["total"] = o.Total
+	toSerialize["type"] = o.Type
 	toSerialize["version"] = o.Version
 	return toSerialize, nil
 }
@@ -115,7 +269,10 @@ func (o *AppliedMigration) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"dirty",
+		"applied",
+		"description",
+		"total",
+		"type",
 		"version",
 	}
 

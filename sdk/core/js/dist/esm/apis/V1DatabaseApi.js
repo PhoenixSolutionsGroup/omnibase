@@ -103,31 +103,53 @@ class V1DatabaseApi extends runtime.BaseAPI {
         });
     }
     /**
-     * Get the status of applied migrations
+     * Get applied and pending migrations
      */
-    getDatabaseMigrationStatusRaw(initOverrides) {
+    getDatabaseMigrationStatusRaw(requestParameters, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
+            if (requestParameters['migrations'] == null) {
+                throw new runtime.RequiredError('migrations', 'Required parameter "migrations" was null or undefined when calling getDatabaseMigrationStatus().');
+            }
             const queryParameters = {};
             const headerParameters = {};
             if (this.configuration && this.configuration.apiKey) {
                 headerParameters["X-Service-Key"] = yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
             }
+            const consumes = [
+                { contentType: 'multipart/form-data' },
+            ];
+            // @ts-ignore: canConsumeForm may be unused
+            const canConsumeForm = runtime.canConsumeForm(consumes);
+            let formParams;
+            let useForm = false;
+            // use FormData to transmit files using content-type "multipart/form-data"
+            useForm = canConsumeForm;
+            if (useForm) {
+                formParams = new FormData();
+            }
+            else {
+                formParams = new URLSearchParams();
+            }
+            if (requestParameters['migrations'] != null) {
+                formParams.append('migrations', requestParameters['migrations']);
+            }
             let urlPath = `/api/v1/database/migrations/status`;
             const response = yield this.request({
                 path: urlPath,
-                method: 'GET',
+                method: 'POST',
                 headers: headerParameters,
                 query: queryParameters,
+                body: formParams,
             }, initOverrides);
-            return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(index_1.AppliedMigrationFromJSON));
+            return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.StatusResultFromJSON)(jsonValue));
         });
     }
     /**
-     * Get the status of applied migrations
+     * Get applied and pending migrations
      */
-    getDatabaseMigrationStatus(initOverrides) {
+    getDatabaseMigrationStatus(requestParameters, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
-            const response = yield this.getDatabaseMigrationStatusRaw(initOverrides);
+            const response = yield this.getDatabaseMigrationStatusRaw(requestParameters, initOverrides);
             return yield response.value();
         });
     }
@@ -189,6 +211,7 @@ class V1DatabaseApi extends runtime.BaseAPI {
         });
     }
     /**
+     * Upload a zip of <version>_<name>/migration.sql and down.sql files. Migrations are normalized to an Atlas directory, hashed, and applied with Atlas. Existing golang-migrate histories are baselined automatically on the first Atlas push.
      * Apply database migrations
      */
     uploadDatabaseMigrationsRaw(requestParameters, initOverrides) {
@@ -231,6 +254,7 @@ class V1DatabaseApi extends runtime.BaseAPI {
         });
     }
     /**
+     * Upload a zip of <version>_<name>/migration.sql and down.sql files. Migrations are normalized to an Atlas directory, hashed, and applied with Atlas. Existing golang-migrate histories are baselined automatically on the first Atlas push.
      * Apply database migrations
      */
     uploadDatabaseMigrations(requestParameters, initOverrides) {

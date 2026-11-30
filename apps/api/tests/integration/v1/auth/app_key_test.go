@@ -27,8 +27,8 @@ func TestAppKeyAuth(t *testing.T) {
 	userID := h.CreateUser(t, client, email, password)
 	tenant := h.CreateTenant(t, client, userID, "App Key "+id, email).Tenant
 
-	request := func(path, userIDHeader, tenantIDHeader string) int {
-		resp := testenv.APIRequest(t, http.MethodGet, path, nil, map[string]string{
+	request := func(method, path, userIDHeader, tenantIDHeader string) int {
+		resp := testenv.APIRequest(t, method, path, nil, map[string]string{
 			"X-Service-Key": "",
 			"X-App-Key":     testenv.ServiceKey,
 			"X-User-Id":     userIDHeader,
@@ -39,19 +39,19 @@ func TestAppKeyAuth(t *testing.T) {
 	}
 
 	t.Run("valid user and tenant", func(t *testing.T) {
-		assert.Equal(t, http.StatusOK, request("/api/v1/auth/active-tenant", userID, tenant.Id))
+		assert.Equal(t, http.StatusOK, request(http.MethodGet, "/api/v1/auth/active-tenant", userID, tenant.Id))
 	})
 
 	t.Run("missing user id", func(t *testing.T) {
-		assert.Equal(t, http.StatusUnauthorized, request("/api/v1/auth/active-tenant", "", tenant.Id))
+		assert.Equal(t, http.StatusUnauthorized, request(http.MethodGet, "/api/v1/auth/active-tenant", "", tenant.Id))
 	})
 
 	t.Run("malformed user id", func(t *testing.T) {
-		assert.Equal(t, http.StatusUnauthorized, request("/api/v1/auth/active-tenant", "not-a-uuid", tenant.Id))
+		assert.Equal(t, http.StatusUnauthorized, request(http.MethodGet, "/api/v1/auth/active-tenant", "not-a-uuid", tenant.Id))
 	})
 
 	t.Run("missing tenant id", func(t *testing.T) {
-		assert.Equal(t, http.StatusForbidden, request("/api/v1/auth/active-tenant", userID, ""))
+		assert.Equal(t, http.StatusForbidden, request(http.MethodGet, "/api/v1/auth/active-tenant", userID, ""))
 	})
 
 	t.Run("tenant the user does not belong to", func(t *testing.T) {
@@ -60,10 +60,10 @@ func TestAppKeyAuth(t *testing.T) {
 		otherUserID := h.CreateUser(t, client, otherEmail, fmt.Sprintf("pwd-%s-aZ09!", otherID))
 		otherTenant := h.CreateTenant(t, client, otherUserID, "Other "+otherID, otherEmail).Tenant
 
-		assert.Equal(t, http.StatusForbidden, request("/api/v1/auth/active-tenant", userID, otherTenant.Id))
+		assert.Equal(t, http.StatusForbidden, request(http.MethodGet, "/api/v1/auth/active-tenant", userID, otherTenant.Id))
 	})
 
 	t.Run("rejected on admin-only routes", func(t *testing.T) {
-		assert.Equal(t, http.StatusUnauthorized, request("/api/v1/database/migrations/status", userID, tenant.Id))
+		assert.Equal(t, http.StatusUnauthorized, request(http.MethodPost, "/api/v1/database/migrations/status", userID, tenant.Id))
 	})
 }

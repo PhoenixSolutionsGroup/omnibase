@@ -1,76 +1,66 @@
 import { describe, expect, test } from "bun:test";
 import {
-	type MigrationEntry,
+	type AppliedRevision,
 	ROLLBACK_ALL,
-	resolveAppliedMigrations,
 	rollbackSteps,
-	rollbackTargets,
+	rollbackVersions,
 } from "./migrate";
 
-const entries = (...versions: number[]): MigrationEntry[] =>
-	versions.map((v) => ({ dir: `${v}_m`, version: v }));
+const revisions = (...versions: string[]): AppliedRevision[] =>
+	versions.map((version) => ({
+		version,
+		description: version,
+		type: "execute",
+		applied: 1,
+		total: 1,
+	}));
 
-describe("resolveAppliedMigrations", () => {
-	test("keeps only dirs at or below current version, ascending", () => {
-		const applied = resolveAppliedMigrations(["300_c", "100_a", "200_b"], 200);
-		expect(applied.map((e) => e.dir)).toEqual(["100_a", "200_b"]);
+describe("rollbackVersions", () => {
+	test("returns versions in applied order", () => {
+		expect(rollbackVersions(revisions("100", "200", "300"))).toEqual([
+			"100",
+			"200",
+			"300",
+		]);
 	});
 
-	test("includes the dir exactly equal to current version", () => {
-		const applied = resolveAppliedMigrations(["100_a"], 100);
-		expect(applied.map((e) => e.dir)).toEqual(["100_a"]);
+	test("excludes the Atlas baseline", () => {
+		const applied = revisions("100", "200");
+		applied.unshift({
+			version: "100",
+			description: "baseline",
+			type: "baseline",
+			applied: 0,
+			total: 0,
+		});
+		expect(rollbackVersions(applied)).toEqual(["100", "200"]);
 	});
 
-	test("does not mutate the caller's array", () => {
-		const dirs = ["300_c", "100_a"];
-		resolveAppliedMigrations(dirs, 999);
-		expect(dirs).toEqual(["300_c", "100_a"]);
-	});
-
-	test("skips dirs without a numeric version prefix", () => {
-		const applied = resolveAppliedMigrations(["bogus", "100_a"], 999);
-		expect(applied.map((e) => e.dir)).toEqual(["100_a"]);
-	});
-
-	test("returns empty when nothing is applied", () => {
-		expect(resolveAppliedMigrations(["100_a"], 50)).toEqual([]);
-	});
-});
-
-describe("rollbackTargets", () => {
-	test("excludes the current (last) migration, newest-first", () => {
-		expect(rollbackTargets(entries(100, 200, 300))).toEqual(["200_m", "100_m"]);
-	});
-
-	test("single applied migration has no roll-back-to target", () => {
-		expect(rollbackTargets(entries(100))).toEqual([]);
-	});
-
-	test("does not mutate the applied list", () => {
-		const applied = entries(100, 200, 300);
-		rollbackTargets(applied);
-		expect(applied.map((e) => e.dir)).toEqual(["100_m", "200_m", "300_m"]);
+	test("does not mutate the caller's list", () => {
+		const applied = revisions("100", "200");
+		rollbackVersions(applied);
+		expect(applied.map((r) => r.version)).toEqual(["100", "200"]);
 	});
 });
 
 describe("rollbackSteps", () => {
 	test("rollback-all rolls back every applied migration", () => {
-		expect(rollbackSteps(entries(100, 200, 300), ROLLBACK_ALL)).toBe(3);
+		expect(rollbackSteps(["100", "200", "300"], ROLLBACK_ALL)).toBe(3);
 	});
 
 	test("rollback-all on a single migration rolls back that one", () => {
-		expect(rollbackSteps(entries(100), ROLLBACK_ALL)).toBe(1);
+		expect(rollbackSteps(["100"], ROLLBACK_ALL)).toBe(1);
 	});
 
 	test("rolling back to the oldest target undoes everything newer", () => {
-		expect(rollbackSteps(entries(100, 200, 300), "100_m")).toBe(2);
+		expect(rollbackSteps(["100", "200", "300"], "100")).toBe(2);
 	});
 
 	test("rolling back to a middle target undoes only newer ones", () => {
-		expect(rollbackSteps(entries(100, 200, 300), "200_m")).toBe(1);
+		expect(rollbackSteps(["100", "200", "300"], "200")).toBe(1);
 	});
 
 	test("unknown selection yields zero steps", () => {
-		expect(rollbackSteps(entries(100, 200), "999_x")).toBe(0);
+		expect(rollbackSteps(["100", "200"], "999")).toBe(0);
 	});
 });

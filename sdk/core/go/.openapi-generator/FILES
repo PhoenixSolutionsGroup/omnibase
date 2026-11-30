@@ -91,6 +91,7 @@ docs/MeterWithStripeID.md
 docs/MigrationsDownResponse.md
 docs/NamespaceDefinitionResponse.md
 docs/ParsedNamespaceDefinition.md
+docs/PendingMigration.md
 docs/Price.md
 docs/PriceChange.md
 docs/PriceChanges.md
@@ -118,6 +119,7 @@ docs/Session.md
 docs/SessionAuthenticationMethod.md
 docs/SessionDevice.md
 docs/SessionResponse.md
+docs/StatusResult.md
 docs/StripeConfigResponse.md
 docs/StripeConfiguration.md
 docs/StripeConfigurationWithIDs.md
@@ -233,6 +235,7 @@ model_meter_with_stripe_id.go
 model_migrations_down_response.go
 model_namespace_definition_response.go
 model_parsed_namespace_definition.go
+model_pending_migration.go
 model_price.go
 model_price_change.go
 model_price_changes.go
@@ -260,6 +263,7 @@ model_session.go
 model_session_authentication_method.go
 model_session_device.go
 model_session_response.go
+model_status_result.go
 model_stripe_config_response.go
 model_stripe_configuration.go
 model_stripe_configuration_with_ids.go

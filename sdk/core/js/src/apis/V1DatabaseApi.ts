@@ -14,25 +14,29 @@
 
 import * as runtime from "../runtime";
 import type {
-	AppliedMigration,
 	ApplyMigrationsResponse,
 	ErrorModel,
 	MigrationsDownResponse,
+	StatusResult,
 } from "../models/index";
 import {
-	AppliedMigrationFromJSON,
-	AppliedMigrationToJSON,
 	ApplyMigrationsResponseFromJSON,
 	ApplyMigrationsResponseToJSON,
 	ErrorModelFromJSON,
 	ErrorModelToJSON,
 	MigrationsDownResponseFromJSON,
 	MigrationsDownResponseToJSON,
+	StatusResultFromJSON,
+	StatusResultToJSON,
 } from "../models/index";
 
 export interface GenerateDatabaseTypesRequest {
 	language?: GenerateDatabaseTypesLanguageEnum;
 	schemas?: string;
+}
+
+export interface GetDatabaseMigrationStatusRequest {
+	migrations: Blob;
 }
 
 export interface RollbackDatabaseMigrationsRequest {
@@ -106,11 +110,19 @@ export class V1DatabaseApi extends runtime.BaseAPI {
 	}
 
 	/**
-	 * Get the status of applied migrations
+	 * Get applied and pending migrations
 	 */
 	async getDatabaseMigrationStatusRaw(
+		requestParameters: GetDatabaseMigrationStatusRequest,
 		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<runtime.ApiResponse<Array<AppliedMigration>>> {
+	): Promise<runtime.ApiResponse<StatusResult>> {
+		if (requestParameters["migrations"] == null) {
+			throw new runtime.RequiredError(
+				"migrations",
+				'Required parameter "migrations" was null or undefined when calling getDatabaseMigrationStatus().',
+			);
+		}
+
 		const queryParameters: any = {};
 
 		const headerParameters: runtime.HTTPHeaders = {};
@@ -120,30 +132,55 @@ export class V1DatabaseApi extends runtime.BaseAPI {
 				await this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
 		}
 
+		const consumes: runtime.Consume[] = [
+			{ contentType: "multipart/form-data" },
+		];
+		// @ts-ignore: canConsumeForm may be unused
+		const canConsumeForm = runtime.canConsumeForm(consumes);
+
+		let formParams: { append(param: string, value: any): any };
+		let useForm = false;
+		// use FormData to transmit files using content-type "multipart/form-data"
+		useForm = canConsumeForm;
+		if (useForm) {
+			formParams = new FormData();
+		} else {
+			formParams = new URLSearchParams();
+		}
+
+		if (requestParameters["migrations"] != null) {
+			formParams.append("migrations", requestParameters["migrations"] as any);
+		}
+
 		let urlPath = `/api/v1/database/migrations/status`;
 
 		const response = await this.request(
 			{
 				path: urlPath,
-				method: "GET",
+				method: "POST",
 				headers: headerParameters,
 				query: queryParameters,
+				body: formParams,
 			},
 			initOverrides,
 		);
 
 		return new runtime.JSONApiResponse(response, (jsonValue) =>
-			jsonValue.map(AppliedMigrationFromJSON),
+			StatusResultFromJSON(jsonValue),
 		);
 	}
 
 	/**
-	 * Get the status of applied migrations
+	 * Get applied and pending migrations
 	 */
 	async getDatabaseMigrationStatus(
+		requestParameters: GetDatabaseMigrationStatusRequest,
 		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<Array<AppliedMigration>> {
-		const response = await this.getDatabaseMigrationStatusRaw(initOverrides);
+	): Promise<StatusResult> {
+		const response = await this.getDatabaseMigrationStatusRaw(
+			requestParameters,
+			initOverrides,
+		);
 		return await response.value();
 	}
 
@@ -234,6 +271,7 @@ export class V1DatabaseApi extends runtime.BaseAPI {
 	}
 
 	/**
+	 * Upload a zip of <version>_<name>/migration.sql and down.sql files. Migrations are normalized to an Atlas directory, hashed, and applied with Atlas. Existing golang-migrate histories are baselined automatically on the first Atlas push.
 	 * Apply database migrations
 	 */
 	async uploadDatabaseMigrationsRaw(
@@ -295,6 +333,7 @@ export class V1DatabaseApi extends runtime.BaseAPI {
 	}
 
 	/**
+	 * Upload a zip of <version>_<name>/migration.sql and down.sql files. Migrations are normalized to an Atlas directory, hashed, and applied with Atlas. Existing golang-migrate histories are baselined automatically on the first Atlas push.
 	 * Apply database migrations
 	 */
 	async uploadDatabaseMigrations(

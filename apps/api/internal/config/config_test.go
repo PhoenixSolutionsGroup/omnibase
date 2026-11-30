@@ -6,6 +6,18 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func validConfig() *Config {
+	return &Config{
+		Environment:        "production",
+		CORSAllowedOrigins: []string{"https://example.com"},
+		APIServiceKey:      "a-real-secret",
+		Database: DatabaseConfig{
+			DirectHost: "postgres",
+			DirectPort: "5432",
+		},
+	}
+}
+
 func TestValidateRequiresCORSOrigins(t *testing.T) {
 	cfg := &Config{APIServiceKey: "secret"}
 
@@ -44,11 +56,9 @@ func TestValidateRejectsComposeDefaultSecretOutsideLocal(t *testing.T) {
 func TestValidateAllowsComposeDefaultSecretLocally(t *testing.T) {
 	for _, environment := range []string{"local", "development", "dev", "test"} {
 		t.Run(environment, func(t *testing.T) {
-			cfg := &Config{
-				Environment:        environment,
-				CORSAllowedOrigins: []string{"https://example.com"},
-				APIServiceKey:      defaultComposeSecret,
-			}
+			cfg := validConfig()
+			cfg.Environment = environment
+			cfg.APIServiceKey = defaultComposeSecret
 
 			require.NoError(t, cfg.Validate())
 		})
@@ -56,23 +66,52 @@ func TestValidateAllowsComposeDefaultSecretLocally(t *testing.T) {
 }
 
 func TestValidateAllowsConfiguredOriginsAndSecret(t *testing.T) {
-	cfg := &Config{
-		Environment:        "production",
-		CORSAllowedOrigins: []string{"https://example.com"},
-		APIServiceKey:      "a-real-secret",
-	}
+	cfg := validConfig()
 
 	require.NoError(t, cfg.Validate())
 }
 
 func TestValidateAllowsWildcardCORS(t *testing.T) {
-	cfg := &Config{
-		Environment:        "production",
-		CORSAllowedOrigins: []string{"*"},
-		APIServiceKey:      "a-real-secret",
-	}
+	cfg := validConfig()
+	cfg.CORSAllowedOrigins = []string{"*"}
 
 	require.NoError(t, cfg.Validate())
+}
+
+func TestDirectDSNUsesDirectSSLMode(t *testing.T) {
+	cfg := DatabaseConfig{
+		User:          "postgres",
+		Password:      "secret",
+		DirectHost:    "pg-rw",
+		DirectPort:    "5432",
+		DirectSSLMode: "require",
+		SSLMode:       "disable",
+		Name:          "db",
+	}
+
+	require.Contains(t, cfg.DirectDSN(), "sslmode=require")
+}
+
+func TestDirectDSNFallsBackToDatabaseSSLMode(t *testing.T) {
+	cfg := DatabaseConfig{
+		User:       "postgres",
+		Password:   "secret",
+		DirectHost: "postgres",
+		DirectPort: "5432",
+		SSLMode:    "disable",
+		Name:       "db",
+	}
+
+	require.Contains(t, cfg.DirectDSN(), "sslmode=disable")
+}
+
+func TestValidateRequiresDirectDatabase(t *testing.T) {
+	cfg := validConfig()
+	cfg.Database.DirectHost = ""
+
+	err := cfg.Validate()
+
+	require.ErrorContains(t, err, "DB_DIRECT_HOST")
 }
 
 func TestInviteAllowedOrigins(t *testing.T) {

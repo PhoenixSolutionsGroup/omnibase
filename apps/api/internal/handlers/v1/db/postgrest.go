@@ -6,26 +6,8 @@ import (
 	"encoding/base64"
 	"fmt"
 	"net/http"
-	"net/url"
 	"time"
-
-	"github.com/golang-migrate/migrate/v4"
-	_ "github.com/golang-migrate/migrate/v4/database/postgres"
-	_ "github.com/golang-migrate/migrate/v4/source/file"
 )
-
-func (h *Handler) migrateInstance(dir string) (*migrate.Migrate, error) {
-	dsn := fmt.Sprintf("postgres://%s:%s@%s:%s/%s?sslmode=%s&x-no-lock=true&x-migrations-table=%s&x-migrations-table-quoted=true",
-		url.QueryEscape(h.dbCfg.User),
-		url.QueryEscape(h.dbCfg.Password),
-		h.dbCfg.Host,
-		h.dbCfg.Port,
-		h.dbCfg.Name,
-		h.dbCfg.SSLMode,
-		url.QueryEscape(`"migrations"."schema_migrations"`),
-	)
-	return migrate.New(fmt.Sprintf("file://%s", dir), dsn)
-}
 
 func (h *Handler) reloadPostgREST() error {
 	payload := fmt.Sprintf(`{"role":"authenticated","exp":%d}`, time.Now().Add(time.Minute).Unix())

@@ -101,6 +101,8 @@ func StartAPIWithSandbox(t *testing.T, env *Env, sandboxKey string) string {
 		envs := map[string]string{
 			"DB_HOST":               env.PgbouncerHost,
 			"DB_PORT":               env.PgbouncerPort,
+			"DB_DIRECT_HOST":        env.PostgresHost,
+			"DB_DIRECT_PORT":        env.PostgresPort,
 			"DB_USER":               "postgres",
 			"DB_PASSWORD":           "postgres",
 			"DB_NAME":               "db",

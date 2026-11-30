@@ -1,5 +1,7 @@
 ARG VERSION=local
 
+FROM arigaio/atlas:1.4.0 AS atlas
+
 # Build stage
 FROM golang:1.25.5-alpine AS builder
 
@@ -34,6 +36,7 @@ COPY --from=builder /tmp /tmp
 
 # Copy the binary
 COPY --from=builder /build/api /api
+COPY --from=atlas /atlas /atlas
 
 # Copy static files (schemas)
 COPY --from=builder /build/internal/static /internal/static

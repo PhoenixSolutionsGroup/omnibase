@@ -78,6 +78,7 @@ docs/MigrationsDownResponse.md
 docs/ModelFile.md
 docs/NamespaceDefinitionResponse.md
 docs/ParsedNamespaceDefinition.md
+docs/PendingMigration.md
 docs/Price.md
 docs/PriceChange.md
 docs/PriceChanges.md
@@ -105,6 +106,7 @@ docs/Session.md
 docs/SessionAuthenticationMethod.md
 docs/SessionDevice.md
 docs/SessionResponse.md
+docs/StatusResult.md
 docs/StripeConfigResponse.md
 docs/StripeConfiguration.md
 docs/StripeConfigurationWithIDs.md
@@ -230,6 +232,7 @@ src/models/MigrationsDownResponse.ts
 src/models/ModelFile.ts
 src/models/NamespaceDefinitionResponse.ts
 src/models/ParsedNamespaceDefinition.ts
+src/models/PendingMigration.ts
 src/models/Price.ts
 src/models/PriceChange.ts
 src/models/PriceChanges.ts
@@ -257,6 +260,7 @@ src/models/Session.ts
 src/models/SessionAuthenticationMethod.ts
 src/models/SessionDevice.ts
 src/models/SessionResponse.ts
+src/models/StatusResult.ts
 src/models/StripeConfigResponse.ts
 src/models/StripeConfiguration.ts
 src/models/StripeConfigurationWithIDs.ts

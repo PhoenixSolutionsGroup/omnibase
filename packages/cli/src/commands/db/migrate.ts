@@ -15,9 +15,10 @@ export function dbMigrateCommands(program: Command): void {
 		.description(
 			"Create, apply, and roll back database migrations.\n\n" +
 				"Use `new` to scaffold a blank migration file, `generate` to produce " +
-				"migration SQL from your Prisma schema and RLS policies, `push` to " +
-				"apply pending migrations to the database, `reset` to drop and " +
-				"re-apply everything, and `down` to roll back applied migrations.",
+				"migration SQL from your Prisma schema and RLS policies, `status` to " +
+				"list applied and pending migrations, `push` to apply pending " +
+				"migrations to the database, `reset` to drop and re-apply everything, " +
+				"and `down` to roll back applied migrations.",
 		);
 
 	const service = new DatabaseMigrationService();
@@ -67,6 +68,60 @@ export function dbMigrateCommands(program: Command): void {
 				const ctx = await getCommandContextWithEnv(program);
 
 				await service.push(options.dir, ctx.env);
+			} catch (error) {
+				await handleCommandError(error);
+			}
+		});
+
+	migrate
+		.command("status")
+		.summary("Show applied and pending migrations")
+		.description(
+			"Compare the local migration directory with the selected environment and " +
+				"print applied and pending migrations.\n\n" +
+				"The API validates the upload, checks Atlas checksums, and detects " +
+				"out-of-order migration files before reporting status.",
+		)
+		.option(
+			"-d, --dir <directory>",
+			"Directory containing migration files",
+			"omnibase/db/migrations",
+		)
+		.action(async (options) => {
+			try {
+				const ctx = await getCommandContextWithEnv(program);
+				const status = await service.status(options.dir, ctx.env);
+				logger.log(`Migration Status: ${status.status}`);
+				if (status.baseline) {
+					logger.log(`   Baseline: ${status.baseline}`);
+				}
+				if (status.current) {
+					logger.log(`   Current: ${status.current}`);
+				}
+				if (status.next) {
+					logger.log(`   Next: ${status.next}`);
+				}
+				if (status.applied.length > 0) {
+					logger.log("Applied:");
+					for (const migration of status.applied) {
+						logger.log(`   ${migration.version} ${migration.description}`);
+					}
+				}
+				if (status.pending.length > 0) {
+					logger.log("Pending:");
+					for (const migration of status.pending) {
+						logger.log(`   ${migration.version} ${migration.description}`);
+					}
+				}
+				if (status.outOfOrder && status.outOfOrder.length > 0) {
+					logger.warn("Out-of-order migrations:");
+					for (const migration of status.outOfOrder) {
+						logger.log(`   ${migration.version} ${migration.description}`);
+					}
+				}
+				if (status.error) {
+					logger.warn(status.error);
+				}
 			} catch (error) {
 				await handleCommandError(error);
 			}
