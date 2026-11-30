@@ -13,7 +13,7 @@ This repository contains the open-source OmniBase platform: the REST API, CLI, S
 - **Email** — templates and send APIs.
 - **Workers** — Bun edge functions, cron jobs, and queues. The deployment `path` in `omnibase.toml` points at the worker directory, which can be the whole application.
 - **Managed hosting** — branches, domains, environment variables, and deploys through `omnibase cloud`.
-- **SDKs** — `@omnibase/core-js`, `@omnibase/nextjs`, `@omnibase/react`, `@omnibase/shadcn`, and `@omnibase/mcp-server`.
+- **SDKs** — `@omnibase/core-js`, `@omnibase/nextjs`, `@omnibase/react`, and `@omnibase/shadcn`.
 
 ## Documentation
 

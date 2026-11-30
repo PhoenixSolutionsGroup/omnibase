@@ -6,7 +6,7 @@ on:
       packages:
         description: >-
           What to release: "all", or a comma-separated list of
-          api, auth, permissions, react, nextjs, shadcn, cli, mcp-server
+          api, auth, permissions, react, nextjs, shadcn, cli
         type: string
         default: all
 
@@ -46,8 +46,8 @@ jobs:
           [ -z "$SEL" ] && SEL=all
 
           DOCKER='[{"path":"docker/auth","name":"auth","image":"phoenixsolutionsgroup/omnibase-auth","dockerfile":"Dockerfile","build_context":"."},{"path":"docker/permissions","name":"permissions","image":"phoenixsolutionsgroup/omnibase-permissions","dockerfile":"Dockerfile","build_context":"../.."}]'
-          NPM='[{"package":"sdk/framework/react","name":"react"},{"package":"sdk/framework/nextjs","name":"nextjs"},{"package":"sdk/component/shadcn","name":"shadcn"},{"package":"packages/cli","name":"cli"},{"package":"packages/mcp-server","name":"mcp-server"}]'
-          KNOWN="api auth permissions react nextjs shadcn cli mcp-server"
+          NPM='[{"package":"sdk/framework/react","name":"react"},{"package":"sdk/framework/nextjs","name":"nextjs"},{"package":"sdk/component/shadcn","name":"shadcn"},{"package":"packages/cli","name":"cli"}]'
+          KNOWN="api auth permissions react nextjs shadcn cli"
 
           if [ "$SEL" != "all" ]; then
             for name in ${SEL//,/ }; do
