@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ProvisioningForm } from "@/components/provisioning-form";
 
 export const metadata: Metadata = {
@@ -15,7 +16,9 @@ export default function NewProjectPage() {
 					Deploy a new project to OmniBase managed infrastructure.
 				</p>
 			</div>
-			<ProvisioningForm mode="project" />
+			<Suspense fallback={null}>
+				<ProvisioningForm mode="project" />
+			</Suspense>
 		</div>
 	);
 }

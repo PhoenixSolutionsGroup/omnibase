@@ -555,6 +555,7 @@ export type Database = {
 				| "failed"
 				| "deleted";
 			project_branch_status:
+				| "pending"
 				| "provisioning"
 				| "active"
 				| "suspended"
@@ -701,6 +702,7 @@ export const Constants = {
 				"deleted",
 			],
 			project_branch_status: [
+				"pending",
 				"provisioning",
 				"active",
 				"suspended",

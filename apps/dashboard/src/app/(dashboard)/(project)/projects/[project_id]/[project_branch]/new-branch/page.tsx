@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ProvisioningForm } from "@/components/provisioning-form";
 import { getProjectBranch } from "@/utils/get-project";
 
@@ -29,11 +30,13 @@ export default async function NewBranchPage({ params }: NewBranchPageProps) {
 					parent project's configuration.
 				</p>
 			</div>
-			<ProvisioningForm
-				mode="branch"
-				projectId={project_id}
-				projectName={project.name}
-			/>
+			<Suspense fallback={null}>
+				<ProvisioningForm
+					mode="branch"
+					projectId={project_id}
+					projectName={project.name}
+				/>
+			</Suspense>
 		</div>
 	);
 }
