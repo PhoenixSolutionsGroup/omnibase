@@ -85,6 +85,9 @@ PORT=8080
 # Database
 DB_HOST=localhost
 DB_PORT=5432
+DB_DIRECT_HOST=localhost
+DB_DIRECT_PORT=5432
+DB_DIRECT_SSLMODE=disable
 DB_USER=postgres
 DB_PASSWORD=
 DB_NAME=omnibase

@@ -39,7 +39,7 @@ For manual creation, you can use simple numeric prefixes:
 - `002-rls.sql`
 - `003-feature.sql`
 
-All files will be automatically converted to golang-migrate format (`001_seed.up.sql`, etc.) when uploaded.
+Uploaded migrations are applied with Atlas. Existing golang-migrate histories are baselined automatically on their first Atlas push, so already-applied migrations are not run again.
 
 ## Commands
 

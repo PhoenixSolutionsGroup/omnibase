@@ -19,38 +19,45 @@ import {
 } from "../../utils/docker";
 import { generate } from "./generate/generate";
 
-export type MigrationEntry = { dir: string; version: number };
+export type AppliedRevision = {
+	version: string;
+	description: string;
+	type: string;
+	applied: number;
+	total: number;
+	executedAt?: Date;
+	error?: string;
+};
+
+export type PendingRevision = {
+	version: string;
+	description: string;
+};
+
+export type MigrationStatus = {
+	status: string;
+	current?: string;
+	next?: string;
+	baseline?: string;
+	applied: AppliedRevision[];
+	pending: PendingRevision[];
+	outOfOrder?: PendingRevision[];
+	error?: string;
+};
 
 export const ROLLBACK_ALL = "__none__";
 
-export function resolveAppliedMigrations(
-	localDirs: string[],
-	currentVersion: number,
-): MigrationEntry[] {
-	const applied: MigrationEntry[] = [];
-	for (const d of [...localDirs].sort()) {
-		const version = parseInt(d.split("_")[0], 10);
-		if (Number.isNaN(version)) continue;
-		if (version <= currentVersion) applied.push({ dir: d, version });
-	}
-	return applied;
-}
-
-export function rollbackTargets(applied: MigrationEntry[]): string[] {
+export function rollbackVersions(applied: AppliedRevision[]): string[] {
 	return applied
-		.slice(0, -1)
-		.reverse()
-		.map((e) => e.dir);
+		.filter((revision) => revision.type !== "baseline")
+		.map((revision) => revision.version);
 }
 
-export function rollbackSteps(
-	applied: MigrationEntry[],
-	selected: string,
-): number {
-	if (selected === ROLLBACK_ALL) return applied.length;
-	const idx = applied.findIndex((e) => e.dir === selected);
+export function rollbackSteps(versions: string[], selected: string): number {
+	if (selected === ROLLBACK_ALL) return versions.length;
+	const idx = versions.indexOf(selected);
 	if (idx < 0) return 0;
-	return applied.length - 1 - idx;
+	return versions.length - 1 - idx;
 }
 
 export class DatabaseMigrationService {
@@ -133,6 +140,28 @@ export class DatabaseMigrationService {
 		}
 	}
 
+	async status(
+		migrationsDir: string,
+		env: EnvironmentConfig,
+	): Promise<MigrationStatus> {
+		const vEnv = this.verifyEnv(env);
+		ensureMigrationDir(migrationsDir);
+
+		const zip = zipMigrationsDir(migrationsDir).toBuffer();
+		const migrationsFile = new File([zip], "migrations.zip", {
+			type: "application/zip",
+		});
+		const config = createConfig({
+			apiKey: vEnv.omnibaseServiceKey,
+			basePath: vEnv.omnibaseApiUrl,
+		});
+		const client = new V1DatabaseApi(config);
+		const response = (await client.getDatabaseMigrationStatus({
+			migrations: migrationsFile,
+		})) as MigrationStatus;
+		return response;
+	}
+
 	async reset(migrationsDir: string, env: EnvironmentConfig): Promise<void> {
 		this.verifyEnv(env);
 		const dockerOpts: DockerComposeOptions = { envConfig: env, stdio: "pipe" };
@@ -206,42 +235,37 @@ export class DatabaseMigrationService {
 		});
 		const client = new V1DatabaseApi(config);
 
-		// Fetch current version from API
-		let currentVersion = -1;
+		const zip = zipMigrationsDir(migrationsDir);
+		const zipBuffer = zip.toBuffer();
+		const migrationsFile = new File([zipBuffer], "migrations.zip", {
+			type: "application/zip",
+		});
+
+		let status: MigrationStatus;
 		try {
-			const res = await client.getDatabaseMigrationStatus();
-			if (!res || res.length < 1) throw new Error();
-			currentVersion = res[0].version;
+			status = (await client.getDatabaseMigrationStatus({
+				migrations: migrationsFile,
+			})) as MigrationStatus;
 		} catch {
 			logger.warn("Could not fetch migration status from API");
-		}
-
-		if (currentVersion < 0) {
-			logger.info("No migrations have been applied yet");
 			return;
 		}
 
-		const localDirs = fs
-			.readdirSync(migrationsDir)
-			.filter((f) => fs.statSync(path.join(migrationsDir, f)).isDirectory());
-
-		const applied = resolveAppliedMigrations(localDirs, currentVersion);
-
-		if (applied.length < 1) {
+		const versions = rollbackVersions(status.applied);
+		if (versions.length < 1) {
 			logger.info("No migrations available to rollback");
 			return;
 		}
 
-		const currentDir = applied[applied.length - 1].dir;
-
-		const choices = rollbackTargets(applied).map((dir) => ({
-			name: dir,
-			value: dir,
-		}));
+		const currentVersion = versions[versions.length - 1];
+		const choices = versions
+			.slice(0, -1)
+			.reverse()
+			.map((version) => ({ name: version, value: version }));
 
 		const { select } = await import("@inquirer/prompts");
 		const selected = (await select({
-			message: `Select migration to rollback to (currently at ${currentDir}):`,
+			message: `Select migration to rollback to (currently at ${currentVersion}):`,
 			choices: [
 				{ name: "None (rollback all)", value: ROLLBACK_ALL },
 				...choices,
@@ -251,14 +275,7 @@ export class DatabaseMigrationService {
 
 		if (!selected) return;
 
-		const steps = rollbackSteps(applied, selected);
-
-		// Zip migrations and POST to down endpoint
-		const zip = zipMigrationsDir(migrationsDir);
-		const zipBuffer = zip.toBuffer();
-		const migrationsFile = new File([zipBuffer], "migrations.zip", {
-			type: "application/zip",
-		});
+		const steps = rollbackSteps(versions, selected);
 
 		try {
 			logger.start(`Rolling back ${steps} migration(s)...`);
