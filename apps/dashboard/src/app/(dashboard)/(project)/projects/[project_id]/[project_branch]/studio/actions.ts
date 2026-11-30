@@ -362,15 +362,17 @@ export async function fetchTableRows(
 	}
 
 	const orderBy = options.sort
-		? ` ORDER BY ${quoteIdentifier(options.sort.column)} ${options.sort.order === "asc" ? "ASC" : "DESC"
-		}`
+		? ` ORDER BY ${quoteIdentifier(options.sort.column)} ${
+				options.sort.order === "asc" ? "ASC" : "DESC"
+			}`
 		: "";
 
 	params.push(options.pageSize, options.page * options.pageSize);
 	const sql = `SELECT *, ctid::text AS __studio_ctid, count(*) OVER() AS __studio_total FROM ${quoteIdentifier(
 		schemaName,
-	)}.${quoteIdentifier(tableName)}${where.length > 0 ? ` WHERE ${where.join(" AND ")}` : ""
-		}${orderBy} LIMIT $${params.length - 1} OFFSET $${params.length}`;
+	)}.${quoteIdentifier(tableName)}${
+		where.length > 0 ? ` WHERE ${where.join(" AND ")}` : ""
+	}${orderBy} LIMIT $${params.length - 1} OFFSET $${params.length}`;
 
 	return withBranchConnection(projectId, projectBranch, async (client) => {
 		const result = await client.query(sql, params);
@@ -403,13 +405,13 @@ export async function insertTableRow(
 	const sql =
 		columns.length > 0
 			? `INSERT INTO ${quoteIdentifier(schemaName)}.${quoteIdentifier(
-				tableName,
-			)} (${columns.map(quoteIdentifier).join(", ")}) VALUES (${columns
-				.map((_, index) => `$${index + 1}`)
-				.join(", ")}) RETURNING *`
+					tableName,
+				)} (${columns.map(quoteIdentifier).join(", ")}) VALUES (${columns
+					.map((_, index) => `$${index + 1}`)
+					.join(", ")}) RETURNING *`
 			: `INSERT INTO ${quoteIdentifier(schemaName)}.${quoteIdentifier(
-				tableName,
-			)} DEFAULT VALUES RETURNING *`;
+					tableName,
+				)} DEFAULT VALUES RETURNING *`;
 
 	return withBranchConnection(projectId, projectBranch, async (client) => {
 		const result = await client.query(sql, params);
