@@ -462,20 +462,6 @@ export function TableViewer({
 						data-testid="bulk-actions"
 					>
 						<Button
-							variant="outline"
-							size="sm"
-							className="gap-1"
-							disabled={selectedRows.size !== 1}
-							onClick={() => {
-								const row = data.find((r) => selectedRows.has(getRowId(r)));
-								setEditRow(row ?? null);
-								setRowDialogOpen(true);
-							}}
-							data-testid="bulk-update-button"
-						>
-							Edit ({selectedRows.size})
-						</Button>
-						<Button
 							variant="destructive"
 							size="sm"
 							className="gap-1"
@@ -643,8 +629,10 @@ export function TableViewer({
 															</a>
 														) : col.type === "timestamptz" ? (
 															<span>
-																{format(cellValue, "yyyy-MM-dd HH:mm")}
+																{format(cellValue as Date, "yyyy-MM-dd HH:mm")}
 															</span>
+														) : typeof cellValue === "object" ? (
+															JSON.stringify(cellValue)
 														) : (
 															String(cellValue)
 														)}
