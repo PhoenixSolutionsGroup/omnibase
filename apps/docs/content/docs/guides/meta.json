@@ -13,7 +13,6 @@
 		"postgresql",
 		"deployments",
 		"workers",
-		"storage",
-		"mcp-server"
+		"storage"
 	]
 }
