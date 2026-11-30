@@ -2,6 +2,8 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { parse as dotenvParse } from "dotenv";
 import * as TOML from "smol-toml";
+import { authEnvFromConfig } from "./auth-env";
+import { logger } from "./logger";
 
 export interface DeploymentConfig {
 	name: string;
@@ -9,19 +11,7 @@ export interface DeploymentConfig {
 	port?: number;
 }
 
-export interface OidcProviderConfig {
-	provider: string;
-	client_id?: string;
-	client_secret?: string;
-}
-
-export interface AuthConfig {
-	website_url?: string;
-	allowed_return_urls?: string[];
-	cookie_secret?: string;
-	log_level?: string;
-	oidc?: OidcProviderConfig[];
-}
+export type AuthConfig = Record<string, unknown>;
 
 /**
  * Local-development-only config. Never sent to the cloud — Stripe lives here,
@@ -286,45 +276,21 @@ export function cloudConfigOf(config: OmnibaseConfig): Record<string, unknown> {
 	return out;
 }
 
-/**
- * A provider is enabled by OIDC_<PROVIDER>_ENABLED, with credentials in
- * <PROVIDER>_CLIENT_ID / <PROVIDER>_CLIENT_SECRET.
- */
-function oidcEnvOf(providers: OidcProviderConfig[]): Record<string, string> {
-	const out: Record<string, string> = {};
-	for (const p of providers) {
-		if (!p.provider) continue;
-		const key = p.provider.toUpperCase();
-		out[`OIDC_${key}_ENABLED`] = "true";
-		if (p.client_id) out[`${key}_CLIENT_ID`] = p.client_id;
-		if (p.client_secret) out[`${key}_CLIENT_SECRET`] = p.client_secret;
-	}
-	return out;
-}
-
-/**
- * Flatten config into the env vars the local containers expect, so
- * `omnibase start` honours the same omnibase.toml the cloud does. Values must
- * already be interpolated.
- */
 export function localEnvFromConfig(
 	config: OmnibaseConfig,
+	projectRoot = process.cwd(),
 ): Record<string, string> {
 	const out: Record<string, string> = {};
 
 	const auth = config.auth;
 	if (auth) {
-		if (auth.website_url) out.WEBSITE_URL = auth.website_url;
-		if (auth.allowed_return_urls?.length) {
-			const urls = auth.allowed_return_urls
-				.map((u) => u.trim())
-				.filter((u) => u.length > 0);
-			if (urls.length) out.ALLOWED_RETURN_URLS = urls.join(",");
-		}
-		if (auth.cookie_secret) out.COOKIE_SECRET = auth.cookie_secret;
-		// Kratos rejects anything but lowercase levels.
-		if (auth.log_level) out.AUTH_LOG_LEVEL = auth.log_level.toLowerCase();
-		if (auth.oidc) Object.assign(out, oidcEnvOf(auth.oidc));
+		Object.assign(
+			out,
+			authEnvFromConfig(auth, {
+				projectRoot,
+				warn: (message) => logger.warn(message),
+			}),
+		);
 	}
 
 	const env = config.env;

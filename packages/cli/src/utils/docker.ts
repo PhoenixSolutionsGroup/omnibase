@@ -163,7 +163,7 @@ export function buildEffectiveEnvFile(envName: string): string {
 
 	const secrets = loadSecretsMap(root, envName);
 	const resolved = interpolateValue(config, secrets) as OmnibaseConfig;
-	const derived = localEnvFromConfig(resolved);
+	const derived = localEnvFromConfig(resolved, root);
 
 	if (Object.keys(derived).length === 0) {
 		return envPath;

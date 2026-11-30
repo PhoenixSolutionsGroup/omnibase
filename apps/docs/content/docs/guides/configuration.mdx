@@ -28,16 +28,28 @@ name = "api"
 path = "../apps/api"
 port = 8788
 
-[auth]
-website_url = "{WEBSITE_URL}"
-allowed_return_urls = ["{ALLOWED_RETURN_URLS}"]
-cookie_secret = "{COOKIE_SECRET}"
-log_level = "info"
+[auth.selfservice]
+default_browser_return_url = "{WEBSITE_URL}"
+allowed_return_urls = ["{WEBSITE_URL}", "http://localhost:3000"]
 
-  [[auth.oidc]]
-  provider = "google"
-  client_id = "{GOOGLE_CLIENT_ID}"
-  client_secret = "{GOOGLE_CLIENT_SECRET}"
+[auth.secrets]
+cookie = ["{COOKIE_SECRET}"]
+cipher = ["{CIPHER_SECRET}"]
+
+[auth.log]
+level = "info"
+
+# Optional: social login. Each entry is a Kratos OIDC provider.
+# [auth.selfservice.methods.oidc]
+# enabled = true
+#
+#   [[auth.selfservice.methods.oidc.config.providers]]
+#   id = "google"
+#   provider = "google"
+#   client_id = "{GOOGLE_CLIENT_ID}"
+#   client_secret = "{GOOGLE_CLIENT_SECRET}"
+#   mapper_url = "file://auth/oidc/google.jsonnet"
+#   scope = ["profile", "email"]
 
 # Local-only settings. Never pushed to the cloud.
 # [local]
@@ -68,21 +80,32 @@ The apps you're building. Each entry points at a directory containing a Cloudfla
 
 ### `[auth]`
 
-Controls the authentication service (Ory Kratos):
+The `[auth]` table is the Ory Kratos configuration. It mirrors the Kratos config 1:1, so any Kratos key can be set here. The CLI flattens every leaf into a Kratos environment variable:
 
-- **`website_url`** — your app's URL; used to build auth flow redirects
-- **`allowed_return_urls`** — URLs Kratos will redirect back to after a flow
-- **`cookie_secret`** — secret used to sign session cookies
-- **`log_level`** — Kratos log level (`trace`, `debug`, `info`, `warn`, `error`)
+- Dots become `_` and the name is uppercased: `courier.smtp.connection_uri` → `COURIER_SMTP_CONNECTION_URI`.
+- Arrays and objects are passed as JSON, e.g. `secrets.cookie = ["..."]` → `SECRETS_COOKIE='["..."]'`.
+- `file://` paths are resolved relative to `omnibase/` and inlined as `base64://`, so schemas, mappers, and templates do not need to exist inside the container.
+- `{VAR}` placeholders resolve from `process.env` and `omnibase/.env.*`.
+- The merged config is validated against the Kratos JSON schema for the pinned version. Unknown keys and wrong types fail fast.
+- A single value over 100 KB is an error; a total over 900 KB warns.
 
-#### `[[auth.oidc]]`
+The settings every project needs:
 
-Enables social login. One block per provider:
+- **`selfservice.default_browser_return_url`** — your app's URL; used to build auth flow redirects
+- **`selfservice.allowed_return_urls`** — URLs Kratos will redirect back to after a flow
+- **`secrets.cookie`** / **`secrets.cipher`** — secrets used to sign session cookies and encrypt data
+- **`log.level`** — Kratos log level (`trace`, `debug`, `info`, `warn`, `error`)
 
-- **`provider`** — the provider key (e.g. `google`)
+Other Kratos sections such as `serve`, `dsn`, `courier`, `hashers`, and `identity` are passed through unchanged, which is useful for self-hosting.
+
+#### OIDC providers
+
+Enables social login. One provider block per provider:
+
+- **`id`** / **`provider`** — the provider key (e.g. `google`)
 - **`client_id`** / **`client_secret`** — OAuth app credentials
-
-The CLI maps these to `OIDC_<PROVIDER>_ENABLED`, `<PROVIDER>_CLIENT_ID`, and `<PROVIDER>_CLIENT_SECRET` env vars for the auth container.
+- **`mapper_url`** — a Jsonnet mapper, typically `file://auth/oidc/<provider>.jsonnet`
+- **`scope`** — the scopes to request
 
 ### `[local]`
 
