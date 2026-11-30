@@ -3,6 +3,7 @@ package config
 import (
 	"api/internal/logger"
 	"fmt"
+	"net/url"
 	"os"
 	"strconv"
 	"strings"
@@ -59,6 +60,9 @@ type S3Config struct {
 type DatabaseConfig struct {
 	Host            string
 	Port            string
+	DirectHost      string
+	DirectPort      string
+	DirectSSLMode   string
 	User            string
 	SigningKey      string
 	Password        string
@@ -77,6 +81,18 @@ func (d DatabaseConfig) DSN() string {
 	}
 	return fmt.Sprintf("postgres://%s:%s@%s:%s/%s?sslmode=%s",
 		d.User, d.Password, d.Host, d.Port, d.Name, sslMode)
+}
+
+func (d DatabaseConfig) DirectDSN() string {
+	sslMode := d.DirectSSLMode
+	if sslMode == "" {
+		sslMode = d.SSLMode
+	}
+	if sslMode == "" {
+		sslMode = "disable"
+	}
+	return fmt.Sprintf("postgres://%s:%s@%s:%s/%s?sslmode=%s",
+		url.QueryEscape(d.User), url.QueryEscape(d.Password), d.DirectHost, d.DirectPort, d.Name, sslMode)
 }
 
 type StripeConfig struct {
@@ -128,6 +144,9 @@ func New() *Config {
 		Database: DatabaseConfig{
 			Host:            os.Getenv("DB_HOST"),
 			Port:            os.Getenv("DB_PORT"),
+			DirectHost:      os.Getenv("DB_DIRECT_HOST"),
+			DirectPort:      os.Getenv("DB_DIRECT_PORT"),
+			DirectSSLMode:   os.Getenv("DB_DIRECT_SSLMODE"),
 			User:            os.Getenv("DB_USER"),
 			Password:        os.Getenv("DB_PASSWORD"),
 			SigningKey:      os.Getenv("JWT_SIGNING_KEY"),
@@ -227,6 +246,10 @@ func (c *Config) Validate() error {
 
 	if len(c.InviteAllowedOrigins) == 0 {
 		logger.Logger.Warn("INVITE_ALLOWED_ORIGINS is empty; tenant invites will be rejected")
+	}
+
+	if strings.TrimSpace(c.Database.DirectHost) == "" || strings.TrimSpace(c.Database.DirectPort) == "" {
+		return fmt.Errorf("DB_DIRECT_HOST and DB_DIRECT_PORT must be set to a direct Postgres connection; pgbouncer breaks Atlas advisory locks")
 	}
 
 	return nil
