@@ -17,16 +17,46 @@
 export interface AppliedMigration {
     /**
      *
-     * @type {boolean}
+     * @type {number}
      * @memberof AppliedMigration
      */
-    dirty: boolean;
+    applied: number;
+    /**
+     *
+     * @type {string}
+     * @memberof AppliedMigration
+     */
+    description: string;
+    /**
+     *
+     * @type {string}
+     * @memberof AppliedMigration
+     */
+    error?: string;
+    /**
+     *
+     * @type {Date}
+     * @memberof AppliedMigration
+     */
+    executedAt?: Date;
     /**
      *
      * @type {number}
      * @memberof AppliedMigration
      */
-    version: number;
+    total: number;
+    /**
+     *
+     * @type {string}
+     * @memberof AppliedMigration
+     */
+    type: string;
+    /**
+     *
+     * @type {string}
+     * @memberof AppliedMigration
+     */
+    version: string;
 }
 /**
  * Check if a given object implements the AppliedMigration interface.

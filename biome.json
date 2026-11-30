@@ -57,7 +57,9 @@
 	},
 	"overrides": [
 		{
-			"includes": ["sdk/core/**"],
+			"includes": [
+				"sdk/core/**"
+			],
 			"linter": {
 				"enabled": false
 			},
@@ -66,7 +68,9 @@
 			}
 		},
 		{
-			"includes": ["apps/api/tests/fixtures/keto-namespaces/**"],
+			"includes": [
+				"apps/api/tests/fixtures/keto-namespaces/**"
+			],
 			"linter": {
 				"enabled": false
 			},
@@ -75,8 +79,16 @@
 			}
 		},
 		{
-			"includes": ["docker/auth/auth.tmpl.yml"],
+			"includes": [
+				"packages/cli/src/schemas/**"
+			],
 			"formatter": {
+				"enabled": false
+			},
+			"linter": {
+				"enabled": false
+			},
+			"assist": {
 				"enabled": false
 			}
 		}

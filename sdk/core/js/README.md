@@ -79,7 +79,7 @@ All URIs are relative to _https://api.omnibase.tech_
 | _V1ConfigurationApi_    | [**updateStripeConfig**](docs/V1ConfigurationApi.md#updatestripeconfig)                               | **POST** /api/v1/stripe/admin/config                            | Update Stripe config                              |
 | _V1ConfigurationApi_    | [**validateStripeConfig**](docs/V1ConfigurationApi.md#validatestripeconfig)                           | **POST** /api/v1/stripe/admin/config/validate                   | Validate Stripe config                            |
 | _V1DatabaseApi_         | [**generateDatabaseTypes**](docs/V1DatabaseApi.md#generatedatabasetypes)                              | **GET** /api/v1/database/typegen                                | Generate type definitions for the database schema |
-| _V1DatabaseApi_         | [**getDatabaseMigrationStatus**](docs/V1DatabaseApi.md#getdatabasemigrationstatus)                    | **GET** /api/v1/database/migrations/status                      | Get the status of applied migrations              |
+| _V1DatabaseApi_         | [**getDatabaseMigrationStatus**](docs/V1DatabaseApi.md#getdatabasemigrationstatus)                    | **POST** /api/v1/database/migrations/status                     | Get applied and pending migrations                |
 | _V1DatabaseApi_         | [**rollbackDatabaseMigrations**](docs/V1DatabaseApi.md#rollbackdatabasemigrations)                    | **POST** /api/v1/database/migrations/down                       | Roll back database migrations                     |
 | _V1DatabaseApi_         | [**uploadDatabaseMigrations**](docs/V1DatabaseApi.md#uploaddatabasemigrations)                        | **POST** /api/v1/database/migrations                            | Apply database migrations                         |
 | _V1PermissionsApi_      | [**checkPermission**](docs/V1PermissionsApi.md#checkpermission)                                       | **POST** /api/v1/permissions/check                              | Check permission                                  |
@@ -192,6 +192,7 @@ All URIs are relative to _https://api.omnibase.tech_
 - [ModelFile](docs/ModelFile.md)
 - [NamespaceDefinitionResponse](docs/NamespaceDefinitionResponse.md)
 - [ParsedNamespaceDefinition](docs/ParsedNamespaceDefinition.md)
+- [PendingMigration](docs/PendingMigration.md)
 - [Price](docs/Price.md)
 - [PriceChange](docs/PriceChange.md)
 - [PriceChanges](docs/PriceChanges.md)
@@ -219,6 +220,7 @@ All URIs are relative to _https://api.omnibase.tech_
 - [SessionAuthenticationMethod](docs/SessionAuthenticationMethod.md)
 - [SessionDevice](docs/SessionDevice.md)
 - [SessionResponse](docs/SessionResponse.md)
+- [StatusResult](docs/StatusResult.md)
 - [StripeConfigResponse](docs/StripeConfigResponse.md)
 - [StripeConfiguration](docs/StripeConfiguration.md)
 - [StripeConfigurationWithIDs](docs/StripeConfigurationWithIDs.md)

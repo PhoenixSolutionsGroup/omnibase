@@ -5,19 +5,31 @@
 name = "default"
 path = "workers"
 
-# [auth]
-# website_url = "http://127.0.0.1:3000"
-# allowed_return_urls = [
-#   "http://127.0.0.1:3000",
-#   "http://localhost:3000",
-# ]
-# cookie_secret = "{COOKIE_SECRET}"
-# log_level = "TRACE"
+[auth.selfservice]
+default_browser_return_url = "http://127.0.0.1:3000"
+allowed_return_urls = [
+  "http://127.0.0.1:3000",
+  "http://localhost:3000",
+]
+
+[auth.secrets]
+cookie = ["{COOKIE_SECRET}"]
+cipher = ["{CIPHER_SECRET}"]
+
+[auth.log]
+level = "info"
+
+# Optional OIDC providers. Each provider is a Kratos provider block.
+# [auth.selfservice.methods.oidc]
+# enabled = true
 #
-#   [[auth.oidc]]
+#   [[auth.selfservice.methods.oidc.config.providers]]
+#   id = "google"
 #   provider = "google"
 #   client_id = "{GOOGLE_CLIENT_ID}"
 #   client_secret = "{GOOGLE_CLIENT_SECRET}"
+#   mapper_url = "file://auth/oidc/google.jsonnet"
+#   scope = ["profile", "email"]
 
 # Stripe keys are required for local dev (omnibase start / self-hosted).
 # Set them via process env or in the omnibase/.env.local file.

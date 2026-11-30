@@ -38,16 +38,22 @@ func TestDBMigrationsStatus(t *testing.T) {
 	env := testenv.Start(t)
 	testenv.StartAPI(t, env)
 
-	t.Run("status returns array", func(t *testing.T) {
-		resp := testenv.APIRequest(t, http.MethodGet, "/api/v1/database/migrations/status", nil, nil)
+	t.Run("status returns applied and pending", func(t *testing.T) {
+		zipData := migrationZip(t, map[string]string{
+			"100_status/migration.sql": "CREATE TABLE IF NOT EXISTS atlas_status_probe (id int);\n",
+			"100_status/down.sql":      "DROP TABLE IF EXISTS atlas_status_probe;\n",
+		})
+		resp := postMigration(t, "/api/v1/database/migrations/status", zipData, nil)
 		defer resp.Body.Close()
-		require.Equal(t, http.StatusOK, resp.StatusCode)
 
 		body, err := io.ReadAll(resp.Body)
 		require.NoError(t, err)
+		require.Equal(t, http.StatusOK, resp.StatusCode, string(body))
 
-		var out []map[string]any
-		require.NoError(t, json.Unmarshal(body, &out), "response is JSON array")
+		var out map[string]any
+		require.NoError(t, json.Unmarshal(body, &out), "response is a JSON object")
+		require.Contains(t, out, "applied")
+		require.Contains(t, out, "pending")
 	})
 }
 

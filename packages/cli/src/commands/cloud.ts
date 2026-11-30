@@ -12,6 +12,7 @@ import {
 	createManagedHostingClient,
 	createProfileClient,
 } from "../utils/api-client";
+import { authEnvFromConfig } from "../utils/auth-env";
 import {
 	assertValidVersions,
 	cloudConfigOf,
@@ -852,8 +853,14 @@ export function stripUnresolvedOidcProviders(
 	payload: Record<string, unknown>,
 ): string[] {
 	const auth = payload.auth as Record<string, unknown> | undefined;
-	const providers = auth?.oidc as Array<Record<string, unknown>> | undefined;
-	if (!auth || !Array.isArray(providers)) return [];
+	const selfservice = auth?.selfservice as Record<string, unknown> | undefined;
+	const methods = selfservice?.methods as Record<string, unknown> | undefined;
+	const oidc = methods?.oidc as Record<string, unknown> | undefined;
+	const config = oidc?.config as Record<string, unknown> | undefined;
+	const providers = config?.providers as
+		| Array<Record<string, unknown>>
+		| undefined;
+	if (!config || !Array.isArray(providers)) return [];
 
 	const dropped: string[] = [];
 	const remaining = providers.filter((provider) => {
@@ -864,16 +871,16 @@ export function stripUnresolvedOidcProviders(
 			);
 		});
 		if (unresolved) {
-			dropped.push(String(provider.provider ?? "unknown"));
+			dropped.push(String(provider.provider ?? provider.id ?? "unknown"));
 			return false;
 		}
 		return true;
 	});
 
 	if (remaining.length === 0) {
-		delete auth.oidc;
+		delete config.providers;
 	} else {
-		auth.oidc = remaining;
+		config.providers = remaining;
 	}
 	return dropped;
 }
@@ -914,6 +921,12 @@ export async function pushEnvConfig(envFlag?: string): Promise<void> {
 	const resolved = interpolateValue(config, secrets) as OmnibaseConfig;
 	if (resolved.versions) {
 		assertValidVersions(resolved.versions);
+	}
+	if (resolved.auth) {
+		authEnvFromConfig(resolved.auth, {
+			projectRoot: root,
+			warn: (message) => logger.warn(message),
+		});
 	}
 	const payload = cloudConfigOf(resolved);
 	const droppedOidc = stripUnresolvedOidcProviders(payload);
@@ -2119,7 +2132,7 @@ export function addCloudCommands(program: Command): void {
 				"variables.\n\n" +
 				"**Environment variable injection**\n\n" +
 				"Several commands resolve `{VAR}` references in your configuration " +
-				'(e.g. `website_url = "{PUBLIC_WEBSITE_URL}"`) from a two-layer ' +
+				'(e.g. `selfservice.default_browser_return_url = "{PUBLIC_WEBSITE_URL}"`) from a two-layer ' +
 				"model:\n\n" +
 				"- **omnibase/omnibase.toml** (committed) — the structure, with `{VAR}` " +
 				"references for per-environment values.\n" +

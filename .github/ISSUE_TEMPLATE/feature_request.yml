@@ -1,0 +1,39 @@
+name: Feature Request
+description: Propose a new feature
+type: feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. Do not include secrets, keys, or personal data.
+  - type: textarea
+    id: description
+    attributes:
+      label: Feature Description
+      description: Brief description of what this feature is.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Use Case
+      description: What problem does this solve? Why do users need it?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: How should this work? Include API examples if relevant.
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: What needs to be done for this to be complete?
+      placeholder: |
+        - [ ]
+        - [ ]
+    validations:
+      required: false

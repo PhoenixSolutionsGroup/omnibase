@@ -6,7 +6,66 @@ echo "Checking formatting and lint with Biome..."
 # --diagnostic-level=error: warnings stay in `bun run lint`; a failed push prints the error.
 bunx biome ci --changed --no-errors-on-unmatched --colors=off --diagnostic-level=error
 
-echo "Regenerating SDK from huma spec..."
-bun run generate:sdk
+ROOT=$(git rev-parse --show-toplevel)
+cd "$ROOT"
+
+ZERO=0000000000000000000000000000000000000000
+SCOPED="apps/api sdk scripts package.json bun.lockb openapitools.json"
+CHANGED=""
+
+if [ ! -t 0 ]; then
+  while read -r local_ref local_sha remote_ref remote_sha; do
+    if [ "$local_sha" = "$ZERO" ]; then
+      continue
+    fi
+    base=""
+    if [ "$remote_sha" = "$ZERO" ]; then
+      base=$(git merge-base "$local_sha" origin/main 2>/dev/null || true)
+    else
+      base=$remote_sha
+    fi
+    if [ -n "$base" ]; then
+      CHANGED="$CHANGED
+$(git diff --name-only "$base" "$local_sha")"
+    fi
+  done
+fi
+
+if [ -z "$CHANGED" ]; then
+  BASE=$(git merge-base HEAD origin/main 2>/dev/null || true)
+  if [ -n "$BASE" ]; then
+    CHANGED=$(git diff --name-only "$BASE" HEAD)
+  fi
+fi
+
+CHANGED="$CHANGED
+$(git diff --name-only -- $SCOPED)
+$(git diff --cached --name-only -- $SCOPED)
+$(git ls-files --others --exclude-standard -- $SCOPED)"
+
+if ! printf '%s\n' "$CHANGED" | grep -qE '^(apps/api/|sdk/|scripts/(bundle-openapi|generate-sdk|openapi-to-jsonschema)\.(sh|ts)|package\.json|bun\.lockb|openapitools\.json)'; then
+  echo "No API or SDK inputs changed; skipping SDK check"
+  echo "Pre-push checks passed"
+  exit 0
+fi
+
+echo "Bundling OpenAPI spec..."
+./scripts/bundle-openapi.sh
+
+if git diff --quiet HEAD -- apps/api/docs/openapi.json; then
+  echo "OpenAPI spec unchanged; skipping SDK generation"
+  echo "Pre-push checks passed"
+  exit 0
+fi
+
+echo "OpenAPI spec changed; regenerating SDK..."
+./scripts/generate-sdk.sh --no-build
+
+DRIFT=$(git status --porcelain -- sdk/core/js/src sdk/core/go apps/api/docs/openapi.json)
+if [ -n "$DRIFT" ]; then
+  printf '%s\n' "$DRIFT"
+  echo "SDK is out of sync with the OpenAPI spec. Run 'bun run generate:sdk' and commit the spec and generated SDK."
+  exit 1
+fi
 
 echo "Pre-push checks passed"

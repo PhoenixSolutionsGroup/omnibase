@@ -1,7 +1,7 @@
 "use client";
 
 import { Database, Globe, Loader2, Server, ShieldCheck } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import * as React from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -75,11 +75,7 @@ type PlansResponse = {
 type PaymentInterval = Price["interval"];
 
 type FormData = {
-	name: string;
 	branch_name: string;
-	plan_id: string;
-	region: string;
-	postgres_id: string; // option id, "" = none selected
 };
 
 interface ProvisioningFormProps {
@@ -201,6 +197,8 @@ export function ProvisioningForm({
 	projectName,
 }: ProvisioningFormProps) {
 	const router = useRouter();
+	const pathname = usePathname();
+	const searchParams = useSearchParams();
 	const [loading, setLoading] = React.useState(true);
 	const [submitting, setSubmitting] = React.useState(false);
 	const [plans, setPlans] = React.useState<Plan[]>([]);
@@ -210,12 +208,31 @@ export function ProvisioningForm({
 	const isBranchMode = mode === "branch";
 
 	const [formData, setFormData] = React.useState<FormData>({
-		name: isBranchMode ? projectName || "" : "",
 		branch_name: "",
-		plan_id: "",
-		region: "",
-		postgres_id: "",
 	});
+
+	const name = searchParams.get("name") ?? "";
+	const tierId = searchParams.get("tier") ?? "";
+	const regionId = searchParams.get("region") ?? "";
+	const postgresId = searchParams.get("postgres") ?? "";
+	const availabilitySelected = searchParams.get("availability") === "true";
+
+	const setQuery = React.useCallback(
+		(updates: Record<string, string | null>) => {
+			const params = new URLSearchParams(window.location.search);
+			for (const [key, value] of Object.entries(updates)) {
+				if (value) params.set(key, value);
+				else params.delete(key);
+			}
+			const query = params.toString();
+			window.history.replaceState(
+				null,
+				"",
+				query ? `${pathname}?${query}` : pathname,
+			);
+		},
+		[pathname],
+	);
 
 	const managed_hosting_url = process.env.NEXT_PUBLIC_MANAGED_HOSTING_API_URL;
 	if (!managed_hosting_url) {
@@ -241,19 +258,9 @@ export function ProvisioningForm({
 					regions: t.regions ?? [],
 				}));
 				setPlans(tiers);
-
-				const firstPlan = tiers[0];
-				if (firstPlan) {
-					setFormData((prev) => ({
-						...prev,
-						plan_id: firstPlan.id,
-						region: firstPlan.regions[0]?.id ?? "",
-						postgres_id: defaultPostgres(firstPlan),
-					}));
-				}
 			} catch (e) {
 				toast.error(
-					`Failed to load plans${e instanceof Error ? `: ${e.message}` : ""}`,
+					"Failed to load plans" + (e instanceof Error ? `: ${e.message}` : ""),
 				);
 			} finally {
 				setLoading(false);
@@ -262,9 +269,38 @@ export function ProvisioningForm({
 		fetchPlans();
 	}, [managed_hosting_url]);
 
+	React.useEffect(() => {
+		if (plans.length === 0) return;
+
+		const plan = plans.find((p) => p.id === tierId) ?? plans[0];
+		const updates: Record<string, string | null> = {};
+
+		if (plan.id !== tierId) {
+			updates.tier = plan.id;
+		}
+
+		const region = plan.regions.some((r) => r.id === regionId)
+			? regionId
+			: (plan.regions[0]?.id ?? "");
+		if (region !== regionId) {
+			updates.region = region || null;
+		}
+
+		const postgres = plan.postgres.some((o) => o.id === postgresId)
+			? postgresId
+			: defaultPostgres(plan);
+		if (postgres !== postgresId) {
+			updates.postgres = postgres || null;
+		}
+
+		if (Object.keys(updates).length > 0) {
+			setQuery(updates);
+		}
+	}, [plans, tierId, regionId, postgresId, setQuery]);
+
 	const selectedPlan = React.useMemo(
-		() => plans.find((p) => p.id === formData.plan_id) ?? null,
-		[plans, formData.plan_id],
+		() => plans.find((p) => p.id === tierId) ?? null,
+		[plans, tierId],
 	);
 
 	const _selectedPrice = React.useMemo(
@@ -280,11 +316,9 @@ export function ProvisioningForm({
 
 	const postgresOptions = selectedPlan?.postgres ?? [];
 
-	const selectedPostgres = postgresOptions.find(
-		(o) => o.id === formData.postgres_id,
-	);
+	const selectedPostgres = postgresOptions.find((o) => o.id === postgresId);
 
-	const selectedRegion = availableRegions.find((r) => r.id === formData.region);
+	const selectedRegion = availableRegions.find((r) => r.id === regionId);
 
 	// Plan price + selected add-ons, for a given interval.
 	const totalFor = React.useCallback(
@@ -300,15 +334,15 @@ export function ProvisioningForm({
 	const monthlyTotal = totalFor("month");
 
 	const selectPlan = (plan: Plan) => {
-		setFormData((prev) => ({
-			...prev,
-			plan_id: plan.id,
-			region: plan.regions.some((r) => r.id === prev.region)
-				? prev.region
-				: (plan.regions[0]?.id ?? ""),
-			// Options belong to a tier, so reset them when the tier changes.
-			postgres_id: defaultPostgres(plan),
-		}));
+		const region = plan.regions.some((r) => r.id === regionId)
+			? regionId
+			: (plan.regions[0]?.id ?? "");
+		setQuery({
+			tier: plan.id,
+			region: region || null,
+			postgres: defaultPostgres(plan) || null,
+			availability: null,
+		});
 	};
 
 	async function handleSubmit(e: React.FormEvent) {
@@ -320,16 +354,16 @@ export function ProvisioningForm({
 			if (isBranchMode) {
 				if (!projectId) throw new Error("Missing project id");
 				const res = await fetch(
-					`${managed_hosting_url}/api/v1/project_branches`,
+					managed_hosting_url + "/api/v1/project_branches",
 					{
 						method: "POST",
 						headers: { "Content-Type": "application/json" },
 						body: JSON.stringify({
 							project_id: projectId,
 							branch_name: formData.branch_name,
-							region: formData.region,
+							region: regionId,
 							plan_id: selectedPlan.id,
-							postgres_id: formData.postgres_id,
+							postgres_id: postgresId,
 						}),
 						credentials: "include",
 					},
@@ -341,14 +375,21 @@ export function ProvisioningForm({
 				toast.success("Branch creation initiated!");
 				router.push(`/projects/${projectId}/${formData.branch_name}/dashboard`);
 			} else {
-				const res = await fetch(`${managed_hosting_url}/api/v1/projects`, {
+				if (!name.trim()) {
+					throw new Error("Project name is required");
+				}
+
+				const res = await fetch(managed_hosting_url + "/api/v1/projects", {
 					method: "POST",
 					headers: { "Content-Type": "application/json" },
 					body: JSON.stringify({
-						name: formData.name,
-						region: formData.region,
+						name,
 						plan_id: selectedPlan.id,
-						postgres_id: formData.postgres_id,
+						region: regionId,
+						postgres_id: postgresId,
+						interval: paymentInterval,
+						success_url: `${window.location.origin}/projects/{project_id}/main/dashboard`,
+						cancel_url: window.location.href,
 					}),
 					credentials: "include",
 				});
@@ -358,9 +399,8 @@ export function ProvisioningForm({
 						err.error || err.message || "Project creation failed",
 					);
 				}
-				const result = await res.json();
-				toast.success("Project creation initiated!");
-				router.push(`/projects/${result.project_id}/main/dashboard`);
+				const { redirect_url } = await res.json();
+				router.push(redirect_url);
 			}
 		} catch (error) {
 			toast.error(error instanceof Error ? error.message : "Unknown error");
@@ -412,10 +452,8 @@ export function ProvisioningForm({
 								<Input
 									id="name"
 									placeholder="my-awesome-app"
-									value={formData.name}
-									onChange={(e) =>
-										setFormData({ ...formData, name: e.target.value })
-									}
+									value={name}
+									onChange={(e) => setQuery({ name: e.target.value || null })}
 									required
 								/>
 							</div>
@@ -430,7 +468,7 @@ export function ProvisioningForm({
 					</div>
 
 					<RadioGroup
-						value={formData.plan_id}
+						value={tierId}
 						onValueChange={(planId) => {
 							const plan = plans.find((p) => p.id === planId);
 							if (plan) selectPlan(plan);
@@ -493,10 +531,8 @@ export function ProvisioningForm({
 					</div>
 
 					<RadioGroup
-						value={formData.region}
-						onValueChange={(value) =>
-							setFormData((prev) => ({ ...prev, region: value }))
-						}
+						value={regionId}
+						onValueChange={(value) => setQuery({ region: value || null })}
 						className="grid grid-cols-1 md:grid-cols-2 gap-2"
 					>
 						{availableRegions.map((region) => (
@@ -521,10 +557,8 @@ export function ProvisioningForm({
 						<OptionGroup
 							idPrefix="postgres"
 							options={postgresOptions}
-							value={formData.postgres_id}
-							onChange={(id) =>
-								setFormData((prev) => ({ ...prev, postgres_id: id }))
-							}
+							value={postgresId}
+							onChange={(id) => setQuery({ postgres: id || null })}
 							interval={paymentInterval}
 						/>
 					</div>
@@ -549,7 +583,7 @@ export function ProvisioningForm({
 								</div>
 							}
 							description="Managed failover and automatic recovery are not available yet."
-							checked={false}
+							checked={availabilitySelected}
 							disabled
 						/>
 					</div>
@@ -627,12 +661,7 @@ export function ProvisioningForm({
 						<div className="flex">
 							<Button
 								type="submit"
-								disabled={
-									submitting ||
-									!formData.plan_id ||
-									!formData.postgres_id ||
-									!formData.region
-								}
+								disabled={submitting || !tierId || !postgresId || !regionId}
 								size="lg"
 								className="w-full"
 							>

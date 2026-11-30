@@ -21,8 +21,8 @@ export default async function ProjectDashboardPage({
 		notFound();
 	}
 
-	// If project is provisioning, show the provisioning dashboard
-	if (project.status === "provisioning") {
+	// If project is pending payment or provisioning, show the provisioning dashboard
+	if (project.status === "pending" || project.status === "provisioning") {
 		return <ProjectProvisioningDashboard project={project} />;
 	}
 

@@ -2,12 +2,12 @@
 
 All URIs are relative to _https://api.omnibase.tech_
 
-| Method                                                                        | HTTP request                               | Description                                       |
-| ----------------------------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------- |
-| [**generateDatabaseTypes**](V1DatabaseApi.md#generatedatabasetypes)           | **GET** /api/v1/database/typegen           | Generate type definitions for the database schema |
-| [**getDatabaseMigrationStatus**](V1DatabaseApi.md#getdatabasemigrationstatus) | **GET** /api/v1/database/migrations/status | Get the status of applied migrations              |
-| [**rollbackDatabaseMigrations**](V1DatabaseApi.md#rollbackdatabasemigrations) | **POST** /api/v1/database/migrations/down  | Roll back database migrations                     |
-| [**uploadDatabaseMigrations**](V1DatabaseApi.md#uploaddatabasemigrations)     | **POST** /api/v1/database/migrations       | Apply database migrations                         |
+| Method                                                                        | HTTP request                                | Description                                       |
+| ----------------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------- |
+| [**generateDatabaseTypes**](V1DatabaseApi.md#generatedatabasetypes)           | **GET** /api/v1/database/typegen            | Generate type definitions for the database schema |
+| [**getDatabaseMigrationStatus**](V1DatabaseApi.md#getdatabasemigrationstatus) | **POST** /api/v1/database/migrations/status | Get applied and pending migrations                |
+| [**rollbackDatabaseMigrations**](V1DatabaseApi.md#rollbackdatabasemigrations) | **POST** /api/v1/database/migrations/down   | Roll back database migrations                     |
+| [**uploadDatabaseMigrations**](V1DatabaseApi.md#uploaddatabasemigrations)     | **POST** /api/v1/database/migrations        | Apply database migrations                         |
 
 ## generateDatabaseTypes
 
@@ -82,9 +82,9 @@ example().catch(console.error);
 
 ## getDatabaseMigrationStatus
 
-> Array&lt;AppliedMigration&gt; getDatabaseMigrationStatus()
+> StatusResult getDatabaseMigrationStatus(migrations)
 
-Get the status of applied migrations
+Get applied and pending migrations
 
 ### Example
 
@@ -100,8 +100,13 @@ async function example() {
 	});
 	const api = new V1DatabaseApi(config);
 
+	const body = {
+		// Blob
+		migrations: BINARY_DATA_HERE,
+	} satisfies GetDatabaseMigrationStatusRequest;
+
 	try {
-		const data = await api.getDatabaseMigrationStatus();
+		const data = await api.getDatabaseMigrationStatus(body);
 		console.log(data);
 	} catch (error) {
 		console.error(error);
@@ -114,11 +119,13 @@ example().catch(console.error);
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name           | Type   | Description | Notes                     |
+| -------------- | ------ | ----------- | ------------------------- |
+| **migrations** | `Blob` |             | [Defaults to `undefined`] |
 
 ### Return type
 
-[**Array&lt;AppliedMigration&gt;**](AppliedMigration.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -126,7 +133,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `multipart/form-data`
 - **Accept**: `application/json`, `application/problem+json`
 
 ### HTTP response details
@@ -136,6 +143,8 @@ This endpoint does not need any parameter.
 | **200**     | OK                    | -                |
 | **400**     | Bad Request           | -                |
 | **401**     | Unauthorized          | -                |
+| **409**     | Conflict              | -                |
+| **422**     | Unprocessable Entity  | -                |
 | **500**     | Internal Server Error | -                |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
@@ -206,6 +215,7 @@ example().catch(console.error);
 | **200**     | OK                    | -                |
 | **400**     | Bad Request           | -                |
 | **401**     | Unauthorized          | -                |
+| **409**     | Conflict              | -                |
 | **422**     | Unprocessable Entity  | -                |
 | **500**     | Internal Server Error | -                |
 
@@ -216,6 +226,8 @@ example().catch(console.error);
 > ApplyMigrationsResponse uploadDatabaseMigrations(migrations)
 
 Apply database migrations
+
+Upload a zip of &lt;version&gt;_&lt;name&gt;/migration.sql and down.sql files. Migrations are normalized to an Atlas directory, hashed, and applied with Atlas. Existing golang-migrate histories are baselined automatically on the first Atlas push.
 
 ### Example
 
@@ -274,6 +286,7 @@ example().catch(console.error);
 | **200**     | OK                    | -                |
 | **400**     | Bad Request           | -                |
 | **401**     | Unauthorized          | -                |
+| **409**     | Conflict              | -                |
 | **422**     | Unprocessable Entity  | -                |
 | **500**     | Internal Server Error | -                |
 
