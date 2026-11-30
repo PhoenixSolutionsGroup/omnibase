@@ -203,14 +203,20 @@ func (a *V1DatabaseAPIService) GenerateDatabaseTypesExecute(r ApiGenerateDatabas
 type ApiGetDatabaseMigrationStatusRequest struct {
 	ctx        context.Context
 	ApiService *V1DatabaseAPIService
+	migrations *os.File
 }
 
-func (r ApiGetDatabaseMigrationStatusRequest) Execute() ([]AppliedMigration, *http.Response, error) {
+func (r ApiGetDatabaseMigrationStatusRequest) Migrations(migrations *os.File) ApiGetDatabaseMigrationStatusRequest {
+	r.migrations = migrations
+	return r
+}
+
+func (r ApiGetDatabaseMigrationStatusRequest) Execute() (*StatusResult, *http.Response, error) {
 	return r.ApiService.GetDatabaseMigrationStatusExecute(r)
 }
 
 /*
-GetDatabaseMigrationStatus Get the status of applied migrations
+GetDatabaseMigrationStatus Get applied and pending migrations
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiGetDatabaseMigrationStatusRequest
@@ -224,13 +230,13 @@ func (a *V1DatabaseAPIService) GetDatabaseMigrationStatus(ctx context.Context) A
 
 // Execute executes the request
 //
-//	@return []AppliedMigration
-func (a *V1DatabaseAPIService) GetDatabaseMigrationStatusExecute(r ApiGetDatabaseMigrationStatusRequest) ([]AppliedMigration, *http.Response, error) {
+//	@return StatusResult
+func (a *V1DatabaseAPIService) GetDatabaseMigrationStatusExecute(r ApiGetDatabaseMigrationStatusRequest) (*StatusResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
+		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue []AppliedMigration
+		localVarReturnValue *StatusResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "V1DatabaseAPIService.GetDatabaseMigrationStatus")
@@ -243,9 +249,12 @@ func (a *V1DatabaseAPIService) GetDatabaseMigrationStatusExecute(r ApiGetDatabas
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.migrations == nil {
+		return localVarReturnValue, nil, reportError("migrations is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"multipart/form-data"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -260,6 +269,21 @@ func (a *V1DatabaseAPIService) GetDatabaseMigrationStatusExecute(r ApiGetDatabas
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	var migrationsLocalVarFormFileName string
+	var migrationsLocalVarFileName string
+	var migrationsLocalVarFileBytes []byte
+
+	migrationsLocalVarFormFileName = "migrations"
+	migrationsLocalVarFile := r.migrations
+
+	if migrationsLocalVarFile != nil {
+		fbs, _ := io.ReadAll(migrationsLocalVarFile)
+
+		migrationsLocalVarFileBytes = fbs
+		migrationsLocalVarFileName = migrationsLocalVarFile.Name()
+		migrationsLocalVarFile.Close()
+		formFiles = append(formFiles, formFile{fileBytes: migrationsLocalVarFileBytes, fileName: migrationsLocalVarFileName, formFileName: migrationsLocalVarFormFileName})
 	}
 	if r.ctx != nil {
 		// API Key Authentication
@@ -309,6 +333,28 @@ func (a *V1DatabaseAPIService) GetDatabaseMigrationStatusExecute(r ApiGetDatabas
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorModel
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ErrorModel
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
 			var v ErrorModel
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -497,6 +543,17 @@ func (a *V1DatabaseAPIService) RollbackDatabaseMigrationsExecute(r ApiRollbackDa
 			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ErrorModel
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 422 {
 			var v ErrorModel
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -550,6 +607,8 @@ func (r ApiUploadDatabaseMigrationsRequest) Execute() (*ApplyMigrationsResponse,
 
 /*
 UploadDatabaseMigrations Apply database migrations
+
+Upload a zip of <version>_<name>/migration.sql and down.sql files. Migrations are normalized to an Atlas directory, hashed, and applied with Atlas. Existing golang-migrate histories are baselined automatically on the first Atlas push.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiUploadDatabaseMigrationsRequest
@@ -666,6 +725,17 @@ func (a *V1DatabaseAPIService) UploadDatabaseMigrationsExecute(r ApiUploadDataba
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorModel
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
 			var v ErrorModel
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {

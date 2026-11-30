@@ -22,7 +22,13 @@ exports.AppliedMigrationToJSONTyped = AppliedMigrationToJSONTyped;
  * Check if a given object implements the AppliedMigration interface.
  */
 function instanceOfAppliedMigration(value) {
-    if (!('dirty' in value) || value['dirty'] === undefined)
+    if (!('applied' in value) || value['applied'] === undefined)
+        return false;
+    if (!('description' in value) || value['description'] === undefined)
+        return false;
+    if (!('total' in value) || value['total'] === undefined)
+        return false;
+    if (!('type' in value) || value['type'] === undefined)
         return false;
     if (!('version' in value) || value['version'] === undefined)
         return false;
@@ -36,7 +42,12 @@ function AppliedMigrationFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'dirty': json['dirty'],
+        'applied': json['applied'],
+        'description': json['description'],
+        'error': json['error'] == null ? undefined : json['error'],
+        'executedAt': json['executed_at'] == null ? undefined : (new Date(json['executed_at'])),
+        'total': json['total'],
+        'type': json['type'],
         'version': json['version'],
     };
 }
@@ -48,7 +59,12 @@ function AppliedMigrationToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'dirty': value['dirty'],
+        'applied': value['applied'],
+        'description': value['description'],
+        'error': value['error'],
+        'executed_at': value['executedAt'] == null ? value['executedAt'] : value['executedAt'].toISOString(),
+        'total': value['total'],
+        'type': value['type'],
         'version': value['version'],
     };
 }

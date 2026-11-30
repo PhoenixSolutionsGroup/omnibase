@@ -10,10 +10,13 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { AppliedMigration, ApplyMigrationsResponse, MigrationsDownResponse } from '../models/index';
+import type { ApplyMigrationsResponse, MigrationsDownResponse, StatusResult } from '../models/index';
 export interface GenerateDatabaseTypesRequest {
     language?: GenerateDatabaseTypesLanguageEnum;
     schemas?: string;
+}
+export interface GetDatabaseMigrationStatusRequest {
+    migrations: Blob;
 }
 export interface RollbackDatabaseMigrationsRequest {
     migrations: Blob;
@@ -35,13 +38,13 @@ export declare class V1DatabaseApi extends runtime.BaseAPI {
      */
     generateDatabaseTypes(requestParameters?: GenerateDatabaseTypesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string>;
     /**
-     * Get the status of applied migrations
+     * Get applied and pending migrations
      */
-    getDatabaseMigrationStatusRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppliedMigration>>>;
+    getDatabaseMigrationStatusRaw(requestParameters: GetDatabaseMigrationStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StatusResult>>;
     /**
-     * Get the status of applied migrations
+     * Get applied and pending migrations
      */
-    getDatabaseMigrationStatus(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppliedMigration>>;
+    getDatabaseMigrationStatus(requestParameters: GetDatabaseMigrationStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StatusResult>;
     /**
      * Roll back database migrations
      */
@@ -51,10 +54,12 @@ export declare class V1DatabaseApi extends runtime.BaseAPI {
      */
     rollbackDatabaseMigrations(requestParameters: RollbackDatabaseMigrationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MigrationsDownResponse>;
     /**
+     * Upload a zip of <version>_<name>/migration.sql and down.sql files. Migrations are normalized to an Atlas directory, hashed, and applied with Atlas. Existing golang-migrate histories are baselined automatically on the first Atlas push.
      * Apply database migrations
      */
     uploadDatabaseMigrationsRaw(requestParameters: UploadDatabaseMigrationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ApplyMigrationsResponse>>;
     /**
+     * Upload a zip of <version>_<name>/migration.sql and down.sql files. Migrations are normalized to an Atlas directory, hashed, and applied with Atlas. Existing golang-migrate histories are baselined automatically on the first Atlas push.
      * Apply database migrations
      */
     uploadDatabaseMigrations(requestParameters: UploadDatabaseMigrationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApplyMigrationsResponse>;

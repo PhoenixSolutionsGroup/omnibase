@@ -2,10 +2,15 @@
 
 ## Properties
 
-| Name      | Type    |
-| --------- | ------- |
-| `dirty`   | boolean |
-| `version` | number  |
+| Name          | Type   |
+| ------------- | ------ |
+| `applied`     | number |
+| `description` | string |
+| `error`       | string |
+| `executedAt`  | Date   |
+| `total`       | number |
+| `type`        | string |
+| `version`     | string |
 
 ## Example
 
@@ -14,7 +19,12 @@ import type { AppliedMigration } from "@omnibase/core-js";
 
 // TODO: Update the object below with actual values
 const example = {
-	dirty: null,
+	applied: null,
+	description: null,
+	error: null,
+	executedAt: null,
+	total: null,
+	type: null,
 	version: null,
 } satisfies AppliedMigration;
 

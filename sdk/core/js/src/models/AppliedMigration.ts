@@ -21,16 +21,46 @@ import { mapValues } from "../runtime";
 export interface AppliedMigration {
 	/**
 	 *
-	 * @type {boolean}
+	 * @type {number}
 	 * @memberof AppliedMigration
 	 */
-	dirty: boolean;
+	applied: number;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AppliedMigration
+	 */
+	description: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AppliedMigration
+	 */
+	error?: string;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof AppliedMigration
+	 */
+	executedAt?: Date;
 	/**
 	 *
 	 * @type {number}
 	 * @memberof AppliedMigration
 	 */
-	version: number;
+	total: number;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AppliedMigration
+	 */
+	type: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AppliedMigration
+	 */
+	version: string;
 }
 
 /**
@@ -39,7 +69,11 @@ export interface AppliedMigration {
 export function instanceOfAppliedMigration(
 	value: object,
 ): value is AppliedMigration {
-	if (!("dirty" in value) || value["dirty"] === undefined) return false;
+	if (!("applied" in value) || value["applied"] === undefined) return false;
+	if (!("description" in value) || value["description"] === undefined)
+		return false;
+	if (!("total" in value) || value["total"] === undefined) return false;
+	if (!("type" in value) || value["type"] === undefined) return false;
 	if (!("version" in value) || value["version"] === undefined) return false;
 	return true;
 }
@@ -56,7 +90,13 @@ export function AppliedMigrationFromJSONTyped(
 		return json;
 	}
 	return {
-		dirty: json["dirty"],
+		applied: json["applied"],
+		description: json["description"],
+		error: json["error"] == null ? undefined : json["error"],
+		executedAt:
+			json["executed_at"] == null ? undefined : new Date(json["executed_at"]),
+		total: json["total"],
+		type: json["type"],
 		version: json["version"],
 	};
 }
@@ -74,7 +114,15 @@ export function AppliedMigrationToJSONTyped(
 	}
 
 	return {
-		dirty: value["dirty"],
+		applied: value["applied"],
+		description: value["description"],
+		error: value["error"],
+		executed_at:
+			value["executedAt"] == null
+				? value["executedAt"]
+				: value["executedAt"].toISOString(),
+		total: value["total"],
+		type: value["type"],
 		version: value["version"],
 	};
 }
