@@ -12,377 +12,309 @@
  * Do not edit the class manually.
  */
 
-import * as runtime from "../runtime";
+
+import * as runtime from '../runtime';
 import type {
-	ActiveTenantResponse,
-	CreateUserRequest,
-	ErrorModel,
-	Identity,
-	ListTenantsResponse,
-	LogoutResponse,
-	SessionResponse,
-	WhoAmIBody,
-} from "../models/index";
+  ActiveTenantResponse,
+  CreateUserRequest,
+  ErrorModel,
+  Identity,
+  ListTenantsResponse,
+  LogoutResponse,
+  SessionResponse,
+  WhoAmIBody,
+} from '../models/index';
 import {
-	ActiveTenantResponseFromJSON,
-	ActiveTenantResponseToJSON,
-	CreateUserRequestFromJSON,
-	CreateUserRequestToJSON,
-	ErrorModelFromJSON,
-	ErrorModelToJSON,
-	IdentityFromJSON,
-	IdentityToJSON,
-	ListTenantsResponseFromJSON,
-	ListTenantsResponseToJSON,
-	LogoutResponseFromJSON,
-	LogoutResponseToJSON,
-	SessionResponseFromJSON,
-	SessionResponseToJSON,
-	WhoAmIBodyFromJSON,
-	WhoAmIBodyToJSON,
-} from "../models/index";
+    ActiveTenantResponseFromJSON,
+    ActiveTenantResponseToJSON,
+    CreateUserRequestFromJSON,
+    CreateUserRequestToJSON,
+    ErrorModelFromJSON,
+    ErrorModelToJSON,
+    IdentityFromJSON,
+    IdentityToJSON,
+    ListTenantsResponseFromJSON,
+    ListTenantsResponseToJSON,
+    LogoutResponseFromJSON,
+    LogoutResponseToJSON,
+    SessionResponseFromJSON,
+    SessionResponseToJSON,
+    WhoAmIBodyFromJSON,
+    WhoAmIBodyToJSON,
+} from '../models/index';
 
 export interface CreateUserOperationRequest {
-	createUserRequest: CreateUserRequest;
+    createUserRequest: CreateUserRequest;
 }
 
 export interface LogoutRequest {
-	cookie?: string;
+    cookie?: string;
 }
 
 /**
- *
+ * 
  */
 export class V1AuthApi extends runtime.BaseAPI {
-	/**
-	 * Create a new user identity
-	 */
-	async createUserRaw(
-		requestParameters: CreateUserOperationRequest,
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<runtime.ApiResponse<Identity>> {
-		if (requestParameters["createUserRequest"] == null) {
-			throw new runtime.RequiredError(
-				"createUserRequest",
-				'Required parameter "createUserRequest" was null or undefined when calling createUser().',
-			);
-		}
 
-		const queryParameters: any = {};
+    /**
+     * Create a new user identity
+     */
+    async createUserRaw(requestParameters: CreateUserOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Identity>> {
+        if (requestParameters['createUserRequest'] == null) {
+            throw new runtime.RequiredError(
+                'createUserRequest',
+                'Required parameter "createUserRequest" was null or undefined when calling createUser().'
+            );
+        }
 
-		const headerParameters: runtime.HTTPHeaders = {};
+        const queryParameters: any = {};
 
-		headerParameters["Content-Type"] = "application/json";
+        const headerParameters: runtime.HTTPHeaders = {};
 
-		if (this.configuration && this.configuration.apiKey) {
-			headerParameters["X-Service-Key"] =
-				await this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
-		}
+        headerParameters['Content-Type'] = 'application/json';
 
-		let urlPath = `/api/v1/auth/users`;
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Service-Key"] = await this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
+        }
 
-		const response = await this.request(
-			{
-				path: urlPath,
-				method: "POST",
-				headers: headerParameters,
-				query: queryParameters,
-				body: CreateUserRequestToJSON(requestParameters["createUserRequest"]),
-			},
-			initOverrides,
-		);
 
-		return new runtime.JSONApiResponse(response, (jsonValue) =>
-			IdentityFromJSON(jsonValue),
-		);
-	}
+        let urlPath = `/api/v1/auth/users`;
 
-	/**
-	 * Create a new user identity
-	 */
-	async createUser(
-		requestParameters: CreateUserOperationRequest,
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<Identity> {
-		const response = await this.createUserRaw(requestParameters, initOverrides);
-		return await response.value();
-	}
+        const response = await this.request({
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CreateUserRequestToJSON(requestParameters['createUserRequest']),
+        }, initOverrides);
 
-	/**
-	 * Get the active tenant for the authenticated user
-	 */
-	async getActiveTenantRaw(
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<runtime.ApiResponse<ActiveTenantResponse>> {
-		const queryParameters: any = {};
+        return new runtime.JSONApiResponse(response, (jsonValue) => IdentityFromJSON(jsonValue));
+    }
 
-		const headerParameters: runtime.HTTPHeaders = {};
+    /**
+     * Create a new user identity
+     */
+    async createUser(requestParameters: CreateUserOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Identity> {
+        const response = await this.createUserRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
-		if (this.configuration && this.configuration.apiKey) {
-			headerParameters["X-Service-Key"] =
-				await this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
-		}
+    /**
+     * Get the active tenant for the authenticated user
+     */
+    async getActiveTenantRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ActiveTenantResponse>> {
+        const queryParameters: any = {};
 
-		if (this.configuration && this.configuration.apiKey) {
-			headerParameters["X-App-Key"] =
-				await this.configuration.apiKey("X-App-Key"); // AppKeyAuth authentication
-		}
+        const headerParameters: runtime.HTTPHeaders = {};
 
-		if (this.configuration && this.configuration.apiKey) {
-			headerParameters["X-Session-Token"] =
-				await this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
-		}
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Service-Key"] = await this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
+        }
 
-		let urlPath = `/api/v1/auth/active-tenant`;
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-App-Key"] = await this.configuration.apiKey("X-App-Key"); // AppKeyAuth authentication
+        }
 
-		const response = await this.request(
-			{
-				path: urlPath,
-				method: "GET",
-				headers: headerParameters,
-				query: queryParameters,
-			},
-			initOverrides,
-		);
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Session-Token"] = await this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
+        }
 
-		return new runtime.JSONApiResponse(response, (jsonValue) =>
-			ActiveTenantResponseFromJSON(jsonValue),
-		);
-	}
 
-	/**
-	 * Get the active tenant for the authenticated user
-	 */
-	async getActiveTenant(
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<ActiveTenantResponse> {
-		const response = await this.getActiveTenantRaw(initOverrides);
-		return await response.value();
-	}
+        let urlPath = `/api/v1/auth/active-tenant`;
 
-	/**
-	 * Get current identity
-	 */
-	async getIdentityRaw(
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<runtime.ApiResponse<Identity>> {
-		const queryParameters: any = {};
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
 
-		const headerParameters: runtime.HTTPHeaders = {};
+        return new runtime.JSONApiResponse(response, (jsonValue) => ActiveTenantResponseFromJSON(jsonValue));
+    }
 
-		if (this.configuration && this.configuration.apiKey) {
-			headerParameters["X-Session-Token"] =
-				await this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
-		}
+    /**
+     * Get the active tenant for the authenticated user
+     */
+    async getActiveTenant(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ActiveTenantResponse> {
+        const response = await this.getActiveTenantRaw(initOverrides);
+        return await response.value();
+    }
 
-		let urlPath = `/api/v1/auth/identity`;
+    /**
+     * Get current identity
+     */
+    async getIdentityRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Identity>> {
+        const queryParameters: any = {};
 
-		const response = await this.request(
-			{
-				path: urlPath,
-				method: "GET",
-				headers: headerParameters,
-				query: queryParameters,
-			},
-			initOverrides,
-		);
+        const headerParameters: runtime.HTTPHeaders = {};
 
-		return new runtime.JSONApiResponse(response, (jsonValue) =>
-			IdentityFromJSON(jsonValue),
-		);
-	}
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Session-Token"] = await this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
+        }
 
-	/**
-	 * Get current identity
-	 */
-	async getIdentity(
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<Identity> {
-		const response = await this.getIdentityRaw(initOverrides);
-		return await response.value();
-	}
 
-	/**
-	 * Get current session
-	 */
-	async getSessionRaw(
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<runtime.ApiResponse<SessionResponse>> {
-		const queryParameters: any = {};
+        let urlPath = `/api/v1/auth/identity`;
 
-		const headerParameters: runtime.HTTPHeaders = {};
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
 
-		if (this.configuration && this.configuration.apiKey) {
-			headerParameters["X-Session-Token"] =
-				await this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
-		}
+        return new runtime.JSONApiResponse(response, (jsonValue) => IdentityFromJSON(jsonValue));
+    }
 
-		let urlPath = `/api/v1/auth/session`;
+    /**
+     * Get current identity
+     */
+    async getIdentity(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Identity> {
+        const response = await this.getIdentityRaw(initOverrides);
+        return await response.value();
+    }
 
-		const response = await this.request(
-			{
-				path: urlPath,
-				method: "GET",
-				headers: headerParameters,
-				query: queryParameters,
-			},
-			initOverrides,
-		);
+    /**
+     * Get current session
+     */
+    async getSessionRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SessionResponse>> {
+        const queryParameters: any = {};
 
-		return new runtime.JSONApiResponse(response, (jsonValue) =>
-			SessionResponseFromJSON(jsonValue),
-		);
-	}
+        const headerParameters: runtime.HTTPHeaders = {};
 
-	/**
-	 * Get current session
-	 */
-	async getSession(
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<SessionResponse> {
-		const response = await this.getSessionRaw(initOverrides);
-		return await response.value();
-	}
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Session-Token"] = await this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
+        }
 
-	/**
-	 * List tenants the authenticated user belongs to
-	 */
-	async listTenantsRaw(
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<runtime.ApiResponse<ListTenantsResponse>> {
-		const queryParameters: any = {};
 
-		const headerParameters: runtime.HTTPHeaders = {};
+        let urlPath = `/api/v1/auth/session`;
 
-		if (this.configuration && this.configuration.apiKey) {
-			headerParameters["X-Service-Key"] =
-				await this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
-		}
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
 
-		if (this.configuration && this.configuration.apiKey) {
-			headerParameters["X-App-Key"] =
-				await this.configuration.apiKey("X-App-Key"); // AppKeyAuth authentication
-		}
+        return new runtime.JSONApiResponse(response, (jsonValue) => SessionResponseFromJSON(jsonValue));
+    }
 
-		if (this.configuration && this.configuration.apiKey) {
-			headerParameters["X-Session-Token"] =
-				await this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
-		}
+    /**
+     * Get current session
+     */
+    async getSession(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SessionResponse> {
+        const response = await this.getSessionRaw(initOverrides);
+        return await response.value();
+    }
 
-		let urlPath = `/api/v1/auth/tenants`;
+    /**
+     * List tenants the authenticated user belongs to
+     */
+    async listTenantsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListTenantsResponse>> {
+        const queryParameters: any = {};
 
-		const response = await this.request(
-			{
-				path: urlPath,
-				method: "GET",
-				headers: headerParameters,
-				query: queryParameters,
-			},
-			initOverrides,
-		);
+        const headerParameters: runtime.HTTPHeaders = {};
 
-		return new runtime.JSONApiResponse(response, (jsonValue) =>
-			ListTenantsResponseFromJSON(jsonValue),
-		);
-	}
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Service-Key"] = await this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
+        }
 
-	/**
-	 * List tenants the authenticated user belongs to
-	 */
-	async listTenants(
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<ListTenantsResponse> {
-		const response = await this.listTenantsRaw(initOverrides);
-		return await response.value();
-	}
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-App-Key"] = await this.configuration.apiKey("X-App-Key"); // AppKeyAuth authentication
+        }
 
-	/**
-	 * Logout user
-	 */
-	async logoutRaw(
-		requestParameters: LogoutRequest,
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<runtime.ApiResponse<LogoutResponse>> {
-		const queryParameters: any = {};
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Session-Token"] = await this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
+        }
 
-		const headerParameters: runtime.HTTPHeaders = {};
 
-		if (requestParameters["cookie"] != null) {
-			headerParameters["Cookie"] = String(requestParameters["cookie"]);
-		}
+        let urlPath = `/api/v1/auth/tenants`;
 
-		if (this.configuration && this.configuration.apiKey) {
-			headerParameters["X-Session-Token"] =
-				await this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
-		}
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
 
-		let urlPath = `/api/v1/auth/logout`;
+        return new runtime.JSONApiResponse(response, (jsonValue) => ListTenantsResponseFromJSON(jsonValue));
+    }
 
-		const response = await this.request(
-			{
-				path: urlPath,
-				method: "POST",
-				headers: headerParameters,
-				query: queryParameters,
-			},
-			initOverrides,
-		);
+    /**
+     * List tenants the authenticated user belongs to
+     */
+    async listTenants(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListTenantsResponse> {
+        const response = await this.listTenantsRaw(initOverrides);
+        return await response.value();
+    }
 
-		return new runtime.JSONApiResponse(response, (jsonValue) =>
-			LogoutResponseFromJSON(jsonValue),
-		);
-	}
+    /**
+     * Logout user
+     */
+    async logoutRaw(requestParameters: LogoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LogoutResponse>> {
+        const queryParameters: any = {};
 
-	/**
-	 * Logout user
-	 */
-	async logout(
-		requestParameters: LogoutRequest = {},
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<LogoutResponse> {
-		const response = await this.logoutRaw(requestParameters, initOverrides);
-		return await response.value();
-	}
+        const headerParameters: runtime.HTTPHeaders = {};
 
-	/**
-	 * Get authenticated user identity
-	 */
-	async whoAmIRaw(
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<runtime.ApiResponse<WhoAmIBody>> {
-		const queryParameters: any = {};
+        if (requestParameters['cookie'] != null) {
+            headerParameters['Cookie'] = String(requestParameters['cookie']);
+        }
 
-		const headerParameters: runtime.HTTPHeaders = {};
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Session-Token"] = await this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
+        }
 
-		if (this.configuration && this.configuration.apiKey) {
-			headerParameters["X-Session-Token"] =
-				await this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
-		}
 
-		let urlPath = `/api/v1/auth/whoami`;
+        let urlPath = `/api/v1/auth/logout`;
 
-		const response = await this.request(
-			{
-				path: urlPath,
-				method: "GET",
-				headers: headerParameters,
-				query: queryParameters,
-			},
-			initOverrides,
-		);
+        const response = await this.request({
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
 
-		return new runtime.JSONApiResponse(response, (jsonValue) =>
-			WhoAmIBodyFromJSON(jsonValue),
-		);
-	}
+        return new runtime.JSONApiResponse(response, (jsonValue) => LogoutResponseFromJSON(jsonValue));
+    }
 
-	/**
-	 * Get authenticated user identity
-	 */
-	async whoAmI(
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<WhoAmIBody> {
-		const response = await this.whoAmIRaw(initOverrides);
-		return await response.value();
-	}
+    /**
+     * Logout user
+     */
+    async logout(requestParameters: LogoutRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LogoutResponse> {
+        const response = await this.logoutRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Get authenticated user identity
+     */
+    async whoAmIRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WhoAmIBody>> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Session-Token"] = await this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
+        }
+
+
+        let urlPath = `/api/v1/auth/whoami`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => WhoAmIBodyFromJSON(jsonValue));
+    }
+
+    /**
+     * Get authenticated user identity
+     */
+    async whoAmI(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WhoAmIBody> {
+        const response = await this.whoAmIRaw(initOverrides);
+        return await response.value();
+    }
+
 }

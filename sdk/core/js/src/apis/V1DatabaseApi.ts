@@ -12,310 +12,263 @@
  * Do not edit the class manually.
  */
 
-import * as runtime from "../runtime";
+
+import * as runtime from '../runtime';
 import type {
-	AppliedMigration,
-	ApplyMigrationsResponse,
-	ErrorModel,
-	MigrationsDownResponse,
-} from "../models/index";
+  AppliedMigration,
+  ApplyMigrationsResponse,
+  ErrorModel,
+  MigrationsDownResponse,
+} from '../models/index';
 import {
-	AppliedMigrationFromJSON,
-	AppliedMigrationToJSON,
-	ApplyMigrationsResponseFromJSON,
-	ApplyMigrationsResponseToJSON,
-	ErrorModelFromJSON,
-	ErrorModelToJSON,
-	MigrationsDownResponseFromJSON,
-	MigrationsDownResponseToJSON,
-} from "../models/index";
+    AppliedMigrationFromJSON,
+    AppliedMigrationToJSON,
+    ApplyMigrationsResponseFromJSON,
+    ApplyMigrationsResponseToJSON,
+    ErrorModelFromJSON,
+    ErrorModelToJSON,
+    MigrationsDownResponseFromJSON,
+    MigrationsDownResponseToJSON,
+} from '../models/index';
 
 export interface GenerateDatabaseTypesRequest {
-	language?: GenerateDatabaseTypesLanguageEnum;
-	schemas?: string;
+    language?: GenerateDatabaseTypesLanguageEnum;
+    schemas?: string;
 }
 
 export interface RollbackDatabaseMigrationsRequest {
-	migrations: Blob;
-	steps: string;
+    migrations: Blob;
+    steps: string;
 }
 
 export interface UploadDatabaseMigrationsRequest {
-	migrations: Blob;
+    migrations: Blob;
 }
 
 /**
- *
+ * 
  */
 export class V1DatabaseApi extends runtime.BaseAPI {
-	/**
-	 * Generate type definitions for the database schema
-	 */
-	async generateDatabaseTypesRaw(
-		requestParameters: GenerateDatabaseTypesRequest,
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<runtime.ApiResponse<string>> {
-		const queryParameters: any = {};
 
-		if (requestParameters["language"] != null) {
-			queryParameters["language"] = requestParameters["language"];
-		}
+    /**
+     * Generate type definitions for the database schema
+     */
+    async generateDatabaseTypesRaw(requestParameters: GenerateDatabaseTypesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>> {
+        const queryParameters: any = {};
 
-		if (requestParameters["schemas"] != null) {
-			queryParameters["schemas"] = requestParameters["schemas"];
-		}
+        if (requestParameters['language'] != null) {
+            queryParameters['language'] = requestParameters['language'];
+        }
 
-		const headerParameters: runtime.HTTPHeaders = {};
+        if (requestParameters['schemas'] != null) {
+            queryParameters['schemas'] = requestParameters['schemas'];
+        }
 
-		if (this.configuration && this.configuration.apiKey) {
-			headerParameters["X-Service-Key"] =
-				await this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
-		}
+        const headerParameters: runtime.HTTPHeaders = {};
 
-		let urlPath = `/api/v1/database/typegen`;
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Service-Key"] = await this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
+        }
 
-		const response = await this.request(
-			{
-				path: urlPath,
-				method: "GET",
-				headers: headerParameters,
-				query: queryParameters,
-			},
-			initOverrides,
-		);
 
-		if (this.isJsonMime(response.headers.get("content-type"))) {
-			return new runtime.JSONApiResponse<string>(response);
-		} else {
-			return new runtime.TextApiResponse(response) as any;
-		}
-	}
+        let urlPath = `/api/v1/database/typegen`;
 
-	/**
-	 * Generate type definitions for the database schema
-	 */
-	async generateDatabaseTypes(
-		requestParameters: GenerateDatabaseTypesRequest = {},
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<string> {
-		const response = await this.generateDatabaseTypesRaw(
-			requestParameters,
-			initOverrides,
-		);
-		return await response.value();
-	}
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
 
-	/**
-	 * Get the status of applied migrations
-	 */
-	async getDatabaseMigrationStatusRaw(
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<runtime.ApiResponse<Array<AppliedMigration>>> {
-		const queryParameters: any = {};
+        if (this.isJsonMime(response.headers.get('content-type'))) {
+            return new runtime.JSONApiResponse<string>(response);
+        } else {
+            return new runtime.TextApiResponse(response) as any;
+        }
+    }
 
-		const headerParameters: runtime.HTTPHeaders = {};
+    /**
+     * Generate type definitions for the database schema
+     */
+    async generateDatabaseTypes(requestParameters: GenerateDatabaseTypesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string> {
+        const response = await this.generateDatabaseTypesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
-		if (this.configuration && this.configuration.apiKey) {
-			headerParameters["X-Service-Key"] =
-				await this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
-		}
+    /**
+     * Get the status of applied migrations
+     */
+    async getDatabaseMigrationStatusRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppliedMigration>>> {
+        const queryParameters: any = {};
 
-		let urlPath = `/api/v1/database/migrations/status`;
+        const headerParameters: runtime.HTTPHeaders = {};
 
-		const response = await this.request(
-			{
-				path: urlPath,
-				method: "GET",
-				headers: headerParameters,
-				query: queryParameters,
-			},
-			initOverrides,
-		);
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Service-Key"] = await this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
+        }
 
-		return new runtime.JSONApiResponse(response, (jsonValue) =>
-			jsonValue.map(AppliedMigrationFromJSON),
-		);
-	}
 
-	/**
-	 * Get the status of applied migrations
-	 */
-	async getDatabaseMigrationStatus(
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<Array<AppliedMigration>> {
-		const response = await this.getDatabaseMigrationStatusRaw(initOverrides);
-		return await response.value();
-	}
+        let urlPath = `/api/v1/database/migrations/status`;
 
-	/**
-	 * Roll back database migrations
-	 */
-	async rollbackDatabaseMigrationsRaw(
-		requestParameters: RollbackDatabaseMigrationsRequest,
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<runtime.ApiResponse<MigrationsDownResponse>> {
-		if (requestParameters["migrations"] == null) {
-			throw new runtime.RequiredError(
-				"migrations",
-				'Required parameter "migrations" was null or undefined when calling rollbackDatabaseMigrations().',
-			);
-		}
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
 
-		if (requestParameters["steps"] == null) {
-			throw new runtime.RequiredError(
-				"steps",
-				'Required parameter "steps" was null or undefined when calling rollbackDatabaseMigrations().',
-			);
-		}
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(AppliedMigrationFromJSON));
+    }
 
-		const queryParameters: any = {};
+    /**
+     * Get the status of applied migrations
+     */
+    async getDatabaseMigrationStatus(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppliedMigration>> {
+        const response = await this.getDatabaseMigrationStatusRaw(initOverrides);
+        return await response.value();
+    }
 
-		const headerParameters: runtime.HTTPHeaders = {};
+    /**
+     * Roll back database migrations
+     */
+    async rollbackDatabaseMigrationsRaw(requestParameters: RollbackDatabaseMigrationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MigrationsDownResponse>> {
+        if (requestParameters['migrations'] == null) {
+            throw new runtime.RequiredError(
+                'migrations',
+                'Required parameter "migrations" was null or undefined when calling rollbackDatabaseMigrations().'
+            );
+        }
 
-		if (this.configuration && this.configuration.apiKey) {
-			headerParameters["X-Service-Key"] =
-				await this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
-		}
+        if (requestParameters['steps'] == null) {
+            throw new runtime.RequiredError(
+                'steps',
+                'Required parameter "steps" was null or undefined when calling rollbackDatabaseMigrations().'
+            );
+        }
 
-		const consumes: runtime.Consume[] = [
-			{ contentType: "multipart/form-data" },
-		];
-		// @ts-ignore: canConsumeForm may be unused
-		const canConsumeForm = runtime.canConsumeForm(consumes);
+        const queryParameters: any = {};
 
-		let formParams: { append(param: string, value: any): any };
-		let useForm = false;
-		// use FormData to transmit files using content-type "multipart/form-data"
-		useForm = canConsumeForm;
-		if (useForm) {
-			formParams = new FormData();
-		} else {
-			formParams = new URLSearchParams();
-		}
+        const headerParameters: runtime.HTTPHeaders = {};
 
-		if (requestParameters["migrations"] != null) {
-			formParams.append("migrations", requestParameters["migrations"] as any);
-		}
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Service-Key"] = await this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
+        }
 
-		if (requestParameters["steps"] != null) {
-			formParams.append("steps", requestParameters["steps"] as any);
-		}
+        const consumes: runtime.Consume[] = [
+            { contentType: 'multipart/form-data' },
+        ];
+        // @ts-ignore: canConsumeForm may be unused
+        const canConsumeForm = runtime.canConsumeForm(consumes);
 
-		let urlPath = `/api/v1/database/migrations/down`;
+        let formParams: { append(param: string, value: any): any };
+        let useForm = false;
+        // use FormData to transmit files using content-type "multipart/form-data"
+        useForm = canConsumeForm;
+        if (useForm) {
+            formParams = new FormData();
+        } else {
+            formParams = new URLSearchParams();
+        }
 
-		const response = await this.request(
-			{
-				path: urlPath,
-				method: "POST",
-				headers: headerParameters,
-				query: queryParameters,
-				body: formParams,
-			},
-			initOverrides,
-		);
+        if (requestParameters['migrations'] != null) {
+            formParams.append('migrations', requestParameters['migrations'] as any);
+        }
 
-		return new runtime.JSONApiResponse(response, (jsonValue) =>
-			MigrationsDownResponseFromJSON(jsonValue),
-		);
-	}
+        if (requestParameters['steps'] != null) {
+            formParams.append('steps', requestParameters['steps'] as any);
+        }
 
-	/**
-	 * Roll back database migrations
-	 */
-	async rollbackDatabaseMigrations(
-		requestParameters: RollbackDatabaseMigrationsRequest,
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<MigrationsDownResponse> {
-		const response = await this.rollbackDatabaseMigrationsRaw(
-			requestParameters,
-			initOverrides,
-		);
-		return await response.value();
-	}
 
-	/**
-	 * Apply database migrations
-	 */
-	async uploadDatabaseMigrationsRaw(
-		requestParameters: UploadDatabaseMigrationsRequest,
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<runtime.ApiResponse<ApplyMigrationsResponse>> {
-		if (requestParameters["migrations"] == null) {
-			throw new runtime.RequiredError(
-				"migrations",
-				'Required parameter "migrations" was null or undefined when calling uploadDatabaseMigrations().',
-			);
-		}
+        let urlPath = `/api/v1/database/migrations/down`;
 
-		const queryParameters: any = {};
+        const response = await this.request({
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: formParams,
+        }, initOverrides);
 
-		const headerParameters: runtime.HTTPHeaders = {};
+        return new runtime.JSONApiResponse(response, (jsonValue) => MigrationsDownResponseFromJSON(jsonValue));
+    }
 
-		if (this.configuration && this.configuration.apiKey) {
-			headerParameters["X-Service-Key"] =
-				await this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
-		}
+    /**
+     * Roll back database migrations
+     */
+    async rollbackDatabaseMigrations(requestParameters: RollbackDatabaseMigrationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MigrationsDownResponse> {
+        const response = await this.rollbackDatabaseMigrationsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
-		const consumes: runtime.Consume[] = [
-			{ contentType: "multipart/form-data" },
-		];
-		// @ts-ignore: canConsumeForm may be unused
-		const canConsumeForm = runtime.canConsumeForm(consumes);
+    /**
+     * Apply database migrations
+     */
+    async uploadDatabaseMigrationsRaw(requestParameters: UploadDatabaseMigrationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ApplyMigrationsResponse>> {
+        if (requestParameters['migrations'] == null) {
+            throw new runtime.RequiredError(
+                'migrations',
+                'Required parameter "migrations" was null or undefined when calling uploadDatabaseMigrations().'
+            );
+        }
 
-		let formParams: { append(param: string, value: any): any };
-		let useForm = false;
-		// use FormData to transmit files using content-type "multipart/form-data"
-		useForm = canConsumeForm;
-		if (useForm) {
-			formParams = new FormData();
-		} else {
-			formParams = new URLSearchParams();
-		}
+        const queryParameters: any = {};
 
-		if (requestParameters["migrations"] != null) {
-			formParams.append("migrations", requestParameters["migrations"] as any);
-		}
+        const headerParameters: runtime.HTTPHeaders = {};
 
-		let urlPath = `/api/v1/database/migrations`;
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Service-Key"] = await this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
+        }
 
-		const response = await this.request(
-			{
-				path: urlPath,
-				method: "POST",
-				headers: headerParameters,
-				query: queryParameters,
-				body: formParams,
-			},
-			initOverrides,
-		);
+        const consumes: runtime.Consume[] = [
+            { contentType: 'multipart/form-data' },
+        ];
+        // @ts-ignore: canConsumeForm may be unused
+        const canConsumeForm = runtime.canConsumeForm(consumes);
 
-		return new runtime.JSONApiResponse(response, (jsonValue) =>
-			ApplyMigrationsResponseFromJSON(jsonValue),
-		);
-	}
+        let formParams: { append(param: string, value: any): any };
+        let useForm = false;
+        // use FormData to transmit files using content-type "multipart/form-data"
+        useForm = canConsumeForm;
+        if (useForm) {
+            formParams = new FormData();
+        } else {
+            formParams = new URLSearchParams();
+        }
 
-	/**
-	 * Apply database migrations
-	 */
-	async uploadDatabaseMigrations(
-		requestParameters: UploadDatabaseMigrationsRequest,
-		initOverrides?: RequestInit | runtime.InitOverrideFunction,
-	): Promise<ApplyMigrationsResponse> {
-		const response = await this.uploadDatabaseMigrationsRaw(
-			requestParameters,
-			initOverrides,
-		);
-		return await response.value();
-	}
+        if (requestParameters['migrations'] != null) {
+            formParams.append('migrations', requestParameters['migrations'] as any);
+        }
+
+
+        let urlPath = `/api/v1/database/migrations`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: formParams,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ApplyMigrationsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Apply database migrations
+     */
+    async uploadDatabaseMigrations(requestParameters: UploadDatabaseMigrationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApplyMigrationsResponse> {
+        const response = await this.uploadDatabaseMigrationsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
 }
 
 /**
  * @export
  */
 export const GenerateDatabaseTypesLanguageEnum = {
-	Typescript: "typescript",
-	Go: "go",
-	Swift: "swift",
+    Typescript: 'typescript',
+    Go: 'go',
+    Swift: 'swift'
 } as const;
-export type GenerateDatabaseTypesLanguageEnum =
-	(typeof GenerateDatabaseTypesLanguageEnum)[keyof typeof GenerateDatabaseTypesLanguageEnum];
+export type GenerateDatabaseTypesLanguageEnum = typeof GenerateDatabaseTypesLanguageEnum[keyof typeof GenerateDatabaseTypesLanguageEnum];
