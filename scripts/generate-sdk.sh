@@ -17,6 +17,7 @@ cd "$ROOT_DIR"
 GENERATE_JS=true
 GENERATE_GO=true
 SKIP_CLEAN=false
+BUILD_JS=true
 
 while [[ $# -gt 0 ]]; do
   case $1 in
@@ -32,6 +33,10 @@ while [[ $# -gt 0 ]]; do
       SKIP_CLEAN=true
       shift
       ;;
+    --no-build)
+      BUILD_JS=false
+      shift
+      ;;
     --help)
       echo "Usage: $0 [options]"
       echo ""
@@ -41,6 +46,7 @@ while [[ $# -gt 0 ]]; do
       echo "  --js-only     Only generate JavaScript/TypeScript SDK"
       echo "  --go-only     Only generate Go SDK"
       echo "  --skip-clean  Don't clean existing SDK files before generating"
+      echo "  --no-build    Skip building the JavaScript SDK (drift checks only)"
       echo "  --help        Show this help message"
       exit 0
       ;;
@@ -104,11 +110,15 @@ if [ "$GENERATE_JS" = true ]; then
   jq '.compilerOptions.module = "nodenext" | .compilerOptions.moduleResolution = "nodenext"' sdk/core/js/tsconfig.esm.json > sdk/core/js/tsconfig.esm.json.tmp && mv sdk/core/js/tsconfig.esm.json.tmp sdk/core/js/tsconfig.esm.json
   echo -e "${GREEN}✓ JavaScript SDK tsconfig.json patched${NC}"
 
-  echo -e "${BLUE}Building JavaScript SDK...${NC}"
-  cd sdk/core/js
-  bun run build
-  cd "$ROOT_DIR"
-  echo -e "${GREEN}✓ JavaScript SDK built${NC}"
+  if [ "$BUILD_JS" = true ]; then
+    echo -e "${BLUE}Building JavaScript SDK...${NC}"
+    cd sdk/core/js
+    bun run build
+    cd "$ROOT_DIR"
+    echo -e "${GREEN}✓ JavaScript SDK built${NC}"
+  else
+    echo -e "${YELLOW}Skipping JavaScript SDK build${NC}"
+  fi
 fi
 
 if [ "$GENERATE_GO" = true ]; then
