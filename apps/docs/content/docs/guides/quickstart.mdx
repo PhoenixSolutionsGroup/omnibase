@@ -72,8 +72,8 @@ name = "api"
 path = "../apps/api"        # any dir with a wrangler.toml + `bun run dev`
 port = 8787                 # optional; defaults to 8787 + deployment index
 
-[auth]
-website_url = "http://127.0.0.1:3000"
+[auth.selfservice]
+default_browser_return_url = "http://127.0.0.1:3000"
 allowed_return_urls = ["http://127.0.0.1:3000", "http://localhost:3000"]
 ```
 

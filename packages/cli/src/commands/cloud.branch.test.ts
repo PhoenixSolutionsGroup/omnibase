@@ -13,33 +13,57 @@ import {
 test("stripUnresolvedOidcProviders drops providers with unresolved credentials", () => {
 	const payload = {
 		auth: {
-			website_url: "https://example.com",
-			oidc: [
-				{
-					provider: "google",
-					client_id: "{GOOGLE_CLIENT_ID}",
-					client_secret: "{GOOGLE_CLIENT_SECRET}",
+			selfservice: {
+				default_browser_return_url: "https://example.com",
+				methods: {
+					oidc: {
+						config: {
+							providers: [
+								{
+									provider: "google",
+									client_id: "{GOOGLE_CLIENT_ID}",
+									client_secret: "{GOOGLE_CLIENT_SECRET}",
+								},
+								{
+									provider: "github",
+									client_id: "gh",
+									client_secret: "secret",
+								},
+							],
+						},
+					},
 				},
-				{ provider: "github", client_id: "gh", client_secret: "secret" },
-			],
+			},
 		},
 	};
 
 	expect(stripUnresolvedOidcProviders(payload)).toEqual(["google"]);
-	expect(payload.auth.oidc).toEqual([
+	expect(payload.auth.selfservice.methods.oidc.config.providers).toEqual([
 		{ provider: "github", client_id: "gh", client_secret: "secret" },
 	]);
 });
 
-test("stripUnresolvedOidcProviders removes the oidc key when none remain", () => {
+test("stripUnresolvedOidcProviders removes providers when none remain", () => {
 	const payload = {
 		auth: {
-			oidc: [{ provider: "google", client_id: "{GOOGLE_CLIENT_ID}" }],
+			selfservice: {
+				methods: {
+					oidc: {
+						config: {
+							providers: [
+								{ provider: "google", client_id: "{GOOGLE_CLIENT_ID}" },
+							],
+						},
+					},
+				},
+			},
 		},
 	};
 
 	expect(stripUnresolvedOidcProviders(payload)).toEqual(["google"]);
-	expect("oidc" in payload.auth).toBe(false);
+	expect("providers" in payload.auth.selfservice.methods.oidc.config).toBe(
+		false,
+	);
 });
 
 test("unwrapManagedHostingData accepts wrapped and raw responses", () => {

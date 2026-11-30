@@ -27,15 +27,19 @@ const SAMPLE = `project_id = "abc-123"
 name = "default"
 path = "workers"
 
-[auth]
-website_url = "http://127.0.0.1:3000"
-cookie_secret = "{COOKIE_SECRET}"
-log_level = "TRACE"
+[auth.selfservice]
+default_browser_return_url = "http://127.0.0.1:3000"
 
-  [[auth.oidc]]
-  provider = "google"
-  client_id = "{GOOGLE_CLIENT_ID}"
-  client_secret = "{GOOGLE_CLIENT_SECRET}"
+[[auth.selfservice.methods.oidc.config.providers]]
+provider = "google"
+client_id = "{GOOGLE_CLIENT_ID}"
+client_secret = "{GOOGLE_CLIENT_SECRET}"
+
+[auth.secrets]
+cookie = ["{COOKIE_SECRET}"]
+
+[auth.log]
+level = "TRACE"
 
 [versions]
 auth = "0.4.1"
@@ -54,9 +58,17 @@ describe("loadOmnibaseConfig", () => {
 	test("parses toml sections", () => {
 		const cfg = loadConfig(root);
 		expect(cfg.project_id).toBe("abc-123");
-		expect(cfg.auth?.website_url).toBe("http://127.0.0.1:3000");
-		expect(cfg.auth?.oidc?.[0]?.provider).toBe("google");
-		expect(cfg.auth?.oidc?.[0]?.client_secret).toBe("{GOOGLE_CLIENT_SECRET}");
+		const auth = cfg.auth as Record<string, unknown>;
+		const selfservice = auth.selfservice as Record<string, unknown>;
+		expect(selfservice.default_browser_return_url).toBe(
+			"http://127.0.0.1:3000",
+		);
+		const methods = selfservice.methods as Record<string, unknown>;
+		const oidc = methods.oidc as Record<string, unknown>;
+		const config = oidc.config as Record<string, unknown>;
+		const providers = config.providers as Array<Record<string, unknown>>;
+		expect(providers[0]?.provider).toBe("google");
+		expect(providers[0]?.client_secret).toBe("{GOOGLE_CLIENT_SECRET}");
 	});
 
 	test("parses [versions] section", () => {
@@ -88,13 +100,25 @@ describe("interpolate", () => {
 	test("resolves nested objects and arrays", () => {
 		const cfg = {
 			auth: {
-				website_url: "http://127.0.0.1:3000",
-				oidc: [{ provider: "google", client_secret: "{GCS}" }],
+				selfservice: {
+					default_browser_return_url: "http://127.0.0.1:3000",
+					methods: {
+						oidc: {
+							config: {
+								providers: [{ provider: "google", client_secret: "{GCS}" }],
+							},
+						},
+					},
+				},
 			},
 		};
 		const out = interpolateValue(cfg, { GCS: "shh" }) as typeof cfg;
-		expect(out.auth.oidc[0]?.client_secret).toBe("shh");
-		expect(out.auth.website_url).toBe("http://127.0.0.1:3000");
+		expect(
+			out.auth.selfservice.methods.oidc.config.providers[0]?.client_secret,
+		).toBe("shh");
+		expect(out.auth.selfservice.default_browser_return_url).toBe(
+			"http://127.0.0.1:3000",
+		);
 	});
 
 	test("leaves literals without braces untouched", () => {
@@ -278,68 +302,94 @@ describe("resolveStartEnv", () => {
 });
 
 describe("localEnvFromConfig", () => {
-	test("maps auth section to container env vars", () => {
+	test("flattens the Kratos [auth] section to container env vars", () => {
 		const env = localEnvFromConfig(
 			cfgOf({
 				auth: {
-					website_url: "http://127.0.0.1:3000",
-					cookie_secret: "shh",
-					log_level: "TRACE",
+					selfservice: {
+						default_browser_return_url: "http://127.0.0.1:3000",
+						allowed_return_urls: ["http://localhost:3000"],
+					},
+					secrets: { cookie: ["0123456789abcdef"] },
+					log: { level: "trace" },
+					courier: { smtp: { connection_uri: "smtp://mailpit:1025" } },
 				},
 			}),
 		);
-		expect(env.WEBSITE_URL).toBe("http://127.0.0.1:3000");
-		expect(env.COOKIE_SECRET).toBe("shh");
-		expect(env.AUTH_LOG_LEVEL).toBe("trace");
+		expect(env.SELFSERVICE_DEFAULT_BROWSER_RETURN_URL).toBe(
+			"http://127.0.0.1:3000",
+		);
+		expect(env.SELFSERVICE_ALLOWED_RETURN_URLS).toBe(
+			'["http://localhost:3000"]',
+		);
+		expect(env.SECRETS_COOKIE).toBe('["0123456789abcdef"]');
+		expect(env.LOG_LEVEL).toBe("trace");
+		expect(env.COURIER_SMTP_CONNECTION_URI).toBe("smtp://mailpit:1025");
 	});
 
-	test("lowercases log_level for kratos", () => {
-		const env = localEnvFromConfig(cfgOf({ auth: { log_level: "INFO" } }));
-		expect(env.AUTH_LOG_LEVEL).toBe("info");
-	});
-
-	test("joins allowed_return_urls into a comma-separated env var", () => {
+	test("allows self-hosted Kratos keys such as dsn, serve, and secrets", () => {
 		const env = localEnvFromConfig(
 			cfgOf({
 				auth: {
-					allowed_return_urls: [
-						"http://localhost:3000",
-						"http://127.0.0.1:3000",
-					],
+					dsn: "postgres://auth:auth@db:5432/auth",
+					serve: { public: { base_url: "https://auth.example.com" } },
+					secrets: { cipher: ["0123456789abcdef0123456789abcdef"] },
+					courier: { smtp: { from_address: "auth@example.com" } },
 				},
 			}),
 		);
-		expect(env.ALLOWED_RETURN_URLS).toBe(
-			"http://localhost:3000,http://127.0.0.1:3000",
-		);
+		expect(env.DSN).toBe("postgres://auth:auth@db:5432/auth");
+		expect(env.SERVE_PUBLIC_BASE_URL).toBe("https://auth.example.com");
+		expect(env.SECRETS_CIPHER).toBe('["0123456789abcdef0123456789abcdef"]');
+		expect(env.COURIER_SMTP_FROM_ADDRESS).toBe("auth@example.com");
 	});
 
-	test("omits ALLOWED_RETURN_URLS when unset or empty", () => {
-		expect(
-			localEnvFromConfig(cfgOf({ auth: {} })).ALLOWED_RETURN_URLS,
-		).toBeUndefined();
-		expect(
-			localEnvFromConfig(cfgOf({ auth: { allowed_return_urls: [] } }))
-				.ALLOWED_RETURN_URLS,
-		).toBeUndefined();
+	test("inlines file:// paths relative to omnibase/ as base64://", () => {
+		const root = mkdtempSync(join(tmpdir(), "omni-auth-"));
+		try {
+			mkdirSync(join(root, "omnibase", "schemas"), { recursive: true });
+			const contents = '{"$id":"identity"}';
+			writeFileSync(
+				join(root, "omnibase", "schemas", "identity.json"),
+				contents,
+			);
+
+			const env = localEnvFromConfig(
+				cfgOf({
+					auth: {
+						identity: {
+							schemas: [{ id: "default", url: "file://schemas/identity.json" }],
+						},
+					},
+				}),
+				root,
+			);
+
+			expect(env.IDENTITY_SCHEMAS).toBe(
+				JSON.stringify([
+					{
+						id: "default",
+						url: `base64://${Buffer.from(contents).toString("base64")}`,
+					},
+				]),
+			);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
 	});
 
-	test("maps oidc providers to OIDC_<P>_ENABLED and credentials", () => {
-		const env = localEnvFromConfig(
-			cfgOf({
-				auth: {
-					oidc: [
-						{ provider: "google", client_id: "cid", client_secret: "csec" },
-						{ provider: "github", client_id: "gid", client_secret: "gsec" },
-					],
-				},
-			}),
-		);
-		expect(env.OIDC_GOOGLE_ENABLED).toBe("true");
-		expect(env.GOOGLE_CLIENT_ID).toBe("cid");
-		expect(env.GOOGLE_CLIENT_SECRET).toBe("csec");
-		expect(env.OIDC_GITHUB_ENABLED).toBe("true");
-		expect(env.GITHUB_CLIENT_ID).toBe("gid");
+	test("rejects keys that are not in the Kratos schema", () => {
+		expect(() =>
+			localEnvFromConfig(
+				cfgOf({ auth: { website_url: "http://127.0.0.1:3000" } }),
+			),
+		).toThrow("unknown key 'website_url'");
+	});
+
+	test("rejects values of the wrong type", () => {
+		expect(() =>
+			localEnvFromConfig(cfgOf({ auth: { secrets: { cookie: "shh" } } })),
+		).toThrow("Invalid [auth] configuration");
 	});
 
 	test("passes [env] section through verbatim", () => {
@@ -370,7 +420,7 @@ describe("cloudConfigOf", () => {
 		const cloud = cloudConfigOf({
 			project_id: "abc",
 			deployments: [{ name: "d", path: "workers" }],
-			auth: { website_url: "https://x" },
+			auth: { selfservice: { default_browser_return_url: "https://x" } },
 			local: { stripe: { secret_key: "sk_test" } },
 		});
 		expect(Object.keys(cloud)).toEqual(["auth"]);

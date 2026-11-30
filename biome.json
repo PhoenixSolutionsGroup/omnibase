@@ -73,6 +73,18 @@
 			"assist": {
 				"enabled": false
 			}
+		},
+		{
+			"includes": ["packages/cli/src/schemas/**"],
+			"formatter": {
+				"enabled": false
+			},
+			"linter": {
+				"enabled": false
+			},
+			"assist": {
+				"enabled": false
+			}
 		}
 	]
 }
