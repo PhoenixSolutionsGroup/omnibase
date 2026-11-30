@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
-import { ProjectDashboardClient } from "./client";
-import { ProjectProvisioningDashboard } from "./project-provisioning-dashboard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getProjectBranch } from "@/utils/get-project";
+import { ProjectDashboardClient } from "./client";
+import { ProjectProvisioningDashboard } from "./project-provisioning-dashboard";
 
 interface ProjectDashboardPageProps {
   params: Promise<{

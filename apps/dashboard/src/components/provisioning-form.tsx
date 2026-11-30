@@ -2,47 +2,20 @@
 
 import * as React from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import {
-  Loader2,
-  Server,
-  Check,
-  ChevronsUpDown,
-  Globe,
-  Database,
-  ShieldCheck,
-} from "lucide-react";
+import { Loader2, Server, Globe, Database, ShieldCheck } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@/components/ui/command";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
-import {
-  useRegionLatency,
-  getTopRegionsByLatency,
-  formatLatency,
-  getLatencyColorClass,
-} from "@/lib/region-latency";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
 import formatPrice from "@/lib/currency";
-import { RadioChoiceCard } from "./ui/radio-choice-card";
-import { CheckboxCard } from "./ui/checkbox-card";
-import { RadioGroup } from "./ui/radio-group";
+import { cn } from "@/lib/utils";
 import { ButtonGroup } from "./ui/button-group";
+import { CheckboxCard } from "./ui/checkbox-card";
+import { RadioChoiceCard } from "./ui/radio-choice-card";
+import { RadioGroup } from "./ui/radio-group";
 
 type Feature = {
   feature_name: string;
@@ -110,191 +83,6 @@ interface ProvisioningFormProps {
   mode: "project" | "branch";
   projectId?: string;
   projectName?: string;
-}
-
-interface RegionComboboxProps {
-  regions: Region[];
-  value: string;
-  onSelect: (id: string) => void;
-  disabled?: boolean;
-  autoSelectLowestLatency?: boolean;
-}
-
-function RegionCombobox({
-  regions,
-  value,
-  onSelect,
-  disabled,
-  autoSelectLowestLatency = false,
-}: RegionComboboxProps) {
-  const [open, setOpen] = React.useState(false);
-  const [hasAutoSelected, setHasAutoSelected] = React.useState(false);
-
-  const regionIds = React.useMemo(() => regions.map((r) => r.id), [regions]);
-  const latencies = useRegionLatency(regionIds, "vultr");
-
-  const regionKey = regionIds.join(",");
-  React.useEffect(() => {
-    setHasAutoSelected(false);
-  }, [regionKey]);
-
-  const recommendedRegions = React.useMemo(
-    () => getTopRegionsByLatency(regions, latencies, 3),
-    [regions, latencies],
-  );
-
-  React.useEffect(() => {
-    if (!autoSelectLowestLatency || hasAutoSelected) return;
-    if (regions.length === 0) return;
-    if (recommendedRegions.length === 0) return;
-
-    const bestRegion = recommendedRegions[0];
-    if (bestRegion && bestRegion.id !== value) {
-      onSelect(bestRegion.id);
-    }
-    setHasAutoSelected(true);
-  }, [
-    autoSelectLowestLatency,
-    hasAutoSelected,
-    recommendedRegions,
-    value,
-    onSelect,
-    regions.length,
-  ]);
-
-  const selectedRegion = regions.find((r) => r.id === value);
-  const selectedLatency = selectedRegion
-    ? latencies.get(selectedRegion.id)
-    : undefined;
-  const displayValue = selectedRegion
-    ? `${selectedRegion.name}, ${selectedRegion.country}`
-    : "Select a region";
-  const displayLatency = selectedLatency
-    ? formatLatency(selectedLatency)
-    : null;
-
-  const getLatencyValue = React.useCallback(
-    (regionId: string): number => {
-      const result = latencies.get(regionId);
-      if (result?.status === "done" && result.latency !== null) {
-        return result.latency;
-      }
-      return Infinity;
-    },
-    [latencies],
-  );
-
-  const groupedRegions = React.useMemo(() => {
-    const groups = new Map<string, Region[]>();
-    for (const region of regions) {
-      const continent = region.continent || "Other";
-      if (!groups.has(continent)) {
-        groups.set(continent, []);
-      }
-      groups.get(continent)!.push(region);
-    }
-
-    for (const [, regionList] of groups) {
-      regionList.sort((a, b) => getLatencyValue(a.id) - getLatencyValue(b.id));
-    }
-
-    const sortedEntries = Array.from(groups.entries()).sort(
-      ([, regionsA], [, regionsB]) => {
-        const minLatencyA = Math.min(
-          ...regionsA.map((r) => getLatencyValue(r.id)),
-        );
-        const minLatencyB = Math.min(
-          ...regionsB.map((r) => getLatencyValue(r.id)),
-        );
-        return minLatencyA - minLatencyB;
-      },
-    );
-
-    return new Map(sortedEntries);
-  }, [regions, getLatencyValue]);
-
-  const renderRegionItem = (region: Region, keyPrefix: string = "") => {
-    const latencyResult = latencies.get(region.id);
-    return (
-      <CommandItem
-        key={`${keyPrefix}${region.id}`}
-        value={`${keyPrefix}${region.name} ${region.country} ${region.continent}`}
-        onSelect={() => {
-          onSelect(region.id);
-          setOpen(false);
-        }}
-        className="flex items-center justify-between"
-      >
-        <div className="flex items-center gap-2">
-          <Check
-            className={cn(
-              "h-4 w-4",
-              value === region.id ? "opacity-100" : "opacity-0",
-            )}
-          />
-          <span>{region.name}</span>
-        </div>
-        <div className="flex items-center gap-3 text-sm">
-          <span className="text-muted-foreground">{region.country}</span>
-          <span
-            className={cn(
-              "min-w-20 text-right font-mono text-xs",
-              latencyResult?.status === "measuring" && "animate-pulse",
-              getLatencyColorClass(latencyResult),
-            )}
-          >
-            {formatLatency(latencyResult)}
-          </span>
-        </div>
-      </CommandItem>
-    );
-  };
-
-  return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <Button
-          variant="outline"
-          role="combobox"
-          aria-expanded={open}
-          disabled={disabled}
-          className="w-full justify-between font-normal"
-        >
-          <span className="truncate">{displayValue}</span>
-          <div className="flex items-center gap-2">
-            {displayLatency && (
-              <span className="text-xs text-muted-foreground font-mono">
-                {displayLatency}
-              </span>
-            )}
-            <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-50" />
-          </div>
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent className="w-[620px] p-0" align="start">
-        <Command>
-          <CommandInput placeholder="Search regions..." />
-          <CommandList>
-            <CommandEmpty>No regions found.</CommandEmpty>
-            {recommendedRegions.length > 0 && (
-              <CommandGroup heading="Recommended (Lowest Latency)">
-                {recommendedRegions.map((region) =>
-                  renderRegionItem(region, "recommended-"),
-                )}
-              </CommandGroup>
-            )}
-            {Array.from(groupedRegions.entries()).map(
-              ([continent, continentRegions]) => (
-                <CommandGroup key={continent} heading={continent}>
-                  {continentRegions.map((region) => renderRegionItem(region))}
-                </CommandGroup>
-              ),
-            )}
-          </CommandList>
-        </Command>
-      </PopoverContent>
-    </Popover>
-  );
 }
 
 function SummaryRow({
@@ -456,7 +244,7 @@ export function ProvisioningForm({
     async function fetchPlans() {
       try {
         const res = await fetch(
-          managed_hosting_url + "/api/v1/projects/plans",
+          `${managed_hosting_url}/api/v1/projects/plans`,
           { credentials: "include" },
         );
         if (!res.ok) throw new Error("Failed to fetch plans");
@@ -516,7 +304,7 @@ export function ProvisioningForm({
     [plans, tierId],
   );
 
-  const selectedPrice = React.useMemo(
+  const _selectedPrice = React.useMemo(
     () =>
       selectedPlan?.prices.find((p) => p.interval === paymentInterval) ?? null,
     [selectedPlan, paymentInterval],
