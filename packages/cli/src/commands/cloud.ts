@@ -922,18 +922,20 @@ export async function pushEnvConfig(envFlag?: string): Promise<void> {
 	if (resolved.versions) {
 		assertValidVersions(resolved.versions);
 	}
-	if (resolved.auth) {
-		authEnvFromConfig(resolved.auth, {
-			projectRoot: root,
-			warn: (message) => logger.warn(message),
-		});
-	}
 	const payload = cloudConfigOf(resolved);
 	const droppedOidc = stripUnresolvedOidcProviders(payload);
 	if (droppedOidc.length > 0) {
 		logger.warn(
 			`Skipping OIDC provider(s) with unresolved credentials: ${droppedOidc.join(", ")}`,
 		);
+	}
+	const auth = payload.auth as Record<string, unknown> | undefined;
+	delete payload.auth;
+	if (auth) {
+		payload.auth_env = authEnvFromConfig(auth, {
+			projectRoot: root,
+			warn: (message) => logger.warn(message),
+		});
 	}
 	const sections = Object.keys(payload);
 	if (sections.length === 0) {
