@@ -44,15 +44,3 @@ services:
       - "12111:12111"
     networks:
       - app-network
-
-  permissions-migrate:
-    image: ""
-    build:
-      context: ../../../docker/permissions
-      dockerfile: Dockerfile
-
-  permissions:
-    image: ""
-    build:
-      context: ../../../docker/permissions
-      dockerfile: Dockerfile

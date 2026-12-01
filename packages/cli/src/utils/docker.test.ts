@@ -10,7 +10,7 @@ test("builds override compose pinning the declared images", () => {
 		const overridePath = buildVersionsOverrideCompose(root, {
 			auth: "0.4.1",
 			api: "0.20.3",
-			perm: "0.4.0",
+			perm: "v25.4.0",
 		});
 
 		expect(overridePath).not.toBeNull();
@@ -25,11 +25,9 @@ test("builds override compose pinning the declared images", () => {
 		expect(body).toContain(
 			"  rest-api:\n    image: phoenixsolutionsgroup/omnibase-api:0.20.3",
 		);
+		expect(body).toContain("  permissions:\n    image: oryd/keto:v25.4.0");
 		expect(body).toContain(
-			"  permissions:\n    image: phoenixsolutionsgroup/omnibase-permissions:0.4.0",
-		);
-		expect(body).toContain(
-			"  permissions-migrate:\n    image: phoenixsolutionsgroup/omnibase-permissions:0.4.0",
+			"  permissions-migrate:\n    image: oryd/keto:v25.4.0",
 		);
 	} finally {
 		rmSync(root, { recursive: true, force: true });

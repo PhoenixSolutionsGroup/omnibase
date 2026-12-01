@@ -55,12 +55,6 @@ export const CHANGELOG_PACKAGES: ChangelogPackage[] = [
 		changelog: "docker/auth/CHANGELOG.md",
 		tagPrefix: "auth",
 	},
-	{
-		id: "permissions",
-		title: "Permissions",
-		changelog: "docker/permissions/CHANGELOG.md",
-		tagPrefix: "permissions",
-	},
 ];
 
 export interface Release {

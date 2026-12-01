@@ -1,7 +1,6 @@
 package permissions
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -63,10 +62,11 @@ func (h *Handler) DeployNamespaces(ctx context.Context, in *DeployNamespacesInpu
 		return nil, huma.Error400BadRequest("Failed to read namespace archive")
 	}
 
-	defs, err := permsvc.ParseNamespaceZip(zipBytes)
+	files, err := permsvc.ReadNamespaceZipFiles(zipBytes)
 	if err != nil {
 		return nil, huma.Error400BadRequest(fmt.Errorf("%w: %v", NamespacesIncompleteError, err).Error())
 	}
+	defs := permsvc.ParseNamespaceFiles(files)
 
 	requirements, err := namespaces.Load()
 	if err != nil {
@@ -80,12 +80,12 @@ func (h *Handler) DeployNamespaces(ctx context.Context, in *DeployNamespacesInpu
 		return nil, huma.Error400BadRequest(fmt.Errorf("%w: %s", NamespacesIncompleteError, message).Error())
 	}
 
-	objectKey := "internal/permissions.zip"
+	objectKey := "internal/permissions.ts"
 	if _, err := h.s3.PutObject(ctx, &s3.PutObjectInput{
 		Bucket:      aws.String(h.bucketName),
 		Key:         aws.String(objectKey),
-		Body:        bytes.NewReader(zipBytes),
-		ContentType: aws.String("application/zip"),
+		Body:        strings.NewReader(permsvc.BuildNamespaceBundle(files)),
+		ContentType: aws.String("text/plain; charset=utf-8"),
 	}); err != nil {
 		logger.Logger.Error("S3 upload failed", "bucket", h.bucketName, "key", objectKey, "error", err)
 		return nil, huma.Error500InternalServerError(fmt.Errorf("%w: %w", DeployNamespacesError, err).Error())

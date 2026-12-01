@@ -11,6 +11,7 @@ import (
 	"api/internal/database"
 	"api/internal/handlers"
 	"api/internal/handlers/v1/auth/proxy"
+	permissionshandler "api/internal/handlers/v1/permissions"
 	"api/internal/logger"
 	"api/internal/middleware"
 	v1_routes "api/internal/routes/v1"
@@ -130,6 +131,35 @@ func New(cfg *config.Config) *gin.Engine {
 	})
 	r.Any("/self-service/*path", authProxyHandler.ProxyPublicWithPrefix("/self-service"))
 
+	return r
+}
+
+func NewInternal(cfg *config.Config) *gin.Engine {
+	credentialsSvc, err := storage_credentials.New(cfg)
+	if err != nil {
+		logger.Logger.Error("Failed to initialize storage credentials for internal server", "error", err)
+		panic(err)
+	}
+
+	s3Clients, err := storagesvc.NewClients(context.Background(), cfg, credentialsSvc)
+	if err != nil {
+		logger.Logger.Error("Failed to initialize S3 clients for internal server", "error", err)
+		panic(err)
+	}
+
+	r := gin.New()
+	r.RedirectTrailingSlash = false
+	r.RedirectFixedPath = false
+	r.Use(gin.Recovery())
+	r.Use(middleware.GinLogger())
+
+	handler := permissionshandler.NewInternal(s3Clients.Internal, cfg.S3Config.BucketName)
+	r.GET("/health", func(c *gin.Context) {
+		c.JSON(http.StatusOK, gin.H{"status": "healthy"})
+	})
+	r.GET("/internal/permissions", handler.ServeBundle)
+
+	logger.Logger.Info("Internal API routes registered")
 	return r
 }
 

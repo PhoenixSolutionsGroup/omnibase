@@ -6,7 +6,7 @@ on:
       packages:
         description: >-
           What to release: "all", or a comma-separated list of
-          api, auth, permissions, react, nextjs, shadcn, cli
+          api, auth, react, nextjs, shadcn, cli
         type: string
         default: all
 
@@ -45,9 +45,9 @@ jobs:
           SEL=$(echo "${PACKAGES:-all}" | tr -d '[:space:]')
           [ -z "$SEL" ] && SEL=all
 
-          DOCKER='[{"path":"docker/auth","name":"auth","image":"phoenixsolutionsgroup/omnibase-auth","dockerfile":"Dockerfile","build_context":"."},{"path":"docker/permissions","name":"permissions","image":"phoenixsolutionsgroup/omnibase-permissions","dockerfile":"Dockerfile","build_context":"../.."}]'
+          DOCKER='[{"path":"docker/auth","name":"auth","image":"phoenixsolutionsgroup/omnibase-auth","dockerfile":"Dockerfile","build_context":"."}]'
           NPM='[{"package":"sdk/framework/react","name":"react"},{"package":"sdk/framework/nextjs","name":"nextjs"},{"package":"sdk/component/shadcn","name":"shadcn"},{"package":"packages/cli","name":"cli"}]'
-          KNOWN="api auth permissions react nextjs shadcn cli"
+          KNOWN="api auth react nextjs shadcn cli"
 
           if [ "$SEL" != "all" ]; then
             for name in ${SEL//,/ }; do
@@ -277,9 +277,6 @@ jobs:
             echo "has_changes=true" >> $GITHUB_OUTPUT
           else
             PATHS="${{ matrix.path }}/"
-            if [ "${{ matrix.name }}" = "permissions" ]; then
-              PATHS="docker/permissions/ apps/api/permissions/"
-            fi
             CHANGES=$(git diff --name-only $LAST_TAG HEAD -- $PATHS | wc -l)
             if [ "$CHANGES" -gt 0 ]; then
               echo "${{ matrix.name }} has $CHANGES changed files since $LAST_TAG"

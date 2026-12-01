@@ -32,10 +32,6 @@ jobs:
             image: phoenixsolutionsgroup/omnibase-auth
             context: docker/auth
             file: docker/auth/Dockerfile
-          - name: permissions
-            image: phoenixsolutionsgroup/omnibase-permissions
-            context: .
-            file: docker/permissions/Dockerfile
 
     steps:
       - uses: actions/checkout@v4

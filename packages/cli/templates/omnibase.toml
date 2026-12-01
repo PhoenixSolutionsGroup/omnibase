@@ -101,4 +101,4 @@ body = { plaintext = "file://email/auth/recovery/invalid/email.body.plaintext.go
 # [versions]
 # auth = "0.4.1"
 # api = "0.20.3"
-# perm = "0.4.0"
+# perm = "v25.4.0"

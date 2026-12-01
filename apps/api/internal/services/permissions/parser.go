@@ -47,7 +47,18 @@ type MissingRequirement struct {
 }
 
 func ParseNamespaceZip(zipBytes []byte) ([]ParsedNamespaceDefinition, error) {
-	logger.Logger.Info("Starting namespace file parsing", "zip_size", len(zipBytes))
+	files, err := ReadNamespaceZipFiles(zipBytes)
+	if err != nil {
+		return nil, err
+	}
+
+	definitions := ParseNamespaceFiles(files)
+	logger.Logger.Info("Namespace parsing completed", "total_definitions", len(definitions))
+	return definitions, nil
+}
+
+func ReadNamespaceZipFiles(zipBytes []byte) (map[string]string, error) {
+	logger.Logger.Info("Reading namespace zip", "zip_size", len(zipBytes))
 
 	reader, err := zip.NewReader(bytes.NewReader(zipBytes), int64(len(zipBytes)))
 	if err != nil {
@@ -76,9 +87,103 @@ func ParseNamespaceZip(zipBytes []byte) ([]ParsedNamespaceDefinition, error) {
 		files[path.Base(file.Name)] = string(content)
 	}
 
-	definitions := ParseNamespaceFiles(files)
-	logger.Logger.Info("Namespace parsing completed", "total_definitions", len(definitions))
-	return definitions, nil
+	return files, nil
+}
+
+var (
+	importLineRegex    = regexp.MustCompile(`(?m)^[ \t]*import\b.*$`)
+	exportKeywordRegex = regexp.MustCompile(`(?m)^[ \t]*export\s+`)
+)
+
+func BuildNamespaceBundle(files map[string]string) string {
+	names := make([]string, 0, len(files))
+	for name := range files {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+
+	var bundle strings.Builder
+	for _, name := range names {
+		if path.Base(name) == "types.ts" {
+			continue
+		}
+		source := StripNamespaceSource(files[name])
+		if source == "" {
+			continue
+		}
+		bundle.WriteString(source)
+		bundle.WriteString("\n\n")
+	}
+	return strings.TrimSpace(bundle.String())
+}
+
+func StripNamespaceSource(source string) string {
+	source = stripComments(source)
+	source = importLineRegex.ReplaceAllString(source, "")
+	source = exportKeywordRegex.ReplaceAllString(source, "")
+
+	lines := strings.Split(source, "\n")
+	out := make([]string, 0, len(lines))
+	for _, line := range lines {
+		line = strings.TrimRight(line, " \t\r")
+		if line == "" && len(out) > 0 && out[len(out)-1] == "" {
+			continue
+		}
+		out = append(out, line)
+	}
+	return strings.TrimSpace(strings.Join(out, "\n"))
+}
+
+func stripComments(source string) string {
+	var out strings.Builder
+	i := 0
+	for i < len(source) {
+		if source[i] == '/' && i+1 < len(source) {
+			switch source[i+1] {
+			case '/':
+				for i < len(source) && source[i] != '\n' {
+					i++
+				}
+				continue
+			case '*':
+				i += 2
+				for i+1 < len(source) && !(source[i] == '*' && source[i+1] == '/') {
+					i++
+				}
+				if i+1 < len(source) {
+					i += 2
+				} else {
+					i = len(source)
+				}
+				continue
+			}
+		}
+
+		c := source[i]
+		if c == '"' || c == '\'' || c == '`' {
+			quote := c
+			out.WriteByte(c)
+			i++
+			for i < len(source) {
+				out.WriteByte(source[i])
+				if source[i] == '\\' && i+1 < len(source) {
+					out.WriteByte(source[i+1])
+					i += 2
+					continue
+				}
+				if source[i] == quote {
+					i++
+					break
+				}
+				i++
+			}
+			continue
+		}
+
+		out.WriteByte(c)
+		i++
+	}
+	return out.String()
 }
 
 func ParseNamespaceFiles(files map[string]string) []ParsedNamespaceDefinition {
