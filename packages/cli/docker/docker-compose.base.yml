@@ -252,6 +252,7 @@ services:
     image: oryd/keto:v25.4.0
     environment:
       - DSN=postgres://postgres:postgres@postgres:5432/db?sslmode=disable&max_conns=20&max_idle_conns=4&search_path=permissions
+      - NAMESPACES_LOCATION=http://rest-api:8081/internal/permissions
     command: migrate up -c /etc/config/permissions/permissions.yml --yes
     volumes:
       - ./keto/permissions.yml:/etc/config/permissions/permissions.yml:z
