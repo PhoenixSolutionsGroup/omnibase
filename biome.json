@@ -75,12 +75,6 @@
 			}
 		},
 		{
-			"includes": ["docker/auth/auth.tmpl.yml"],
-			"formatter": {
-				"enabled": false
-			}
-		},
-		{
 			"includes": ["packages/cli/src/schemas/**"],
 			"formatter": {
 				"enabled": false
