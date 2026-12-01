@@ -9,7 +9,6 @@ PACKAGES=(
   "packages/cli:cli"
   "apps/api:api"
   "docker/auth:auth"
-  "docker/permissions:permissions"
 )
 
 echo "========================================"

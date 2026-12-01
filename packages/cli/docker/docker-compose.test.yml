@@ -33,15 +33,3 @@ services:
       - ENABLE_PPROF=true
     volumes:
       - ../../../apps/api:/app:z
-
-  permissions-migrate:
-    image: ""
-    build:
-      context: ../../../docker/permissions
-      dockerfile: Dockerfile
-
-  permissions:
-    image: ""
-    build:
-      context: ../../../docker/permissions
-      dockerfile: Dockerfile
