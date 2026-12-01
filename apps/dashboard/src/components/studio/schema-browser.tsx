@@ -34,24 +34,42 @@ export function SchemaBrowser({
 		: schemaNames[0] || "";
 	const [selectedSchema, setSelectedSchema] = useState(defaultSchema);
 
-	// Update selected schema when schemas change
 	useEffect(() => {
+		const schemaNames = Object.keys(schemas);
+
 		if (!schemaNames.includes(selectedSchema)) {
-			setSelectedSchema(
-				schemaNames.includes("public") ? "public" : schemaNames[0] || "",
-			);
+			const nextSchema = schemaNames.includes("public")
+				? "public"
+				: schemaNames[0] || "";
+
+			setSelectedSchema(nextSchema);
+			return;
 		}
-	}, [schemaNames, selectedSchema]);
+
+		const tables = schemas[selectedSchema] || [];
+
+		const isSelectionValid =
+			selectedTable !== null &&
+			tables.some((t) => `${selectedSchema}.${t.name}` === selectedTable);
+
+		if (!isSelectionValid && tables.length > 0) {
+			onSelectTable(tables[0].name, selectedSchema);
+		}
+	}, [schemas, selectedSchema, selectedTable, onSelectTable]);
 
 	const tables = schemas[selectedSchema] || [];
+
+	const handleMobileSelect = (value: string) => {
+		const tableName = value.slice(selectedSchema.length + 1);
+		onSelectTable(tableName, selectedSchema);
+	};
 
 	return (
 		<div
 			className="flex h-full flex-col bg-muted/10"
 			data-testid="schema-browser"
 		>
-			<div className="p-4 border-b">
-				<h2 className="text-lg font-semibold mb-2">Explorer</h2>
+			<div className="flex items-center justify-center px-3 h-14 border-b">
 				<Select value={selectedSchema} onValueChange={setSelectedSchema}>
 					<SelectTrigger className="h-8 w-full">
 						<SelectValue placeholder="Select schema" />
@@ -65,7 +83,37 @@ export function SchemaBrowser({
 					</SelectContent>
 				</Select>
 			</div>
-			<div className="flex-1 overflow-auto p-2">
+			<div className="block md:hidden p-2">
+				<Select
+					value={selectedTable ?? undefined}
+					onValueChange={handleMobileSelect}
+				>
+					<SelectTrigger
+						className="h-8 w-full"
+						data-testid="table-select-mobile"
+					>
+						<SelectValue placeholder="Select table" />
+					</SelectTrigger>
+					<SelectContent>
+						{tables.map((table) => (
+							<SelectItem
+								key={table.name}
+								value={`${selectedSchema}.${table.name}`}
+							>
+								<span className="flex items-center">
+									{table.hasRlsPolicies ? (
+										<Lock className="mr-2 h-3 w-3 shrink-0 text-success! stroke-success!" />
+									) : (
+										<LockOpen className="mr-2 h-3 w-3 shrink-0 text-warning! stroke-warning!" />
+									)}
+									<span className="truncate">{table.name}</span>
+								</span>
+							</SelectItem>
+						))}
+					</SelectContent>
+				</Select>
+			</div>
+			<div className="flex-1 overflow-auto p-2 hidden md:block">
 				<div
 					className="space-y-1"
 					data-testid={`schema-group-${selectedSchema}`}

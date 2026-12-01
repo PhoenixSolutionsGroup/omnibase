@@ -423,6 +423,59 @@ export async function insertTableRow(
 	);
 }
 
+export async function updateTableRow(
+	projectId: string,
+	projectBranch: string,
+	schemaName: string,
+	tableName: string,
+	primaryKeys: string[],
+	row: Record<string, unknown>,
+	values: Record<string, unknown>,
+): Promise<{
+	success: boolean;
+	row?: Record<string, unknown>;
+	error?: string;
+}> {
+	const columns = Object.keys(values);
+	if (columns.length === 0) {
+		return { success: false, error: "No values to update" };
+	}
+
+	const params: unknown[] = columns.map((column) => values[column]);
+	const setClause = columns
+		.map((column, index) => `${quoteIdentifier(column)} = $${index + 1}`)
+		.join(", ");
+
+	let where: string;
+	if (primaryKeys.length > 0) {
+		where = primaryKeys
+			.map((key) => {
+				params.push(row[key]);
+				return `${quoteIdentifier(key)} = $${params.length}`;
+			})
+			.join(" AND ");
+	} else {
+		params.push(row.__studio_ctid);
+		where = `ctid = $${params.length}::tid`;
+	}
+
+	const sql = `UPDATE ${quoteIdentifier(schemaName)}.${quoteIdentifier(
+		tableName,
+	)} SET ${setClause} WHERE ${where} RETURNING *`;
+
+	return withBranchConnection(projectId, projectBranch, async (client) => {
+		const result = await client.query(sql, params);
+		if (result.rowCount === 0) {
+			throw new Error("Row not found");
+		}
+		return { row: result.rows[0] };
+	}).then((outcome) =>
+		outcome.success
+			? { success: true, ...outcome.result }
+			: { success: false, error: outcome.error },
+	);
+}
+
 export async function deleteTableRows(
 	projectId: string,
 	projectBranch: string,

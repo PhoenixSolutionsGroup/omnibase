@@ -1,5 +1,6 @@
 "use client";
 
+import { format } from "date-fns";
 import {
 	ArrowDown,
 	ArrowUp,
@@ -7,11 +8,10 @@ import {
 	Check,
 	ChevronLeft,
 	ChevronRight,
-	GripVertical,
+	Columns3,
 	Loader2,
 	MoreHorizontal,
 	Plus,
-	RefreshCw,
 	Trash,
 } from "lucide-react";
 import {
@@ -60,15 +60,18 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
-import { CreateRowDialog } from "./create-row-dialog";
+import { Input } from "../ui/input";
 import { FilterBuilder, type FilterItem } from "./filter-builder";
 import { RLSViewer } from "./rls-viewer";
+import { RowDialog } from "./row-dialog";
 
 interface ColumnDefinition {
 	name: string;
 	type: string;
 	format?: string;
 	isPrimaryKey?: boolean;
+	isNullable?: boolean;
+	defaultValue?: string | null;
 }
 
 interface TableViewerProps {
@@ -110,11 +113,6 @@ const DropdownMenuCheckboxItem = ({
 	);
 };
 
-const buttonOutlineSm =
-	"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 rounded-md px-3 text-xs";
-const buttonGhostIcon =
-	"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-8 w-8 p-0";
-
 export function TableViewer({
 	tableName,
 	tableDefinition,
@@ -125,6 +123,7 @@ export function TableViewer({
 	const [page, setPage] = useState(0);
 	const [pageSize, setPageSize] = useState(20);
 	const [total, setTotal] = useState(0);
+	const [pageInput, setPageInput] = useState<string>("1");
 	const [sort, setSort] = useState<{
 		column: string;
 		order: "asc" | "desc";
@@ -135,7 +134,10 @@ export function TableViewer({
 	// Columns visibility state - load from localStorage if available
 	const storageKey = `studio-columns-${tableDefinition.schemaName}-${tableName}`;
 	const storageKeyWidths = `studio-column-widths-${tableDefinition.schemaName}-${tableName}`;
-	const storageKeyOrder = `studio-column-order-${tableDefinition.schemaName}-${tableName}`;
+
+	useEffect(() => {
+		setPageInput(String(page + 1));
+	}, [page]);
 
 	const [visibleColumns, setVisibleColumns] = useState<Set<string>>(() => {
 		if (typeof window !== "undefined") {
@@ -164,22 +166,8 @@ export function TableViewer({
 		},
 	);
 
-	// Column order state - load from localStorage
-	const [columnOrder, setColumnOrder] = useState<string[]>(() => {
-		if (typeof window !== "undefined") {
-			const saved = localStorage.getItem(storageKeyOrder);
-			if (saved) {
-				try {
-					return JSON.parse(saved);
-				} catch {}
-			}
-		}
-		return tableDefinition.columns.map((c) => c.name);
-	});
-
-	// Reload column widths and order when table changes
+	// Reload column widths when table changes
 	useEffect(() => {
-		// Reload widths from localStorage
 		const savedWidths = localStorage.getItem(storageKeyWidths);
 		if (savedWidths) {
 			try {
@@ -190,27 +178,7 @@ export function TableViewer({
 		} else {
 			setColumnWidths({});
 		}
-
-		// Reload order from localStorage
-		const savedOrder = localStorage.getItem(storageKeyOrder);
-		const defaultOrder = tableDefinition.columns.map((c) => c.name);
-		if (savedOrder) {
-			try {
-				const parsed = JSON.parse(savedOrder) as string[];
-				// Validate and sync with current columns
-				const currentColumns = new Set(defaultOrder);
-				const validOrder = parsed.filter((name) => currentColumns.has(name));
-				const newColumns = defaultOrder.filter(
-					(name) => !parsed.includes(name),
-				);
-				setColumnOrder([...validOrder, ...newColumns]);
-			} catch {
-				setColumnOrder(defaultOrder);
-			}
-		} else {
-			setColumnOrder(defaultOrder);
-		}
-	}, [storageKeyWidths, storageKeyOrder, tableDefinition.columns]);
+	}, [storageKeyWidths]);
 
 	// Persist column visibility to localStorage
 	useEffect(() => {
@@ -225,21 +193,12 @@ export function TableViewer({
 		localStorage.setItem(storageKeyWidths, JSON.stringify(columnWidths));
 	}, [columnWidths, storageKeyWidths]);
 
-	// Persist column order to localStorage
-	useEffect(() => {
-		localStorage.setItem(storageKeyOrder, JSON.stringify(columnOrder));
-	}, [columnOrder, storageKeyOrder]);
-
 	// Column resize state
 	const [resizing, setResizing] = useState<{
 		column: string;
 		startX: number;
 		startWidth: number;
 	} | null>(null);
-
-	// Column drag state
-	const [draggingColumn, setDraggingColumn] = useState<string | null>(null);
-	const [dragOverColumn, setDragOverColumn] = useState<string | null>(null);
 
 	// Handle column resize
 	const handleResizeStart = useCallback(
@@ -282,70 +241,12 @@ export function TableViewer({
 		};
 	}, [resizing]);
 
-	// Handle column drag and drop
-	const handleDragStart = useCallback(
-		(e: React.DragEvent, columnName: string) => {
-			e.dataTransfer.effectAllowed = "move";
-			e.dataTransfer.setData("text/plain", columnName);
-			setDraggingColumn(columnName);
-		},
-		[],
-	);
+	const getVisibleColumns = useCallback(() => {
+		return tableDefinition.columns.filter((c) => visibleColumns.has(c.name));
+	}, [visibleColumns, tableDefinition.columns]);
 
-	const handleDragOver = useCallback(
-		(e: React.DragEvent, columnName: string) => {
-			e.preventDefault();
-			e.dataTransfer.dropEffect = "move";
-			if (columnName !== draggingColumn) {
-				setDragOverColumn(columnName);
-			}
-		},
-		[draggingColumn],
-	);
-
-	const handleDragLeave = useCallback(() => {
-		setDragOverColumn(null);
-	}, []);
-
-	const handleDrop = useCallback((e: React.DragEvent, targetColumn: string) => {
-		e.preventDefault();
-		const sourceColumn = e.dataTransfer.getData("text/plain");
-
-		if (sourceColumn && sourceColumn !== targetColumn) {
-			setColumnOrder((prev) => {
-				const newOrder = [...prev];
-				const sourceIdx = newOrder.indexOf(sourceColumn);
-				const targetIdx = newOrder.indexOf(targetColumn);
-
-				if (sourceIdx !== -1 && targetIdx !== -1) {
-					newOrder.splice(sourceIdx, 1);
-					newOrder.splice(targetIdx, 0, sourceColumn);
-				}
-
-				return newOrder;
-			});
-		}
-
-		setDraggingColumn(null);
-		setDragOverColumn(null);
-	}, []);
-
-	const handleDragEnd = useCallback(() => {
-		setDraggingColumn(null);
-		setDragOverColumn(null);
-	}, []);
-
-	// Get ordered and visible columns
-	const getOrderedVisibleColumns = useCallback(() => {
-		return columnOrder
-			.filter((name) => visibleColumns.has(name))
-			.flatMap((name) => {
-				const column = tableDefinition.columns.find((c) => c.name === name);
-				return column ? [column] : [];
-			});
-	}, [columnOrder, visibleColumns, tableDefinition.columns]);
-
-	const [createOpen, setCreateOpen] = useState(false);
+	const [rowDialogOpen, setRowDialogOpen] = useState(false);
+	const [editRow, setEditRow] = useState<Record<string, unknown> | null>(null);
 	const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 	const [_showRLS, _setShowRLS] = useState(true);
 
@@ -484,23 +385,28 @@ export function TableViewer({
 		}
 	};
 
+	const totalPages = Math.max(1, Math.ceil(total / pageSize));
+
+	const commitPageInput = () => {
+		const parsed = Number.parseInt(pageInput, 10);
+		if (Number.isNaN(parsed)) {
+			setPageInput(String(page + 1));
+			return;
+		}
+		const target = Math.min(Math.max(parsed, 1), totalPages);
+		setPage(target - 1);
+		setPageInput(String(target));
+	};
+
 	return (
-		<div className="flex h-full flex-col" data-testid="table-viewer">
+		<div className="flex h-full flex-col " data-testid="table-viewer">
 			{/* Toolbar */}
-			<div className="flex items-center justify-between p-2 border-b gap-2 h-14 bg-background px-4">
+			<div className="flex items-center justify-between px-3 h-14 border-b gap-2 overflow-scroll">
 				<div className="flex items-center gap-2">
 					<h3 className="font-semibold text-lg">{tableName}</h3>
 					<Badge variant="outline">{total} rows</Badge>
 				</div>
 				<div className="flex items-center gap-2">
-					<Button
-						variant="outline"
-						size="sm"
-						onClick={() => fetchTableData()}
-						title="Refresh"
-					>
-						<RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
-					</Button>
 					<FilterBuilder
 						columns={tableDefinition.columns}
 						onApply={(next) => {
@@ -510,11 +416,11 @@ export function TableViewer({
 					/>
 
 					<DropdownMenu>
-						<DropdownMenuTrigger
-							className={buttonOutlineSm}
-							data-testid="column-visibility-toggle"
-						>
-							Columns
+						<DropdownMenuTrigger data-testid="column-visibility-toggle" asChild>
+							<Button size="sm" variant="outline">
+								<Columns3 />
+								Columns
+							</Button>
 						</DropdownMenuTrigger>
 						<DropdownMenuContent
 							align="end"
@@ -540,7 +446,10 @@ export function TableViewer({
 					<Button
 						size="sm"
 						className="gap-1"
-						onClick={() => setCreateOpen(true)}
+						onClick={() => {
+							setEditRow(null);
+							setRowDialogOpen(true);
+						}}
 						data-testid="add-row-button"
 					>
 						<Plus className="h-4 w-4" /> New Row
@@ -552,14 +461,6 @@ export function TableViewer({
 						)}
 						data-testid="bulk-actions"
 					>
-						<Button
-							variant="outline"
-							size="sm"
-							className="gap-1"
-							data-testid="bulk-update-button"
-						>
-							Edit ({selectedRows.size})
-						</Button>
 						<Button
 							variant="destructive"
 							size="sm"
@@ -599,27 +500,16 @@ export function TableViewer({
 											data-testid="select-all-checkbox"
 										/>
 									</TableHead>
-									{getOrderedVisibleColumns().map((col) => (
+									{getVisibleColumns().map((col) => (
 										<TableHead
 											key={col.name}
-											className={cn(
-												"whitespace-nowrap relative group select-none",
-												draggingColumn === col.name && "opacity-50",
-												dragOverColumn === col.name &&
-													"border-l-2 border-l-primary",
-											)}
+											className="whitespace-nowrap relative group select-none"
 											style={{
 												width: columnWidths[col.name]
 													? `${columnWidths[col.name]}px`
 													: "300px",
 												minWidth: "200px",
 											}}
-											draggable
-											onDragStart={(e) => handleDragStart(e, col.name)}
-											onDragOver={(e) => handleDragOver(e, col.name)}
-											onDragLeave={handleDragLeave}
-											onDrop={(e) => handleDrop(e, col.name)}
-											onDragEnd={handleDragEnd}
 											data-testid={`column-header-${col.name}`}
 											aria-sort={
 												sort?.column === col.name
@@ -630,10 +520,6 @@ export function TableViewer({
 											}
 										>
 											<div className="flex items-center">
-												<GripVertical
-													className="h-4 w-4 text-muted-foreground/50 cursor-grab opacity-0 group-hover:opacity-100 transition-opacity mr-1 shrink-0"
-													data-testid={`drag-handle-${col.name}`}
-												/>
 												<button
 													type="button"
 													className="flex items-center gap-1 cursor-pointer hover:text-primary flex-1 min-w-0 bg-transparent p-0 text-left font-inherit"
@@ -644,14 +530,14 @@ export function TableViewer({
 														{col.name}
 													</span>
 													<span
-														className="text-xs text-muted-foreground font-normal ml-1 flex-shrink-0"
+														className="text-xs text-muted-foreground font-normal ml-1 shrink-0"
 														data-testid={`column-type-${col.name}`}
 													>
 														({col.type})
 													</span>
 													{col.isPrimaryKey && (
 														<span
-															className="text-[10px] text-primary font-bold ml-1 border rounded px-1 flex-shrink-0"
+															className="text-[10px] text-primary font-bold ml-1 border rounded px-1 shrink-0"
 															data-testid={`column-constraint-${col.name}`}
 														>
 															PK
@@ -684,7 +570,7 @@ export function TableViewer({
 											</div>
 										</TableHead>
 									))}
-									<TableHead className="w-[50px]"></TableHead>
+									<TableHead className="w-12.5"></TableHead>
 								</TableRow>
 							</TableHeader>
 							<TableBody>
@@ -710,7 +596,7 @@ export function TableViewer({
 													data-testid={`row-checkbox-${idx}`}
 												/>
 											</TableCell>
-											{getOrderedVisibleColumns().map((col) => {
+											{getVisibleColumns().map((col) => {
 												const isForeignKey =
 													col.name.endsWith("_id") && !col.isPrimaryKey;
 												const cellValue = row[col.name];
@@ -741,6 +627,12 @@ export function TableViewer({
 															>
 																{String(cellValue)}
 															</a>
+														) : col.type === "timestamptz" ? (
+															<span>
+																{format(cellValue as Date, "yyyy-MM-dd HH:mm")}
+															</span>
+														) : typeof cellValue === "object" ? (
+															JSON.stringify(cellValue)
 														) : (
 															String(cellValue)
 														)}
@@ -749,16 +641,25 @@ export function TableViewer({
 											})}
 											<TableCell>
 												<DropdownMenu>
-													<DropdownMenuTrigger className={buttonGhostIcon}>
-														<MoreHorizontal className="h-4 w-4" />
+													<DropdownMenuTrigger asChild>
+														<Button variant="ghost">
+															<MoreHorizontal className="h-4 w-4" />
+														</Button>
 													</DropdownMenuTrigger>
 													<DropdownMenuContent align="end">
-														<DropdownMenuItem>Edit</DropdownMenuItem>
+														<DropdownMenuItem
+															onClick={() => {
+																setEditRow(row);
+																setRowDialogOpen(true);
+															}}
+														>
+															Edit
+														</DropdownMenuItem>
 														<DropdownMenuItem
 															className="text-destructive"
 															onClick={() => {
 																setSelectedRows(new Set([getRowId(row)]));
-																setDeleteDialogOpen(true);
+																setTimeout(() => setDeleteDialogOpen(true), 0);
 															}}
 														>
 															Delete
@@ -777,15 +678,55 @@ export function TableViewer({
 
 			{/* Pagination */}
 			<div
-				className="flex items-center justify-between p-2 border-t text-sm bg-background px-4"
+				className="flex items-center justify-between p-2 border-t text-sm bg-background px-4 overflow-scroll"
 				data-testid="pagination"
 			>
-				<div className="flex items-center gap-4">
-					<div className="text-muted-foreground">
-						{total === 0
-							? "No rows"
-							: `Showing ${page * pageSize + 1} to ${Math.min((page + 1) * pageSize, total)} of ${total}`}
-					</div>
+				<div className="text-muted-foreground">
+					{total === 0
+						? "No rows"
+						: `Showing ${page * pageSize + 1} to ${Math.min((page + 1) * pageSize, total)} of ${total}`}
+				</div>
+
+				<div className="flex gap-1 items-center">
+					<Button
+						variant="ghost"
+						onClick={() => setPage((p) => Math.max(0, p - 1))}
+						disabled={page === 0}
+					>
+						<ChevronLeft className="h-4 w-4" />
+					</Button>
+
+					<Input
+						className="h-8 w-12 text-center"
+						inputMode="numeric"
+						aria-label="Page number"
+						data-testid="page-input"
+						value={pageInput}
+						onChange={(e) => setPageInput(e.target.value.replace(/\D/g, ""))}
+						onKeyDown={(e) => {
+							if (e.key === "Enter") {
+								e.currentTarget.blur();
+							}
+						}}
+						onBlur={commitPageInput}
+						onFocus={(e) => e.currentTarget.select()}
+					/>
+					<span className="whitespace-nowrap text-muted-foreground">
+						of {totalPages}
+					</span>
+					<Button
+						variant="ghost"
+						onClick={() => setPage((p) => p + 1)}
+						disabled={(page + 1) * pageSize >= total}
+					>
+						<ChevronRight className="h-4 w-4" />
+					</Button>
+				</div>
+
+				<div className="flex items-center gap-2">
+					<span className="text-muted-foreground whitespace-nowrap">
+						Rows per page
+					</span>
 					<Select
 						value={String(pageSize)}
 						onValueChange={(v) => {
@@ -793,10 +734,7 @@ export function TableViewer({
 							setPage(0);
 						}}
 					>
-						<SelectTrigger
-							className="h-8 w-[100px]"
-							data-testid="page-size-select"
-						>
+						<SelectTrigger className="h-8 w-20" data-testid="page-size-select">
 							<SelectValue />
 						</SelectTrigger>
 						<SelectContent>
@@ -807,25 +745,6 @@ export function TableViewer({
 						</SelectContent>
 					</Select>
 				</div>
-				<div className="flex items-center gap-2">
-					<Button
-						variant="outline"
-						size="sm"
-						onClick={() => setPage((p) => Math.max(0, p - 1))}
-						disabled={page === 0}
-					>
-						<ChevronLeft className="h-4 w-4" />
-					</Button>
-					<span className="min-w-[20px] text-center">{page + 1}</span>
-					<Button
-						variant="outline"
-						size="sm"
-						onClick={() => setPage((p) => p + 1)}
-						disabled={(page + 1) * pageSize >= total}
-					>
-						<ChevronRight className="h-4 w-4" />
-					</Button>
-				</div>
 			</div>
 
 			<RLSViewer
@@ -835,14 +754,15 @@ export function TableViewer({
 			/>
 
 			{/* Dialogs */}
-			<CreateRowDialog
-				open={createOpen}
-				onOpenChange={setCreateOpen}
+			<RowDialog
+				open={rowDialogOpen}
+				onOpenChange={setRowDialogOpen}
 				columns={tableDefinition.columns}
 				project={project}
 				tableName={tableName}
 				schemaName={tableDefinition.schemaName}
 				onSuccess={fetchTableData}
+				row={editRow}
 			/>
 
 			<Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>

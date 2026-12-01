@@ -260,7 +260,7 @@ export function ProvisioningForm({
 				setPlans(tiers);
 			} catch (e) {
 				toast.error(
-					"Failed to load plans" + (e instanceof Error ? `: ${e.message}` : ""),
+					`Failed to load plans${e instanceof Error ? `: ${e.message}` : ""}`,
 				);
 			} finally {
 				setLoading(false);
@@ -354,7 +354,7 @@ export function ProvisioningForm({
 			if (isBranchMode) {
 				if (!projectId) throw new Error("Missing project id");
 				const res = await fetch(
-					managed_hosting_url + "/api/v1/project_branches",
+					`${managed_hosting_url}/api/v1/project_branches`,
 					{
 						method: "POST",
 						headers: { "Content-Type": "application/json" },
@@ -379,7 +379,7 @@ export function ProvisioningForm({
 					throw new Error("Project name is required");
 				}
 
-				const res = await fetch(managed_hosting_url + "/api/v1/projects", {
+				const res = await fetch(`${managed_hosting_url}/api/v1/projects`, {
 					method: "POST",
 					headers: { "Content-Type": "application/json" },
 					body: JSON.stringify({
