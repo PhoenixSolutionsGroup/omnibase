@@ -226,6 +226,7 @@ services:
     environment:
       # Application
       - PORT=8080
+      - INTERNAL_PORT=8081
       - AUTH_URL=http://auth:4433
       - AUTH_ADMIN_URL=http://auth:4434
 
@@ -281,11 +282,12 @@ services:
       - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS:-*}
 
   permissions-migrate:
-    image: phoenixsolutionsgroup/omnibase-permissions:latest
+    image: oryd/keto:v25.4.0
     environment:
       - DSN=postgres://postgres:postgres@postgres:5432/db?sslmode=disable&max_conns=20&max_idle_conns=4&search_path=permissions
     command: migrate up -c /etc/config/permissions/permissions.yml --yes
-    entrypoint: ["/bin/sh", "/entrypoint.sh"]
+    volumes:
+      - ./keto/permissions.yml:/etc/config/permissions/permissions.yml:z
     restart: on-failure
     networks:
       - app-network
@@ -299,17 +301,16 @@ services:
     depends_on:
       - permissions-migrate
       - pgbouncer
-    image: phoenixsolutionsgroup/omnibase-permissions:latest
+      - rest-api
+    image: oryd/keto:v25.4.0
     restart: unless-stopped
     environment:
       - DSN=postgres://permissions:permissions@pgbouncer:6432/db?sslmode=disable&max_conns=20&max_idle_conns=4
       - LOG_LEVEL=debug
-      - NAMESPACE_BUCKET=dev
-      - R2_ENDPOINT=http://rustfs:9000
-      - R2_ACCESS_KEY=rustfsadmin
-      - R2_SECRET_KEY=rustfsadmin123
+      - NAMESPACES_LOCATION=http://rest-api:8081/internal/permissions
+    volumes:
+      - ./keto/permissions.yml:/etc/config/permissions/permissions.yml:z
     command: serve -c /etc/config/permissions/permissions.yml
-    entrypoint: ["/bin/sh", "/entrypoint.sh"]
     networks:
       - app-network
 

@@ -119,7 +119,7 @@ func TestDeployNamespaces(t *testing.T) {
 		require.NoError(t, json.Unmarshal(body, &out))
 		assert.Equal(t, "Namespaces deployed successfully", out.Message)
 		assert.NotEmpty(t, out.TenantID)
-		assert.Equal(t, "internal/permissions.zip", out.Path)
+		assert.Equal(t, "internal/permissions.ts", out.Path)
 		require.NotNil(t, out.RolesSynced, "roles_synced set when @role annotations present")
 		assert.GreaterOrEqual(t, *out.RolesSynced, 2, "owner + admin synced")
 	})

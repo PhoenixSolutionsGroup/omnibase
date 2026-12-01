@@ -1,6 +1,7 @@
 package permissions
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -96,4 +97,57 @@ func TestValidateRequirements(t *testing.T) {
 		assert.Contains(t, FormatMissing(missing), "relations missing: can_invite_user")
 		assert.Contains(t, FormatMissing(missing), "permits missing: read")
 	})
+}
+
+func TestStripNamespaceSourceRemovesNonOPLConstructs(t *testing.T) {
+	source := `
+import type { Context, Namespace } from "./types";
+// leading line comment
+
+export class Tenant implements Namespace {
+	related: {
+		/**
+		 * @group User Management
+		 * @role owner
+		 */
+		can_invite_user: User[];
+	};
+
+	permits = {
+		invite_user: (ctx: Context): boolean => {
+			const url = "https://example.com/a//b";
+			return this.related.can_invite_user.includes(ctx.subject) && url != "";
+		},
+	};
+}
+`
+
+	stripped := StripNamespaceSource(source)
+
+	assert.NotContains(t, stripped, "import")
+	assert.NotContains(t, stripped, "export")
+	assert.NotContains(t, stripped, "@role")
+	assert.NotContains(t, stripped, "/**")
+	assert.NotContains(t, stripped, "leading line comment")
+	assert.Contains(t, stripped, "class Tenant implements Namespace {")
+	assert.Contains(t, stripped, `const url = "https://example.com/a//b";`)
+}
+
+func TestBuildNamespaceBundleSortsAndSkipsTypes(t *testing.T) {
+	files := map[string]string{
+		"b.ts":     "export class B implements Namespace {}\n",
+		"a.ts":     "export class A implements Namespace {}\n",
+		"types.ts": "export type Context = { subject: never };\n",
+	}
+
+	bundle := BuildNamespaceBundle(files)
+
+	require.Contains(t, bundle, "class A implements Namespace")
+	require.Contains(t, bundle, "class B implements Namespace")
+	assert.NotContains(t, bundle, "type Context")
+	assert.Less(
+		t,
+		strings.Index(bundle, "class A"),
+		strings.Index(bundle, "class B"),
+	)
 }
