@@ -99,6 +99,6 @@ body = { plaintext = "file://email/auth/recovery/invalid/email.body.plaintext.go
 # Must be an exact published tag; checked against Docker Hub before applying.
 # `omnibase init` pins the versions published at init time.
 # [versions]
-# auth = "0.4.1"
+# auth = "v25.4.0"
 # api = "0.20.3"
 # perm = "v25.4.0"

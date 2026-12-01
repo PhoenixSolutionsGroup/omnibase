@@ -28,7 +28,7 @@ test("latestSemverTag accepts v-prefixed tags", () => {
 
 test("fetchLatestVersions resolves each service from Docker Hub tags", async () => {
 	const tags: Record<string, string[]> = {
-		"phoenixsolutionsgroup/omnibase-auth": ["latest", "0.4.4", "0.5.0"],
+		"oryd/kratos": ["latest", "v25.3.0", "v25.4.0"],
 		"phoenixsolutionsgroup/omnibase-api": ["0.21.0", "latest"],
 		"oryd/keto": ["latest", "v25.3.0", "v25.4.0"],
 	};
@@ -40,7 +40,7 @@ test("fetchLatestVersions resolves each service from Docker Hub tags", async () 
 	};
 
 	expect(await fetchLatestVersions(fakeFetch)).toEqual({
-		auth: "0.5.0",
+		auth: "v25.4.0",
 		api: "0.21.0",
 		perm: "v25.4.0",
 	});
@@ -49,7 +49,7 @@ test("fetchLatestVersions resolves each service from Docker Hub tags", async () 
 test("fetchLatestVersions omits services that fail to resolve", async () => {
 	const fakeFetch = async (url: string) => {
 		if (url.includes("omnibase-api")) throw new Error("offline");
-		if (url.includes("omnibase-auth")) return new Response("", { status: 500 });
+		if (url.includes("oryd/kratos")) return new Response("", { status: 500 });
 		return new Response(JSON.stringify({ results: [{ name: "v25.4.0" }] }));
 	};
 
@@ -58,17 +58,17 @@ test("fetchLatestVersions omits services that fail to resolve", async () => {
 
 test("pinVersionsInToml uncomments the template [versions] block with the given tags", () => {
 	const out = pinVersionsInToml(template, {
-		auth: "0.5.0",
+		auth: "v25.4.0",
 		api: "0.21.0",
 		perm: "v25.4.0",
 	});
 
 	expect(out).toContain(
-		'[versions]\nauth = "0.5.0"\napi = "0.21.0"\nperm = "v25.4.0"',
+		'[versions]\nauth = "v25.4.0"\napi = "0.21.0"\nperm = "v25.4.0"',
 	);
 	expect(out).not.toContain("# [versions]");
 	expect(Bun.TOML.parse(out)).toMatchObject({
-		versions: { auth: "0.5.0", api: "0.21.0", perm: "v25.4.0" },
+		versions: { auth: "v25.4.0", api: "0.21.0", perm: "v25.4.0" },
 	});
 });
 
