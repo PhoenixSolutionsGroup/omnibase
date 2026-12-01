@@ -15,7 +15,13 @@ function requirePackage(id: string) {
 }
 
 const cli = requirePackage("cli");
-const auth = requirePackage("auth");
+
+const serviceOnly = {
+	id: "service",
+	title: "Service",
+	changelog: "service/CHANGELOG.md",
+	tagPrefix: "service",
+};
 
 const sample = `# [0.12.0](https://github.com/PhoenixSolutionsGroup/omnibase/compare/cli-v0.11.0...cli-v0.12.0) (2026-10-29)
 
@@ -123,9 +129,9 @@ describe("versionUrl", () => {
 
 	test("links services without docs to GitHub", () => {
 		expect(
-			versionUrl(auth, { ...latest, compareUrl: undefined }, () => true),
+			versionUrl(serviceOnly, { ...latest, compareUrl: undefined }, () => true),
 		).toBe(
-			"https://github.com/PhoenixSolutionsGroup/omnibase/releases/tag/auth-v0.12.0",
+			"https://github.com/PhoenixSolutionsGroup/omnibase/releases/tag/service-v0.12.0",
 		);
 	});
 });
@@ -161,28 +167,28 @@ describe("renderSectionPage", () => {
 
 describe("renderCombinedPage", () => {
 	test("merges packages by date and tags each entry with its package", () => {
-		const authRelease = {
+		const serviceRelease = {
 			version: "0.4.4",
 			date: "2026-10-25",
 			compareUrl:
-				"https://github.com/PhoenixSolutionsGroup/omnibase/compare/auth-v0.4.3...auth-v0.4.4",
+				"https://github.com/PhoenixSolutionsGroup/omnibase/compare/service-v0.4.3...service-v0.4.4",
 			body: "* fix",
 		};
 		const [latest, older] = parseChangelog(sample);
 		const page = renderCombinedPage(
 			[
 				{ pkg: cli, release: older },
-				{ pkg: auth, release: authRelease },
+				{ pkg: serviceOnly, release: serviceRelease },
 				{ pkg: cli, release: latest },
 			],
 			() => false,
 		);
 
-		const order = ["CLI v0.12.0", "Auth v0.4.4", "CLI v0.11.1"].map((h) =>
+		const order = ["CLI v0.12.0", "Service v0.4.4", "CLI v0.11.1"].map((h) =>
 			page.indexOf(h),
 		);
 		expect(order).toEqual([...order].sort((a, b) => a - b));
-		expect(page).toContain('<ChangelogEntry package="auth">');
-		expect(page).toContain('"id":"permissions"');
+		expect(page).toContain('<ChangelogEntry package="service">');
+		expect(page).toContain('"id":"cli"');
 	});
 });

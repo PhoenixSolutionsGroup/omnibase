@@ -18,10 +18,18 @@ func main() {
 		os.Exit(1)
 	}
 
-	r := server.New(cfg)
+	publicServer := server.New(cfg)
+	internalServer := server.NewInternal(cfg)
+
+	go func() {
+		logger.Logger.Info("Starting internal HTTP server", "port", cfg.InternalPort)
+		if err := internalServer.Run(":" + cfg.InternalPort); err != nil {
+			logger.Logger.Error("Failed to start internal server", "port", cfg.InternalPort, "error", err)
+		}
+	}()
 
 	logger.Logger.Info("Starting HTTP server", "port", cfg.Port)
-	if err := r.Run(":" + cfg.Port); err != nil {
+	if err := publicServer.Run(":" + cfg.Port); err != nil {
 		logger.Logger.Error("Failed to start server", "port", cfg.Port, "error", err)
 		panic(err)
 	}

@@ -14,6 +14,7 @@ const defaultComposeSecret = "VERY_SECRET_KEY"
 
 type Config struct {
 	Port                 string
+	InternalPort         string
 	Environment          string
 	S3Config             S3Config
 	Database             DatabaseConfig
@@ -129,8 +130,9 @@ func New() *Config {
 	logger.Logger.Info("Loading application configuration from environment variables")
 
 	return &Config{
-		Port:        getEnvOrDefault("PORT", "8080"),
-		Environment: getEnvOrDefault("ENV", "production"),
+		Port:         getEnvOrDefault("PORT", "8080"),
+		InternalPort: getEnvOrDefault("INTERNAL_PORT", "8081"),
+		Environment:  getEnvOrDefault("ENV", "production"),
 		S3Config: S3Config{
 			Endpoint:       os.Getenv("S3_ENDPOINT"),
 			PublicEndpoint: getEnvOrDefault("S3_PUBLIC_ENDPOINT", os.Getenv("S3_ENDPOINT")),

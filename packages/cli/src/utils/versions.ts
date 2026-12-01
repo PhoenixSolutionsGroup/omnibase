@@ -1,10 +1,10 @@
 export const VERSION_REPOS: Record<string, string> = {
-	auth: "phoenixsolutionsgroup/omnibase-auth",
+	auth: "oryd/kratos",
 	api: "phoenixsolutionsgroup/omnibase-api",
-	perm: "phoenixsolutionsgroup/omnibase-permissions",
+	perm: "oryd/keto",
 };
 
-const SEMVER = /^(\d+)\.(\d+)\.(\d+)$/;
+const SEMVER = /^v?(\d+)\.(\d+)\.(\d+)$/;
 
 export function latestSemverTag(tags: string[]): string | null {
 	let best: number[] | null = null;

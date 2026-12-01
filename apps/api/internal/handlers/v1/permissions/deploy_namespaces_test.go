@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestMergePermissions(t *testing.T) {
@@ -24,4 +25,15 @@ func TestMergePermissions(t *testing.T) {
 		assert.Equal(t, []string{"tenant#invite_user", "tenant#custom"}, merged)
 		assert.Empty(t, added)
 	})
+}
+
+func TestEmbeddedNamespaceBundleIsOPLReady(t *testing.T) {
+	bundle, err := embeddedNamespaceBundle()
+	require.NoError(t, err)
+
+	assert.Contains(t, bundle, "class Tenant implements Namespace")
+	assert.Contains(t, bundle, "class StorageObject implements Namespace")
+	assert.NotContains(t, bundle, "import")
+	assert.NotContains(t, bundle, "export ")
+	assert.NotContains(t, bundle, "@role")
 }

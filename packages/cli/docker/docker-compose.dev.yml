@@ -4,30 +4,6 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
-  auth-migrate:
-    image: ""
-    build:
-      context: ../../../docker/auth
-      dockerfile: Dockerfile
-    volumes:
-      - type: bind
-        source: ../../../docker/auth
-        target: /etc/config/auth
-        bind:
-          selinux: z
-
-  auth:
-    image: ""
-    build:
-      context: ../../../docker/auth
-      dockerfile: Dockerfile
-    volumes:
-      - type: bind
-        source: ../../../docker/auth
-        target: /etc/config/auth
-        bind:
-          selinux: z
-
   rest-api:
     image: ""
     build:
@@ -38,18 +14,6 @@ services:
     volumes:
       - ../../../apps/api:/app:z
       - ../../../sdk/core/go:/sdk/core/go:z
-
-  permissions-migrate:
-    image: ""
-    build:
-      context: ../../..
-      dockerfile: docker/permissions/Dockerfile
-
-  permissions:
-    image: ""
-    build:
-      context: ../../..
-      dockerfile: docker/permissions/Dockerfile
 
 volumes:
   postgres_data:

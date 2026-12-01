@@ -1,9 +1,9 @@
 # Local Setup
 
-This is for running the full OmniBase stack **from this repo's own source** — local
-Dockerfiles (`docker/auth`, `docker/permissions`, `apps/api/Dockerfile.dev`) instead of
-published images, and the CLI straight from `packages/cli/src` instead of a published
-npm install. If you just want to use OmniBase in your own project, see the
+This is for running the full OmniBase stack **from this repo's own source** — the
+local `apps/api/Dockerfile.dev` instead of the published image, stock `oryd/kratos`
+for auth and `oryd/keto` for permissions, and the CLI straight from
+`packages/cli/src` instead of a published npm install. If you just want to use OmniBase in your own project, see the
 [self-host quickstart](https://docs.omnibase.tech/docs/guides/quickstart) instead.
 
 ## 1. Prerequisites
@@ -105,10 +105,10 @@ omnibase-l start --mode dev --build   # first run — builds local images
 omnibase-l start --mode dev           # subsequent runs
 ```
 
-`--mode dev` builds `auth`, `auth-migrate`, `permissions`, and `permissions-migrate`
-from `docker/auth` and `docker/permissions`, and `rest-api` from
-`apps/api/Dockerfile.dev` (hot-reloads via `air`) — all from this repo's source, not
-pulled images.
+`--mode dev` builds `rest-api` from `apps/api/Dockerfile.dev` (hot-reloads via
+`air`) — from this repo's source, not the pulled image. `auth` and
+`auth-migrate` use the stock `oryd/kratos:v25.4.0` image, and `permissions` and
+`permissions-migrate` use `oryd/keto:v25.4.0`.
 
 This brings up:
 

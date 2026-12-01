@@ -21,6 +21,7 @@ This project uses OmniBase, an open-source backend for authentication, multi-ten
 - `omnibase/.env.local` — local secrets
 - `omnibase/db/` — Prisma schema, migrations, and RLS policies
 - `omnibase/permissions/` — RBAC namespaces
+- `omnibase/auth/` — Kratos identity schema and OIDC mappers
 - `omnibase/email/` — email templates
 - `omnibase/stripe/` — Stripe product configuration
 - Application code — wherever the deployment `path` points in `omnibase/omnibase.toml`; this can be the whole project, not only a directory inside `omnibase/`.

@@ -89,10 +89,15 @@ The `[auth]` table is the Ory Kratos configuration. It mirrors the Kratos config
 - The merged config is validated against the Kratos JSON schema for the pinned version. Unknown keys and wrong types fail fast.
 - A single value over 100 KB is an error; a total over 900 KB warns.
 
+`omnibase init` scaffolds `omnibase/auth/identity.schema.json`, `omnibase/auth/oidc/<provider>.jsonnet`, and `omnibase/email/auth/{verification,recovery}/{valid,invalid}/` courier templates. The generated `[auth]` block points at those files with relative `file://` URLs.
+
 The settings every project needs:
 
 - **`selfservice.default_browser_return_url`** — your app's URL; used to build auth flow redirects
 - **`selfservice.allowed_return_urls`** — URLs Kratos will redirect back to after a flow
+- **`selfservice.flows.*.ui_url`** — the UI routes for login, registration, settings, recovery, verification, and error flows
+- **`selfservice.methods.password`** / **`selfservice.methods.code`** — enable password and email code flows
+- **`identity.schemas`** — the identity schema, usually `file://auth/identity.schema.json`
 - **`secrets.cookie`** / **`secrets.cipher`** — secrets used to sign session cookies and encrypt data
 - **`log.level`** — Kratos log level (`trace`, `debug`, `info`, `warn`, `error`)
 
