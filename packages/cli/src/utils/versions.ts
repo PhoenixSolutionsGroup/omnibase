@@ -1,5 +1,5 @@
 export const VERSION_REPOS: Record<string, string> = {
-	auth: "phoenixsolutionsgroup/omnibase-auth",
+	auth: "oryd/kratos",
 	api: "phoenixsolutionsgroup/omnibase-api",
 	perm: "oryd/keto",
 };

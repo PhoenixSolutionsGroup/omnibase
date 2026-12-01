@@ -61,12 +61,9 @@ services:
         condition: service_healthy
 
   auth-migrate:
-    image: phoenixsolutionsgroup/omnibase-auth:latest
+    image: oryd/kratos:v25.4.0
     environment:
       - DSN=postgres://postgres:postgres@postgres:5432/db?sslmode=disable&max_conns=20&max_idle_conns=4&search_path=auth
-      - WAIT_FOR_API_HEALTH=true
-      - API_URL=http://rest-api:8080
-    entrypoint: ["/bin/sh", "/usr/local/bin/entrypoint.sh"]
     command: migrate sql -e --yes
     restart: on-failure
     networks:
@@ -74,57 +71,27 @@ services:
     depends_on:
       db-migrate:
         condition: service_completed_successfully
-      rest-api:
-        condition: service_started
   auth:
     depends_on:
       - auth-migrate
-      - rest-api
       - pgbouncer
-    image: phoenixsolutionsgroup/omnibase-auth:latest
+    image: oryd/kratos:v25.4.0
     restart: unless-stopped
     env_file:
       - ${OMNIBASE_ENV_FILE}
     environment:
       - DSN=postgres://auth:auth@pgbouncer:6432/db?sslmode=disable&max_conns=20&max_idle_conns=4
-
-      # Sourced from the omnibase.toml [auth] section via OMNIBASE_ENV_FILE:
-      # WEBSITE_URL, ALLOWED_RETURN_URLS, COOKIE_SECRET, OIDC_* — the image
-      # fails fast when required ones are missing.
-      - COOKIE_SECRET=${COOKIE_SECRET:-PLEASE-CHANGE-ME-I-AM-VERY-INSECURE}
-      - CIPHER_SECRET=${CIPHER_SECRET:-32-LONG-SECRET-NOT-SECURE-AT-ALL}
-      - COOKIE_DOMAIN=${COOKIE_DOMAIN:-127.0.0.1}
-
-      # Optional with defaults
-      - LOG_LEVEL=${AUTH_LOG_LEVEL:-info}
-      - AUTH_URL=${AUTH_URL:-http://127.0.0.1:4433}
-      - AUTH_ADMIN_URL=${AUTH_ADMIN_URL:-http://auth:4434}
-
-      - WEBSITE_AUTH_ERROR_URL=${WEBSITE_AUTH_ERROR_URL:-${WEBSITE_URL}/auth/error}
-      - WEBSITE_SETTING_URL=${WEBSITE_SETTING_URL:-${WEBSITE_URL}/auth/settings}
-      - WEBSITE_RECOVERY_URL=${WEBSITE_RECOVERY_URL:-${WEBSITE_URL}/auth/recovery}
-      - WEBSITE_VERIFICATION_RECOVERY_URL=${WEBSITE_VERIFICATION_RECOVERY_URL:-${WEBSITE_URL}/auth/verification}
-      - WEBSITE_LOGIN_URL=${WEBSITE_LOGIN_URL:-${WEBSITE_URL}/auth/login}
-      - WEBSITE_REGISTRATION_URL=${WEBSITE_REGISTRATION_URL:-${WEBSITE_URL}/auth/registration}
-
-      - SMTP_CONNECTION_URI=${SMTP_CONNECTION_URI:-smtp://mailpit:1025?disable_starttls=true}
-      - SMTP_FROM_ADDRESS=${SMTP_FROM_ADDRESS:-no-reply@omnibase.tech}
-      - SMTP_FROM_NAME=${SMTP_FROM_NAME:-"Omnibase Auth"}
-
-      - API_URL=http://rest-api:8080
-      - API_PUBLIC_URL=${API_PUBLIC_URL:-http://127.0.0.1:8080}
-      - SERVICE_KEY=VERY_SECRET_KEY
-      - WAIT_FOR_API_HEALTH=true
-      - APP_NAME=${APP_NAME:-"My App"}
-
-      # Argon2 hasher configuration
-      - HASHER_ARGON2_PARALLELISM=${HASHER_ARGON2_PARALLELISM:-1}
-      - HASHER_ARGON2_MEMORY=${HASHER_ARGON2_MEMORY:-"19MB"}
-      - HASHER_ARGON2_ITERATIONS=${HASHER_ARGON2_ITERATIONS:-2}
-      - HASHER_ARGON2_SALT_LENGTH=${HASHER_ARGON2_SALT_LENGTH:-16}
-      - HASHER_ARGON2_KEY_LENGTH=${HASHER_ARGON2_KEY_LENGTH:-32}
-    entrypoint: ["/bin/sh", "/usr/local/bin/entrypoint.sh"]
-    command: serve --dev --watch-courier
+      - SERVE_PUBLIC_BASE_URL=${SERVE_PUBLIC_BASE_URL:-http://127.0.0.1:4433}
+      - COURIER_SMTP_CONNECTION_URI=${COURIER_SMTP_CONNECTION_URI:-smtp://mailpit:1025?disable_starttls=true}
+      - COURIER_SMTP_FROM_ADDRESS=${COURIER_SMTP_FROM_ADDRESS:-no-reply@omnibase.tech}
+      - COURIER_SMTP_FROM_NAME=${COURIER_SMTP_FROM_NAME:-OmniBase Auth}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        if [ "$${SERVE_PUBLIC_BASE_URL#http://}" != "$$SERVE_PUBLIC_BASE_URL" ]; then
+          exec kratos serve --dev --watch-courier
+        fi
+        exec kratos serve --watch-courier
     networks:
       - app-network
 

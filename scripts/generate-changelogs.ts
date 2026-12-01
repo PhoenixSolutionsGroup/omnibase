@@ -49,12 +49,6 @@ export const CHANGELOG_PACKAGES: ChangelogPackage[] = [
 		tagPrefix: "shadcn",
 		section: "shadcn",
 	},
-	{
-		id: "auth",
-		title: "Auth",
-		changelog: "docker/auth/CHANGELOG.md",
-		tagPrefix: "auth",
-	},
 ];
 
 export interface Release {
@@ -277,7 +271,7 @@ export function renderCombinedPage(
 		"description: Release notes for every OmniBase package and service, newest first.",
 		"---",
 		"",
-		"Every release of the API, CLI, SDKs, and the auth and permissions services, newest first. Pin service versions with `[versions]` in `omnibase.toml`.",
+		"Every release of the API, CLI, and SDKs, newest first. Pin service versions with `[versions]` in `omnibase.toml`.",
 		"",
 		`<ChangelogFilter packages={${JSON.stringify(packages)}}>`,
 		"",

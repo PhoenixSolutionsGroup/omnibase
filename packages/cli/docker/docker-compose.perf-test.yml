@@ -1,25 +1,5 @@
 # Performance test overrides - uses stripe-mock for load testing without rate limits
 services:
-  auth-migrate:
-    image: ""
-    build:
-      context: ../../../docker/auth
-      dockerfile: Dockerfile
-    volumes:
-      - type: bind
-        source: ../../../docker/auth
-        target: /etc/config/auth
-
-  auth:
-    image: ""
-    build:
-      context: ../../../docker/auth
-      dockerfile: Dockerfile
-    volumes:
-      - type: bind
-        source: ../../../docker/auth
-        target: /etc/config/auth
-
   rest-api:
     image: ""
     build:

@@ -5,7 +5,6 @@ on:
     branches: [main]
     paths:
       - apps/api/**
-      - docker/**
       - sdk/core/go/**
       - .github/workflows/dev-images.yml
   workflow_dispatch:
@@ -28,10 +27,6 @@ jobs:
             image: phoenixsolutionsgroup/omnibase-api
             context: .
             file: apps/api/Dockerfile
-          - name: auth
-            image: phoenixsolutionsgroup/omnibase-auth
-            context: docker/auth
-            file: docker/auth/Dockerfile
 
     steps:
       - uses: actions/checkout@v4
@@ -56,6 +51,6 @@ jobs:
           tags: |
             ${{ matrix.image }}:dev
             ${{ matrix.image }}:dev-${{ steps.sha.outputs.short }}
-          build-args: ${{ matrix.name == 'api' && format('VERSION=dev-{0}', steps.sha.outputs.short) || '' }}
+          build-args: ${{ format('VERSION=dev-{0}', steps.sha.outputs.short) }}
           cache-from: type=gha,scope=dev-${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=dev-${{ matrix.name }}
