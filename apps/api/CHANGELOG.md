@@ -1,3 +1,12 @@
+# [0.24.0](https://github.com/PhoenixSolutionsGroup/omnibase/compare/api-v0.23.0...api-v0.24.0) (2026-12-01)
+
+
+### Features
+
+* deprecate omnibase-permissions ([#238](https://github.com/PhoenixSolutionsGroup/omnibase/issues/238)) ([fe9d1ba](https://github.com/PhoenixSolutionsGroup/omnibase/commit/fe9d1ba6b57a5bfa8cfccadf725473f6ea57c3e5))
+* **stripe:** use webhook id for identification instead of url ([4bb58a9](https://github.com/PhoenixSolutionsGroup/omnibase/commit/4bb58a9ad9a1ad1e1e5abecfccc06a9a93cf90ab))
+* use Atlas for database migrations ([#234](https://github.com/PhoenixSolutionsGroup/omnibase/issues/234)) ([9653a71](https://github.com/PhoenixSolutionsGroup/omnibase/commit/9653a716fdd09970e26da8567e3dcbedbbeb8a50))
+
 # [0.23.0](https://github.com/PhoenixSolutionsGroup/omnibase/compare/api-v0.22.2...api-v0.23.0) (2026-11-27)
 
 ### Bug Fixes
