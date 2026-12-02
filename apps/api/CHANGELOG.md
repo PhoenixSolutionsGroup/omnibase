@@ -1,3 +1,16 @@
+# [0.25.0](https://github.com/PhoenixSolutionsGroup/omnibase/compare/api-v0.24.0...api-v0.25.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* **permissions:** role sync for non tenant namespaces ([#244](https://github.com/PhoenixSolutionsGroup/omnibase/issues/244)) ([2ea8e25](https://github.com/PhoenixSolutionsGroup/omnibase/commit/2ea8e25db6cb86c5fc361edd38cd7cfe44ae778a))
+
+
+### Features
+
+* api owned platform versions req ([#249](https://github.com/PhoenixSolutionsGroup/omnibase/issues/249)) ([8e44fbb](https://github.com/PhoenixSolutionsGroup/omnibase/commit/8e44fbb7ce55c776a5594ec6f7fd0cc13f5d0669))
+* multi platform docker builds and releases ([#247](https://github.com/PhoenixSolutionsGroup/omnibase/issues/247)) ([d316267](https://github.com/PhoenixSolutionsGroup/omnibase/commit/d31626726627886cc89ebf67b418372f39952d2e))
+
 # [0.24.0](https://github.com/PhoenixSolutionsGroup/omnibase/compare/api-v0.23.0...api-v0.24.0) (2026-12-01)
 
 
