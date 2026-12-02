@@ -38,6 +38,9 @@ func InitRoutes(group *gin.RouterGroup, root *gin.RouterGroup, api huma.API, d D
 	logger.Logger.Debug("Setting up permission routes at /permissions")
 	SetUpPermissionRoutes(group.Group("/permissions"), api, d)
 
+	logger.Logger.Debug("Setting up platform requirements routes")
+	SetUpRequirementsRoutes(api, d)
+
 	logger.Logger.Debug("Setting up email routes at /email")
 	SetUpEmailRoutes(group.Group("/email"), api, d)
 

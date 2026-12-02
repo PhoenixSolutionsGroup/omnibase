@@ -135,25 +135,13 @@ func New(cfg *config.Config) *gin.Engine {
 }
 
 func NewInternal(cfg *config.Config) *gin.Engine {
-	credentialsSvc, err := storage_credentials.New(cfg)
-	if err != nil {
-		logger.Logger.Error("Failed to initialize storage credentials for internal server", "error", err)
-		panic(err)
-	}
-
-	s3Clients, err := storagesvc.NewClients(context.Background(), cfg, credentialsSvc)
-	if err != nil {
-		logger.Logger.Error("Failed to initialize S3 clients for internal server", "error", err)
-		panic(err)
-	}
-
 	r := gin.New()
 	r.RedirectTrailingSlash = false
 	r.RedirectFixedPath = false
 	r.Use(gin.Recovery())
 	r.Use(middleware.GinLogger())
 
-	handler := permissionshandler.NewInternal(s3Clients.Internal, cfg.S3Config.BucketName)
+	handler := permissionshandler.NewInternal()
 	r.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "healthy"})
 	})
