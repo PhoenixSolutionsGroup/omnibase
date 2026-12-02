@@ -95,6 +95,7 @@ All URIs are relative to _https://api.omnibase.tech_
 | _V1ConfigurationAPI_    | [**DeployPermissionNamespaces**](docs/V1ConfigurationAPI.md#deploypermissionnamespaces)               | **Post** /api/v1/permissions/namespaces                         | Deploy Keto namespace configurations              |
 | _V1ConfigurationAPI_    | [**GetEmailTemplates**](docs/V1ConfigurationAPI.md#getemailtemplates)                                 | **Get** /api/v1/email/templates                                 | Get all email templates                           |
 | _V1ConfigurationAPI_    | [**GetPermissionRequirements**](docs/V1ConfigurationAPI.md#getpermissionrequirements)                 | **Get** /api/v1/permissions/requirements                        | Get required permission namespaces                |
+| _V1ConfigurationAPI_    | [**GetPlatformRequirements**](docs/V1ConfigurationAPI.md#getplatformrequirements)                     | **Get** /api/v1/requirements                                    | Get platform service requirements                 |
 | _V1ConfigurationAPI_    | [**GetStripeConfigHistory**](docs/V1ConfigurationAPI.md#getstripeconfighistory)                       | **Get** /api/v1/stripe/admin/config/history                     | Get config history                                |
 | _V1ConfigurationAPI_    | [**GetStripeConfigSchema**](docs/V1ConfigurationAPI.md#getstripeconfigschema)                         | **Get** /api/v1/stripe/schema                                   | Get Stripe config schema                          |
 | _V1ConfigurationAPI_    | [**GetStripeConfigStatus**](docs/V1ConfigurationAPI.md#getstripeconfigstatus)                         | **Post** /api/v1/stripe/admin/config/status                     | Get Stripe config status                          |
@@ -221,6 +222,10 @@ All URIs are relative to _https://api.omnibase.tech_
 - [NamespaceDefinitionResponse](docs/NamespaceDefinitionResponse.md)
 - [ParsedNamespaceDefinition](docs/ParsedNamespaceDefinition.md)
 - [PendingMigration](docs/PendingMigration.md)
+- [Platform](docs/Platform.md)
+- [PlatformIdentity](docs/PlatformIdentity.md)
+- [PlatformRequirements](docs/PlatformRequirements.md)
+- [PlatformService](docs/PlatformService.md)
 - [Price](docs/Price.md)
 - [PriceChange](docs/PriceChange.md)
 - [PriceChanges](docs/PriceChanges.md)

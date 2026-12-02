@@ -1721,6 +1721,29 @@ paths:
       summary: Get required permission namespaces
       tags:
         - V1Configuration
+  /api/v1/requirements:
+    get:
+      operationId: getPlatformRequirements
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformRequirements"
+          description: OK
+        "500":
+          content:
+            application/problem+json:
+              example:
+                title: Internal Server Error
+                status: 500
+                detail: Internal server error.
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Internal Server Error
+      summary: Get platform service requirements
+      tags:
+        - V1Configuration
   /api/v1/storage/credentials:
     get:
       description:
@@ -7734,6 +7757,208 @@ components:
           type: string
       required:
         - description
+        - version
+    Platform:
+      additionalProperties: false
+      example:
+        services:
+          key:
+            anon_role: anon_role
+            image: image
+            settings:
+              key: settings
+            extensions:
+              - extensions
+              - extensions
+            authenticated_role: authenticated_role
+            service_role: service_role
+            identity:
+              schema_id: schema_id
+              required_traits:
+                - required_traits
+                - required_traits
+            roles:
+              - roles
+              - roles
+            version: version
+      properties:
+        services:
+          additionalProperties:
+            $ref: "#/components/schemas/PlatformService"
+      required:
+        - services
+    PlatformIdentity:
+      additionalProperties: false
+      example:
+        schema_id: schema_id
+        required_traits:
+          - required_traits
+          - required_traits
+      properties:
+        required_traits:
+          items:
+            type: string
+          nullable: true
+          type: array
+        schema_id:
+          type: string
+      required:
+        - required_traits
+        - schema_id
+    PlatformRequirements:
+      additionalProperties: false
+      example:
+        permissions:
+          files:
+            - contents: contents
+              name: name
+            - contents: contents
+              name: name
+          namespaces:
+            - file: file
+              permits:
+                - permits
+                - permits
+              relations_metadata:
+                - roles:
+                    - roles
+                    - roles
+                  sub_group: sub_group
+                  subjects:
+                    - subjects
+                    - subjects
+                  name: name
+                  display_name: display_name
+                  group: group
+                - roles:
+                    - roles
+                    - roles
+                  sub_group: sub_group
+                  subjects:
+                    - subjects
+                    - subjects
+                  name: name
+                  display_name: display_name
+                  group: group
+              namespace: namespace
+              subject_relations:
+                key:
+                  - subject_relations
+                  - subject_relations
+              relations:
+                - relations
+                - relations
+            - file: file
+              permits:
+                - permits
+                - permits
+              relations_metadata:
+                - roles:
+                    - roles
+                    - roles
+                  sub_group: sub_group
+                  subjects:
+                    - subjects
+                    - subjects
+                  name: name
+                  display_name: display_name
+                  group: group
+                - roles:
+                    - roles
+                    - roles
+                  sub_group: sub_group
+                  subjects:
+                    - subjects
+                    - subjects
+                  name: name
+                  display_name: display_name
+                  group: group
+              namespace: namespace
+              subject_relations:
+                key:
+                  - subject_relations
+                  - subject_relations
+              relations:
+                - relations
+                - relations
+        platform:
+          services:
+            key:
+              anon_role: anon_role
+              image: image
+              settings:
+                key: settings
+              extensions:
+                - extensions
+                - extensions
+              authenticated_role: authenticated_role
+              service_role: service_role
+              identity:
+                schema_id: schema_id
+                required_traits:
+                  - required_traits
+                  - required_traits
+              roles:
+                - roles
+                - roles
+              version: version
+      properties:
+        permissions:
+          $ref: "#/components/schemas/Requirements"
+        platform:
+          $ref: "#/components/schemas/Platform"
+      required:
+        - permissions
+        - platform
+    PlatformService:
+      additionalProperties: false
+      example:
+        anon_role: anon_role
+        image: image
+        settings:
+          key: settings
+        extensions:
+          - extensions
+          - extensions
+        authenticated_role: authenticated_role
+        service_role: service_role
+        identity:
+          schema_id: schema_id
+          required_traits:
+            - required_traits
+            - required_traits
+        roles:
+          - roles
+          - roles
+        version: version
+      properties:
+        anon_role:
+          type: string
+        authenticated_role:
+          type: string
+        extensions:
+          items:
+            type: string
+          nullable: true
+          type: array
+        identity:
+          $ref: "#/components/schemas/PlatformIdentity"
+        image:
+          type: string
+        roles:
+          items:
+            type: string
+          nullable: true
+          type: array
+        service_role:
+          type: string
+        settings:
+          additionalProperties:
+            type: string
+        version:
+          type: string
+      required:
+        - image
         - version
     Price:
       additionalProperties: false

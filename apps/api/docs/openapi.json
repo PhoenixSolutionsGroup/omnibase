@@ -1789,6 +1789,91 @@
 				"required": ["version", "description"],
 				"type": "object"
 			},
+			"Platform": {
+				"additionalProperties": false,
+				"properties": {
+					"services": {
+						"additionalProperties": {
+							"$ref": "#/components/schemas/PlatformService"
+						},
+						"type": "object"
+					}
+				},
+				"required": ["services"],
+				"type": "object"
+			},
+			"PlatformIdentity": {
+				"additionalProperties": false,
+				"properties": {
+					"required_traits": {
+						"items": {
+							"type": "string"
+						},
+						"type": ["array", "null"]
+					},
+					"schema_id": {
+						"type": "string"
+					}
+				},
+				"required": ["schema_id", "required_traits"],
+				"type": "object"
+			},
+			"PlatformRequirements": {
+				"additionalProperties": false,
+				"properties": {
+					"permissions": {
+						"$ref": "#/components/schemas/Requirements"
+					},
+					"platform": {
+						"$ref": "#/components/schemas/Platform"
+					}
+				},
+				"required": ["platform", "permissions"],
+				"type": "object"
+			},
+			"PlatformService": {
+				"additionalProperties": false,
+				"properties": {
+					"anon_role": {
+						"type": "string"
+					},
+					"authenticated_role": {
+						"type": "string"
+					},
+					"extensions": {
+						"items": {
+							"type": "string"
+						},
+						"type": ["array", "null"]
+					},
+					"identity": {
+						"$ref": "#/components/schemas/PlatformIdentity"
+					},
+					"image": {
+						"type": "string"
+					},
+					"roles": {
+						"items": {
+							"type": "string"
+						},
+						"type": ["array", "null"]
+					},
+					"service_role": {
+						"type": "string"
+					},
+					"settings": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"version": {
+						"type": "string"
+					}
+				},
+				"required": ["image", "version"],
+				"type": "object"
+			},
 			"Price": {
 				"additionalProperties": false,
 				"properties": {
@@ -5866,6 +5951,40 @@
 					}
 				},
 				"summary": "Get required permission namespaces",
+				"tags": ["V1Configuration"]
+			}
+		},
+		"/api/v1/requirements": {
+			"get": {
+				"operationId": "getPlatformRequirements",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PlatformRequirements"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"500": {
+						"content": {
+							"application/problem+json": {
+								"example": {
+									"title": "Internal Server Error",
+									"status": 500,
+									"detail": "Internal server error."
+								},
+								"schema": {
+									"$ref": "#/components/schemas/ErrorModel"
+								}
+							}
+						},
+						"description": "Internal Server Error"
+					}
+				},
+				"summary": "Get platform service requirements",
 				"tags": ["V1Configuration"]
 			}
 		},
