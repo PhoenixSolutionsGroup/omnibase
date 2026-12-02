@@ -26,11 +26,9 @@ test("latestSemverTag accepts v-prefixed tags", () => {
 	expect(latestSemverTag(["latest", "v25.3.0", "v25.4.0"])).toBe("v25.4.0");
 });
 
-test("fetchLatestVersions resolves each service from Docker Hub tags", async () => {
+test("fetchLatestVersions resolves the API image from Docker Hub tags", async () => {
 	const tags: Record<string, string[]> = {
-		"oryd/kratos": ["latest", "v25.3.0", "v25.4.0"],
 		"phoenixsolutionsgroup/omnibase-api": ["0.21.0", "latest"],
-		"oryd/keto": ["latest", "v25.3.0", "v25.4.0"],
 	};
 	const fakeFetch = async (url: string) => {
 		const repo = url.split("/repositories/")[1].split("/tags")[0];
@@ -40,20 +38,17 @@ test("fetchLatestVersions resolves each service from Docker Hub tags", async () 
 	};
 
 	expect(await fetchLatestVersions(fakeFetch)).toEqual({
-		auth: "v25.4.0",
 		api: "0.21.0",
-		perm: "v25.4.0",
 	});
 });
 
 test("fetchLatestVersions omits services that fail to resolve", async () => {
 	const fakeFetch = async (url: string) => {
 		if (url.includes("omnibase-api")) throw new Error("offline");
-		if (url.includes("oryd/kratos")) return new Response("", { status: 500 });
 		return new Response(JSON.stringify({ results: [{ name: "v25.4.0" }] }));
 	};
 
-	expect(await fetchLatestVersions(fakeFetch)).toEqual({ perm: "v25.4.0" });
+	expect(await fetchLatestVersions(fakeFetch)).toEqual({});
 });
 
 test("pinVersionsInToml uncomments the template [versions] block with the given tags", () => {

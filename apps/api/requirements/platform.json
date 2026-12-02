@@ -1,0 +1,33 @@
+{
+	"services": {
+		"auth": {
+			"image": "oryd/kratos",
+			"version": "v25.4.0",
+			"identity": {
+				"schema_id": "default",
+				"required_traits": ["email", "name"]
+			}
+		},
+		"permissions": {
+			"image": "oryd/keto",
+			"version": "v25.4.0"
+		},
+		"postgrest": {
+			"image": "postgrest/postgrest",
+			"version": "v14.3",
+			"anon_role": "anon_user",
+			"authenticated_role": "authenticated",
+			"service_role": "super_user"
+		},
+		"postgres": {
+			"image": "ghcr.io/cloudnative-pg/postgresql",
+			"version": "17",
+			"extensions": ["uuid-ossp", "pg_trgm", "btree_gin", "pg_stat_statements"],
+			"roles": ["anon_user", "super_user", "authenticated", "rls_definer"],
+			"settings": {
+				"compute_query_id": "on",
+				"pg_stat_statements.track": "all"
+			}
+		}
+	}
+}

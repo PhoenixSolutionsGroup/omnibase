@@ -23,17 +23,28 @@ export interface LocalConfig {
 	[key: string]: unknown;
 }
 
+export interface PostgrestConfig {
+	schemas?: string[];
+}
+
 export interface OmnibaseConfig {
 	project_id?: string;
 	deployments: DeploymentConfig[];
 	auth?: AuthConfig;
+	postgrest?: PostgrestConfig;
 	local?: LocalConfig;
 	env?: Record<string, string>;
 	versions?: Record<string, string>;
 	[key: string]: unknown;
 }
 
-export const VERSION_SERVICES = ["auth", "api", "perm"] as const;
+export const VERSION_SERVICES = [
+	"auth",
+	"api",
+	"perm",
+	"postgrest",
+	"postgres",
+] as const;
 
 export function assertValidVersions(versions: Record<string, string>): void {
 	for (const [svc, ver] of Object.entries(versions)) {
@@ -241,6 +252,7 @@ export function loadConfig(projectRoot: string): OmnibaseConfig {
 				port: d.port as number | undefined,
 			})),
 			auth: parsed.auth as AuthConfig | undefined,
+			postgrest: parsed.postgrest as PostgrestConfig | undefined,
 			local: rawLocal,
 			env: parsed.env as Record<string, string> | undefined,
 			versions: parsed.versions as Record<string, string> | undefined,
@@ -298,6 +310,11 @@ export function localEnvFromConfig(
 		for (const [k, v] of Object.entries(env as Record<string, unknown>)) {
 			if (typeof v === "string") out[k] = v;
 		}
+	}
+
+	const postgrest = config.postgrest;
+	if (postgrest?.schemas && postgrest.schemas.length > 0) {
+		out.PGRST_DB_SCHEMAS = postgrest.schemas.join(",");
 	}
 
 	return out;

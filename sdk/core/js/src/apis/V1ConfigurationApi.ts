@@ -25,6 +25,7 @@ import type {
 	ErrorModel,
 	ListSystemTemplatesResponse,
 	ListTemplatesResponse,
+	PlatformRequirements,
 	Requirements,
 	SendHTMLRequest,
 	SendResponse,
@@ -58,6 +59,8 @@ import {
 	ListSystemTemplatesResponseToJSON,
 	ListTemplatesResponseFromJSON,
 	ListTemplatesResponseToJSON,
+	PlatformRequirementsFromJSON,
+	PlatformRequirementsToJSON,
 	RequirementsFromJSON,
 	RequirementsToJSON,
 	SendHTMLRequestFromJSON,
@@ -615,6 +618,43 @@ export class V1ConfigurationApi extends runtime.BaseAPI {
 		initOverrides?: RequestInit | runtime.InitOverrideFunction,
 	): Promise<Requirements> {
 		const response = await this.getPermissionRequirementsRaw(initOverrides);
+		return await response.value();
+	}
+
+	/**
+	 * Get platform service requirements
+	 */
+	async getPlatformRequirementsRaw(
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<PlatformRequirements>> {
+		const queryParameters: any = {};
+
+		const headerParameters: runtime.HTTPHeaders = {};
+
+		let urlPath = `/api/v1/requirements`;
+
+		const response = await this.request(
+			{
+				path: urlPath,
+				method: "GET",
+				headers: headerParameters,
+				query: queryParameters,
+			},
+			initOverrides,
+		);
+
+		return new runtime.JSONApiResponse(response, (jsonValue) =>
+			PlatformRequirementsFromJSON(jsonValue),
+		);
+	}
+
+	/**
+	 * Get platform service requirements
+	 */
+	async getPlatformRequirements(
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<PlatformRequirements> {
+		const response = await this.getPlatformRequirementsRaw(initOverrides);
 		return await response.value();
 	}
 

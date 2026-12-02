@@ -92,6 +92,10 @@ docs/MigrationsDownResponse.md
 docs/NamespaceDefinitionResponse.md
 docs/ParsedNamespaceDefinition.md
 docs/PendingMigration.md
+docs/Platform.md
+docs/PlatformIdentity.md
+docs/PlatformRequirements.md
+docs/PlatformService.md
 docs/Price.md
 docs/PriceChange.md
 docs/PriceChanges.md
@@ -236,6 +240,10 @@ model_migrations_down_response.go
 model_namespace_definition_response.go
 model_parsed_namespace_definition.go
 model_pending_migration.go
+model_platform.go
+model_platform_identity.go
+model_platform_requirements.go
+model_platform_service.go
 model_price.go
 model_price_change.go
 model_price_changes.go

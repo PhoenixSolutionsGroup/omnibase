@@ -12,6 +12,7 @@ All URIs are relative to _https://api.omnibase.tech_
 | [**DeployPermissionNamespaces**](V1ConfigurationAPI.md#DeployPermissionNamespaces)               | **Post** /api/v1/permissions/namespaces                | Deploy Keto namespace configurations     |
 | [**GetEmailTemplates**](V1ConfigurationAPI.md#GetEmailTemplates)                                 | **Get** /api/v1/email/templates                        | Get all email templates                  |
 | [**GetPermissionRequirements**](V1ConfigurationAPI.md#GetPermissionRequirements)                 | **Get** /api/v1/permissions/requirements               | Get required permission namespaces       |
+| [**GetPlatformRequirements**](V1ConfigurationAPI.md#GetPlatformRequirements)                     | **Get** /api/v1/requirements                           | Get platform service requirements        |
 | [**GetStripeConfigHistory**](V1ConfigurationAPI.md#GetStripeConfigHistory)                       | **Get** /api/v1/stripe/admin/config/history            | Get config history                       |
 | [**GetStripeConfigSchema**](V1ConfigurationAPI.md#GetStripeConfigSchema)                         | **Get** /api/v1/stripe/schema                          | Get Stripe config schema                 |
 | [**GetStripeConfigStatus**](V1ConfigurationAPI.md#GetStripeConfigStatus)                         | **Post** /api/v1/stripe/admin/config/status            | Get Stripe config status                 |
@@ -492,6 +493,63 @@ Other parameters are passed through a pointer to a apiGetPermissionRequirementsR
 ### Return type
 
 [**Requirements**](Requirements.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+## GetPlatformRequirements
+
+> PlatformRequirements GetPlatformRequirements(ctx).Execute()
+
+Get platform service requirements
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go"
+)
+
+func main() {
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.V1ConfigurationAPI.GetPlatformRequirements(context.Background()).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `V1ConfigurationAPI.GetPlatformRequirements``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetPlatformRequirements`: PlatformRequirements
+	fmt.Fprintf(os.Stdout, "Response from `V1ConfigurationAPI.GetPlatformRequirements`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetPlatformRequirementsRequest struct via the builder pattern
+
+### Return type
+
+[**PlatformRequirements**](PlatformRequirements.md)
 
 ### Authorization
 

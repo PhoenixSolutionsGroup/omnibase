@@ -19,6 +19,7 @@ import { writeAgentPointers } from "./utils/agent-files";
 import {
 	loadConfig,
 	loadWranglerConfigFile,
+	type OmnibaseConfig,
 	resolveStartEnv,
 } from "./utils/config";
 import {
@@ -30,22 +31,15 @@ import {
 import { findOmnibaseRoot, loadLocalEnvironment } from "./utils/environment";
 import { logger } from "./utils/logger";
 import {
-	compareNamespaceFiles,
-	fetchNamespaceFilesFromGithub,
-	fetchPermissionRequirements,
-	type PermissionRequirements,
-	writeNamespaceFiles,
-} from "./utils/permission-namespaces";
+	type EffectiveVersions,
+	loadPlatformRequirements,
+} from "./utils/platform-requirements";
 import {
 	formatStartSummary,
 	type SummaryEntry,
 	waitForApiReady,
 } from "./utils/start-summary";
-import {
-	fetchLatestVersions,
-	pinVersionsInToml,
-	VERSION_REPOS,
-} from "./utils/versions";
+import { fetchLatestVersions, pinVersionsInToml } from "./utils/versions";
 
 export const program = new Command();
 
@@ -85,97 +79,33 @@ async function pinTemplateVersions(
 ): Promise<Record<string, string> | null> {
 	const tomlPath = path.join(targetDir, "omnibase", "omnibase.toml");
 	const versions = await fetchLatestVersions();
-	const missing = Object.keys(VERSION_REPOS).filter((k) => !versions[k]);
-	if (missing.length > 0) {
+	const apiVersion = versions.api;
+	if (!apiVersion) {
 		logger.warn(
-			`Could not resolve the latest ${missing.join(", ")} version(s) from Docker Hub; [versions] left unpinned`,
+			"Could not resolve the latest api version from Docker Hub; [versions] left unpinned",
 		);
 		return null;
 	}
 	const toml = fs.readFileSync(tomlPath, "utf-8");
-	fs.writeFileSync(tomlPath, pinVersionsInToml(toml, versions));
-	return versions;
+	fs.writeFileSync(tomlPath, pinVersionsInToml(toml, { api: apiVersion }));
+	return { api: apiVersion };
 }
 
-async function seedPermissionNamespaces(
-	targetDir: string,
-	versions: Record<string, string> | null,
-): Promise<void> {
-	const apiVersion = versions?.api;
+async function resolvePlatformVersions(
+	config: OmnibaseConfig,
+): Promise<EffectiveVersions> {
+	const apiVersion = config.versions?.api;
 	if (!apiVersion) {
-		logger.info(
-			"Skipping permission namespace download (api version not pinned); 'omnibase start' will write them",
+		throw new Error(
+			"[versions] api is required; pin it in omnibase.toml so auth, permissions, PostgREST and Postgres resolve from the matching API release",
 		);
-		return;
 	}
 
-	try {
-		const files = await fetchNamespaceFilesFromGithub(apiVersion);
-		const written = writeNamespaceFiles(targetDir, files);
-		if (written.length > 0) {
-			logger.log(`  Permission namespaces: ${written.join(", ")}`);
-		}
-	} catch (error) {
-		logger.warn(
-			`Could not fetch permission namespaces for api ${apiVersion} from GitHub: ${
-				error instanceof Error ? error.message : String(error)
-			}`,
-		);
-		logger.log("  'omnibase start' will write them once the API is running");
-	}
-}
-
-async function syncPermissionNamespaces(root: string): Promise<void> {
-	const env = loadLocalEnvironment(root);
-
-	let requirements: PermissionRequirements | null;
-	try {
-		requirements = await fetchPermissionRequirements(env.omnibaseApiUrl);
-	} catch (error) {
-		logger.warn(
-			`Could not check permission namespaces: ${
-				error instanceof Error ? error.message : String(error)
-			}`,
-		);
-		return;
-	}
-
-	if (!requirements) {
-		logger.warn(
-			"The running API does not expose /api/v1/permissions/requirements; upgrade `api` in [versions]",
-		);
-		return;
-	}
-
-	const written = writeNamespaceFiles(root, requirements.files);
-	if (written.length > 0) {
-		logger.info(`Wrote missing permission namespaces: ${written.join(", ")}`);
-	}
-
-	const issues = compareNamespaceFiles(root, requirements).filter(
-		(issue) =>
-			issue.missingClass ||
-			issue.missingRelations.length > 0 ||
-			issue.missingPermits.length > 0,
+	const { versions } = await loadPlatformRequirements(
+		apiVersion,
+		config.versions ?? {},
 	);
-
-	for (const issue of issues) {
-		const details: string[] = [];
-		if (issue.missingClass) details.push("missing class");
-		if (issue.missingRelations.length > 0) {
-			details.push(`missing relations: ${issue.missingRelations.join(", ")}`);
-		}
-		if (issue.missingPermits.length > 0) {
-			details.push(`missing permits: ${issue.missingPermits.join(", ")}`);
-		}
-		logger.warn(
-			`omnibase/permissions/${issue.file}: ${issue.namespace} ${details.join("; ")}`,
-		);
-	}
-
-	if (issues.length > 0) {
-		logger.log("  Run 'omnibase permissions fix' to add the missing entries");
-	}
+	return versions;
 }
 
 async function runDockerCompose(
@@ -184,6 +114,7 @@ async function runDockerCompose(
 	command?: string,
 	services: string[] = [],
 	stdio: "inherit" | "pipe" | "ignore" = "inherit",
+	versions?: Record<string, string>,
 ): Promise<void> {
 	try {
 		const envConfig = loadLocalEnvironment();
@@ -198,6 +129,7 @@ async function runDockerCompose(
 			mode: composeMode,
 			envConfig,
 			stdio,
+			versions,
 		});
 	} catch (error) {
 		if (error instanceof Error) {
@@ -211,6 +143,7 @@ async function startDockerComposeAttached(
 	_envOverride: string | undefined,
 	composeMode: string | undefined,
 	command: string,
+	versions?: Record<string, string>,
 ): Promise<ChildProcess> {
 	const envConfig = loadLocalEnvironment();
 
@@ -224,6 +157,7 @@ async function startDockerComposeAttached(
 		mode: composeMode,
 		envConfig,
 		stdio: ["ignore", "pipe", "pipe"],
+		versions,
 	});
 }
 
@@ -235,11 +169,11 @@ program
 			"Creates `omnibase/omnibase.toml`, `omnibase/.env.local`, a Stripe " +
 			"config, and the default `omnibase/db/` layout. If an `omnibase/` " +
 			"directory already exists the command exits without changing anything.\n\n" +
-			"The generated `omnibase.toml` has a `[versions]` block pinning `auth`, " +
-			"`api`, and `perm` to the latest versions published on Docker Hub, so " +
-			"new projects don't pick up breaking images without a config change. " +
-			"If Docker Hub can't be reached, the block stays commented out and " +
-			"`omnibase start` runs `latest`.\n\n" +
+			"The generated `omnibase.toml` pins `api` to the latest published " +
+			"version. Auth, permissions, PostgREST, and Postgres resolve from that " +
+			"API release's platform requirements, so new projects don't pick up " +
+			"breaking images without an API bump. If Docker Hub can't be reached, " +
+			"the block stays commented out and `omnibase start` uses built-in defaults.\n\n" +
 			"```bash\n" +
 			"omnibase init\n" +
 			"```\n\n" +
@@ -260,8 +194,7 @@ program
 
 		logger.start("Initializing omnibase project...");
 		createTemplateFiles(currentDir);
-		const versions = await pinTemplateVersions(currentDir);
-		await seedPermissionNamespaces(currentDir, versions);
+		await pinTemplateVersions(currentDir);
 		logger.succeed("Project initialized successfully");
 		logger.newline();
 		logger.log("Next steps:");
@@ -328,8 +261,10 @@ program
 			"(API, data API, auth, Postgres, Adminer, Mailpit, storage) and each " +
 			"deployment dev server. If startup fails or times out, the buffered logs " +
 			"are printed.\n\n" +
-			"Image versions: `auth`, `api`, and `perm` run the tags pinned under " +
-			"`[versions]` in omnibase.toml. Services not listed there run `latest`.\n\n" +
+			"Image versions: `api` is pinned under `[versions]` in omnibase.toml. " +
+			"Auth, permissions, PostgREST, and Postgres resolve from the pinned API " +
+			"release's platform requirements; override them under `[versions]` only " +
+			"when needed.\n\n" +
 			"Environment variables: the dev-server processes receive the same " +
 			"resolved env as a cloud deploy — `process.env` → `omnibase/.env.<branch>` " +
 			"(and `omnibase/.env.local` for the local environment), plus the " +
@@ -396,6 +331,14 @@ program
 				.filter(Boolean)
 				.join(" ");
 
+			const root = findOmnibaseRoot();
+			const config = loadConfig(root);
+			const envName = globalOptions.env || "local";
+			const versions = await resolvePlatformVersions(config);
+
+			logger.log(
+				`Versions: api ${versions.api}, auth ${versions.auth}, perm ${versions.perm}, postgrest ${versions.postgrest}, postgres ${versions.postgres}`,
+			);
 			logger.start("Starting services...");
 
 			if (detached) {
@@ -405,12 +348,14 @@ program
 					composeCommand,
 					[],
 					"pipe",
+					versions,
 				);
 			} else {
 				const compose = await startDockerComposeAttached(
 					globalOptions.env || "local",
 					mode,
 					composeCommand,
+					versions,
 				);
 				composeProcess = compose;
 				compose.stdout?.on("data", (data: Buffer) => {
@@ -439,10 +384,6 @@ program
 					process.exit(code ?? 0);
 				});
 			}
-
-			const root = findOmnibaseRoot();
-			const config = loadConfig(root);
-			const envName = globalOptions.env || "local";
 
 			const deployments = config.deployments;
 			const started: SummaryEntry[] = [];
@@ -508,7 +449,6 @@ program
 
 			startupComplete = true;
 			logger.succeed("Omnibase is running");
-			await syncPermissionNamespaces(root);
 			formatStartSummary(started).forEach((line) => {
 				logger.log(line);
 			});
@@ -540,7 +480,7 @@ program
 			const options = program.opts();
 			logger.start("Stopping services...");
 			cleanup();
-			await runDockerCompose("local", options.mode, "down");
+			await runDockerCompose("local", options.mode, "down", [], "inherit", {});
 			logger.succeed("Services stopped");
 		} catch (error) {
 			logger.fail(error instanceof Error ? error.message : String(error));

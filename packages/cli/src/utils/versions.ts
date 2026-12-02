@@ -1,7 +1,14 @@
+export const API_IMAGE = "phoenixsolutionsgroup/omnibase-api";
+
 export const VERSION_REPOS: Record<string, string> = {
+	api: API_IMAGE,
+};
+
+export const VERSION_IMAGES: Record<string, string> = {
 	auth: "oryd/kratos",
-	api: "phoenixsolutionsgroup/omnibase-api",
+	api: API_IMAGE,
 	perm: "oryd/keto",
+	postgrest: "postgrest/postgrest",
 };
 
 const SEMVER = /^v?(\d+)\.(\d+)\.(\d+)$/;
@@ -52,11 +59,22 @@ export async function fetchLatestVersions(
 	return Object.fromEntries(entries.filter((e) => e !== null));
 }
 
+export function imageForVersion(
+	service: string,
+	version: string,
+): string | null {
+	if (service === "postgres") {
+		return `postgres:${version}-alpine`;
+	}
+	const repo = VERSION_IMAGES[service];
+	return repo ? `${repo}:${version}` : null;
+}
+
 export function pinVersionsInToml(
 	toml: string,
 	versions: Record<string, string>,
 ): string {
-	const keys = Object.keys(VERSION_REPOS).filter((k) => versions[k]);
+	const keys = Object.keys(versions);
 	if (keys.length === 0) return toml;
 
 	const block = /^# \[versions\]\n(?:# \w+ = "[^"]*"\n?)*/m;
