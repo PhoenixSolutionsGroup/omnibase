@@ -197,6 +197,14 @@ func (h *Handler) storeRoleTemplates(ctx context.Context, roles []permsvc.Parsed
 						Namespace: "User",
 						Object:    userID.String(),
 					}); err != nil {
+						if errors.Is(err, permsvc.CreateNotFound) {
+							logger.Logger.Warn("Skipping role grant until namespaces reload",
+								"permission", permission,
+								"user_id", userID,
+								"error", err,
+							)
+							continue
+						}
 						return count, backfilled, fmt.Errorf("grant %s to %s: %w", permission, userID, err)
 					}
 				}
