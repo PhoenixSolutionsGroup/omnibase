@@ -159,12 +159,12 @@ services:
 
   # PostgREST - Auto-generated REST API from PostgreSQL schema
   postgrest:
-    image: postgrest/postgrest:v12.2.0
+    image: postgrest/postgrest:v14.3
     ports:
       - "8001:3000"
     environment:
       PGRST_DB_URI: postgres://postgres:postgres@postgres:5432/db
-      PGRST_DB_SCHEMAS: public,auth,storage
+      PGRST_DB_SCHEMAS: ${PGRST_DB_SCHEMAS:-public,auth,storage}
       PGRST_DB_ANON_ROLE: anon_user
       PGRST_JWT_SECRET: ${JWT_SIGNING_KEY:-your-secret-jwt-signing-key-change-this-in-production}
       PGRST_OPENAPI_SERVER_PROXY_URI: http://localhost:8001

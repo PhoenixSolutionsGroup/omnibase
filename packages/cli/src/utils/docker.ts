@@ -1,6 +1,6 @@
 import {
 	type ChildProcess,
-	execSync,
+	execFileSync,
 	type StdioOptions,
 	spawn,
 	spawnSync,
@@ -21,12 +21,15 @@ import {
 	findOmnibaseRoot,
 	getProjectName,
 } from "./environment";
-import { VERSION_REPOS } from "./versions";
+import { logger } from "./logger";
+import { imageForVersion } from "./versions";
 
 const VERSION_COMPOSE_SERVICES: Record<string, string[]> = {
 	auth: ["auth", "auth-migrate"],
 	api: ["rest-api"],
 	perm: ["permissions", "permissions-migrate"],
+	postgrest: ["postgrest"],
+	postgres: ["postgres"],
 };
 
 /**
@@ -36,20 +39,50 @@ const VERSION_COMPOSE_SERVICES: Record<string, string[]> = {
  * hand-rolled HTTP call. Network/daemon errors warn and continue — the
  * compose pull will surface the real failure.
  */
+function imageExistsLocally(image: string): boolean {
+	try {
+		execFileSync("docker", ["image", "inspect", image], { stdio: "ignore" });
+		return true;
+	} catch {
+		return false;
+	}
+}
+
+function manifestIsMissing(error: unknown): boolean {
+	const stderr = (error as { stderr?: Buffer }).stderr?.toString() ?? "";
+	const stdout = (error as { stdout?: Buffer }).stdout?.toString() ?? "";
+	const text = `${stderr}\n${stdout}`.toLowerCase();
+	return [
+		"no such manifest",
+		"manifest unknown",
+		"name unknown",
+		"not found",
+	].some((needle) => text.includes(needle));
+}
+
 function verifyVersionsExist(versions: Record<string, string>): void {
 	const missing: string[] = [];
 	for (const [svc, ver] of Object.entries(versions)) {
-		const repo = VERSION_REPOS[svc];
-		if (!repo) continue;
+		const image = imageForVersion(svc, ver);
+		if (!image) continue;
+		if (imageExistsLocally(image)) continue;
 		try {
-			execSync(`docker manifest inspect ${repo}:${ver}`, { stdio: "ignore" });
-		} catch {
-			missing.push(`${svc}=${ver}`);
+			execFileSync("docker", ["manifest", "inspect", image], {
+				stdio: "pipe",
+			});
+		} catch (error) {
+			if (manifestIsMissing(error)) {
+				missing.push(`${svc}=${ver}`);
+			} else {
+				logger.warn(
+					`Could not verify ${image} (registry unreachable?); continuing so docker compose can pull it`,
+				);
+			}
 		}
 	}
 	if (missing.length > 0) {
 		throw new Error(
-			`[versions] tag(s) not found on Docker Hub: ${missing.join(", ")}`,
+			`[versions] tag(s) not found on the registry: ${missing.join(", ")}`,
 		);
 	}
 }
@@ -65,11 +98,11 @@ export function buildVersionsOverrideCompose(
 ): string | null {
 	const entries: string[] = [];
 	for (const svc of Object.keys(versions)) {
-		const repo = VERSION_REPOS[svc];
+		const image = imageForVersion(svc, versions[svc]);
 		const composeServices = VERSION_COMPOSE_SERVICES[svc] ?? [];
-		if (!repo || composeServices.length === 0) continue;
+		if (!image || composeServices.length === 0) continue;
 		for (const name of composeServices) {
-			entries.push(`  ${name}:`, `    image: ${repo}:${versions[svc]}`);
+			entries.push(`  ${name}:`, `    image: ${image}`);
 		}
 	}
 	if (entries.length === 0) return null;
@@ -130,6 +163,7 @@ export interface DockerComposeOptions {
 	mode?: string;
 	envConfig: EnvironmentConfig;
 	stdio?: StdioOptions;
+	versions?: Record<string, string>;
 }
 
 /**
@@ -209,14 +243,17 @@ function buildDockerComposeInvocation(
 	validateComposeFiles(composeFiles);
 
 	const config = loadConfig(projectRoot);
-	if (
-		config.versions &&
-		Object.keys(config.versions).length > 0 &&
-		options.mode !== "dev"
-	) {
-		assertValidVersions(config.versions);
-		verifyVersionsExist(config.versions);
-		const override = buildVersionsOverrideCompose(projectRoot, config.versions);
+	const versions = options.versions ?? config.versions;
+	if (versions && Object.keys(versions).length > 0) {
+		assertValidVersions(versions);
+		const effective =
+			options.mode === "dev"
+				? Object.fromEntries(
+						Object.entries(versions).filter(([key]) => key !== "api"),
+					)
+				: versions;
+		verifyVersionsExist(effective);
+		const override = buildVersionsOverrideCompose(projectRoot, effective);
 		if (override) composeFiles.push(override);
 	}
 

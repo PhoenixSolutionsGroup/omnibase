@@ -88,6 +88,10 @@ body = { plaintext = "file://email/auth/recovery/invalid/email.body.plaintext.go
 # from_address = "no-reply@example.com"
 # from_name = "OmniBase Auth"
 
+# PostgREST exposes these Postgres schemas. Defaults to public, auth, storage.
+# [postgrest]
+# schemas = ["public", "auth", "storage"]
+
 # Stripe keys are required for local dev (omnibase start / self-hosted).
 # Set them via process env or in the omnibase/.env.local file.
 # Managed hosting will auto-inject these on cloud deploy.
@@ -95,10 +99,13 @@ body = { plaintext = "file://email/auth/recovery/invalid/email.body.plaintext.go
 # secret_key = "{STRIPE_SECRET_KEY}"
 # publishable_key = "{STRIPE_PUBLISHABLE_KEY}"
 
-# Pin the version of an OmniBase-built service. Omitted services use "latest".
-# Must be an exact published tag; checked against Docker Hub before applying.
-# `omnibase init` pins the versions published at init time.
+# Pin the OmniBase API version. Auth, permissions, PostgREST, and Postgres
+# resolve from that API release's platform requirements.
+# `omnibase init` pins the latest published API version.
+# Override a dependency only when needed; the pin must match the API's version.
 # [versions]
-# auth = "v25.4.0"
 # api = "0.20.3"
+# auth = "v25.4.0"
 # perm = "v25.4.0"
+# postgrest = "v14.3"
+# postgres = "17"

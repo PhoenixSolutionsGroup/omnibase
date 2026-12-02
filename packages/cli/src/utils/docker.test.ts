@@ -11,6 +11,8 @@ test("builds override compose pinning the declared images", () => {
 			auth: "v25.4.0",
 			api: "0.20.3",
 			perm: "v25.4.0",
+			postgrest: "v14.3",
+			postgres: "17",
 		});
 
 		expect(overridePath).not.toBeNull();
@@ -25,6 +27,10 @@ test("builds override compose pinning the declared images", () => {
 		expect(body).toContain(
 			"  permissions-migrate:\n    image: oryd/keto:v25.4.0",
 		);
+		expect(body).toContain(
+			"  postgrest:\n    image: postgrest/postgrest:v14.3",
+		);
+		expect(body).toContain("  postgres:\n    image: postgres:17-alpine");
 	} finally {
 		rmSync(root, { recursive: true, force: true });
 	}

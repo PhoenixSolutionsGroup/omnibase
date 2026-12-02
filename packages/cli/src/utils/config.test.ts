@@ -400,6 +400,14 @@ describe("localEnvFromConfig", () => {
 		expect(env.FEATURE_FLAG).toBe("on");
 	});
 
+	test("maps [postgrest] schemas to PGRST_DB_SCHEMAS", () => {
+		const env = localEnvFromConfig({
+			deployments: [],
+			postgrest: { schemas: ["public", "my_app"] },
+		} as OmnibaseConfig);
+		expect(env.PGRST_DB_SCHEMAS).toBe("public,my_app");
+	});
+
 	test("ignores [local] entirely", () => {
 		const env = localEnvFromConfig(
 			cfgOf({
@@ -429,15 +437,21 @@ describe("cloudConfigOf", () => {
 });
 
 describe("assertValidVersions", () => {
-	test("accepts auth/api/perm exact tags", () => {
+	test("accepts every platform service pin", () => {
 		expect(() =>
-			assertValidVersions({ auth: "0.4.1", api: "0.20.3", perm: "0.4.0" }),
+			assertValidVersions({
+				auth: "0.4.1",
+				api: "0.20.3",
+				perm: "0.4.0",
+				postgrest: "v14.3",
+				postgres: "17",
+			}),
 		).not.toThrow();
 	});
 
 	test("rejects unknown service keys", () => {
-		expect(() => assertValidVersions({ postgrest: "v14.3" })).toThrow(
-			"[versions] key 'postgrest' is not allowed",
+		expect(() => assertValidVersions({ redis: "v7" })).toThrow(
+			"[versions] key 'redis' is not allowed",
 		);
 	});
 
