@@ -22,21 +22,19 @@ echo "========================================"
 
 if [ "${DRY_RUN:-0}" = "1" ]; then
   echo "DRY_RUN: validating build of $DOCKER_IMAGE:$VERSION"
-  docker buildx build --call=check --file "$DOCKERFILE" "$BUILD_CONTEXT"
+  docker buildx build --call=check --platform linux/amd64,linux/arm64 --file "$DOCKERFILE" "$BUILD_CONTEXT"
   echo "DRY_RUN: skipping docker build and push"
   exit 0
 fi
 
-echo "Building Docker image..."
-docker build \
+echo "Building and pushing Docker image for linux/amd64, linux/arm64..."
+docker buildx build \
+  --platform linux/amd64,linux/arm64 \
   --file "$DOCKERFILE" \
-  -t "$DOCKER_IMAGE:$VERSION" \
-  -t "$DOCKER_IMAGE:latest" \
+  --tag "$DOCKER_IMAGE:$VERSION" \
+  --tag "$DOCKER_IMAGE:latest" \
+  --push \
   "$BUILD_CONTEXT"
-
-echo "Pushing Docker image..."
-docker push "$DOCKER_IMAGE:$VERSION"
-docker push "$DOCKER_IMAGE:latest"
 
 echo "========================================"
 echo "Publish complete!"
