@@ -29,7 +29,7 @@ dry_run() {
   (cd "$CORE_JS_DIR" && npm publish --dry-run --tag dryrun --access public)
 
   echo "DRY_RUN: validating docker build of $IMAGE:$VERSION"
-  docker buildx build --call=check --file apps/api/Dockerfile .
+  docker buildx build --call=check --platform linux/amd64,linux/arm64 --file apps/api/Dockerfile .
 
   echo "DRY_RUN: skipping go tag, docker build and docker push"
 }
@@ -101,16 +101,16 @@ publish_docker() {
     return
   fi
 
-  docker build \
-    -f apps/api/Dockerfile \
-    -t "$IMAGE:$VERSION" \
-    -t "$IMAGE:latest" \
+  docker buildx build \
+    --platform linux/amd64,linux/arm64 \
+    --file apps/api/Dockerfile \
+    --tag "$IMAGE:$VERSION" \
+    --tag "$IMAGE:latest" \
     --build-arg VERSION="$VERSION" \
+    --push \
     .
 
-  echo "Pushing Docker image..."
-  docker push "$IMAGE:$VERSION"
-  docker push "$IMAGE:latest"
+  echo "Pushed Docker image for linux/amd64, linux/arm64"
 }
 
 if [ "${DRY_RUN:-0}" = "1" ]; then

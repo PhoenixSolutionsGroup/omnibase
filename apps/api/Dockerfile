@@ -3,7 +3,10 @@ ARG VERSION=local
 FROM arigaio/atlas:1.4.0 AS atlas
 
 # Build stage
-FROM golang:1.25.5-alpine AS builder
+FROM --platform=$BUILDPLATFORM golang:1.25.5-alpine AS builder
+
+ARG TARGETOS
+ARG TARGETARCH
 
 # Install build dependencies
 RUN apk add --no-cache git ca-certificates tzdata
@@ -17,7 +20,7 @@ RUN go mod download
 
 COPY apps/api ./
 
-RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build \
+RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build \
     -ldflags="-w -s" \
     -o /build/api \
     ./cmd/server
