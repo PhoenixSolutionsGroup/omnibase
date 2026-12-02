@@ -1,6 +1,10 @@
+FROM arigaio/atlas:1.4.0 AS atlas
+
 FROM golang:1.25.7
 
 RUN go install github.com/air-verse/air@v1.62.0
+
+COPY --from=atlas /atlas /usr/local/bin/atlas
 
 COPY sdk/core/go /sdk/core/go
 
