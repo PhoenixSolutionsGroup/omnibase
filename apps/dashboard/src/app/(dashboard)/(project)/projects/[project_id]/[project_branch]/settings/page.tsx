@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { getProjectBranch } from "@/utils/get-project";
-import { rotateProjectKeys } from "./actions";
 import { SettingsClient } from "./client";
 
 interface ProjectSettingsPageProps {
@@ -20,5 +19,5 @@ export default async function ProjectSettingsPage({
 		notFound();
 	}
 
-	return <SettingsClient project={project} onRotateKeys={rotateProjectKeys} />;
+	return <SettingsClient project={project} />;
 }

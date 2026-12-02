@@ -24,14 +24,9 @@ import { ApiKeysCard } from "./api-keys-card";
 
 interface SettingsClientProps {
 	project: Project;
-	onRotateKeys: (projectId: string) => Promise<{
-		success: boolean;
-		anonKey?: string;
-		error?: string;
-	}>;
 }
 
-export function SettingsClient({ project, onRotateKeys }: SettingsClientProps) {
+export function SettingsClient({ project }: SettingsClientProps) {
 	const router = useRouter();
 	const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 	const [isDeleting, setIsDeleting] = useState(false);
@@ -86,7 +81,7 @@ export function SettingsClient({ project, onRotateKeys }: SettingsClientProps) {
 				</div>
 
 				{/* API Keys */}
-				<ApiKeysCard project={project} onRotateKeys={onRotateKeys} />
+				<ApiKeysCard project={project} />
 
 				{/* Danger Zone */}
 				<Card>
