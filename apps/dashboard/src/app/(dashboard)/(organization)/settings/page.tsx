@@ -7,7 +7,6 @@ import {
 } from "@omnibase/core-js";
 import { UserViewer } from "@omnibase/shadcn";
 import { getOmnibaseConfiguration } from "@/lib/server";
-import { getAllProjects } from "@/utils/get-project";
 import { listAPIKeys } from "./actions";
 import { APIKeysSection } from "./api-keys-section";
 import { DeleteSection } from "./delete-section";
@@ -48,16 +47,9 @@ export default async function page() {
 	const rolesClient = new V1TenantsRolesApi(config);
 
 	const client = new V1TenantsRolesApi(config);
-	const definitions = await client.listRoleDefinitions({ subject: "ApiKey" });
-	const projects = await getAllProjects();
-
-	const namespaceMap: Record<string, { id: string; label: string }[]> = {
-		Project:
-			projects?.map((p) => ({
-				id: p.id,
-				label: p.name,
-			})) || [],
-	};
+	const definitions = (
+		await client.listRoleDefinitions({ subject: "ApiKey" })
+	).filter((definition) => definition.namespace === "Tenant");
 	let users: UserResponse[] = [];
 	let roles: ListRolesByTenantRow[] = [];
 	try {
@@ -93,7 +85,7 @@ export default async function page() {
 						initialKeys={apiKeysResponse.api_keys}
 						hasPermission={apiKeysResponse.hasPermission}
 						definitions={definitions}
-						namespaceMap={namespaceMap}
+						namespaceMap={{}}
 					/>
 				</div>
 				<div className="w-full">
