@@ -1,14 +1,6 @@
 "use client";
 
-import {
-	ChevronDown,
-	Cloud,
-	Copy,
-	Database,
-	Globe,
-	Loader2,
-	Mail,
-} from "lucide-react";
+import { ChevronDown, Copy, Database, Globe, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { CopyButton } from "@/components/copy-button";
@@ -28,11 +20,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import type { Project } from "../dashboard/project-provisioning-dashboard";
 import {
-	fetchDatabaseConnectionString,
 	fetchDatabasePassword,
-	fetchPostgrestServiceKey,
 	fetchProjectSecretKey,
-	fetchStorageCredentials,
 } from "../settings/actions";
 
 interface ConfigurationClientProps {
@@ -43,12 +32,7 @@ interface ConfigItem {
 	label: string;
 	value: string | null | undefined;
 	sensitive?: boolean;
-	encryptedField?:
-		| "service_key"
-		| "postgrest_service_key"
-		| "database_password"
-		| "connection_string"
-		| "storage_secret_key";
+	encryptedField?: "service_key" | "database_password";
 }
 
 interface ConfigSection {
@@ -109,16 +93,9 @@ export function ConfigurationClient({ project }: ConfigurationClientProps) {
 
 		try {
 			// Fetch all sensitive values in parallel
-			const [
-				serviceKeyResult,
-				dbPasswordResult,
-				connStringResult,
-				storageResult,
-			] = await Promise.all([
+			const [serviceKeyResult, dbPasswordResult] = await Promise.all([
 				fetchProjectSecretKey(project.id),
 				fetchDatabasePassword(project.id),
-				fetchDatabaseConnectionString(project.id),
-				fetchStorageCredentials(project.id),
 			]);
 
 			// Helper to get value or UNAUTHORIZED
@@ -142,10 +119,10 @@ export function ConfigurationClient({ project }: ConfigurationClientProps) {
 			envVars.push(
 				`OMNIBASE_SERVICE_KEY=${getValue(serviceKeyResult, "serviceKey")}`,
 			);
-
-			// Database
 			if (project.postgrest_url)
 				envVars.push(`OMNIBASE_POSTGREST_URL=${project.postgrest_url}`);
+
+			// Database
 			if (project.database_host)
 				envVars.push(`OMNIBASE_DATABASE_HOST=${project.database_host}`);
 			if (project.database_port)
@@ -157,27 +134,6 @@ export function ConfigurationClient({ project }: ConfigurationClientProps) {
 			envVars.push(
 				`OMNIBASE_DATABASE_PASSWORD=${getValue(dbPasswordResult, "password")}`,
 			);
-			envVars.push(
-				`OMNIBASE_DATABASE_URL=${getValue(connStringResult, "connectionString")}`,
-			);
-
-			// Storage
-			if (project.storage_bucket_name)
-				envVars.push(`OMNIBASE_STORAGE_BUCKET=${project.storage_bucket_name}`);
-			if (project.storage_endpoint)
-				envVars.push(`OMNIBASE_STORAGE_ENDPOINT=${project.storage_endpoint}`);
-			if (project.storage_access_key)
-				envVars.push(
-					`OMNIBASE_STORAGE_ACCESS_KEY=${project.storage_access_key}`,
-				);
-			envVars.push(
-				`OMNIBASE_STORAGE_SECRET_KEY=${getValue(storageResult, "secretKey")}`,
-			);
-
-			// Email
-			// Email is configured via SES (tenant name + config set); no per-branch token.
-
-			// Worker URLs are now managed per-deployment — use 'cloud workers list' to see them
 
 			navigator.clipboard.writeText(envVars.join("\n"));
 
@@ -237,12 +193,6 @@ export function ConfigurationClient({ project }: ConfigurationClientProps) {
 						error?: string;
 						serviceKey?: string;
 						password?: string;
-						connectionString?: string;
-						token?: string;
-						accessKey?: string;
-						secretKey?: string;
-						endpoint?: string;
-						bucketName?: string;
 				  }
 				| undefined;
 			switch (encryptedField) {
@@ -253,31 +203,10 @@ export function ConfigurationClient({ project }: ConfigurationClientProps) {
 						setDecryptedValues((prev) => new Map(prev).set(key, value));
 					}
 					break;
-				case "postgrest_service_key":
-					result = await fetchPostgrestServiceKey(project.id);
-					if (result?.success && result.serviceKey) {
-						const value = result.serviceKey;
-						setDecryptedValues((prev) => new Map(prev).set(key, value));
-					}
-					break;
 				case "database_password":
 					result = await fetchDatabasePassword(project.id);
 					if (result?.success && result.password) {
 						const value = result.password;
-						setDecryptedValues((prev) => new Map(prev).set(key, value));
-					}
-					break;
-				case "connection_string":
-					result = await fetchDatabaseConnectionString(project.id);
-					if (result?.success && result.connectionString) {
-						const value = result.connectionString;
-						setDecryptedValues((prev) => new Map(prev).set(key, value));
-					}
-					break;
-				case "storage_secret_key":
-					result = await fetchStorageCredentials(project.id);
-					if (result?.success && result.secretKey) {
-						const value = result.secretKey;
 						setDecryptedValues((prev) => new Map(prev).set(key, value));
 					}
 					break;
@@ -315,6 +244,7 @@ export function ConfigurationClient({ project }: ConfigurationClientProps) {
 			// TODO: Possibly add `provider` here that shows deployment type/name
 			items: [
 				{ label: "API URL", value: project.api_url },
+				{ label: "PostgREST URL", value: project.postgrest_url },
 				{
 					label: "REST API Service Key",
 					value: project.api_service_key_encrypted,
@@ -329,7 +259,6 @@ export function ConfigurationClient({ project }: ConfigurationClientProps) {
 			icon: <Database className="h-4 w-4" />,
 			// TODO: Possibly add 'provider' here that shows database provider
 			items: [
-				{ label: "PostgREST URL", value: project.postgrest_url },
 				{ label: "Database Host", value: project.database_host },
 				{ label: "Database Port", value: project.database_port?.toString() },
 				{ label: "Database Name", value: project.database_name },
@@ -340,38 +269,6 @@ export function ConfigurationClient({ project }: ConfigurationClientProps) {
 					sensitive: true,
 					encryptedField: "database_password",
 				},
-				{
-					label: "Connection String",
-					value: project.database_connection_string_encrypted,
-					sensitive: true,
-					encryptedField: "connection_string",
-				},
-			],
-		},
-		{
-			title: "Storage",
-			description: "Object storage configuration",
-			icon: <Cloud className="h-4 w-4" />,
-			// TODO: Possibly add 'provider' here that shows storage provider
-			items: [
-				{ label: "Storage Bucket Name", value: project.storage_bucket_name },
-				{ label: "Storage Endpoint", value: project.storage_endpoint },
-				{ label: "Storage Access Key", value: project.storage_access_key },
-				{
-					label: "Storage Secret Key",
-					value: project.storage_secret_key_encrypted,
-					sensitive: true,
-					encryptedField: "storage_secret_key",
-				},
-			],
-		},
-		{
-			title: "Email",
-			description: "Email service configuration",
-			icon: <Mail className="h-5 w-5" />,
-			items: [
-				{ label: "SES Tenant Name", value: project.ses_tenant_name },
-				{ label: "SES Config Set", value: project.ses_config_set },
 			],
 		},
 	];
