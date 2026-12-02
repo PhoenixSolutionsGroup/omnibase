@@ -568,6 +568,9 @@ func BuildRolesFromMetadata(definitions []ParsedNamespaceDefinition) []ParsedRol
 	rolePerms := map[string][]string{}
 
 	for _, def := range definitions {
+		if !strings.EqualFold(def.Namespace, "Tenant") {
+			continue
+		}
 		ns := strings.ToLower(def.Namespace)
 		for _, rel := range def.RelationsMetadata {
 			for _, role := range rel.Roles {

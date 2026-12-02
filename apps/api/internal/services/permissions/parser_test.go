@@ -99,6 +99,39 @@ func TestValidateRequirements(t *testing.T) {
 	})
 }
 
+func TestBuildRolesFromMetadataOnlyIncludesTenant(t *testing.T) {
+	definitions := []ParsedNamespaceDefinition{
+		{
+			Namespace: "Tenant",
+			RelationsMetadata: []RelationMetadata{
+				{Name: "can_view_projects", Roles: []string{"owner", "admin"}},
+				{Name: "can_manage_domains", Roles: []string{"owner"}},
+			},
+		},
+		{
+			Namespace: "Project",
+			RelationsMetadata: []RelationMetadata{
+				{Name: "can_view_workers", Roles: []string{"owner"}},
+			},
+		},
+		{
+			Namespace: "Projectbranch",
+			RelationsMetadata: []RelationMetadata{
+				{Name: "can_view_db_secret_key", Roles: []string{"owner"}},
+			},
+		},
+	}
+
+	roles := BuildRolesFromMetadata(definitions)
+
+	byRole := map[string][]string{}
+	for _, role := range roles {
+		byRole[role.Role] = role.Permissions
+	}
+	assert.ElementsMatch(t, []string{"tenant#can_view_projects", "tenant#can_manage_domains"}, byRole["owner"])
+	assert.Equal(t, []string{"tenant#can_view_projects"}, byRole["admin"])
+}
+
 func TestStripNamespaceSourceRemovesNonOPLConstructs(t *testing.T) {
 	source := `
 import type { Context, Namespace } from "./types";
