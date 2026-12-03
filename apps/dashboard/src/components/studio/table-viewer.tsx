@@ -11,6 +11,7 @@ import {
 	Columns3,
 	Loader2,
 	MoreHorizontal,
+	Pen,
 	Plus,
 	Trash,
 } from "lucide-react";
@@ -653,6 +654,7 @@ export function TableViewer({
 																setRowDialogOpen(true);
 															}}
 														>
+															<Pen />
 															Edit
 														</DropdownMenuItem>
 														<DropdownMenuItem
@@ -662,6 +664,7 @@ export function TableViewer({
 																setTimeout(() => setDeleteDialogOpen(true), 0);
 															}}
 														>
+															<Trash />
 															Delete
 														</DropdownMenuItem>
 													</DropdownMenuContent>

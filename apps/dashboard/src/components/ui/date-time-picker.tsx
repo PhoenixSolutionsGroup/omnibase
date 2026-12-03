@@ -93,7 +93,7 @@ export function DateTimePicker({
 
 	return (
 		<Popover open={open} onOpenChange={setOpen}>
-			<PopoverTrigger render={<div></div>}>
+			<PopoverTrigger asChild>
 				<Button
 					type="button"
 					variant="outline"

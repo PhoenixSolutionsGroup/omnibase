@@ -16,7 +16,6 @@ import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
-	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
@@ -187,7 +186,6 @@ export function APIKeysSection({
 														<Copy className="mr-2 h-4 w-4" />
 														Copy ID
 													</DropdownMenuItem>
-													<DropdownMenuSeparator />
 													<DropdownMenuItem
 														className="text-destructive focus:text-destructive"
 														onClick={() => handleRevokeAPIKey(key.id, key.name)}
