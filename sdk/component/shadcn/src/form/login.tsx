@@ -209,7 +209,6 @@ export function LoginForm({
 
 	return (
 		<div className="w-90 md:w-100">
-			<Messages flow={flow ?? undefined} />
 			<Card
 				className={cn(
 					"w-full mx-auto",
