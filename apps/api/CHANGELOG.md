@@ -1,3 +1,10 @@
+## [0.25.1](https://github.com/PhoenixSolutionsGroup/omnibase/compare/api-v0.25.0...api-v0.25.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* fetch permissions from s3 ([e3fe7f4](https://github.com/PhoenixSolutionsGroup/omnibase/commit/e3fe7f4f13b45381f5ebe5c714b7b5c7aa72a3a7))
+
 # [0.25.0](https://github.com/PhoenixSolutionsGroup/omnibase/compare/api-v0.24.0...api-v0.25.0) (2026-12-02)
 
 
