@@ -164,7 +164,7 @@ export function CreateAPIKeyDialog({
 				</Button>
 			</DialogTrigger>
 			<DialogContent
-				className="max-h-[85vh] overflow-y-auto sm:max-w-2xl"
+				className="sm:max-w-2xl"
 				onInteractOutside={(e) => {
 					if (lockClose) e.preventDefault();
 				}}
@@ -241,7 +241,7 @@ export function CreateAPIKeyDialog({
 						<div className="space-y-2">
 							<Label>Permissions</Label>
 							<PermissionsSelectorTree
-								definitions={definitions} // back to the original, drop sortedDefinitions
+								definitions={definitions}
 								namespaceMap={lowerNamespaceMap}
 								value={selectedPermissions}
 								onChange={setSelectedPermissions}
