@@ -7,7 +7,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import { Messages } from "../components/ui/messages";
 import { getProviderIcon } from "./components/provider-icons";
 import { isUiNodeInputAttributes } from "./types";
 
@@ -209,7 +208,6 @@ export function LoginForm({
 
 	return (
 		<div className="w-90 md:w-100">
-			<Messages flow={flow ?? undefined} />
 			<Card
 				className={cn(
 					"w-full mx-auto",
