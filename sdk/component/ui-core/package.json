@@ -1,0 +1,32 @@
+{
+	"name": "@omnibase/ui-core",
+	"version": "0.0.0",
+	"description": "Framework-agnostic logic, variants, and class helpers for OmniBase UI components",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/PhoenixSolutionsGroup/omnibase"
+	},
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.json",
+		"test": "bun test",
+		"prepublishOnly": "bun run build"
+	},
+	"dependencies": {
+		"class-variance-authority": "^0.7.1",
+		"clsx": "^2.1.1",
+		"tailwind-merge": "^3.4.0"
+	},
+	"devDependencies": {
+		"typescript": "^5.9.3"
+	}
+}

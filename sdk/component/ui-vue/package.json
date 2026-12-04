@@ -1,0 +1,37 @@
+{
+	"name": "@omnibase/ui-vue",
+	"version": "0.0.0",
+	"description": "OmniBase UI components for Vue 3, compiled from Mitosis",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/PhoenixSolutionsGroup/omnibase"
+	},
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"require": "./dist/index.cjs"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "vite build && vue-tsc --declaration --emitDeclarationOnly -p tsconfig.json",
+		"prepublishOnly": "bun run build"
+	},
+	"dependencies": {
+		"@omnibase/ui-core": "workspace:*"
+	},
+	"peerDependencies": {
+		"vue": "^3.4.0"
+	},
+	"devDependencies": {
+		"@vitejs/plugin-vue": "^6.0.1",
+		"typescript": "^5.9.3",
+		"vite": "^7.3.0",
+		"vue": "^3.5.13",
+		"vue-tsc": "^3.1.0"
+	}
+}

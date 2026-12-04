@@ -1,0 +1,18 @@
+{
+	"name": "@omnibase/ui-mitosis",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Mitosis source for OmniBase UI components. Compiled into @omnibase/ui-react and @omnibase/ui-vue.",
+	"type": "module",
+	"scripts": {
+		"build": "mitosis build && bun scripts/copy-output.ts"
+	},
+	"dependencies": {
+		"@omnibase/ui-core": "workspace:*"
+	},
+	"devDependencies": {
+		"@builder.io/mitosis": "0.14.4",
+		"@builder.io/mitosis-cli": "0.14.4",
+		"typescript": "^5.9.3"
+	}
+}
