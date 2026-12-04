@@ -12,7 +12,7 @@ info:
     url: https://opensource.org/licenses/MIT
   termsOfService: https://omnibase.dev/terms
   title: Omnibase REST API
-  version: 0.25.0
+  version: 0.25.1
 servers:
   - description: Production server
     url: https://api.omnibase.tech

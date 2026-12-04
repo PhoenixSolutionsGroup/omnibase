@@ -1,3 +1,10 @@
+## [0.25.2](https://github.com/PhoenixSolutionsGroup/omnibase/compare/api-v0.25.1...api-v0.25.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* fix atlas permissions ([6bf7321](https://github.com/PhoenixSolutionsGroup/omnibase/commit/6bf732143d985e3cbce6ffaa1949a0de80fb52a5))
+
 ## [0.25.1](https://github.com/PhoenixSolutionsGroup/omnibase/compare/api-v0.25.0...api-v0.25.1) (2026-12-03)
 
 
