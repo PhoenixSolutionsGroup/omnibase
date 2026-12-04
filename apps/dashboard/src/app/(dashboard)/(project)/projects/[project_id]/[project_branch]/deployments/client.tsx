@@ -287,14 +287,7 @@ export function DeploymentClient({
 								<span>-</span>
 								<div className="text-muted-foreground">
 									<span> Worker URL: </span>
-									<a
-										href="#"
-										target="_blank"
-										rel="noopener noreferrer"
-										className="text-primary hover:underline"
-									>
-										-
-									</a>
+									<span className="text-primary hover:underline">-</span>
 								</div>
 							</div>
 						</Alert>
