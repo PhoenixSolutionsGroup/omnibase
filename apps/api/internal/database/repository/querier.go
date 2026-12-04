@@ -30,6 +30,7 @@ type Querier interface {
 	DeleteStripeWebhookByStripeID(ctx context.Context, stripeID string) error
 	DeleteSystemEmailTemplateByName(ctx context.Context, name string) (int64, error)
 	DeleteTenant(ctx context.Context, id string) error
+	DeleteTenantInvite(ctx context.Context, id string) error
 	DeleteTenantUser(ctx context.Context, arg DeleteTenantUserParams) error
 	GetActiveInviteByToken(ctx context.Context, token string) (AuthTenantInvite, error)
 	GetActiveTenantForUser(ctx context.Context, userID string) (GetActiveTenantForUserRow, error)
@@ -60,7 +61,9 @@ type Querier interface {
 	MarkInviteUsed(ctx context.Context, id string) error
 	MarkStorageObjectPublic(ctx context.Context, id uuid.UUID) error
 	RecordEmailSend(ctx context.Context, arg RecordEmailSendParams) (EmailHistory, error)
+	ReleaseEmailSend(ctx context.Context) error
 	RemoveUserFromRole(ctx context.Context, arg RemoveUserFromRoleParams) error
+	ReserveEmailSend(ctx context.Context, monthlyCap int64) (int64, error)
 	SetActiveUserTenant(ctx context.Context, arg SetActiveUserTenantParams) error
 	UpdateRolePermissions(ctx context.Context, arg UpdateRolePermissionsParams) (UpdateRolePermissionsRow, error)
 	UpdateStripeWebhook(ctx context.Context, arg UpdateStripeWebhookParams) error

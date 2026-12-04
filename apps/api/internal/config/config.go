@@ -124,6 +124,7 @@ type SMTPConfig struct {
 	ExtraHeaders  []string
 	SendLimit     int
 	SendWindow    time.Duration
+	MonthlyCap    int64
 }
 
 func New() *Config {
@@ -183,6 +184,7 @@ func New() *Config {
 			ExtraHeaders:  parseCommaSeparated(os.Getenv("SMTP_EXTRA_HEADERS")),
 			SendLimit:     getIntEnv("EMAIL_SEND_LIMIT", 100),
 			SendWindow:    getDurationEnv("EMAIL_SEND_WINDOW", time.Hour),
+			MonthlyCap:    int64(getIntEnv("EMAIL_MONTHLY_CAP", 0)),
 		},
 		PermissionsConfig: PermissionsConfig{
 			ReadURL:  os.Getenv("PERMISSIONS_READ_URL"),

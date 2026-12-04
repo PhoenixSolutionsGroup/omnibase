@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/jackc/pgx/v5/pgtype"
 )
 
 type AuthTenant struct {
@@ -57,6 +58,11 @@ type EmailHistory struct {
 	TemplateData      []byte    `json:"template_data"`
 	ProviderMessageID *string   `json:"provider_message_id"`
 	CreatedAt         time.Time `json:"created_at"`
+}
+
+type EmailMonthlyUsage struct {
+	Period pgtype.Date `json:"period"`
+	Sends  int64       `json:"sends"`
 }
 
 type EmailSystemTemplate struct {

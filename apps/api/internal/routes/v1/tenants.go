@@ -15,6 +15,7 @@ import (
 	"api/internal/services/auth"
 	"api/internal/services/billing"
 	"api/internal/services/email"
+	"api/internal/services/managed_limits"
 	"api/internal/services/permissions"
 	"api/internal/services/permissions/rbac"
 	"api/internal/services/stripe_client"
@@ -34,6 +35,7 @@ func SetUpTenantRoutes(_ *gin.RouterGroup, api huma.API, d Deps) {
 	rbacSvc := rbac.New(rbac.Deps{Repo: repo, Perms: perms})
 	emailSvc, err := email.New(email.Deps{
 		Repo:          repo,
+		CapSource:     managed_limits.CapSource(cfg),
 		ConnectionURI: cfg.SMTPConfig.ConnectionURI,
 		DefaultFrom:   cfg.SMTPConfig.FromEmail,
 		ExtraHeaders:  cfg.SMTPConfig.ExtraHeaders,

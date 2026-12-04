@@ -2,6 +2,7 @@ package email
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"github.com/danielgtaylor/huma/v2"
@@ -36,6 +37,9 @@ func (h *Handler) SendHTML(ctx context.Context, in *SendHTMLInput) (*SendOutput,
 		TenantID: in.TenantID,
 	}); err != nil {
 		logger.Logger.Error("Failed to send email", "error", err, "to", in.Body.To)
+		if errors.Is(err, email.ErrMonthlyLimitExceeded) {
+			return nil, huma.Error429TooManyRequests("Email monthly limit reached")
+		}
 		return nil, huma.Error500InternalServerError(fmt.Errorf("%w: %w", SendError, err).Error())
 	}
 

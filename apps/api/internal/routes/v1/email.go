@@ -13,6 +13,7 @@ import (
 	"api/internal/logger"
 	"api/internal/middleware"
 	emailsvc "api/internal/services/email"
+	"api/internal/services/managed_limits"
 )
 
 func SetUpEmailRoutes(_ *gin.RouterGroup, api huma.API, d Deps) {
@@ -22,6 +23,7 @@ func SetUpEmailRoutes(_ *gin.RouterGroup, api huma.API, d Deps) {
 
 	emailService, err := emailsvc.New(emailsvc.Deps{
 		Repo:          repo,
+		CapSource:     managed_limits.CapSource(cfg),
 		ConnectionURI: cfg.SMTPConfig.ConnectionURI,
 		DefaultFrom:   cfg.SMTPConfig.FromEmail,
 		ExtraHeaders:  cfg.SMTPConfig.ExtraHeaders,

@@ -22,9 +22,15 @@ type SendArgs struct {
 func (s *Service) Send(ctx context.Context, args SendArgs) error {
 	logger.Logger.Debug("Sending email", "to", args.To, "subject", args.Subject)
 
+	release, err := s.reserve(ctx)
+	if err != nil {
+		return err
+	}
+
 	from := s.fromOrDefault(args.From)
 	msg := buildMessageMultipart(from, args.To, args.Subject, args.HTML, args.Plain, s.extraHeaders...)
 	if err := s.send(from, args.To, msg); err != nil {
+		release()
 		return fmt.Errorf("%w: %w", SendError, err)
 	}
 	s.recordHistory(ctx, args.TenantID, args.To, args.Subject, args.HTML, args.Plain, "", nil)

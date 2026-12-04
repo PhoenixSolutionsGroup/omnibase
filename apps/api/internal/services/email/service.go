@@ -14,6 +14,7 @@ var InvalidSMTPURIError = errors.New("Invalid SMTP connection URI")
 
 type Service struct {
 	repo            repository.Querier
+	capSource       CapSource
 	host            string
 	port            string
 	username        string
@@ -25,6 +26,7 @@ type Service struct {
 
 type Deps struct {
 	Repo          repository.Querier
+	CapSource     CapSource
 	ConnectionURI string
 	DefaultFrom   string
 	ExtraHeaders  []string
@@ -60,6 +62,7 @@ func New(deps Deps) (*Service, error) {
 
 	return &Service{
 		repo:            deps.Repo,
+		capSource:       deps.CapSource,
 		host:            host,
 		port:            port,
 		username:        username,
