@@ -1,7 +1,9 @@
 "use client";
 
 import type { AuthTenant as Tenant } from "@omnibase/core-js";
-import { SwitchActiveTenant } from "@omnibase/shadcn";
+import { SwitchActiveTenant } from "@omnibase/ui-react";
+
+// import { SwitchActiveTenant } from "@omnibase/shadcn";
 
 interface OrganizationDropdownProps {
 	tenants?: Tenant[];
