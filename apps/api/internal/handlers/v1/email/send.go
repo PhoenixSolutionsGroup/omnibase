@@ -49,6 +49,9 @@ func (h *Handler) Send(ctx context.Context, in *SendTemplateInput) (*SendOutput,
 			"error", err,
 			"to", in.Body.To,
 			"template", in.Body.TemplateType)
+		if errors.Is(err, email.ErrMonthlyLimitExceeded) {
+			return nil, huma.Error429TooManyRequests("Email monthly limit reached")
+		}
 		if errors.Is(err, pgx.ErrNoRows) {
 			return nil, huma.Error404NotFound("Template not found")
 		}

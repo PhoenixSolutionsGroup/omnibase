@@ -109,6 +109,12 @@ func (h *Handler) Create(ctx context.Context, in *CreateInput) (*CreateOutput, e
 			InviteURL:  inviteURL,
 		},
 	}); err != nil {
+		if errors.Is(err, email.ErrMonthlyLimitExceeded) {
+			if delErr := h.repo.DeleteTenantInvite(ctx, invite.ID); delErr != nil {
+				logger.Logger.Warn("Failed to roll back invite after email limit", "invite_id", invite.ID, "error", delErr)
+			}
+			return nil, huma.Error429TooManyRequests("Email monthly limit reached")
+		}
 		logger.Logger.Warn("Failed to send invite email", "to", invite.Email, "error", err)
 	}
 

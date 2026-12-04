@@ -1233,6 +1233,63 @@ func (_c *MockQuerier_DeleteTenant_Call) RunAndReturn(run func(ctx context.Conte
 	return _c
 }
 
+// DeleteTenantInvite provides a mock function for the type MockQuerier
+func (_mock *MockQuerier) DeleteTenantInvite(ctx context.Context, id string) error {
+	ret := _mock.Called(ctx, id)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteTenantInvite")
+	}
+
+	var r0 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) error); ok {
+		r0 = returnFunc(ctx, id)
+	} else {
+		r0 = ret.Error(0)
+	}
+	return r0
+}
+
+// MockQuerier_DeleteTenantInvite_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteTenantInvite'
+type MockQuerier_DeleteTenantInvite_Call struct {
+	*mock.Call
+}
+
+// DeleteTenantInvite is a helper method to define mock.On call
+//   - ctx context.Context
+//   - id string
+func (_e *MockQuerier_Expecter) DeleteTenantInvite(ctx any, id any) *MockQuerier_DeleteTenantInvite_Call {
+	return &MockQuerier_DeleteTenantInvite_Call{Call: _e.mock.On("DeleteTenantInvite", ctx, id)}
+}
+
+func (_c *MockQuerier_DeleteTenantInvite_Call) Run(run func(ctx context.Context, id string)) *MockQuerier_DeleteTenantInvite_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockQuerier_DeleteTenantInvite_Call) Return(err error) *MockQuerier_DeleteTenantInvite_Call {
+	_c.Call.Return(err)
+	return _c
+}
+
+func (_c *MockQuerier_DeleteTenantInvite_Call) RunAndReturn(run func(ctx context.Context, id string) error) *MockQuerier_DeleteTenantInvite_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // DeleteTenantUser provides a mock function for the type MockQuerier
 func (_mock *MockQuerier) DeleteTenantUser(ctx context.Context, arg repository.DeleteTenantUserParams) error {
 	ret := _mock.Called(ctx, arg)
@@ -3174,6 +3231,57 @@ func (_c *MockQuerier_RecordEmailSend_Call) RunAndReturn(run func(ctx context.Co
 	return _c
 }
 
+// ReleaseEmailSend provides a mock function for the type MockQuerier
+func (_mock *MockQuerier) ReleaseEmailSend(ctx context.Context) error {
+	ret := _mock.Called(ctx)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ReleaseEmailSend")
+	}
+
+	var r0 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context) error); ok {
+		r0 = returnFunc(ctx)
+	} else {
+		r0 = ret.Error(0)
+	}
+	return r0
+}
+
+// MockQuerier_ReleaseEmailSend_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ReleaseEmailSend'
+type MockQuerier_ReleaseEmailSend_Call struct {
+	*mock.Call
+}
+
+// ReleaseEmailSend is a helper method to define mock.On call
+//   - ctx context.Context
+func (_e *MockQuerier_Expecter) ReleaseEmailSend(ctx any) *MockQuerier_ReleaseEmailSend_Call {
+	return &MockQuerier_ReleaseEmailSend_Call{Call: _e.mock.On("ReleaseEmailSend", ctx)}
+}
+
+func (_c *MockQuerier_ReleaseEmailSend_Call) Run(run func(ctx context.Context)) *MockQuerier_ReleaseEmailSend_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockQuerier_ReleaseEmailSend_Call) Return(err error) *MockQuerier_ReleaseEmailSend_Call {
+	_c.Call.Return(err)
+	return _c
+}
+
+func (_c *MockQuerier_ReleaseEmailSend_Call) RunAndReturn(run func(ctx context.Context) error) *MockQuerier_ReleaseEmailSend_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // RemoveUserFromRole provides a mock function for the type MockQuerier
 func (_mock *MockQuerier) RemoveUserFromRole(ctx context.Context, arg repository.RemoveUserFromRoleParams) error {
 	ret := _mock.Called(ctx, arg)
@@ -3227,6 +3335,72 @@ func (_c *MockQuerier_RemoveUserFromRole_Call) Return(err error) *MockQuerier_Re
 }
 
 func (_c *MockQuerier_RemoveUserFromRole_Call) RunAndReturn(run func(ctx context.Context, arg repository.RemoveUserFromRoleParams) error) *MockQuerier_RemoveUserFromRole_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ReserveEmailSend provides a mock function for the type MockQuerier
+func (_mock *MockQuerier) ReserveEmailSend(ctx context.Context, monthlyCap int64) (int64, error) {
+	ret := _mock.Called(ctx, monthlyCap)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ReserveEmailSend")
+	}
+
+	var r0 int64
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int64) (int64, error)); ok {
+		return returnFunc(ctx, monthlyCap)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int64) int64); ok {
+		r0 = returnFunc(ctx, monthlyCap)
+	} else {
+		r0 = ret.Get(0).(int64)
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, int64) error); ok {
+		r1 = returnFunc(ctx, monthlyCap)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockQuerier_ReserveEmailSend_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ReserveEmailSend'
+type MockQuerier_ReserveEmailSend_Call struct {
+	*mock.Call
+}
+
+// ReserveEmailSend is a helper method to define mock.On call
+//   - ctx context.Context
+//   - monthlyCap int64
+func (_e *MockQuerier_Expecter) ReserveEmailSend(ctx any, monthlyCap any) *MockQuerier_ReserveEmailSend_Call {
+	return &MockQuerier_ReserveEmailSend_Call{Call: _e.mock.On("ReserveEmailSend", ctx, monthlyCap)}
+}
+
+func (_c *MockQuerier_ReserveEmailSend_Call) Run(run func(ctx context.Context, monthlyCap int64)) *MockQuerier_ReserveEmailSend_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int64
+		if args[1] != nil {
+			arg1 = args[1].(int64)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockQuerier_ReserveEmailSend_Call) Return(n int64, err error) *MockQuerier_ReserveEmailSend_Call {
+	_c.Call.Return(n, err)
+	return _c
+}
+
+func (_c *MockQuerier_ReserveEmailSend_Call) RunAndReturn(run func(ctx context.Context, monthlyCap int64) (int64, error)) *MockQuerier_ReserveEmailSend_Call {
 	_c.Call.Return(run)
 	return _c
 }

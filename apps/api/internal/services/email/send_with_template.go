@@ -65,7 +65,14 @@ func (s *Service) SendWithTemplate(ctx context.Context, req SendWithTemplateRequ
 
 	from := s.fromOrDefault(req.From)
 	msg := buildMessage(from, req.To, subject.String(), body.String(), s.extraHeaders...)
+
+	release, err := s.reserve(ctx)
+	if err != nil {
+		return err
+	}
+
 	if err := s.send(from, req.To, msg); err != nil {
+		release()
 		return fmt.Errorf("%w: %w", SendError, err)
 	}
 	s.recordHistory(ctx, req.TenantID, req.To, subject.String(), body.String(), "", req.TemplateType, req.Data)
