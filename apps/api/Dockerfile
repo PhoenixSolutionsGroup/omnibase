@@ -39,7 +39,7 @@ COPY --from=builder /tmp /tmp
 
 # Copy the binary
 COPY --from=builder /build/api /api
-COPY --from=atlas /atlas /atlas
+COPY --from=atlas --chmod=0755 /atlas /atlas
 
 # Copy static files (schemas)
 COPY --from=builder /build/internal/static /internal/static
