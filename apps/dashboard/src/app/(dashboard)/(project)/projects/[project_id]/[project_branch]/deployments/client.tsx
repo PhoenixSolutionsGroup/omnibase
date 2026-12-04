@@ -292,7 +292,6 @@ export function DeploymentClient({
 										target="_blank"
 										rel="noopener noreferrer"
 										className="text-primary hover:underline"
-										
 									>
 										-
 									</a>
