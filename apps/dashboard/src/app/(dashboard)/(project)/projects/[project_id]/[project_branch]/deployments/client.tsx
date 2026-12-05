@@ -279,9 +279,38 @@ export function DeploymentClient({
 					</div>
 				)}
 
-				{!loading && !error && workers.length === 0 && (
-					<div className="flex items-center justify-center p-8">
-						<p className="text-muted-foreground">No workers found</p>
+				{!loading && !error && !currentWorker && (
+					<div className="space-y-4">
+						<Alert>
+							<div className="flex gap-4 items-center">
+								<StatusBadge {...state} variant="dot" />
+								<span>-</span>
+								<div className="text-muted-foreground">
+									<span> Worker URL: </span>
+									<span className="text-primary hover:underline">-</span>
+								</div>
+							</div>
+						</Alert>
+
+						<Metrics
+							projectId={branchId}
+							workerName={""}
+							startTime={startTime}
+							endTime={endTime}
+						/>
+
+						<div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+							<div className="col-span-2">
+								<Logs
+									projectId={branchId}
+									workerName={""}
+									startTime={startTime}
+									endTime={endTime}
+								/>
+							</div>
+
+							<Domains projectId={branchId} workerName={""} />
+						</div>
 					</div>
 				)}
 			</div>

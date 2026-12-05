@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
+import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
 import {
 	Card,
@@ -298,9 +298,10 @@ function ChartAreaInteractive({
 								/>
 							}
 						/>
+						<YAxis tickLine={false} axisLine={false} width={40} />
 						<Area
 							dataKey="error"
-							type="natural"
+							type="monotone"
 							fill="url(#fillError)"
 							stroke="var(--color-error)"
 							strokeOpacity={0.8}
@@ -308,7 +309,7 @@ function ChartAreaInteractive({
 						/>
 						<Area
 							dataKey="requests"
-							type="natural"
+							type="monotone"
 							fill="url(#fillRequests)"
 							stroke="var(--color-requests)"
 							stackId="a"

@@ -208,7 +208,7 @@ export function LogsClient({
 				{!isLoading &&
 					logsData &&
 					(!logsData.logs || logsData.logs.length === 0) && (
-						<div className="shrink-0 border rounded-lg p-8 text-center text-muted-foreground">
+						<div className="shrink-0 border rounded-lg p-8 text-center text-muted-foreground text-xs">
 							No logs found for this service
 						</div>
 					)}
