@@ -1,0 +1,29 @@
+{
+	"name": "@omnibase/storybook",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Storybook showcasing the OmniBase Mitosis UI components",
+	"type": "module",
+	"scripts": {
+		"storybook": "storybook dev -p 6007",
+		"build-storybook": "storybook build"
+	},
+	"dependencies": {
+		"@omnibase/ui-core": "workspace:*",
+		"@omnibase/ui-react": "workspace:*"
+	},
+	"devDependencies": {
+		"@storybook/addon-docs": "10.2.8",
+		"@storybook/react-vite": "10.2.8",
+		"@tailwindcss/vite": "^4.1.18",
+		"@types/react": "^19.2.7",
+		"@types/react-dom": "^19.2.3",
+		"@vitejs/plugin-react": "^5.1.2",
+		"react": "^19.2.3",
+		"react-dom": "^19.2.3",
+		"storybook": "10.2.8",
+		"tailwindcss": "^4.1.18",
+		"typescript": "^5.9.3",
+		"vite": "^7.3.0"
+	}
+}

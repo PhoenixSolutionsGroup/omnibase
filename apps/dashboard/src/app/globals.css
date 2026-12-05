@@ -4,6 +4,7 @@
 
 /* Scan @omnibase/shadcn package for Tailwind classes */
 @source "../../../../node_modules/@omnibase/shadcn/dist";
+@source "../../../../node_modules/@omnibase/ui-react/dist";
 
 @custom-variant dark (&:is(.dark *));
 

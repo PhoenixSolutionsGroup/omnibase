@@ -1,0 +1,39 @@
+{
+	"name": "@omnibase/ui-react",
+	"version": "0.0.0",
+	"description": "OmniBase UI components for React and Next.js, compiled from Mitosis",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/PhoenixSolutionsGroup/omnibase"
+	},
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"require": "./dist/index.cjs"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsup",
+		"prepublishOnly": "bun run build"
+	},
+	"dependencies": {
+		"@omnibase/ui-core": "workspace:*"
+	},
+	"peerDependencies": {
+		"react": "^19.1.0",
+		"react-dom": "^19.1.0"
+	},
+	"devDependencies": {
+		"@types/react": "^19.2.7",
+		"@types/react-dom": "^19.2.3",
+		"react": "^19.2.3",
+		"react-dom": "^19.2.3",
+		"tsup": "^8.5.1",
+		"typescript": "^5.9.3"
+	}
+}

@@ -75,6 +75,16 @@
 			}
 		},
 		{
+			"includes": ["sdk/mitosis/components/**/*.lite.tsx"],
+			"linter": {
+				"rules": {
+					"suspicious": {
+						"noExplicitAny": "off"
+					}
+				}
+			}
+		},
+		{
 			"includes": ["packages/cli/src/schemas/**"],
 			"formatter": {
 				"enabled": false

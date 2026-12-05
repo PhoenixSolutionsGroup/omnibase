@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+@source "../../mitosis/core/src";
+@source "../../frameworks/react/src";
