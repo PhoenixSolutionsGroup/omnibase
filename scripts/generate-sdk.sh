@@ -110,6 +110,10 @@ if [ "$GENERATE_JS" = true ]; then
   jq '.compilerOptions.module = "nodenext" | .compilerOptions.moduleResolution = "nodenext"' sdk/core/js/tsconfig.esm.json > sdk/core/js/tsconfig.esm.json.tmp && mv sdk/core/js/tsconfig.esm.json.tmp sdk/core/js/tsconfig.esm.json
   echo -e "${GREEN}✓ JavaScript SDK tsconfig.json patched${NC}"
 
+  echo -e "${BLUE}Generating JavaScript SDK client...${NC}"
+  bun "$SCRIPT_DIR/generate-sdk-client.ts"
+  echo -e "${GREEN}✓ JavaScript SDK client generated${NC}"
+
   if [ "$BUILD_JS" = true ]; then
     echo -e "${BLUE}Building JavaScript SDK...${NC}"
     cd sdk/core/js
