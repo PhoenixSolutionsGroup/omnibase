@@ -1,0 +1,2 @@
+#!/usr/bin/env sh
+./scripts/build-packages-if-changed.sh "$(git rev-parse ORIG_HEAD)"

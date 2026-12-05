@@ -1,0 +1,2 @@
+#!/usr/bin/env sh
+./scripts/build-packages-if-changed.sh "$1" "$2"
