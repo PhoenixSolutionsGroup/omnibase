@@ -5,8 +5,9 @@ import path from "node:path";
 const root = import.meta.dir.replace(/\/scripts$/, "");
 
 const targets = [
-	{ from: "output/react", to: "../ui-react/src/generated" },
-	{ from: "output/vue", to: "../ui-vue/src/generated" },
+	{ from: "output/react", to: "../../frameworks/react/src/generated" },
+	{ from: "output/vue", to: "../../frameworks/vue/src/generated" },
+	{ from: "output/svelte", to: "../../frameworks/svelte/src/generated" },
 ];
 
 for (const target of targets) {

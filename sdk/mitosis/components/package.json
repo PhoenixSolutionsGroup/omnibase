@@ -2,7 +2,7 @@
 	"name": "@omnibase/ui-mitosis",
 	"version": "0.0.0",
 	"private": true,
-	"description": "Mitosis source for OmniBase UI components. Compiled into @omnibase/ui-react and @omnibase/ui-vue.",
+	"description": "Mitosis source for OmniBase UI components. Compiled into @omnibase/ui-react, @omnibase/ui-vue, and @omnibase/ui-svelte.",
 	"type": "module",
 	"scripts": {
 		"build": "mitosis build && bun scripts/copy-output.ts"

@@ -1,8 +1,8 @@
 # @omnibase/ui-mitosis
 
-Source for the OmniBase UI components. Edit only the `*.lite.tsx` files here. `bun run build` compiles them with Mitosis into `ui-react/src/generated` and `ui-vue/src/generated`, which are gitignored and rebuilt on every package build.
+Source for the OmniBase UI components. Edit only the `*.lite.tsx` files here. `bun run build` compiles them with Mitosis into `sdk/frameworks/{react,vue,svelte}/src/generated`, which are gitignored and rebuilt on every package build.
 
-Shared logic (class names, variants, data helpers) lives in `@omnibase/ui-core`. These files should stay thin views over that package.
+Shared logic (class names, variants, data helpers) lives in `@omnibase/ui-core` (`sdk/mitosis/core`). These files should stay thin views over that package.
 
 ## Mitosis rules
 

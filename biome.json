@@ -75,7 +75,7 @@
 			}
 		},
 		{
-			"includes": ["sdk/component/ui-mitosis/**/*.lite.tsx"],
+			"includes": ["sdk/mitosis/components/**/*.lite.tsx"],
 			"linter": {
 				"rules": {
 					"suspicious": {

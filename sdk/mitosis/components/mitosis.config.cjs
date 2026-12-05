@@ -1,7 +1,7 @@
 /** @type {import('@builder.io/mitosis').MitosisConfig} */
 module.exports = {
 	files: "src/**",
-	targets: ["react", "vue"],
+	targets: ["react", "vue", "svelte"],
 	dest: "output",
 	commonOptions: {
 		typescript: true,
