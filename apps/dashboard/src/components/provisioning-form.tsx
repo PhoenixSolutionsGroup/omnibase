@@ -4,6 +4,7 @@ import { Database, Globe, Loader2, Server, ShieldCheck } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import * as React from "react";
 import { toast } from "sonner";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -71,6 +72,15 @@ type Plan = {
 type PlansResponse = {
 	tiers: Plan[];
 };
+
+type Entitlement = {
+	free_project_limit: number;
+	free_projects_used: number;
+	free_projects_remaining: number;
+	eligible: boolean;
+};
+
+const SHARED_PLAN_ID = "shared_tier";
 
 type PaymentInterval = Price["interval"];
 
@@ -202,6 +212,9 @@ export function ProvisioningForm({
 	const [loading, setLoading] = React.useState(true);
 	const [submitting, setSubmitting] = React.useState(false);
 	const [plans, setPlans] = React.useState<Plan[]>([]);
+	const [entitlement, setEntitlement] = React.useState<Entitlement | null>(
+		null,
+	);
 	const [paymentInterval, setPaymentInterval] =
 		React.useState<PaymentInterval>("month");
 
@@ -270,6 +283,25 @@ export function ProvisioningForm({
 	}, [managed_hosting_url]);
 
 	React.useEffect(() => {
+		if (isBranchMode) return;
+
+		async function fetchEntitlement() {
+			try {
+				const res = await fetch(
+					`${managed_hosting_url}/api/v1/projects/entitlements`,
+					{ credentials: "include" },
+				);
+				if (!res.ok) return;
+				setEntitlement(await res.json());
+			} catch {
+				setEntitlement(null);
+			}
+		}
+
+		fetchEntitlement();
+	}, [isBranchMode, managed_hosting_url]);
+
+	React.useEffect(() => {
 		if (plans.length === 0) return;
 
 		const plan = plans.find((p) => p.id === tierId) ?? plans[0];
@@ -320,14 +352,25 @@ export function ProvisioningForm({
 
 	const selectedRegion = availableRegions.find((r) => r.id === regionId);
 
+	const freeProjectsRemaining = entitlement?.free_projects_remaining ?? 0;
+	const freeSharedEligible =
+		!isBranchMode &&
+		entitlement?.eligible === true &&
+		freeProjectsRemaining > 0;
+	const freeSharedSelected =
+		freeSharedEligible && selectedPlan?.id === SHARED_PLAN_ID;
+
 	// Plan price + selected add-ons, for a given interval.
 	const totalFor = React.useCallback(
 		(interval: PaymentInterval): number | null => {
+			if (freeSharedEligible && selectedPlan?.id === SHARED_PLAN_ID) {
+				return 0;
+			}
 			const base = selectedPlan?.prices.find((p) => p.interval === interval);
 			if (!base) return null;
 			return base.amount + (priceFor(selectedPostgres, interval)?.amount ?? 0);
 		},
-		[selectedPlan, selectedPostgres],
+		[freeSharedEligible, selectedPlan, selectedPostgres],
 	);
 
 	const totalPrice = totalFor(paymentInterval);
@@ -466,6 +509,13 @@ export function ProvisioningForm({
 						<Server className="h-5 w-5" />
 						<h3 className="text-base font-medium">Tier</h3>
 					</div>
+					{freeSharedEligible && (
+						<p className="text-xs text-muted-foreground">
+							{freeProjectsRemaining} free Shared{" "}
+							{freeProjectsRemaining === 1 ? "project" : "projects"} remaining
+							on this account.
+						</p>
+					)}
 
 					<RadioGroup
 						value={tierId}
@@ -479,6 +529,8 @@ export function ProvisioningForm({
 							const price = plan.prices.find(
 								(p) => p.interval === paymentInterval,
 							);
+							const isFreeShared =
+								freeSharedEligible && plan.id === SHARED_PLAN_ID;
 							return (
 								<RadioChoiceCard
 									key={plan.id}
@@ -486,11 +538,22 @@ export function ProvisioningForm({
 									value={plan.id}
 									title={
 										<div className="flex justify-between w-full">
-											<span className="text-sm">{plan.display_name} </span>
-											{price && (
+											<span className="flex items-center gap-2 text-sm">
+												{plan.display_name}
+												{isFreeShared && (
+													<Badge variant="secondary">Free</Badge>
+												)}
+											</span>
+											{isFreeShared ? (
 												<span className="text-sm">
-													{formatPrice(price.amount)} / {price.interval}
+													{formatPrice(0)} / {paymentInterval}
 												</span>
+											) : (
+												price && (
+													<span className="text-sm">
+														{formatPrice(price.amount)} / {price.interval}
+													</span>
+												)
 											)}
 										</div>
 									}
@@ -607,6 +670,12 @@ export function ProvisioningForm({
 								label="Tier"
 								value={selectedPlan?.display_name ?? "-"}
 							/>
+							{freeSharedSelected && (
+								<SummaryRow
+									label="Billing"
+									value={`Free (${freeProjectsRemaining} remaining)`}
+								/>
+							)}
 
 							<SummaryRow
 								label="Region"
