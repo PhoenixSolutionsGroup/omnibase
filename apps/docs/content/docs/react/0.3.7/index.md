@@ -1,6 +1,6 @@
 ---
-
-## title: "react"
+title: "react"
+---
 
 # @omnibase/react
 
