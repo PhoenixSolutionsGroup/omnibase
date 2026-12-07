@@ -1,0 +1,10 @@
+{
+  "title": "Permissions",
+  "pages": [
+    "push",
+    "validate",
+    "fix",
+    "check",
+    "set"
+  ]
+}

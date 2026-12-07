@@ -692,6 +692,87 @@ async function dedupeApiPages(current: string): Promise<void> {
 	}
 }
 
+async function dedupeSectionPages(
+	section: string,
+	current: string,
+): Promise<void> {
+	if (current === "dev") return;
+
+	const sectionDir = join(DOCS_CONTENT, section);
+	const currentDir = join(sectionDir, current);
+	if (!existsSync(currentDir)) return;
+
+	const older = (await readdir(sectionDir, { withFileTypes: true }))
+		.filter((entry) => entry.isDirectory() && VERSION_DIR.test(entry.name))
+		.map((entry) => entry.name)
+		.filter(
+			(name) =>
+				name !== current &&
+				name.localeCompare(current, undefined, { numeric: true }) < 0,
+		)
+		.sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+	if (older.length === 0) return;
+
+	const removed: Record<string, string> = {};
+	for (const relFile of await listFiles(currentDir)) {
+		if (!relFile.endsWith(".md")) continue;
+		if (basename(relFile) === "index.md") continue;
+
+		const currentFile = join(currentDir, relFile);
+		const content = await readFile(currentFile, "utf-8");
+		for (const candidate of older) {
+			const referenceFile = join(sectionDir, candidate, relFile);
+			if (!existsSync(referenceFile)) continue;
+
+			const referenceContent = (
+				await readFile(referenceFile, "utf-8")
+			).replaceAll(candidate, current);
+			if (referenceContent !== content) continue;
+
+			await rm(currentFile);
+			removed[relFile.replace(/\.md$/, "")] = candidate;
+			break;
+		}
+	}
+
+	const fallbacks = await readVersionFallbacks();
+	const sectionFallbacks = { ...(fallbacks[section] ?? {}) };
+	if (Object.keys(removed).length > 0) {
+		sectionFallbacks[current] = removed;
+		fallbacks[section] = sectionFallbacks;
+	} else if (sectionFallbacks[current]) {
+		delete sectionFallbacks[current];
+		if (Object.keys(sectionFallbacks).length === 0) delete fallbacks[section];
+		else fallbacks[section] = sectionFallbacks;
+	} else {
+		return;
+	}
+
+	await writeVersionFallbacks(fallbacks);
+	if (Object.keys(removed).length > 0) {
+		console.log(
+			`    ↪ ${section} ${current} reuses ${Object.keys(removed).length} unchanged page(s)`,
+		);
+	}
+}
+
+async function dedupeExistingSections(): Promise<void> {
+	const sections = ["cli", "nextjs", "react", "shadcn"];
+	for (const section of sections) {
+		const sectionDir = join(DOCS_CONTENT, section);
+		if (!existsSync(sectionDir)) continue;
+
+		const versions = (await readdir(sectionDir, { withFileTypes: true }))
+			.filter((entry) => entry.isDirectory() && VERSION_DIR.test(entry.name))
+			.map((entry) => entry.name)
+			.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+		for (const version of versions) {
+			await dedupeSectionPages(section, version);
+		}
+	}
+}
+
 async function collapseUnchangedVersion(
 	section: string,
 	current: string,
@@ -855,6 +936,7 @@ async function generateTypeDocs(): Promise<void> {
 					),
 				);
 				await collapseUnchangedVersion(target.outputDir, version);
+				await dedupeSectionPages(target.outputDir, version);
 				await writeVersionedSection(target, version);
 			}
 			console.log(`    ✓ Generated docs for ${target.name}`);
@@ -1580,6 +1662,7 @@ async function generateCliCommandDocs(): Promise<void> {
 	);
 
 	await collapseUnchangedVersion("cli", version);
+	await dedupeSectionPages("cli", version);
 
 	await writeFile(
 		join(sectionDir, "meta.json"),
@@ -1631,7 +1714,8 @@ async function main(): Promise<void> {
 	const typedocOnly = args.includes("--typedoc");
 	const openapiOnly = args.includes("--openapi");
 	const cliCommandsOnly = args.includes("--cli-commands");
-	const all = !typedocOnly && !openapiOnly && !cliCommandsOnly;
+	const dedupeOnly = args.includes("--dedupe");
+	const all = !typedocOnly && !openapiOnly && !cliCommandsOnly && !dedupeOnly;
 
 	try {
 		if (all || typedocOnly) {
@@ -1644,6 +1728,12 @@ async function main(): Promise<void> {
 
 		if (all || cliCommandsOnly) {
 			await generateCliCommandDocs();
+		}
+
+		if (dedupeOnly) {
+			await dedupeExistingSections();
+			console.log("\n✅ Documentation dedupe complete!\n");
+			return;
 		}
 
 		await writeVersionsManifest();
