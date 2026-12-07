@@ -148,9 +148,15 @@ function capitalize(text: string): string {
 	return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+function toMinorVersion(version: string): string {
+	if (version === "dev") return version;
+	const [major, minor] = version.split(".");
+	return major && minor ? `${major}.${minor}` : version;
+}
+
 function resolveVersion(envName: string, tagPrefix: string): string {
 	const explicit = process.env[envName];
-	if (explicit && explicit !== "0.0.0-dev") return explicit;
+	if (explicit && explicit !== "0.0.0-dev") return toMinorVersion(explicit);
 
 	if (process.env.GITHUB_ACTIONS) {
 		try {
@@ -161,7 +167,7 @@ function resolveVersion(envName: string, tagPrefix: string): string {
 			).trim();
 			const match = tag.match(new RegExp(`^${tagPrefix}-v(.+)$`));
 			const version = match?.[1];
-			if (version) return version;
+			if (version) return toMinorVersion(version);
 		} catch {
 			return "dev";
 		}
@@ -452,6 +458,22 @@ async function writeFileAtomic(path: string, content: string): Promise<void> {
 	await rename(tempPath, path);
 }
 
+async function resolveSectionLatest(
+	section: string,
+): Promise<string | undefined> {
+	const manifest = await readVersionsManifest();
+	const aliases = await readVersionAliases();
+	let current = manifest[section];
+	const seen = new Set<string>();
+	while (current && !seen.has(current)) {
+		seen.add(current);
+		const next = aliases[section]?.[current];
+		if (!next) return current;
+		current = next;
+	}
+	return current;
+}
+
 async function readVersionFallbacks(): Promise<VersionFallbacks> {
 	if (!existsSync(VERSION_FALLBACKS)) return {};
 	return JSON.parse(
@@ -572,64 +594,65 @@ function parseOperation(
 async function dedupeApiPages(current: string): Promise<void> {
 	if (current === "dev") return;
 
+	const latest = await resolveSectionLatest("api");
+	if (!latest || current === latest) return;
+	if (current.localeCompare(latest, undefined, { numeric: true }) > 0) return;
+
 	const sectionDir = join(DOCS_CONTENT, "api");
 	const currentDir = join(sectionDir, current);
-	if (!existsSync(currentDir)) return;
+	const referenceDir = join(sectionDir, latest);
+	if (!existsSync(currentDir) || !existsSync(referenceDir)) return;
 
-	const older = (await readdir(sectionDir, { withFileTypes: true }))
-		.filter((entry) => entry.isDirectory() && VERSION_DIR.test(entry.name))
-		.map((entry) => entry.name)
-		.filter(
-			(name) =>
-				name !== current &&
-				name.localeCompare(current, undefined, { numeric: true }) < 0,
-		)
-		.sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
-	if (older.length === 0) return;
+	const currentSpec = await loadSpec(current);
+	const referenceSpec = await loadSpec(latest);
+	if (!currentSpec || !referenceSpec) return;
 
-	const specCache = new Map<string, OpenAPISpec | null>();
-	const specFor = async (version: string) => {
-		if (!specCache.has(version))
-			specCache.set(version, await loadSpec(version));
-		return specCache.get(version) ?? null;
-	};
+	const fallbacks = await readVersionFallbacks();
+	const sectionFallbacks = { ...(fallbacks.api ?? {}) };
+	const next = { ...(sectionFallbacks[current] ?? {}) };
+	let removedCount = 0;
 
-	const currentSpec = await specFor(current);
-	if (!currentSpec) return;
-
-	const removed: Record<string, string> = {};
 	for (const relFile of await listFiles(currentDir)) {
 		if (!relFile.endsWith(".mdx") || basename(relFile) === "index.mdx")
 			continue;
 
+		const key = relFile.replace(/\.mdx$/, "");
+		const referenceFile = join(referenceDir, relFile);
+		if (!existsSync(referenceFile)) {
+			delete next[key];
+			continue;
+		}
+
 		const currentFile = join(currentDir, relFile);
 		const content = await readFile(currentFile, "utf-8");
 		const operation = parseOperation(content);
-		if (!operation) continue;
+		if (!operation) {
+			delete next[key];
+			continue;
+		}
 
 		const currentSubset = operationSubset(currentSpec, operation);
-		if (!currentSubset) continue;
-
-		for (const candidate of older) {
-			const referenceFile = join(sectionDir, candidate, relFile);
-			if (!existsSync(referenceFile)) continue;
-
-			const referenceSpec = await specFor(candidate);
-			if (!referenceSpec) break;
-
-			const referenceSubset = operationSubset(referenceSpec, operation);
-			if (!referenceSubset) break;
-
-			const referenceContent = (
-				await readFile(referenceFile, "utf-8")
-			).replaceAll(candidate, current);
-			if (referenceContent !== content || referenceSubset !== currentSubset)
-				break;
-
-			await rm(currentFile);
-			removed[relFile.replace(/\.mdx$/, "")] = candidate;
-			break;
+		const referenceSubset = operationSubset(referenceSpec, operation);
+		if (!currentSubset || !referenceSubset) {
+			delete next[key];
+			continue;
 		}
+		if (currentSubset !== referenceSubset) {
+			delete next[key];
+			continue;
+		}
+
+		const referenceContent = (
+			await readFile(referenceFile, "utf-8")
+		).replaceAll(latest, current);
+		if (referenceContent !== content) {
+			delete next[key];
+			continue;
+		}
+
+		await rm(currentFile);
+		next[key] = latest;
+		removedCount += 1;
 	}
 
 	const folders = (await readdir(currentDir, { withFileTypes: true }))
@@ -646,48 +669,45 @@ async function dedupeApiPages(current: string): Promise<void> {
 				entry.name.endsWith(".mdx") &&
 				entry.name !== "index.mdx",
 		);
-		if (hasKeptPage) continue;
-
-		for (const candidate of older) {
-			const referenceIndex = join(sectionDir, candidate, folder, "index.mdx");
-			if (!existsSync(referenceIndex)) continue;
-
-			const currentIndex = await readFile(
-				join(folderDir, "index.mdx"),
-				"utf-8",
-			);
-			const referenceContent = (
-				await readFile(referenceIndex, "utf-8")
-			).replaceAll(candidate, current);
-			if (referenceContent !== currentIndex) break;
-
-			await rm(join(folderDir, "index.mdx"));
-			await rm(join(folderDir, "meta.json"), { force: true });
-			const remaining = await readdir(folderDir);
-			if (remaining.length === 0) await rm(folderDir, { recursive: true });
-
-			removed[folder] = candidate;
-			break;
+		if (hasKeptPage) {
+			delete next[folder];
+			continue;
 		}
+
+		const referenceIndex = join(referenceDir, folder, "index.mdx");
+		if (!existsSync(referenceIndex)) {
+			delete next[folder];
+			continue;
+		}
+
+		const currentIndex = await readFile(join(folderDir, "index.mdx"), "utf-8");
+		const referenceContent = (
+			await readFile(referenceIndex, "utf-8")
+		).replaceAll(latest, current);
+		if (referenceContent !== currentIndex) {
+			delete next[folder];
+			continue;
+		}
+
+		await rm(join(folderDir, "index.mdx"));
+		await rm(join(folderDir, "meta.json"), { force: true });
+		const remaining = await readdir(folderDir);
+		if (remaining.length === 0) await rm(folderDir, { recursive: true });
+
+		next[folder] = latest;
+		removedCount += 1;
 	}
 
-	const fallbacks = await readVersionFallbacks();
-	const sectionFallbacks = { ...(fallbacks.api ?? {}) };
-	if (Object.keys(removed).length > 0) {
-		sectionFallbacks[current] = removed;
+	if (Object.keys(next).length > 0) sectionFallbacks[current] = next;
+	else delete sectionFallbacks[current];
+	if (Object.keys(sectionFallbacks).length > 0)
 		fallbacks.api = sectionFallbacks;
-	} else if (sectionFallbacks[current]) {
-		delete sectionFallbacks[current];
-		if (Object.keys(sectionFallbacks).length === 0) delete fallbacks.api;
-		else fallbacks.api = sectionFallbacks;
-	} else {
-		return;
-	}
+	else delete fallbacks.api;
 
 	await writeVersionFallbacks(fallbacks);
-	if (Object.keys(removed).length > 0) {
+	if (removedCount > 0) {
 		console.log(
-			`    ↪ api ${current} reuses ${Object.keys(removed).length} unchanged page(s)`,
+			`    ↪ api ${current} reuses ${removedCount} page(s) from ${latest}`,
 		);
 	}
 }
@@ -698,66 +718,62 @@ async function dedupeSectionPages(
 ): Promise<void> {
 	if (current === "dev") return;
 
+	const latest = await resolveSectionLatest(section);
+	if (!latest || current === latest) return;
+	if (current.localeCompare(latest, undefined, { numeric: true }) > 0) return;
+
 	const sectionDir = join(DOCS_CONTENT, section);
 	const currentDir = join(sectionDir, current);
-	if (!existsSync(currentDir)) return;
+	const referenceDir = join(sectionDir, latest);
+	if (!existsSync(currentDir) || !existsSync(referenceDir)) return;
 
-	const older = (await readdir(sectionDir, { withFileTypes: true }))
-		.filter((entry) => entry.isDirectory() && VERSION_DIR.test(entry.name))
-		.map((entry) => entry.name)
-		.filter(
-			(name) =>
-				name !== current &&
-				name.localeCompare(current, undefined, { numeric: true }) < 0,
-		)
-		.sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
-	if (older.length === 0) return;
+	const fallbacks = await readVersionFallbacks();
+	const sectionFallbacks = { ...(fallbacks[section] ?? {}) };
+	const next = { ...(sectionFallbacks[current] ?? {}) };
+	let removedCount = 0;
 
-	const removed: Record<string, string> = {};
 	for (const relFile of await listFiles(currentDir)) {
 		if (!relFile.endsWith(".md")) continue;
 		if (basename(relFile) === "index.md") continue;
 
+		const key = relFile.replace(/\.md$/, "");
+		const referenceFile = join(referenceDir, relFile);
+		if (!existsSync(referenceFile)) {
+			delete next[key];
+			continue;
+		}
+
 		const currentFile = join(currentDir, relFile);
 		const content = await readFile(currentFile, "utf-8");
-		for (const candidate of older) {
-			const referenceFile = join(sectionDir, candidate, relFile);
-			if (!existsSync(referenceFile)) continue;
-
-			const referenceContent = (
-				await readFile(referenceFile, "utf-8")
-			).replaceAll(candidate, current);
-			if (referenceContent !== content) continue;
-
-			await rm(currentFile);
-			removed[relFile.replace(/\.md$/, "")] = candidate;
-			break;
+		const referenceContent = (
+			await readFile(referenceFile, "utf-8")
+		).replaceAll(latest, current);
+		if (referenceContent !== content) {
+			delete next[key];
+			continue;
 		}
+
+		await rm(currentFile);
+		next[key] = latest;
+		removedCount += 1;
 	}
 
-	const fallbacks = await readVersionFallbacks();
-	const sectionFallbacks = { ...(fallbacks[section] ?? {}) };
-	if (Object.keys(removed).length > 0) {
-		sectionFallbacks[current] = removed;
+	if (Object.keys(next).length > 0) sectionFallbacks[current] = next;
+	else delete sectionFallbacks[current];
+	if (Object.keys(sectionFallbacks).length > 0)
 		fallbacks[section] = sectionFallbacks;
-	} else if (sectionFallbacks[current]) {
-		delete sectionFallbacks[current];
-		if (Object.keys(sectionFallbacks).length === 0) delete fallbacks[section];
-		else fallbacks[section] = sectionFallbacks;
-	} else {
-		return;
-	}
+	else delete fallbacks[section];
 
 	await writeVersionFallbacks(fallbacks);
-	if (Object.keys(removed).length > 0) {
+	if (removedCount > 0) {
 		console.log(
-			`    ↪ ${section} ${current} reuses ${Object.keys(removed).length} unchanged page(s)`,
+			`    ↪ ${section} ${current} reuses ${removedCount} page(s) from ${latest}`,
 		);
 	}
 }
 
 async function dedupeExistingSections(): Promise<void> {
-	const sections = ["cli", "nextjs", "react", "shadcn"];
+	const sections = ["api", "cli", "nextjs", "react", "shadcn"];
 	for (const section of sections) {
 		const sectionDir = join(DOCS_CONTENT, section);
 		if (!existsSync(sectionDir)) continue;
@@ -768,7 +784,9 @@ async function dedupeExistingSections(): Promise<void> {
 			.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
 		for (const version of versions) {
-			await dedupeSectionPages(section, version);
+			await collapseUnchangedVersion(section, version);
+			if (section === "api") await dedupeApiPages(version);
+			else await dedupeSectionPages(section, version);
 		}
 	}
 }
@@ -779,30 +797,27 @@ async function collapseUnchangedVersion(
 ): Promise<void> {
 	if (current === "dev") return;
 
+	const reference = await resolveSectionLatest(section);
+	if (!reference || current === reference) return;
+	if (current.localeCompare(reference, undefined, { numeric: true }) > 0)
+		return;
+
 	const sectionDir = join(DOCS_CONTENT, section);
 	if (!existsSync(sectionDir)) return;
 
-	const previous = (await readdir(sectionDir, { withFileTypes: true }))
-		.filter((entry) => entry.isDirectory() && VERSION_DIR.test(entry.name))
-		.map((entry) => entry.name)
-		.filter(
-			(name) => name.localeCompare(current, undefined, { numeric: true }) < 0,
-		)
-		.sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))[0];
-	if (!previous) return;
-
-	const previousDir = join(sectionDir, previous);
+	const referenceDir = join(sectionDir, reference);
 	const currentDir = join(sectionDir, current);
+	if (!existsSync(referenceDir) || !existsSync(currentDir)) return;
 	if (
-		!(await sameDocsExceptVersion(previousDir, previous, currentDir, current))
+		!(await sameDocsExceptVersion(referenceDir, reference, currentDir, current))
 	)
 		return;
-	if (section === "api" && !(await sameSpecExceptVersion(previous, current)))
+	if (section === "api" && !(await sameSpecExceptVersion(reference, current)))
 		return;
 
 	const aliases = await readVersionAliases();
 	const sectionAliases = aliases[section] ?? {};
-	sectionAliases[current] = previous;
+	sectionAliases[current] = reference;
 	aliases[section] = sectionAliases;
 	await writeFileAtomic(
 		VERSION_ALIASES,
@@ -814,7 +829,7 @@ async function collapseUnchangedVersion(
 	await clearVersionFallbacks(section, current);
 
 	console.log(
-		`    ↪ ${section} ${current} is unchanged, now redirects to ${previous}`,
+		`    ↪ ${section} ${current} is unchanged, now redirects to ${reference}`,
 	);
 }
 
@@ -935,8 +950,6 @@ async function generateTypeDocs(): Promise<void> {
 						2,
 					),
 				);
-				await collapseUnchangedVersion(target.outputDir, version);
-				await dedupeSectionPages(target.outputDir, version);
 				await writeVersionedSection(target, version);
 			}
 			console.log(`    ✓ Generated docs for ${target.name}`);
@@ -1126,6 +1139,7 @@ async function generateOpenAPIDocs(): Promise<void> {
 		components?: { schemas?: Record<string, unknown> };
 	};
 	const schemas = spec.components?.schemas ?? {};
+	if (spec.info) spec.info.version = apiVersion;
 
 	const tagMap: Record<string, string> = {
 		V1Auth: "V1 Auth",
@@ -1446,9 +1460,6 @@ async function generateOpenAPIDocs(): Promise<void> {
 			});
 		}
 
-		await collapseUnchangedVersion("api", apiVersion);
-		await dedupeApiPages(apiVersion);
-
 		const apiMeta = {
 			title: "API",
 			description: "REST API endpoints, schemas, and generated SDKs",
@@ -1660,9 +1671,6 @@ async function generateCliCommandDocs(): Promise<void> {
 			2,
 		),
 	);
-
-	await collapseUnchangedVersion("cli", version);
-	await dedupeSectionPages("cli", version);
 
 	await writeFile(
 		join(sectionDir, "meta.json"),

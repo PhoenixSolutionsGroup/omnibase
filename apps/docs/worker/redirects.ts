@@ -33,7 +33,7 @@ const prefixes: [string, string][] = [
 	["/components", "/shadcn"],
 ];
 
-const versionPattern = /^(?:dev|\d+\.\d+\.\d+)/;
+const versionPattern = /^(?:dev|\d+\.\d+(?:\.\d+)?)/;
 const sections = new Set(["api", "cli", "nextjs", "react", "shadcn"]);
 
 function isSection(segment: string | undefined): segment is Section {
@@ -86,13 +86,19 @@ export function resolveRedirect(
 		segments.splice(1, 1, latest);
 	} else if (!versionPattern.test(version)) {
 		segments.splice(1, 0, latest);
-	} else if (versionAliases[section]?.[version]) {
-		segments.splice(1, 1, versionAliases[section][version]);
 	} else {
-		const rest = segments.slice(2).join("/");
-		const fallback = versionFallbacks[section]?.[version]?.[fallbackKey(rest)];
-		if (fallback) {
-			segments.splice(1, 1, fallback);
+		const patch = /^(\d+)\.(\d+)\.\d+$/.exec(version);
+		if (patch) {
+			segments.splice(1, 1, `${patch[1]}.${patch[2]}`);
+		} else if (versionAliases[section]?.[version]) {
+			segments.splice(1, 1, versionAliases[section][version]);
+		} else {
+			const rest = segments.slice(2).join("/");
+			const fallback =
+				versionFallbacks[section]?.[version]?.[fallbackKey(rest)];
+			if (fallback) {
+				segments.splice(1, 1, fallback);
+			}
 		}
 	}
 

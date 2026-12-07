@@ -1,0 +1,14 @@
+{
+  "title": "0.24",
+  "root": "api",
+  "pages": [
+    "index",
+    "auth",
+    "configuration",
+    "database",
+    "permissions",
+    "storage",
+    "stripe",
+    "tenants"
+  ]
+}

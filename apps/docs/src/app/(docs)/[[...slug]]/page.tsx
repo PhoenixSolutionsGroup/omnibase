@@ -7,17 +7,27 @@ import {
 } from "fumadocs-ui/layouts/docs/page";
 import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { OpenAPIPage } from "@/components/api-page";
 import { baseOptions, layoutTabs } from "@/lib/layout.shared";
 import { openapi } from "@/lib/openapi";
 import { getPageImage, getPageTreeFor, source } from "@/lib/source";
 import { getMDXComponents } from "@/mdx-components";
+import { resolveRedirect } from "../../../../worker/redirects";
+
+function redirectMissingPage(slug: string[] | undefined) {
+	if (!slug?.length) return;
+	const target = resolveRedirect(`/${slug.join("/")}`);
+	if (target) redirect(target);
+}
 
 export default async function Page(props: PageProps<"/[[...slug]]">) {
 	const params = await props.params;
 	const page = source.getPage(params.slug);
-	if (!page) notFound();
+	if (!page) {
+		redirectMissingPage(params.slug);
+		notFound();
+	}
 
 	const MDX = page.data.body;
 	const tree = getPageTreeFor(page);
@@ -56,7 +66,10 @@ export async function generateMetadata(
 ): Promise<Metadata> {
 	const params = await props.params;
 	const page = source.getPage(params.slug);
-	if (!page) notFound();
+	if (!page) {
+		redirectMissingPage(params.slug);
+		notFound();
+	}
 
 	return {
 		title: page.data.title,

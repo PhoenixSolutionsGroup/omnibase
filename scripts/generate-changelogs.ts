@@ -179,13 +179,19 @@ export function releaseUrl(pkg: ChangelogPackage, release: Release): string {
 
 export type DocsExist = (section: string, version: string) => boolean;
 
+function toMinorVersion(version: string): string {
+	const [major, minor] = version.split(".");
+	return major && minor ? `${major}.${minor}` : version;
+}
+
 export function versionUrl(
 	pkg: ChangelogPackage,
 	release: Release,
 	docsExist: DocsExist,
 ): string {
-	if (pkg.section && docsExist(pkg.section, release.version)) {
-		return `/${pkg.section}/${release.version}`;
+	const docsVersion = toMinorVersion(release.version);
+	if (pkg.section && docsExist(pkg.section, docsVersion)) {
+		return `/${pkg.section}/${docsVersion}`;
 	}
 	return releaseUrl(pkg, release);
 }

@@ -13,7 +13,7 @@ const versions = JSON.parse(
 const versionedSections = ["api", "cli", "nextjs", "react", "shadcn"];
 const sectionVersion = (section) => versions[section] ?? "dev";
 const unversionedPath =
-	"(?!dev(?:/|$)|latest(?:/|$)|\\d+\\.\\d+\\.\\d+(?:/|$)).+";
+	"(?!dev(?:/|$)|latest(?:/|$)|\\d+\\.\\d+(?:\\.\\d+)?(?:/|$)).+";
 
 const legacyPrefixes = [
 	["/reference/api/v1", "api"],

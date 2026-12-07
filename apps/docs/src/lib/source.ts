@@ -187,10 +187,303 @@ function withChangelogTabs(tree: PageTree.Root): PageTree.Root {
 	};
 }
 
+function cloneTreeNode(node: PageTree.Node): PageTree.Node {
+	if (node.type === "folder") {
+		return {
+			...node,
+			index: node.index ? { ...node.index } : undefined,
+			children: node.children.map(cloneTreeNode),
+		};
+	}
+	if (node.type === "page") return { ...node };
+	return node;
+}
+
+function rewriteVersionUrl(
+	url: string,
+	section: string,
+	from: string,
+	to: string,
+): string {
+	const fromRoot = `/${section}/${from}`;
+	const toRoot = `/${section}/${to}`;
+	if (url === fromRoot) return toRoot;
+	if (url.startsWith(`${fromRoot}/`))
+		return toRoot + url.slice(fromRoot.length);
+	return url;
+}
+
+function cloneNodeWithVersion(
+	node: PageTree.Node,
+	section: string,
+	from: string,
+	to: string,
+): PageTree.Node {
+	if (node.type === "page") {
+		return {
+			...node,
+			url: rewriteVersionUrl(node.url, section, from, to),
+		};
+	}
+	if (node.type === "folder") {
+		return {
+			...node,
+			index: node.index
+				? {
+						...node.index,
+						url: rewriteVersionUrl(node.index.url, section, from, to),
+					}
+				: undefined,
+			children: node.children.map((child) =>
+				cloneNodeWithVersion(child, section, from, to),
+			),
+		};
+	}
+	return node;
+}
+
+function findVersionFolder(
+	nodes: PageTree.Node[],
+	section: string,
+	version: string,
+): PageTree.Folder | undefined {
+	for (const node of nodes) {
+		if (node.type !== "folder") continue;
+		if (node.root === section && node.name === version) return node;
+		const nested = findVersionFolder(node.children, section, version);
+		if (nested) return nested;
+	}
+}
+
+function findNodeByKey(
+	folder: PageTree.Folder,
+	section: string,
+	version: string,
+	key: string,
+): PageTree.Node | undefined {
+	const targetUrl = key
+		? `/${section}/${version}/${key}`
+		: `/${section}/${version}`;
+
+	const search = (nodes: PageTree.Node[]): PageTree.Node | undefined => {
+		for (const node of nodes) {
+			if (node.type === "page" && node.url === targetUrl) return node;
+			if (node.type !== "folder") continue;
+			if (node.index?.url === targetUrl) return node;
+			const nested = search(node.children);
+			if (nested) return nested;
+		}
+	};
+
+	return search(folder.children);
+}
+
+function folderNameFromKey(key: string): string {
+	return (
+		key
+			.split("/")
+			.at(-1)
+			?.replace(/-/g, " ")
+			.replace(/\b\w/g, (char) => char.toUpperCase()) ?? key
+	);
+}
+
+function nodeKey(
+	node: PageTree.Node,
+	section: string,
+	version: string,
+): string | undefined {
+	const prefix = `/${section}/${version}`;
+	const url =
+		node.type === "page"
+			? node.url
+			: node.type === "folder"
+				? node.index?.url
+				: undefined;
+	if (!url) return undefined;
+	if (url === prefix) return "";
+	if (!url.startsWith(`${prefix}/`)) return undefined;
+	return url.slice(prefix.length + 1);
+}
+
+function ensureFolder(
+	active: PageTree.Folder,
+	section: string,
+	version: string,
+	targetFolder: PageTree.Folder | undefined,
+	targetVersion: string,
+	key: string,
+): PageTree.Folder {
+	if (!key) return active;
+
+	const existing = findNodeByKey(active, section, version, key);
+	if (existing?.type === "folder") return existing;
+
+	const segments = key.split("/");
+	const name = segments.pop();
+	const parent = ensureFolder(
+		active,
+		section,
+		version,
+		targetFolder,
+		targetVersion,
+		segments.join("/"),
+	);
+	if (!name) return parent;
+
+	const targetNode = targetFolder
+		? findNodeByKey(targetFolder, section, targetVersion, key)
+		: undefined;
+
+	let folder: PageTree.Folder;
+	if (targetNode?.type === "folder") {
+		folder = {
+			...targetNode,
+			index: targetNode.index
+				? {
+						...targetNode.index,
+						url: rewriteVersionUrl(
+							targetNode.index.url,
+							section,
+							targetVersion,
+							version,
+						),
+					}
+				: undefined,
+			children: [],
+		};
+	} else if (targetNode?.type === "page") {
+		folder = {
+			type: "folder",
+			name: targetNode.name,
+			index: {
+				...targetNode,
+				url: rewriteVersionUrl(targetNode.url, section, targetVersion, version),
+			},
+			children: [],
+		};
+	} else {
+		folder = {
+			type: "folder",
+			name: folderNameFromKey(key),
+			children: [],
+		};
+	}
+
+	parent.children.push(folder);
+	return folder;
+}
+
+function addFallbackNodes(
+	active: PageTree.Folder,
+	section: string,
+	version: string,
+	tree: PageTree.Node[],
+): void {
+	const sectionFallbacks = fallbacks[section]?.[version];
+	if (!sectionFallbacks) return;
+
+	const keys = Object.keys(sectionFallbacks).sort((a, b) => a.localeCompare(b));
+	const order = new Map<string, number>();
+	for (const key of keys) {
+		if (!key) continue;
+		if (findNodeByKey(active, section, version, key)) continue;
+
+		const targetVersion = sectionFallbacks[key];
+		if (!targetVersion) continue;
+		const targetFolder = findVersionFolder(tree, section, targetVersion);
+		if (!targetFolder) continue;
+
+		for (const [index, child] of targetFolder.children.entries()) {
+			const childKey = nodeKey(child, section, targetVersion);
+			if (childKey !== undefined && !order.has(childKey))
+				order.set(childKey, index);
+		}
+
+		const targetNode = findNodeByKey(targetFolder, section, targetVersion, key);
+		if (!targetNode) continue;
+
+		const segments = key.split("/");
+		const name = segments.pop();
+		if (!name) continue;
+
+		const parent = ensureFolder(
+			active,
+			section,
+			version,
+			targetFolder,
+			targetVersion,
+			segments.join("/"),
+		);
+		parent.children.push(
+			cloneNodeWithVersion(targetNode, section, targetVersion, version),
+		);
+	}
+
+	if (order.size === 0) return;
+
+	const rank = (node: PageTree.Node): number => {
+		const key = nodeKey(node, section, version);
+		if (key === "") return -1;
+		if (key === undefined) return Number.MAX_SAFE_INTEGER;
+		return order.get(key) ?? Number.MAX_SAFE_INTEGER;
+	};
+	active.children.sort((a, b) => rank(a) - rank(b));
+}
+
+function replaceVersionFolder(
+	nodes: PageTree.Node[],
+	section: string,
+	version: string,
+	transform: (folder: PageTree.Folder) => PageTree.Folder,
+): PageTree.Node[] {
+	return nodes.map((node) => {
+		if (node.type !== "folder") return node;
+		if (node.root === section && node.name === version) {
+			return transform(cloneTreeNode(node) as PageTree.Folder);
+		}
+		return {
+			...node,
+			children: replaceVersionFolder(
+				node.children,
+				section,
+				version,
+				transform,
+			),
+		};
+	});
+}
+
+function withVersionFallbacks(
+	tree: PageTree.Root,
+	page: InferPageType<typeof source>,
+): PageTree.Root {
+	const [section, version] = page.slugs;
+	if (!section || !version || version === "dev") return tree;
+	if (!versionedSections.has(section)) return tree;
+	if (!fallbacks[section]?.[version]) return tree;
+
+	return {
+		...tree,
+		children: replaceVersionFolder(
+			tree.children,
+			section,
+			version,
+			(folder) => {
+				addFallbackNodes(folder, section, version, tree.children);
+				return folder;
+			},
+		),
+	};
+}
+
 export function getPageTreeFor(
 	page: InferPageType<typeof source>,
 ): PageTree.Root {
-	const tree = withChangelogTabs(source.getPageTree());
+	const tree = withVersionFallbacks(
+		withChangelogTabs(source.getPageTree()),
+		page,
+	);
 	const path = findPath(tree.children, page.url) ?? [];
 	const item = path.at(-1);
 	const projected = new Set<string>();

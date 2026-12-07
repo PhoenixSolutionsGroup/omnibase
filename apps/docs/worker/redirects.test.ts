@@ -52,90 +52,93 @@ describe("resolveRedirect", () => {
 	});
 
 	test("leaves explicit versions and unknown paths alone", () => {
-		expect(resolve("/cli/0.11.0/start")).toBeNull();
+		expect(resolve("/cli/0.11/start")).toBeNull();
 		expect(resolve(`/api/${versions.api}`)).toBeNull();
 		expect(resolve("/guides/quickstart")).toBeNull();
 		expect(resolve("/nope")).toBeNull();
 	});
 
-	test("redirects collapsed versions to the version that replaced them", () => {
-		const aliases = { nextjs: { "0.9.0": "0.9.2", "0.8.0": "0.9.2" } };
-		expect(resolve("/nextjs/0.9.0/Auth/functions", aliases)).toBe(
-			"/nextjs/0.9.2/Auth/functions",
+	test("redirects patch versions to the matching minor docs", () => {
+		expect(resolve("/cli/0.14.0/start")).toBe("/cli/0.14/start");
+		expect(resolve("/api/0.25.2/auth/getSession/")).toBe(
+			"/api/0.25/auth/getSession",
 		);
-		expect(resolve("/nextjs/0.8.0", aliases)).toBe("/nextjs/0.9.2");
-		expect(resolve("/nextjs/0.9.2/Auth", aliases)).toBeNull();
-		expect(resolve("/cli/0.9.0/start", aliases)).toBeNull();
+		expect(resolve("/api/0.25/auth/getSession")).toBeNull();
+	});
+
+	test("redirects collapsed versions to the version that replaced them", () => {
+		const aliases = { nextjs: { "0.8": "0.10", "0.9": "0.10" } };
+		expect(resolve("/nextjs/0.9/Auth/functions", aliases)).toBe(
+			"/nextjs/0.10/Auth/functions",
+		);
+		expect(resolve("/nextjs/0.8", aliases)).toBe("/nextjs/0.10");
+		expect(resolve("/nextjs/0.10/Auth", aliases)).toBeNull();
+		expect(resolve("/cli/0.9/start", aliases)).toBeNull();
 	});
 
 	test("redirects per-route fallbacks only for omitted pages", () => {
-		const fallbacks = { api: { "0.23.0": { "auth/getSession": "0.22.2" } } };
+		const fallbacks = { api: { "0.23": { "auth/getSession": "0.22" } } };
 		expect(
-			resolveRedirect("/api/0.23.0/auth/getSession", {}, versions, fallbacks),
-		).toBe("/api/0.22.2/auth/getSession");
+			resolveRedirect("/api/0.23/auth/getSession", {}, versions, fallbacks),
+		).toBe("/api/0.22/auth/getSession");
 		expect(
-			resolveRedirect("/api/0.23.0/auth/getSession/", {}, versions, fallbacks),
-		).toBe("/api/0.22.2/auth/getSession");
+			resolveRedirect("/api/0.23/auth/getSession/", {}, versions, fallbacks),
+		).toBe("/api/0.22/auth/getSession");
 		expect(
 			resolveRedirect(
-				"/llms.mdx/api/0.23.0/auth/getSession.md",
+				"/llms.mdx/api/0.23/auth/getSession.md",
 				{},
 				versions,
 				fallbacks,
 			),
-		).toBe("/llms.mdx/api/0.22.2/auth/getSession.md");
+		).toBe("/llms.mdx/api/0.22/auth/getSession.md");
 		expect(
 			resolveRedirect(
-				"/og/docs/api/0.23.0/auth/getSession/image.png",
+				"/og/docs/api/0.23/auth/getSession/image.png",
 				{},
 				versions,
 				fallbacks,
 			),
-		).toBe("/og/docs/api/0.22.2/auth/getSession/image.png");
+		).toBe("/og/docs/api/0.22/auth/getSession/image.png");
 		expect(
-			resolveRedirect(
-				"/api/0.23.0/storage/uploadFile",
-				{},
-				versions,
-				fallbacks,
-			),
+			resolveRedirect("/api/0.23/storage/uploadFile", {}, versions, fallbacks),
 		).toBeNull();
 	});
 
 	test("redirects omitted tag index pages", () => {
-		const fallbacks = { api: { "0.23.0": { auth: "0.22.2" } } };
-		expect(resolveRedirect("/api/0.23.0/auth", {}, versions, fallbacks)).toBe(
-			"/api/0.22.2/auth",
+		const fallbacks = { api: { "0.23": { auth: "0.22" } } };
+		expect(resolveRedirect("/api/0.23/auth", {}, versions, fallbacks)).toBe(
+			"/api/0.22/auth",
 		);
-		expect(resolveRedirect("/api/0.23.0/auth/", {}, versions, fallbacks)).toBe(
-			"/api/0.22.2/auth",
+		expect(resolveRedirect("/api/0.23/auth/", {}, versions, fallbacks)).toBe(
+			"/api/0.22/auth",
 		);
 		expect(
-			resolveRedirect("/llms.mdx/api/0.23.0/auth.md", {}, versions, fallbacks),
-		).toBe("/llms.mdx/api/0.22.2/auth.md");
+			resolveRedirect("/llms.mdx/api/0.23/auth.md", {}, versions, fallbacks),
+		).toBe("/llms.mdx/api/0.22/auth.md");
 	});
 
 	test("version aliases take precedence over page fallbacks", () => {
-		const fallbacks = { api: { "0.23.0": { "auth/getSession": "0.22.2" } } };
-		const collapsed = { api: { "0.23.0": "0.22.1" } };
+		const fallbacks = { api: { "0.23": { "auth/getSession": "0.22" } } };
+		const collapsed = { api: { "0.23": "0.21" } };
 		expect(
 			resolveRedirect(
-				"/api/0.23.0/auth/getSession",
+				"/api/0.23/auth/getSession",
 				collapsed,
 				versions,
 				fallbacks,
 			),
-		).toBe("/api/0.22.1/auth/getSession");
+		).toBe("/api/0.21/auth/getSession");
 	});
 
 	test("redirects collapsed versions for llms and og assets", () => {
-		const aliases = { api: { "0.21.0": "0.22.2" } };
-		expect(resolve("/llms.mdx/api/0.21.0/auth/getSession.md", aliases)).toBe(
-			"/llms.mdx/api/0.22.2/auth/getSession.md",
+		const aliases = { api: { "0.21": "0.22" } };
+		expect(resolve("/llms.mdx/api/0.21/auth/getSession.md", aliases)).toBe(
+			"/llms.mdx/api/0.22/auth/getSession.md",
 		);
 		expect(
-			resolve("/og/docs/api/0.21.0/auth/getSession/image.png", aliases),
-		).toBe("/og/docs/api/0.22.2/auth/getSession/image.png");
+			resolve("/og/docs/api/0.21/auth/getSession/image.png", aliases),
+		).toBe("/og/docs/api/0.22/auth/getSession/image.png");
 		expect(resolve("/llms-full.txt", aliases)).toBeNull();
 	});
 });
