@@ -81,6 +81,7 @@ All URIs are relative to _https://api.omnibase.tech_
 | _V1ConfigurationApi_    | [**validateStripeConfig**](docs/V1ConfigurationApi.md#validatestripeconfig)                           | **POST** /api/v1/stripe/admin/config/validate                   | Validate Stripe config                            |
 | _V1DatabaseApi_         | [**generateDatabaseTypes**](docs/V1DatabaseApi.md#generatedatabasetypes)                              | **GET** /api/v1/database/typegen                                | Generate type definitions for the database schema |
 | _V1DatabaseApi_         | [**getDatabaseMigrationStatus**](docs/V1DatabaseApi.md#getdatabasemigrationstatus)                    | **POST** /api/v1/database/migrations/status                     | Get applied and pending migrations                |
+| _V1DatabaseApi_         | [**getPlatformMigrations**](docs/V1DatabaseApi.md#getplatformmigrations)                              | **GET** /api/v1/database/migrations/platform                    | Download the embedded platform migrations         |
 | _V1DatabaseApi_         | [**rollbackDatabaseMigrations**](docs/V1DatabaseApi.md#rollbackdatabasemigrations)                    | **POST** /api/v1/database/migrations/down                       | Roll back database migrations                     |
 | _V1DatabaseApi_         | [**uploadDatabaseMigrations**](docs/V1DatabaseApi.md#uploaddatabasemigrations)                        | **POST** /api/v1/database/migrations                            | Apply database migrations                         |
 | _V1PermissionsApi_      | [**checkPermission**](docs/V1PermissionsApi.md#checkpermission)                                       | **POST** /api/v1/permissions/check                              | Check permission                                  |
@@ -196,6 +197,8 @@ All URIs are relative to _https://api.omnibase.tech_
 - [PendingMigration](docs/PendingMigration.md)
 - [Platform](docs/Platform.md)
 - [PlatformIdentity](docs/PlatformIdentity.md)
+- [PlatformMigrationFile](docs/PlatformMigrationFile.md)
+- [PlatformMigrationsResponse](docs/PlatformMigrationsResponse.md)
 - [PlatformRequirements](docs/PlatformRequirements.md)
 - [PlatformService](docs/PlatformService.md)
 - [Price](docs/Price.md)

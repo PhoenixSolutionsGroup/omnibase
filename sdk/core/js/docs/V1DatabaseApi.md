@@ -2,12 +2,13 @@
 
 All URIs are relative to _https://api.omnibase.tech_
 
-| Method                                                                        | HTTP request                                | Description                                       |
-| ----------------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------- |
-| [**generateDatabaseTypes**](V1DatabaseApi.md#generatedatabasetypes)           | **GET** /api/v1/database/typegen            | Generate type definitions for the database schema |
-| [**getDatabaseMigrationStatus**](V1DatabaseApi.md#getdatabasemigrationstatus) | **POST** /api/v1/database/migrations/status | Get applied and pending migrations                |
-| [**rollbackDatabaseMigrations**](V1DatabaseApi.md#rollbackdatabasemigrations) | **POST** /api/v1/database/migrations/down   | Roll back database migrations                     |
-| [**uploadDatabaseMigrations**](V1DatabaseApi.md#uploaddatabasemigrations)     | **POST** /api/v1/database/migrations        | Apply database migrations                         |
+| Method                                                                        | HTTP request                                 | Description                                       |
+| ----------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------- |
+| [**generateDatabaseTypes**](V1DatabaseApi.md#generatedatabasetypes)           | **GET** /api/v1/database/typegen             | Generate type definitions for the database schema |
+| [**getDatabaseMigrationStatus**](V1DatabaseApi.md#getdatabasemigrationstatus) | **POST** /api/v1/database/migrations/status  | Get applied and pending migrations                |
+| [**getPlatformMigrations**](V1DatabaseApi.md#getplatformmigrations)           | **GET** /api/v1/database/migrations/platform | Download the embedded platform migrations         |
+| [**rollbackDatabaseMigrations**](V1DatabaseApi.md#rollbackdatabasemigrations) | **POST** /api/v1/database/migrations/down    | Roll back database migrations                     |
+| [**uploadDatabaseMigrations**](V1DatabaseApi.md#uploaddatabasemigrations)     | **POST** /api/v1/database/migrations         | Apply database migrations                         |
 
 ## generateDatabaseTypes
 
@@ -145,6 +146,67 @@ example().catch(console.error);
 | **401**     | Unauthorized          | -                |
 | **409**     | Conflict              | -                |
 | **422**     | Unprocessable Entity  | -                |
+| **500**     | Internal Server Error | -                |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+## getPlatformMigrations
+
+> PlatformMigrationsResponse getPlatformMigrations()
+
+Download the embedded platform migrations
+
+Returns the platform baseline migrations embedded in the API. Used by the CLI to initialize a shadow database for migration generation.
+
+### Example
+
+```ts
+import { Configuration, V1DatabaseApi } from "@omnibase/core-js";
+import type { GetPlatformMigrationsRequest } from "@omnibase/core-js";
+
+async function example() {
+	console.log("🚀 Testing @omnibase/core-js SDK...");
+	const config = new Configuration({
+		// To configure API key authorization: ServiceKeyAuth
+		apiKey: "YOUR API KEY",
+	});
+	const api = new V1DatabaseApi(config);
+
+	try {
+		const data = await api.getPlatformMigrations();
+		console.log(data);
+	} catch (error) {
+		console.error(error);
+	}
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**PlatformMigrationsResponse**](PlatformMigrationsResponse.md)
+
+### Authorization
+
+[ServiceKeyAuth](../README.md#ServiceKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`, `application/problem+json`
+
+### HTTP response details
+
+| Status code | Description           | Response headers |
+| ----------- | --------------------- | ---------------- |
+| **200**     | OK                    | -                |
+| **401**     | Unauthorized          | -                |
 | **500**     | Internal Server Error | -                |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)

@@ -94,6 +94,8 @@ docs/ParsedNamespaceDefinition.md
 docs/PendingMigration.md
 docs/Platform.md
 docs/PlatformIdentity.md
+docs/PlatformMigrationFile.md
+docs/PlatformMigrationsResponse.md
 docs/PlatformRequirements.md
 docs/PlatformService.md
 docs/Price.md
@@ -242,6 +244,8 @@ model_parsed_namespace_definition.go
 model_pending_migration.go
 model_platform.go
 model_platform_identity.go
+model_platform_migration_file.go
+model_platform_migrations_response.go
 model_platform_requirements.go
 model_platform_service.go
 model_price.go

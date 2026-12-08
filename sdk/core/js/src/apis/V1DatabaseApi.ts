@@ -17,6 +17,7 @@ import type {
 	ApplyMigrationsResponse,
 	ErrorModel,
 	MigrationsDownResponse,
+	PlatformMigrationsResponse,
 	StatusResult,
 } from "../models/index";
 import {
@@ -26,6 +27,8 @@ import {
 	ErrorModelToJSON,
 	MigrationsDownResponseFromJSON,
 	MigrationsDownResponseToJSON,
+	PlatformMigrationsResponseFromJSON,
+	PlatformMigrationsResponseToJSON,
 	StatusResultFromJSON,
 	StatusResultToJSON,
 } from "../models/index";
@@ -181,6 +184,50 @@ export class V1DatabaseApi extends runtime.BaseAPI {
 			requestParameters,
 			initOverrides,
 		);
+		return await response.value();
+	}
+
+	/**
+	 * Returns the platform baseline migrations embedded in the API. Used by the CLI to initialize a shadow database for migration generation.
+	 * Download the embedded platform migrations
+	 */
+	async getPlatformMigrationsRaw(
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<PlatformMigrationsResponse>> {
+		const queryParameters: any = {};
+
+		const headerParameters: runtime.HTTPHeaders = {};
+
+		if (this.configuration && this.configuration.apiKey) {
+			headerParameters["X-Service-Key"] =
+				await this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
+		}
+
+		let urlPath = `/api/v1/database/migrations/platform`;
+
+		const response = await this.request(
+			{
+				path: urlPath,
+				method: "GET",
+				headers: headerParameters,
+				query: queryParameters,
+			},
+			initOverrides,
+		);
+
+		return new runtime.JSONApiResponse(response, (jsonValue) =>
+			PlatformMigrationsResponseFromJSON(jsonValue),
+		);
+	}
+
+	/**
+	 * Returns the platform baseline migrations embedded in the API. Used by the CLI to initialize a shadow database for migration generation.
+	 * Download the embedded platform migrations
+	 */
+	async getPlatformMigrations(
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<PlatformMigrationsResponse> {
+		const response = await this.getPlatformMigrationsRaw(initOverrides);
 		return await response.value();
 	}
 
