@@ -142,9 +142,9 @@ Users with the `tenant#invite_user` permission can invite new members.
 ### Basic Invitation
 
 ```typescript
-import { Configuration, V1TenantsApi } from '@omnibase/core-js';
+import { Configuration, TenantsApi } from '@omnibase/core-js';
 
-const tenantsApi = new V1TenantsApi(config);
+const tenantsApi = new TenantsApi(config);
 
 const { data: invite } = await tenantsApi.createInvite({
   createTenantUserInviteRequest: {
@@ -237,7 +237,7 @@ Here's how to handle invitation acceptance in a Next.js app:
 
 ```tsx
 // app/auth/onboarding/page.tsx
-import { V1TenantsApi, Configuration } from '@omnibase/core-js';
+import { TenantsApi, Configuration } from '@omnibase/core-js';
 import { redirect } from 'next/navigation';
 
 export default async function OnboardingPage({
@@ -263,7 +263,7 @@ async function AcceptInviteForm({ token }: { token: string }) {
     const config = new Configuration({
       basePath: process.env.OMNIBASE_API_URL,
     });
-    const tenantsApi = new V1TenantsApi(config);
+    const tenantsApi = new TenantsApi(config);
 
     await tenantsApi.acceptInvite({
       acceptInviteRequest: { token },

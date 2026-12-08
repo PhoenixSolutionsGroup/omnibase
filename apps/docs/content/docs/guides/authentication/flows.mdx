@@ -297,7 +297,7 @@ After authentication, users often need to create or join an organization. Use th
 ```tsx title="FlowRouter onboarding handler"
 import { protectedRoute } from '@omnibase/nextjs/auth';
 import { TenantCreator } from '@omnibase/shadcn';
-import { V1TenantsApi } from '@omnibase/core-js';
+import { TenantsApi } from '@omnibase/core-js';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
@@ -327,7 +327,7 @@ onboarding: async () => {
           const name = formData.get('organizationName') as string;
           const billingEmail = formData.get('billingEmail') as string;
 
-          const client = new V1TenantsApi(getConfig());
+          const client = new TenantsApi(getConfig());
           const { data } = await client.createTenant({
             createTenantRequest: { name, billingEmail },
             xUserId: session.identity?.id!,
@@ -341,7 +341,7 @@ onboarding: async () => {
           'use server';
           const token = formData.get('token') as string;
 
-          const client = new V1TenantsApi(getConfig());
+          const client = new TenantsApi(getConfig());
           const { data } = await client.acceptInvite({
             acceptInviteRequest: { token },
           });

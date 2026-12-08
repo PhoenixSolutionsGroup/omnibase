@@ -114,9 +114,9 @@ await permissionsApi.createRelationship({
 <Tab value="TypeScript">
 
 ```typescript
-import { V1PermissionsApi } from '@omnibase/core-js';
+import { PermissionsApi } from '@omnibase/core-js';
 
-const permissionsApi = new V1PermissionsApi(config);
+const permissionsApi = new PermissionsApi(config);
 
 // Check if user can delete tenant
 const { data } = await permissionsApi.checkPermission({

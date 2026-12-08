@@ -25,10 +25,10 @@ The `PricingTable` component displays your Stripe products with pricing, feature
 
 ```tsx
 import { PricingTable } from '@omnibase/shadcn';
-import { V1StripeApi } from '@omnibase/core-js';
+import { StripeApi } from '@omnibase/core-js';
 
 export default async function PricingPage() {
-  const stripeApi = new V1StripeApi(config);
+  const stripeApi = new StripeApi(config);
   const { data: stripeConfig } = await stripeApi.getStripeConfig();
 
   return (
@@ -111,13 +111,13 @@ Products with `ui.highlighted: true` display a "Most Popular" badge:
 ### Complete Example
 
 ```tsx title="app/(dashboard)/subscriptions/page.tsx"
-import { V1StripeApi, V1TenantsApi, V1PaymentsApi, Product } from '@omnibase/core-js';
+import { StripeApi, TenantsApi, V1PaymentsApi, Product } from '@omnibase/core-js';
 import { PricingTable } from '@omnibase/shadcn';
 import { redirect } from 'next/navigation';
 
 export default async function SubscriptionsPage() {
-  const stripeApi = new V1StripeApi(config);
-  const tenantsApi = new V1TenantsApi(config);
+  const stripeApi = new StripeApi(config);
+  const tenantsApi = new TenantsApi(config);
 
   const [{ data: stripeConfig }, { data: subscriptions }] = await Promise.all([
     stripeApi.getStripeConfig(),

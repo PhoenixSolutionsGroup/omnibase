@@ -214,14 +214,14 @@ export async function openCustomerPortal() {
 ### Subscriptions Page
 
 ```tsx title="app/(dashboard)/subscriptions/page.tsx"
-import { V1StripeApi, V1TenantsApi } from '@omnibase/core-js';
+import { StripeApi, TenantsApi } from '@omnibase/core-js';
 import { PricingTable } from '@omnibase/shadcn';
 import { createCheckout, openCustomerPortal } from './actions';
 import { CustomerPortalButton } from './customer-portal-button';
 
 export default async function SubscriptionsPage() {
-  const stripeApi = new V1StripeApi(config);
-  const tenantsApi = new V1TenantsApi(config);
+  const stripeApi = new StripeApi(config);
+  const tenantsApi = new TenantsApi(config);
 
   const [{ data: stripeConfig }, { data: subscriptions }] = await Promise.all([
     stripeApi.getStripeConfig(),
