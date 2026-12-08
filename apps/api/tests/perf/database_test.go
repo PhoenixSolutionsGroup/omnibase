@@ -72,7 +72,7 @@ func seedDBTenants(t *testing.T, client *sdk.APIClient, users []perf.User) []dbS
 			BillingEmail: u.Email,
 			Type:         "organization",
 		}
-		out, resp, err := client.V1TenantsLifecycleAPI.CreateTenant(helpers.CtxWithUser(u.ID)).
+		out, resp, err := client.TenantsAPI.CreateTenant(helpers.CtxWithUser(u.ID)).
 			CreateTenantRequest(req).Execute()
 		require.NoError(t, err, "seed tenant %d", i)
 		require.NotNil(t, resp)

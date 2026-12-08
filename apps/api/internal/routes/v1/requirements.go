@@ -18,6 +18,6 @@ func SetUpRequirementsRoutes(api huma.API, d Deps) {
 		Method:      http.MethodGet,
 		Path:        "/api/v1/requirements",
 		Summary:     "Get platform service requirements",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"Platform"},
 	}, authn.AuthNone, nil, handler.Get)
 }

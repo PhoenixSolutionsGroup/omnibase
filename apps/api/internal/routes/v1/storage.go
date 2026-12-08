@@ -40,7 +40,7 @@ func SetUpStorageRoutes(router *gin.RouterGroup, api huma.API, d Deps) {
 		Path:        "/api/v1/storage/upload",
 		Summary:     "Upload file to storage",
 		Description: uploadPathDescription,
-		Tags:        []string{"V1Storage"},
+		Tags:        []string{"Storage"},
 	}, authn.AuthSessionOrBackendKey, nil, handler.Upload)
 
 	register(api, d.Auth, huma.Operation{
@@ -50,7 +50,7 @@ func SetUpStorageRoutes(router *gin.RouterGroup, api huma.API, d Deps) {
 		Path:        "/api/v1/storage/download",
 		Summary:     "Download file from storage",
 		Description: storagePathDescription,
-		Tags:        []string{"V1Storage"},
+		Tags:        []string{"Storage"},
 	}, authn.AuthSessionOrBackendKey, nil, handler.Download)
 
 	register(api, d.Auth, huma.Operation{
@@ -60,7 +60,7 @@ func SetUpStorageRoutes(router *gin.RouterGroup, api huma.API, d Deps) {
 		Path:        "/api/v1/storage/object",
 		Summary:     "Delete file from storage",
 		Description: storagePathDescription,
-		Tags:        []string{"V1Storage"},
+		Tags:        []string{"Storage"},
 	}, authn.AuthSessionOrBackendKey, nil, handler.DeleteObject)
 
 	register(api, d.Auth, huma.Operation{
@@ -70,7 +70,7 @@ func SetUpStorageRoutes(router *gin.RouterGroup, api huma.API, d Deps) {
 		Path:        "/api/v1/storage/make-public",
 		Summary:     "Make a file publicly accessible",
 		Description: storagePathDescription,
-		Tags:        []string{"V1Storage"},
+		Tags:        []string{"Storage"},
 	}, authn.AuthSessionOrBackendKey, nil, handler.MakePublic)
 
 	register(api, d.Auth, huma.Operation{
@@ -80,7 +80,7 @@ func SetUpStorageRoutes(router *gin.RouterGroup, api huma.API, d Deps) {
 		Path:        "/api/v1/storage/credentials",
 		Summary:     "Get temporary S3 credentials",
 		Description: "Returns short-lived, bucket-scoped S3 credentials for server-side use. Requires the project service key. Do not expose the service key in browser code.",
-		Tags:        []string{"V1Storage"},
+		Tags:        []string{"Storage"},
 	}, authn.AuthServiceKey, nil, handler.GetCredentials)
 
 	logger.Logger.Info("Storage routes registration completed")

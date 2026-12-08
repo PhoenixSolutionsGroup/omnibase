@@ -132,7 +132,7 @@ func preCreateTenantRoles(t *testing.T, client *sdk.APIClient, users []perf.User
 			BillingEmail: u.Email,
 			Type:         "organization",
 		}
-		tOut, tResp, tErr := client.V1TenantsLifecycleAPI.CreateTenant(helpers.CtxWithUser(u.ID)).
+		tOut, tResp, tErr := client.TenantsAPI.CreateTenant(helpers.CtxWithUser(u.ID)).
 			CreateTenantRequest(tReq).Execute()
 		require.NoError(t, tErr, "seed tenant %d", i)
 		require.NotNil(t, tResp)
@@ -143,7 +143,7 @@ func preCreateTenantRoles(t *testing.T, client *sdk.APIClient, users []perf.User
 			RoleName:    fmt.Sprintf("perf-seed-role-%d", i),
 			Permissions: []string{"Tenant#view_users"},
 		}
-		rOut, rResp, rErr := client.V1TenantsRolesAPI.CreateRole(helpers.CtxWithUserTenant(u.ID, tOut.Tenant.Id)).
+		rOut, rResp, rErr := client.RolesAPI.CreateRole(helpers.CtxWithUserTenant(u.ID, tOut.Tenant.Id)).
 			CreateRoleRequest(rReq).Execute()
 		require.NoError(t, rErr, "seed role %d", i)
 		require.NotNil(t, rResp)

@@ -36,7 +36,7 @@ func TestStripeConfigCouponsAndPromos(t *testing.T) {
 
 	postConfig := func(t *testing.T, cfg map[string]interface{}) *sdk.ConfigResponse {
 		t.Helper()
-		out, resp, err := sb.Client.V1ConfigurationAPI.UpdateStripeConfig(context.Background()).
+		out, resp, err := sb.Client.StripeConfigAPI.UpdateStripeConfig(context.Background()).
 			Body(cfg).
 			Execute()
 		require.NoError(t, err)
@@ -47,7 +47,7 @@ func TestStripeConfigCouponsAndPromos(t *testing.T) {
 
 	getAdminCoupon := func(t *testing.T, couponID string) *sdk.CouponWithStripeID {
 		t.Helper()
-		adm, resp, err := sb.Client.V1StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
+		adm, resp, err := sb.Client.StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, resp.StatusCode)
 		require.NotNil(t, adm)
@@ -61,7 +61,7 @@ func TestStripeConfigCouponsAndPromos(t *testing.T) {
 
 	getAdminPromo := func(t *testing.T, promoID string) *sdk.PromotionCodeWithStripeID {
 		t.Helper()
-		adm, resp, err := sb.Client.V1StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
+		adm, resp, err := sb.Client.StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, resp.StatusCode)
 		require.NotNil(t, adm)

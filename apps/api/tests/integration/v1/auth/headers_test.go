@@ -66,7 +66,7 @@ func TestAuthHeaders_MissingUserIdOnCreateTenant(t *testing.T) {
 		Type:         "personal",
 	}
 
-	_, resp, err := client.V1TenantsLifecycleAPI.CreateTenant(helpers.Ctx()).CreateTenantRequest(body).Execute()
+	_, resp, err := client.TenantsAPI.CreateTenant(helpers.Ctx()).CreateTenantRequest(body).Execute()
 	require.Error(t, err)
 	require.NotNil(t, resp)
 	defer resp.Body.Close()

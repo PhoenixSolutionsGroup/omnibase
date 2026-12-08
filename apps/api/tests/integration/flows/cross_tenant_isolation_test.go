@@ -33,7 +33,7 @@ func TestCrossTenantIsolation(t *testing.T) {
 	tenantB := createTenant(t, client, userB, fmt.Sprintf("iso-b-%s", id))
 
 	t.Run("user_A_cannot_list_tenant_B_users", func(t *testing.T) {
-		_, resp, err := client.V1TenantsUsersAPI.
+		_, resp, err := client.MembersAPI.
 			ListTenantUsers(helpers.CtxWithUserTenant(userA, tenantB)).
 			Execute()
 		require.Error(t, err)
@@ -42,7 +42,7 @@ func TestCrossTenantIsolation(t *testing.T) {
 	})
 
 	t.Run("user_A_can_list_own_tenant_users", func(t *testing.T) {
-		out, resp, err := client.V1TenantsUsersAPI.
+		out, resp, err := client.MembersAPI.
 			ListTenantUsers(helpers.CtxWithUserTenant(userA, tenantA)).
 			Execute()
 		helpers.EnsureOK(t, resp, err, "listTenantUsers")
@@ -50,7 +50,7 @@ func TestCrossTenantIsolation(t *testing.T) {
 	})
 
 	t.Run("user_B_cannot_list_tenant_A_users", func(t *testing.T) {
-		_, resp, err := client.V1TenantsUsersAPI.
+		_, resp, err := client.MembersAPI.
 			ListTenantUsers(helpers.CtxWithUserTenant(userB, tenantA)).
 			Execute()
 		require.Error(t, err)
@@ -59,7 +59,7 @@ func TestCrossTenantIsolation(t *testing.T) {
 	})
 
 	t.Run("user_A_cannot_list_tenant_B_roles", func(t *testing.T) {
-		_, resp, err := client.V1TenantsRolesAPI.
+		_, resp, err := client.RolesAPI.
 			ListRoles(helpers.CtxWithUserTenant(userA, tenantB)).
 			Execute()
 		require.Error(t, err)
@@ -73,7 +73,7 @@ func TestCrossTenantIsolation(t *testing.T) {
 			Role:      "member",
 			InviteUrl: "http://localhost:3000/accept-invite",
 		}
-		_, resp, err := client.V1TenantsInvitesAPI.
+		_, resp, err := client.InvitesAPI.
 			CreateInvite(helpers.CtxWithUserTenant(userA, tenantB)).
 			CreateRequest(req).
 			Execute()
@@ -83,7 +83,7 @@ func TestCrossTenantIsolation(t *testing.T) {
 	})
 
 	t.Run("user_A_cannot_delete_tenant_B", func(t *testing.T) {
-		_, resp, err := client.V1TenantsLifecycleAPI.
+		_, resp, err := client.TenantsAPI.
 			DeleteTenant(helpers.CtxWithUserTenant(userA, tenantB)).
 			Execute()
 		require.Error(t, err)
@@ -98,7 +98,7 @@ func createTenant(t *testing.T, client *sdk.APIClient, userID, name string) stri
 		Name:         name,
 		BillingEmail: fmt.Sprintf("%s@example.com", name),
 	}
-	out, resp, err := client.V1TenantsLifecycleAPI.CreateTenant(helpers.CtxWithUser(userID)).
+	out, resp, err := client.TenantsAPI.CreateTenant(helpers.CtxWithUser(userID)).
 		CreateTenantRequest(req).Execute()
 	helpers.EnsureOK(t, resp, err, "createTenant")
 	require.NotNil(t, out)

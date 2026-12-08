@@ -38,7 +38,7 @@ func TestStorageSharing(t *testing.T) {
 	h.AcceptInvite(t, client, memberID, invite.Token)
 
 	path := fmt.Sprintf("test/share-%s.txt", helpers.UniqueID())
-	upOut, upResp, upErr := client.V1StorageAPI.UploadFile(helpers.CtxWithUserTenant(ownerID, tenant.Id)).
+	upOut, upResp, upErr := client.StorageAPI.UploadFile(helpers.CtxWithUserTenant(ownerID, tenant.Id)).
 		UploadRequest(sdk.UploadRequest{Path: path}).Execute()
 	helpers.EnsureOK(t, upResp, upErr, "uploadFile")
 	require.NotNil(t, upOut)
@@ -46,7 +46,7 @@ func TestStorageSharing(t *testing.T) {
 	fileID := upOut.Id
 
 	t.Run("member_cannot_download_without_permission", func(t *testing.T) {
-		_, resp, _ := client.V1StorageAPI.DownloadFile(helpers.CtxWithUserTenant(memberID, tenant.Id)).
+		_, resp, _ := client.StorageAPI.DownloadFile(helpers.CtxWithUserTenant(memberID, tenant.Id)).
 			DownloadRequest(sdk.DownloadRequest{Path: path}).Execute()
 		require.NotNil(t, resp)
 		assert.Equal(t, http.StatusForbidden, resp.StatusCode)
@@ -62,13 +62,13 @@ func TestStorageSharing(t *testing.T) {
 				Object:    memberID,
 			},
 		}
-		_, resp, err := client.V1PermissionsAPI.CreateRelationship(helpers.Ctx()).
+		_, resp, err := client.PermissionsAPI.CreateRelationship(helpers.Ctx()).
 			CreateRelationshipRequest(req).Execute()
 		helpers.EnsureOK(t, resp, err, "createRelationship can_read")
 	})
 
 	t.Run("member_can_download_after_grant", func(t *testing.T) {
-		out, resp, err := client.V1StorageAPI.DownloadFile(helpers.CtxWithUserTenant(memberID, tenant.Id)).
+		out, resp, err := client.StorageAPI.DownloadFile(helpers.CtxWithUserTenant(memberID, tenant.Id)).
 			DownloadRequest(sdk.DownloadRequest{Path: path}).Execute()
 		helpers.EnsureOK(t, resp, err, "downloadFile as member")
 		require.NotNil(t, out)
@@ -76,7 +76,7 @@ func TestStorageSharing(t *testing.T) {
 	})
 
 	t.Run("member_cannot_delete_with_only_can_read", func(t *testing.T) {
-		_, resp, _ := client.V1StorageAPI.DeleteObject(helpers.CtxWithUserTenant(memberID, tenant.Id)).
+		_, resp, _ := client.StorageAPI.DeleteObject(helpers.CtxWithUserTenant(memberID, tenant.Id)).
 			DeleteObjectRequest(sdk.DeleteObjectRequest{Path: path}).Execute()
 		require.NotNil(t, resp)
 		assert.Equal(t, http.StatusForbidden, resp.StatusCode)

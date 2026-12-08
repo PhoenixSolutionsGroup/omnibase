@@ -23,7 +23,7 @@ func pushVariant(t *testing.T, sb *testenv.Sandbox, version string) {
 	require.NoError(t, json.Unmarshal(data, &body))
 	body["version"] = version
 
-	_, resp, err := sb.Client.V1ConfigurationAPI.UpdateStripeConfig(context.Background()).
+	_, resp, err := sb.Client.StripeConfigAPI.UpdateStripeConfig(context.Background()).
 		Body(body).
 		Execute()
 	require.NoError(t, err)
@@ -41,7 +41,7 @@ func TestStripeConfigHistory(t *testing.T) {
 	pushVariant(t, sb, "hist-"+helpers.UniqueID())
 
 	t.Run("no_params_returns_all", func(t *testing.T) {
-		out, resp, err := sb.Client.V1ConfigurationAPI.GetStripeConfigHistory(context.Background()).Execute()
+		out, resp, err := sb.Client.StripeConfigAPI.GetStripeConfigHistory(context.Background()).Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, resp.StatusCode)
 		require.NotNil(t, out)
@@ -50,7 +50,7 @@ func TestStripeConfigHistory(t *testing.T) {
 	})
 
 	t.Run("limit_caps_results", func(t *testing.T) {
-		out, resp, err := sb.Client.V1ConfigurationAPI.GetStripeConfigHistory(context.Background()).
+		out, resp, err := sb.Client.StripeConfigAPI.GetStripeConfigHistory(context.Background()).
 			Limit(1).
 			Execute()
 		require.NoError(t, err)
@@ -61,7 +61,7 @@ func TestStripeConfigHistory(t *testing.T) {
 	})
 
 	t.Run("offset_skips_entries", func(t *testing.T) {
-		firstPage, resp, err := sb.Client.V1ConfigurationAPI.GetStripeConfigHistory(context.Background()).
+		firstPage, resp, err := sb.Client.StripeConfigAPI.GetStripeConfigHistory(context.Background()).
 			Limit(2).
 			Execute()
 		require.NoError(t, err)
@@ -70,7 +70,7 @@ func TestStripeConfigHistory(t *testing.T) {
 		firstID := firstPage.Configs[0].Id
 		secondID := firstPage.Configs[1].Id
 
-		offsetPage, resp2, err := sb.Client.V1ConfigurationAPI.GetStripeConfigHistory(context.Background()).
+		offsetPage, resp2, err := sb.Client.StripeConfigAPI.GetStripeConfigHistory(context.Background()).
 			Limit(2).
 			Offset(1).
 			Execute()
@@ -82,7 +82,7 @@ func TestStripeConfigHistory(t *testing.T) {
 	})
 
 	t.Run("invalid_limit_returns_400", func(t *testing.T) {
-		_, resp, err := sb.Client.V1ConfigurationAPI.GetStripeConfigHistory(context.Background()).
+		_, resp, err := sb.Client.StripeConfigAPI.GetStripeConfigHistory(context.Background()).
 			Limit(-1).
 			Execute()
 		require.Error(t, err, "handler rejects limit<1 (see get_config_history.go)")

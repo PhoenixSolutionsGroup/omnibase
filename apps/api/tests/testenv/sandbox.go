@@ -170,7 +170,7 @@ func EnsureStripeConfig(t *testing.T, client *sdk.APIClient, fixtureName string)
 	var req map[string]interface{}
 	require.NoError(t, json.Unmarshal(data, &req), "parse fixture")
 
-	out, httpResp, err := client.V1ConfigurationAPI.UpdateStripeConfig(context.Background()).
+	out, httpResp, err := client.StripeConfigAPI.UpdateStripeConfig(context.Background()).
 		Body(req).
 		Execute()
 	require.NoError(t, err, "update stripe config")
@@ -182,7 +182,7 @@ func EnsureStripeConfig(t *testing.T, client *sdk.APIClient, fixtureName string)
 
 func FirstConfiguredPlanID(t *testing.T, client *sdk.APIClient) string {
 	t.Helper()
-	cfg, resp, err := client.V1StripeAPI.GetStripeConfig(context.Background()).Execute()
+	cfg, resp, err := client.StripeAPI.GetStripeConfig(context.Background()).Execute()
 	require.NoError(t, err)
 	require.NotNil(t, resp)
 	require.Equal(t, http.StatusOK, resp.StatusCode)
@@ -196,7 +196,7 @@ func FirstConfiguredPlanID(t *testing.T, client *sdk.APIClient) string {
 
 func StripeIDForConfigPrice(t *testing.T, client *sdk.APIClient, configPriceID string) string {
 	t.Helper()
-	cfg, resp, err := client.V1StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
+	cfg, resp, err := client.StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
 	require.NoError(t, err)
 	require.NotNil(t, resp)
 	require.Equal(t, http.StatusOK, resp.StatusCode)

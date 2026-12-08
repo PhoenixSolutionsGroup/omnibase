@@ -17,7 +17,7 @@ import (
 
 func archiveAll(t *testing.T, client *sdk.APIClient) {
 	t.Helper()
-	req := client.V1ConfigurationAPI.ArchiveAllStripeConfig(context.Background())
+	req := client.StripeConfigAPI.ArchiveAllStripeConfig(context.Background())
 	req = req.ArchiveAllInputBody(sdk.ArchiveAllInputBody{Force: sdk.PtrBool(true)})
 	_, resp, err := req.Execute()
 	require.NoError(t, err)
@@ -70,7 +70,7 @@ func TestStripeConfigCRUD(t *testing.T) {
 				},
 			},
 		}
-		out, resp, err := sb.Client.V1ConfigurationAPI.UpdateStripeConfig(context.Background()).
+		out, resp, err := sb.Client.StripeConfigAPI.UpdateStripeConfig(context.Background()).
 			Body(configAsMap(t, cfg)).
 			Execute()
 		require.NoError(t, err)
@@ -92,7 +92,7 @@ func TestStripeConfigCRUD(t *testing.T) {
 	})
 
 	t.Run("admin config returns product with stripe_id mapping", func(t *testing.T) {
-		out, resp, err := sb.Client.V1StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
+		out, resp, err := sb.Client.StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, resp.StatusCode)
 		require.NotNil(t, out)
@@ -143,13 +143,13 @@ func TestStripeConfigCRUD(t *testing.T) {
 				},
 			},
 		}
-		_, resp, err := sb.Client.V1ConfigurationAPI.UpdateStripeConfig(context.Background()).
+		_, resp, err := sb.Client.StripeConfigAPI.UpdateStripeConfig(context.Background()).
 			Body(configAsMap(t, cfg)).
 			Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, resp.StatusCode)
 
-		pub, pubResp, err := sb.Client.V1StripeAPI.GetStripeConfig(context.Background()).Execute()
+		pub, pubResp, err := sb.Client.StripeAPI.GetStripeConfig(context.Background()).Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, pubResp.StatusCode)
 
@@ -167,7 +167,7 @@ func TestStripeConfigCRUD(t *testing.T) {
 		assert.True(t, pubFound, "public_price should appear in public config")
 		assert.False(t, privFound, "private_price should NOT appear in public config")
 
-		adm, admResp, err := sb.Client.V1StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
+		adm, admResp, err := sb.Client.StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, admResp.StatusCode)
 
@@ -192,7 +192,7 @@ func TestStripeConfigCRUD(t *testing.T) {
 	t.Run("archive all empties config", func(t *testing.T) {
 		archiveAll(t, sb.Client)
 
-		out, resp, err := sb.Client.V1StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
+		out, resp, err := sb.Client.StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, resp.StatusCode)
 		require.NotNil(t, out)

@@ -98,7 +98,7 @@ func TestYourEndpoint(t *testing.T) {
     testenv.StartAPI(t, env)
     client := testenv.NewSDKClient(t)
 
-    out, resp, err := client.V1YourAPI.YourEndpoint(helpers.Ctx()).
+    out, resp, err := client.YourAPI.YourEndpoint(helpers.Ctx()).
         XUserId(userID).Execute()
     helpers.EnsureOK(t, resp, err, "yourEndpoint")
     require.NotNil(t, out)
@@ -157,7 +157,7 @@ func SetUpYourRoutes(router *gin.RouterGroup, api huma.API, d v1.Deps) {
         Method:      http.MethodPost,
         Path:        "/api/v1/your-feature/endpoint",
         Summary:     "Your endpoint",
-        Tags:        []string{"V1YourFeature"},
+        Tags:        []string{"YourFeature"},
     }, authn.AuthSessionOrBackendKey, nil, handler.YourEndpoint)
 }
 ```

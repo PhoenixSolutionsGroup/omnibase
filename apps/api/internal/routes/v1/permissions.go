@@ -35,7 +35,7 @@ func SetUpPermissionRoutes(router *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodPost,
 		Path:        "/api/v1/permissions/check",
 		Summary:     "Check permission",
-		Tags:        []string{"V1Permissions"},
+		Tags:        []string{"Permissions"},
 	}, authn.AuthSessionOrBackendKey, nil, handler.Check)
 
 	register(api, d.Auth, huma.Operation{
@@ -44,7 +44,7 @@ func SetUpPermissionRoutes(router *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodPost,
 		Path:        "/api/v1/permissions/relationships",
 		Summary:     "Create relationship",
-		Tags:        []string{"V1Permissions"},
+		Tags:        []string{"Permissions"},
 	}, authn.AuthServiceKey, nil, handler.CreateRelationship)
 
 	register(api, d.Auth, huma.Operation{
@@ -53,7 +53,7 @@ func SetUpPermissionRoutes(router *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodDelete,
 		Path:        "/api/v1/permissions/relationships",
 		Summary:     "Delete relationship",
-		Tags:        []string{"V1Permissions"},
+		Tags:        []string{"Permissions"},
 	}, authn.AuthServiceKey, nil, handler.DeleteRelationship)
 
 	register(api, d.Auth, huma.Operation{
@@ -62,7 +62,7 @@ func SetUpPermissionRoutes(router *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodGet,
 		Path:        "/api/v1/permissions/requirements",
 		Summary:     "Get required permission namespaces",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"Permissions"},
 	}, authn.AuthNone, nil, handler.Requirements)
 
 	register(api, d.Auth, huma.Operation{
@@ -71,7 +71,7 @@ func SetUpPermissionRoutes(router *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodPost,
 		Path:        "/api/v1/permissions/namespaces",
 		Summary:     "Deploy Keto namespace configurations",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"Permissions"},
 	}, authn.AuthServiceKey, nil, handler.DeployNamespaces)
 
 	logger.Logger.Info("Permission routes registration completed")

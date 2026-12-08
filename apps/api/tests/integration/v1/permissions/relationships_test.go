@@ -40,7 +40,7 @@ func TestPermissionsRelationships(t *testing.T) {
 				Object:    userID,
 			},
 		}
-		out, resp, err := client.V1PermissionsAPI.CheckPermission(helpers.Ctx()).
+		out, resp, err := client.PermissionsAPI.CheckPermission(helpers.Ctx()).
 			CheckRequest(req).Execute()
 		helpers.EnsureOK(t, resp, err, "checkPermission")
 		require.NotNil(t, out)
@@ -61,7 +61,7 @@ func TestPermissionsRelationships(t *testing.T) {
 				Object:    otherUserID,
 			},
 		}
-		out, resp, err := client.V1PermissionsAPI.CheckPermission(helpers.Ctx()).
+		out, resp, err := client.PermissionsAPI.CheckPermission(helpers.Ctx()).
 			CheckRequest(req).Execute()
 		helpers.EnsureOK(t, resp, err, "checkPermission non-owner")
 		require.NotNil(t, out)
@@ -78,7 +78,7 @@ func TestPermissionsRelationships(t *testing.T) {
 				Object:    userID,
 			},
 		}
-		_, resp, _ := client.V1PermissionsAPI.CreateRelationship(helpers.Ctx()).
+		_, resp, _ := client.PermissionsAPI.CreateRelationship(helpers.Ctx()).
 			CreateRelationshipRequest(req).Execute()
 		require.NotNil(t, resp)
 		assert.Equal(t, http.StatusNotFound, resp.StatusCode)
@@ -94,7 +94,7 @@ func TestPermissionsRelationships(t *testing.T) {
 				Object:    userID,
 			},
 		}
-		_, resp, err := client.V1PermissionsAPI.CreateRelationship(helpers.CtxWithUserTenant(userID, tenant.Id)).
+		_, resp, err := client.PermissionsAPI.CreateRelationship(helpers.CtxWithUserTenant(userID, tenant.Id)).
 			CreateRelationshipRequest(req).Execute()
 		require.Error(t, err)
 		require.NotNil(t, resp)
@@ -111,7 +111,7 @@ func TestPermissionsRelationships(t *testing.T) {
 				Object:    "00000000-0000-0000-0000-000000000000",
 			},
 		}
-		_, resp, err := client.V1PermissionsAPI.DeleteRelationship(helpers.Ctx()).
+		_, resp, err := client.PermissionsAPI.DeleteRelationship(helpers.Ctx()).
 			DeleteRelationshipRequest(req).Execute()
 		helpers.EnsureOK(t, resp, err, "deleteRelationship missing tuple")
 	})

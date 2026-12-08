@@ -17,7 +17,7 @@ func CreateUser(t *testing.T, client *sdk.APIClient, email, password string) str
 		Password: password,
 		Name:     sdk.IdentityName{First: "Test", Last: "User"},
 	}
-	out, resp, err := client.V1AuthAPI.CreateUser(helpers.Ctx()).CreateUserRequest(req).Execute()
+	out, resp, err := client.AuthAPI.CreateUser(helpers.Ctx()).CreateUserRequest(req).Execute()
 	helpers.EnsureOK(t, resp, err, "createUser")
 	require.NotNil(t, out)
 	require.NotEmpty(t, out.Id)
