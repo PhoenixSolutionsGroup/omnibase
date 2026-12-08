@@ -25,6 +25,8 @@ export interface GenerateOptions {
 	migrationName: string;
 	schemaDir: string;
 	policiesDir: string;
+	apiUrl: string;
+	serviceKey?: string;
 }
 
 function getMigrationDirs(dir: string): string[] {
@@ -42,26 +44,48 @@ function isEmptyPrismaDiff(sql: string): boolean {
 	return sql.replace(/^\s*--.*$/gm, "").trim() === "";
 }
 
-async function applyInfraSql(shadowUrl: string): Promise<void> {
-	const infraDir = join(__dirname, "..", "..", "..", "..", "docker", "db");
-	if (!existsSync(infraDir)) return;
-	const infraFiles = readdirSync(infraDir)
-		.filter((f) => f.endsWith(".up.sql"))
-		.sort();
+type PlatformMigration = { name: string; content: string };
 
-	const combined = infraFiles
-		.filter((f) => f !== "000000_users.up.sql")
+async function fetchPlatformMigrations(
+	apiUrl: string,
+	serviceKey?: string,
+): Promise<string> {
+	const headers: Record<string, string> = {};
+	if (serviceKey) headers["X-Service-Key"] = serviceKey;
+	const res = await fetch(
+		`${apiUrl.replace(/\/+$/, "")}/api/v1/database/migrations/platform`,
+		{ headers },
+	);
+	if (!res.ok) {
+		throw new Error(
+			`Failed to load platform migrations from ${apiUrl}: ${res.status} ${await res.text()}`,
+		);
+	}
+	const body = (await res.json()) as { files?: PlatformMigration[] };
+	const files = (body.files ?? [])
+		.filter((f) => f.name.endsWith(".up.sql"))
+		.sort((a, b) => a.name.localeCompare(b.name));
+	return files
 		.map((f) => {
-			const sql = readFileSync(join(infraDir, f), "utf-8").trimEnd();
+			const sql = f.content.trimEnd();
 			return sql.endsWith(";") ? `${sql}\n` : `${sql};\n`;
 		})
 		.join("\n");
+}
 
+async function applyPlatformMigrations(
+	shadowUrl: string,
+	apiUrl: string,
+	serviceKey?: string,
+): Promise<void> {
+	const combined = await fetchPlatformMigrations(apiUrl, serviceKey);
 	if (!combined.trim()) return;
 
 	const r = await prismaDbExecute(shadowUrl, combined);
 	if (r.exitCode !== 0) {
-		throw new Error(`Failed to apply infra SQL to shadow DB: ${r.stderr}`);
+		throw new Error(
+			`Failed to apply platform migrations to shadow DB: ${r.stderr}`,
+		);
 	}
 }
 
@@ -72,11 +96,13 @@ async function diffMigrationsToDatamodel(
 	dbUrl: string,
 	shadowUrl: string,
 	maintUrl: string,
+	apiUrl: string,
+	serviceKey?: string,
 	suffix: string = "",
 ): Promise<{ exitCode: number; stdout: string; stderr: string }> {
 	logger.info(`  ${direction}: setting up shadow DB...`);
 	await recreateShadowDbAsync(maintUrl, suffix);
-	await applyInfraSql(shadowUrl);
+	await applyPlatformMigrations(shadowUrl, apiUrl, serviceKey);
 	logger.info(`  ${direction}: computing diff...`);
 	const fromTo =
 		direction === "up"
@@ -135,6 +161,8 @@ export async function generate(options: GenerateOptions): Promise<string[]> {
 				dbUrl,
 				upUrls.shadowUrl,
 				upUrls.maintUrl,
+				options.apiUrl,
+				options.serviceKey,
 				"_up",
 			),
 			diffMigrationsToDatamodel(
@@ -144,6 +172,8 @@ export async function generate(options: GenerateOptions): Promise<string[]> {
 				dbUrl,
 				downUrls.shadowUrl,
 				downUrls.maintUrl,
+				options.apiUrl,
+				options.serviceKey,
 				"_down",
 			),
 		]);

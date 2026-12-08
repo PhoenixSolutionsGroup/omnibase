@@ -15,6 +15,16 @@ services:
       - ../../../apps/api:/app:z
       - ../../../sdk/core/go:/sdk/core/go:z
 
+  db-migrate:
+    image: ""
+    build:
+      context: ../../..
+      dockerfile: apps/api/Dockerfile.dev
+    entrypoint: ["go", "run", "./cmd/migrate"]
+    volumes:
+      - ../../../apps/api:/app:z
+      - ../../../sdk/core/go:/sdk/core/go:z
+
 volumes:
   postgres_data:
     driver: local

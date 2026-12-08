@@ -96,12 +96,23 @@ type Runner struct {
 	RevisionsSchema string
 }
 
+func (r Runner) revisionsSchema() string {
+	if r.RevisionsSchema == "" {
+		return RevisionsSchema
+	}
+	return r.RevisionsSchema
+}
+
+func (r Runner) revisionsTable() string {
+	return pgx.Identifier{r.revisionsSchema(), "atlas_schema_revisions"}.Sanitize()
+}
+
 func (r Runner) Apply(ctx context.Context, upload *Upload, baseline string, allowDirty bool) (*ApplyResult, error) {
 	args := []string{
 		"migrate", "apply",
 		"--dir", upload.dirURL(),
 		"--url", r.DSN,
-		"--revisions-schema", r.RevisionsSchema,
+		"--revisions-schema", r.revisionsSchema(),
 		"--exec-order", "linear",
 		"--tx-mode", "file",
 		"--format", "{{ json . }}",
@@ -164,7 +175,7 @@ func (r Runner) Status(ctx context.Context, upload *Upload) (*StatusResult, erro
 		"migrate", "status",
 		"--dir", upload.dirURL(),
 		"--url", r.DSN,
-		"--revisions-schema", r.RevisionsSchema,
+		"--revisions-schema", r.revisionsSchema(),
 		"--format", "{{ json . }}",
 	}
 	out, err := r.run(ctx, args...)
@@ -243,7 +254,7 @@ func (r Runner) Down(ctx context.Context, upload *Upload, state *State, steps in
 				return nil, fmt.Errorf("rollback %s: %w", rev.Version, err)
 			}
 		}
-		if _, err := tx.Exec(ctx, `DELETE FROM migrations.atlas_schema_revisions WHERE version = $1`, rev.Version); err != nil {
+		if _, err := tx.Exec(ctx, `DELETE FROM `+r.revisionsTable()+` WHERE version = $1`, rev.Version); err != nil {
 			_ = tx.Rollback(ctx)
 			return nil, fmt.Errorf("delete revision %s: %w", rev.Version, err)
 		}
@@ -291,25 +302,25 @@ func (r Runner) Inspect(ctx context.Context) (*State, error) {
 	defer conn.Close(ctx)
 
 	st := &State{}
-	var (
-		exists      bool
-		legacyTable string
-	)
-	if err := conn.QueryRow(ctx, `SELECT to_regclass('migrations.schema_migrations') IS NOT NULL`).Scan(&exists); err != nil {
-		return nil, err
-	}
-	if exists {
-		legacyTable = "migrations.schema_migrations"
-	} else if err := conn.QueryRow(ctx, `SELECT to_regclass('public."migrations.schema_migrations"') IS NOT NULL`).Scan(&exists); err != nil {
-		return nil, err
-	} else if exists {
-		legacyTable = `public."migrations.schema_migrations"`
-	}
-	st.LegacyExists = legacyTable != ""
-	if st.LegacyExists {
-		err := conn.QueryRow(ctx, `SELECT version, dirty FROM `+legacyTable+` ORDER BY version DESC LIMIT 1`).Scan(&st.LegacyVer, &st.LegacyDirty)
-		if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+	var exists bool
+	if r.revisionsSchema() == RevisionsSchema {
+		var legacyTable string
+		if err := conn.QueryRow(ctx, `SELECT to_regclass('migrations.schema_migrations') IS NOT NULL`).Scan(&exists); err != nil {
 			return nil, err
+		}
+		if exists {
+			legacyTable = "migrations.schema_migrations"
+		} else if err := conn.QueryRow(ctx, `SELECT to_regclass('public."migrations.schema_migrations"') IS NOT NULL`).Scan(&exists); err != nil {
+			return nil, err
+		} else if exists {
+			legacyTable = `public."migrations.schema_migrations"`
+		}
+		st.LegacyExists = legacyTable != ""
+		if st.LegacyExists {
+			err := conn.QueryRow(ctx, `SELECT version, dirty FROM `+legacyTable+` ORDER BY version DESC LIMIT 1`).Scan(&st.LegacyVer, &st.LegacyDirty)
+			if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+				return nil, err
+			}
 		}
 	}
 
@@ -317,13 +328,13 @@ func (r Runner) Inspect(ctx context.Context) (*State, error) {
 		return nil, err
 	}
 
-	if err := conn.QueryRow(ctx, `SELECT to_regclass('migrations.atlas_schema_revisions') IS NOT NULL`).Scan(&exists); err != nil {
+	if err := conn.QueryRow(ctx, `SELECT to_regclass($1) IS NOT NULL`, r.revisionsSchema()+".atlas_schema_revisions").Scan(&exists); err != nil {
 		return nil, err
 	}
 	if !exists {
 		return st, nil
 	}
-	rows, err := conn.Query(ctx, `SELECT version, description, type, applied, total, executed_at, coalesce(error, ''), hash FROM migrations.atlas_schema_revisions WHERE version <> '.atlas_cloud_identifier' ORDER BY version`)
+	rows, err := conn.Query(ctx, `SELECT version, description, type, applied, total, executed_at, coalesce(error, ''), hash FROM `+r.revisionsTable()+` WHERE version <> '.atlas_cloud_identifier' ORDER BY version`)
 	if err != nil {
 		return nil, err
 	}

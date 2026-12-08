@@ -1,6 +1,11 @@
 import type { Command } from "commander";
 import { DatabaseMigrationService } from "../services/db/migrate";
 import { getCommandContextWithEnv } from "../utils/context";
+import {
+	loadLocalEnvironment,
+	localApiIsReady,
+	localNotRunningError,
+} from "../utils/environment";
 import { handleCommandError } from "../utils/errors";
 import { logger } from "../utils/logger";
 import { userInput } from "../utils/user-input";
@@ -219,9 +224,30 @@ export function addMigrateCommands(program: Command): void {
 			"omnibase/db/policies",
 		)
 		.option("-n, --name <name>", "Migration name")
+		.option(
+			"--api-url <url>",
+			"OmniBase API URL used to load platform migrations",
+		)
+		.option(
+			"--service-key <key>",
+			"OmniBase service key used to load platform migrations",
+		)
 		.action(async (options) => {
 			let name = options.name;
 			if (!name) name = await userInput("Migration name:");
+
+			const localEnv = loadLocalEnvironment();
+			const apiUrl = options.apiUrl || localEnv.omnibaseApiUrl;
+			const serviceKey = options.serviceKey || localEnv.omnibaseServiceKey;
+			if (!(await localApiIsReady(apiUrl))) {
+				throw localNotRunningError();
+			}
+			if (!serviceKey) {
+				throw new Error(
+					"OMNIBASE_SERVICE_KEY is missing from the local environment. " +
+						"Run `omnibase start`, or pass --service-key.",
+				);
+			}
 
 			logger.start("Generating migrations...");
 			await service.generate(
@@ -230,6 +256,8 @@ export function addMigrateCommands(program: Command): void {
 				options.schemaDir,
 				options.policyDir,
 				options.dbUrl,
+				apiUrl,
+				serviceKey,
 			);
 		});
 

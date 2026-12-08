@@ -43,17 +43,17 @@ services:
       retries: 10
 
   db-migrate:
-    image: migrate/migrate:latest
-    volumes:
-      - ./db:/migrations:z
-    command:
-      [
-        "-path",
-        "/migrations",
-        "-database",
-        "postgres://postgres:postgres@postgres:5432/db?sslmode=disable&x-migrations-table=migrations.init_migrations",
-        "up",
-      ]
+    image: phoenixsolutionsgroup/omnibase-api:latest
+    entrypoint: ["/migrate"]
+    command: ["apply"]
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@postgres:5432/db?sslmode=disable
+      - AUTH_DB_USER=${AUTH_DB_USER:-auth}
+      - AUTH_DB_PASSWORD=${AUTH_DB_PASSWORD:-auth}
+      - PERM_DB_USER=${PERM_DB_USER:-perm}
+      - PERM_DB_PASSWORD=${PERM_DB_PASSWORD:-perm}
+      - AUTHENTICATOR_DB_USER=${AUTHENTICATOR_DB_USER:-authenticator}
+      - AUTHENTICATOR_DB_PASSWORD=${AUTHENTICATOR_DB_PASSWORD:-authenticator}
     networks:
       - app-network
     depends_on:
@@ -80,7 +80,7 @@ services:
     env_file:
       - ${OMNIBASE_ENV_FILE}
     environment:
-      - DSN=postgres://auth:auth@pgbouncer:6432/db?sslmode=disable&max_conns=20&max_idle_conns=4
+      - DSN=postgres://${AUTH_DB_USER:-auth}:${AUTH_DB_PASSWORD:-auth}@pgbouncer:6432/db?sslmode=disable&max_conns=20&max_idle_conns=4
       - SERVE_PUBLIC_BASE_URL=${SERVE_PUBLIC_BASE_URL:-http://127.0.0.1:4433}
       - COURIER_SMTP_CONNECTION_URI=${COURIER_SMTP_CONNECTION_URI:-smtp://mailpit:1025?disable_starttls=true}
       - COURIER_SMTP_FROM_ADDRESS=${COURIER_SMTP_FROM_ADDRESS:-no-reply@omnibase.tech}
@@ -163,9 +163,10 @@ services:
     ports:
       - "8001:3000"
     environment:
-      PGRST_DB_URI: postgres://postgres:postgres@postgres:5432/db
+      PGRST_DB_URI: postgres://${AUTHENTICATOR_DB_USER:-authenticator}:${AUTHENTICATOR_DB_PASSWORD:-authenticator}@pgbouncer:6432/db?sslmode=disable
       PGRST_DB_SCHEMAS: ${PGRST_DB_SCHEMAS:-public,auth,storage}
       PGRST_DB_ANON_ROLE: anon_user
+      PGRST_DB_PREPARED_STATEMENTS: "false"
       PGRST_JWT_SECRET: ${JWT_SIGNING_KEY:-your-secret-jwt-signing-key-change-this-in-production}
       PGRST_OPENAPI_SERVER_PROXY_URI: http://localhost:8001
     depends_on:
@@ -273,7 +274,7 @@ services:
     image: oryd/keto:v25.4.0
     restart: unless-stopped
     environment:
-      - DSN=postgres://permissions:permissions@pgbouncer:6432/db?sslmode=disable&max_conns=20&max_idle_conns=4
+      - DSN=postgres://${PERM_DB_USER:-perm}:${PERM_DB_PASSWORD:-perm}@pgbouncer:6432/db?sslmode=disable&max_conns=20&max_idle_conns=4
       - LOG_LEVEL=debug
       - NAMESPACES_LOCATION=http://rest-api:8081/internal/permissions
     volumes:

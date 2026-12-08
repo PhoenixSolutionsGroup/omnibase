@@ -18,6 +18,8 @@ COPY apps/api ./
 
 RUN rm -rf tmp
 
+RUN go build -o /usr/local/bin/migrate ./cmd/migrate
+
 EXPOSE 8080
 
 CMD ["air"]
