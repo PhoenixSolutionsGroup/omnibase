@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { WebhookChange } from './WebhookChange';
+import type { WebhookChange } from "./WebhookChange";
 /**
  *
  * @export

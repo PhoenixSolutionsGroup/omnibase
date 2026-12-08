@@ -23,9 +23,9 @@ const TenantPayload_1 = require("./TenantPayload");
  * Check if a given object implements the CreateTenantResponse interface.
  */
 function instanceOfCreateTenantResponse(value) {
-    if (!('message' in value) || value['message'] === undefined)
+    if (!("message" in value) || value["message"] === undefined)
         return false;
-    if (!('tenant' in value) || value['tenant'] === undefined)
+    if (!("tenant" in value) || value["tenant"] === undefined)
         return false;
     return true;
 }
@@ -37,8 +37,8 @@ function CreateTenantResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'message': json['message'],
-        'tenant': (0, TenantPayload_1.TenantPayloadFromJSON)(json['tenant']),
+        message: json["message"],
+        tenant: (0, TenantPayload_1.TenantPayloadFromJSON)(json["tenant"]),
     };
 }
 function CreateTenantResponseToJSON(json) {
@@ -49,7 +49,7 @@ function CreateTenantResponseToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'message': value['message'],
-        'tenant': (0, TenantPayload_1.TenantPayloadToJSON)(value['tenant']),
+        message: value["message"],
+        tenant: (0, TenantPayload_1.TenantPayloadToJSON)(value["tenant"]),
     };
 }

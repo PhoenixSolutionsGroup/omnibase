@@ -34,7 +34,7 @@ func TestEmailTemplatesCRUD(t *testing.T) {
 			Subject:  "Subject A",
 			HtmlBody: "<h1>Body A</h1>",
 		}
-		out, resp, err := client.V1ConfigurationAPI.CreateOrUpdateEmailTemplate(helpers.Ctx()).
+		out, resp, err := client.EmailAPI.CreateOrUpdateEmailTemplate(helpers.Ctx()).
 			UpsertTemplateRequest(req).Execute()
 		helpers.EnsureOK(t, resp, err, "createEmailTemplate")
 		require.NotNil(t, out)
@@ -50,7 +50,7 @@ func TestEmailTemplatesCRUD(t *testing.T) {
 			Subject:  "Subject B",
 			HtmlBody: "<h1>Body B</h1>",
 		}
-		out, resp, err := client.V1ConfigurationAPI.CreateOrUpdateEmailTemplate(helpers.Ctx()).
+		out, resp, err := client.EmailAPI.CreateOrUpdateEmailTemplate(helpers.Ctx()).
 			UpsertTemplateRequest(req).Execute()
 		helpers.EnsureOK(t, resp, err, "updateEmailTemplate")
 		require.NotNil(t, out)
@@ -60,7 +60,7 @@ func TestEmailTemplatesCRUD(t *testing.T) {
 	})
 
 	t.Run("list templates contains created type", func(t *testing.T) {
-		out, resp, err := client.V1ConfigurationAPI.GetEmailTemplates(helpers.Ctx()).Execute()
+		out, resp, err := client.EmailAPI.GetEmailTemplates(helpers.Ctx()).Execute()
 		helpers.EnsureOK(t, resp, err, "getEmailTemplates")
 		require.NotNil(t, out)
 		require.NotNil(t, out.Count)
@@ -77,14 +77,14 @@ func TestEmailTemplatesCRUD(t *testing.T) {
 	})
 
 	t.Run("delete template", func(t *testing.T) {
-		out, resp, err := client.V1ConfigurationAPI.DeleteEmailTemplate(helpers.Ctx(), ttype).Execute()
+		out, resp, err := client.EmailAPI.DeleteEmailTemplate(helpers.Ctx(), ttype).Execute()
 		helpers.EnsureOK(t, resp, err, "deleteEmailTemplate")
 		require.NotNil(t, out)
 		assert.NotNil(t, out.Message)
 	})
 
 	t.Run("delete missing returns 404", func(t *testing.T) {
-		_, resp, _ := client.V1ConfigurationAPI.
+		_, resp, _ := client.EmailAPI.
 			DeleteEmailTemplate(helpers.Ctx(), "does-not-exist-"+helpers.UniqueID()).Execute()
 		require.NotNil(t, resp)
 		assert.Equal(t, http.StatusNotFound, resp.StatusCode)
@@ -116,7 +116,7 @@ func TestEmailTenantTemplateScoping(t *testing.T) {
 	ttype := fmt.Sprintf("tenant-template-%s", id)
 
 	t.Run("owner writes a tenant scoped template", func(t *testing.T) {
-		_, resp, err := client.V1ConfigurationAPI.CreateOrUpdateEmailTemplate(helpers.CtxWithUserTenant(ownerID, tenant.Id)).
+		_, resp, err := client.EmailAPI.CreateOrUpdateEmailTemplate(helpers.CtxWithUserTenant(ownerID, tenant.Id)).
 			UpsertTemplateRequest(sdk.UpsertTemplateRequest{
 				Type:     ttype,
 				Subject:  "Tenant Subject",
@@ -126,7 +126,7 @@ func TestEmailTenantTemplateScoping(t *testing.T) {
 	})
 
 	t.Run("other tenant does not see the template", func(t *testing.T) {
-		out, resp, err := client.V1ConfigurationAPI.GetEmailTemplates(helpers.CtxWithUserTenant(otherOwnerID, otherTenant.Id)).Execute()
+		out, resp, err := client.EmailAPI.GetEmailTemplates(helpers.CtxWithUserTenant(otherOwnerID, otherTenant.Id)).Execute()
 		helpers.EnsureOK(t, resp, err, "getEmailTemplates other tenant")
 		for _, tmpl := range out.Templates {
 			assert.NotEqual(t, ttype, tmpl.Type, "tenant template leaked to another tenant")
@@ -134,7 +134,7 @@ func TestEmailTenantTemplateScoping(t *testing.T) {
 	})
 
 	t.Run("admin list is app wide only", func(t *testing.T) {
-		out, resp, err := client.V1ConfigurationAPI.GetEmailTemplates(helpers.Ctx()).Execute()
+		out, resp, err := client.EmailAPI.GetEmailTemplates(helpers.Ctx()).Execute()
 		helpers.EnsureOK(t, resp, err, "getEmailTemplates admin")
 		for _, tmpl := range out.Templates {
 			assert.NotEqual(t, ttype, tmpl.Type, "tenant template leaked into app-wide list")
@@ -155,7 +155,7 @@ func TestEmailTenantTemplateScoping(t *testing.T) {
 	})
 
 	t.Run("member without manage_email_templates gets 403", func(t *testing.T) {
-		_, resp, _ := client.V1ConfigurationAPI.CreateOrUpdateEmailTemplate(helpers.CtxWithUserTenant(memberID, tenant.Id)).
+		_, resp, _ := client.EmailAPI.CreateOrUpdateEmailTemplate(helpers.CtxWithUserTenant(memberID, tenant.Id)).
 			UpsertTemplateRequest(sdk.UpsertTemplateRequest{
 				Type:     ttype + "-member",
 				Subject:  "Nope",
@@ -167,7 +167,7 @@ func TestEmailTenantTemplateScoping(t *testing.T) {
 
 	t.Run("tenant user cannot delete an app wide template", func(t *testing.T) {
 		appType := fmt.Sprintf("app-template-%s", id)
-		_, resp, err := client.V1ConfigurationAPI.CreateOrUpdateEmailTemplate(helpers.Ctx()).
+		_, resp, err := client.EmailAPI.CreateOrUpdateEmailTemplate(helpers.Ctx()).
 			UpsertTemplateRequest(sdk.UpsertTemplateRequest{
 				Type:     appType,
 				Subject:  "App Subject",
@@ -175,16 +175,16 @@ func TestEmailTenantTemplateScoping(t *testing.T) {
 			}).Execute()
 		helpers.EnsureOK(t, resp, err, "create app template")
 
-		_, resp, _ = client.V1ConfigurationAPI.DeleteEmailTemplate(helpers.CtxWithUserTenant(ownerID, tenant.Id), appType).Execute()
+		_, resp, _ = client.EmailAPI.DeleteEmailTemplate(helpers.CtxWithUserTenant(ownerID, tenant.Id), appType).Execute()
 		require.NotNil(t, resp)
 		assert.Equal(t, http.StatusNotFound, resp.StatusCode)
 
-		_, resp, err = client.V1ConfigurationAPI.DeleteEmailTemplate(helpers.Ctx(), appType).Execute()
+		_, resp, err = client.EmailAPI.DeleteEmailTemplate(helpers.Ctx(), appType).Execute()
 		helpers.EnsureOK(t, resp, err, "admin deletes app template")
 	})
 
 	t.Run("owner deletes the tenant template", func(t *testing.T) {
-		out, resp, err := client.V1ConfigurationAPI.DeleteEmailTemplate(helpers.CtxWithUserTenant(ownerID, tenant.Id), ttype).Execute()
+		out, resp, err := client.EmailAPI.DeleteEmailTemplate(helpers.CtxWithUserTenant(ownerID, tenant.Id), ttype).Execute()
 		helpers.EnsureOK(t, resp, err, "delete tenant template")
 		require.NotNil(t, out)
 		assert.True(t, strings.Contains(out.Message, "deleted"))

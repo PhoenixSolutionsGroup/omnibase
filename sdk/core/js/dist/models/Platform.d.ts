@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { PlatformService } from './PlatformService';
+import type { PlatformService } from "./PlatformService";
 /**
  *
  * @export

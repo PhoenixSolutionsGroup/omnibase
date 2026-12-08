@@ -40,7 +40,7 @@ func CreateUserPool(t *testing.T, client *sdk.APIClient, n int) []User {
 				Password: password,
 				Name:     sdk.IdentityName{First: "Perf", Last: fmt.Sprintf("User%d", i)},
 			}
-			out, resp, err := client.V1AuthAPI.CreateUser(helpers.Ctx()).CreateUserRequest(req).Execute()
+			out, resp, err := client.AuthAPI.CreateUser(helpers.Ctx()).CreateUserRequest(req).Execute()
 			status := 0
 			if resp != nil {
 				status = resp.StatusCode

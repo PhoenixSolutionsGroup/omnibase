@@ -22,11 +22,11 @@ exports.UpsertSystemTemplateRequestToJSONTyped = UpsertSystemTemplateRequestToJS
  * Check if a given object implements the UpsertSystemTemplateRequest interface.
  */
 function instanceOfUpsertSystemTemplateRequest(value) {
-    if (!('htmlBody' in value) || value['htmlBody'] === undefined)
+    if (!("htmlBody" in value) || value["htmlBody"] === undefined)
         return false;
-    if (!('name' in value) || value['name'] === undefined)
+    if (!("name" in value) || value["name"] === undefined)
         return false;
-    if (!('subject' in value) || value['subject'] === undefined)
+    if (!("subject" in value) || value["subject"] === undefined)
         return false;
     return true;
 }
@@ -38,10 +38,10 @@ function UpsertSystemTemplateRequestFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'htmlBody': json['html_body'],
-        'name': json['name'],
-        'plaintextBody': json['plaintext_body'] == null ? undefined : json['plaintext_body'],
-        'subject': json['subject'],
+        htmlBody: json["html_body"],
+        name: json["name"],
+        plaintextBody: json["plaintext_body"] == null ? undefined : json["plaintext_body"],
+        subject: json["subject"],
     };
 }
 function UpsertSystemTemplateRequestToJSON(json) {
@@ -52,9 +52,9 @@ function UpsertSystemTemplateRequestToJSONTyped(value, ignoreDiscriminator = fal
         return value;
     }
     return {
-        'html_body': value['htmlBody'],
-        'name': value['name'],
-        'plaintext_body': value['plaintextBody'],
-        'subject': value['subject'],
+        html_body: value["htmlBody"],
+        name: value["name"],
+        plaintext_body: value["plaintextBody"],
+        subject: value["subject"],
     };
 }

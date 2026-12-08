@@ -185,9 +185,9 @@ Create a new role for the current tenant:
 <Tab value="TypeScript">
 
 ```typescript
-import { V1TenantsApi } from '@omnibase/core-js';
+import { TenantsApi } from '@omnibase/core-js';
 
-const tenantsApi = new V1TenantsApi(config);
+const tenantsApi = new TenantsApi(config);
 
 const { data } = await tenantsApi.createRole({
   createRoleRequest: {
@@ -521,7 +521,7 @@ When a new tenant is created, you might want to set up default roles:
 <Tab value="TypeScript">
 
 ```typescript
-async function setupTenantRoles(tenantsApi: V1TenantsApi) {
+async function setupTenantRoles(tenantsApi: TenantsApi) {
   // Owner role is created automatically
 
   // Create admin role

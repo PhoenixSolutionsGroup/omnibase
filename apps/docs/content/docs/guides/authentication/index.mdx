@@ -244,14 +244,14 @@ Features:
 **Best for:** Custom implementations, non-React frameworks, server-to-server
 
 ```typescript
-import { Configuration, V1AuthApi } from '@omnibase/core-js';
+import { Configuration, AuthApi } from '@omnibase/core-js';
 
 const config = new Configuration({
   basePath: process.env.OMNIBASE_API_URL,
   headers: { 'X-Service-Key': process.env.SERVICE_KEY },
 });
 
-const authApi = new V1AuthApi(config);
+const authApi = new AuthApi(config);
 ```
 
 Features:
@@ -285,14 +285,14 @@ All components are built with shadcn/ui and can be customized via CSS variables 
 For backend operations (admin scripts, migrations, webhooks), create users directly via the API:
 
 ```typescript
-import { Configuration, V1AuthApi } from '@omnibase/core-js';
+import { Configuration, AuthApi } from '@omnibase/core-js';
 
 const config = new Configuration({
   basePath: process.env.OMNIBASE_API_URL,
   headers: { 'X-Service-Key': process.env.OMNIBASE_SERVICE_KEY },
 });
 
-const authApi = new V1AuthApi(config);
+const authApi = new AuthApi(config);
 
 // Create a new user programmatically
 const { data } = await authApi.createUser({

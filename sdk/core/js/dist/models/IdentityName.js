@@ -22,9 +22,9 @@ exports.IdentityNameToJSONTyped = IdentityNameToJSONTyped;
  * Check if a given object implements the IdentityName interface.
  */
 function instanceOfIdentityName(value) {
-    if (!('first' in value) || value['first'] === undefined)
+    if (!("first" in value) || value["first"] === undefined)
         return false;
-    if (!('last' in value) || value['last'] === undefined)
+    if (!("last" in value) || value["last"] === undefined)
         return false;
     return true;
 }
@@ -36,8 +36,8 @@ function IdentityNameFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'first': json['first'],
-        'last': json['last'],
+        first: json["first"],
+        last: json["last"],
     };
 }
 function IdentityNameToJSON(json) {
@@ -48,7 +48,7 @@ function IdentityNameToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'first': value['first'],
-        'last': value['last'],
+        first: value["first"],
+        last: value["last"],
     };
 }

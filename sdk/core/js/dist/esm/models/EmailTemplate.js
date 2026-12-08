@@ -22,19 +22,19 @@ exports.EmailTemplateToJSONTyped = EmailTemplateToJSONTyped;
  * Check if a given object implements the EmailTemplate interface.
  */
 function instanceOfEmailTemplate(value) {
-    if (!('createdAt' in value) || value['createdAt'] === undefined)
+    if (!("createdAt" in value) || value["createdAt"] === undefined)
         return false;
-    if (!('htmlBody' in value) || value['htmlBody'] === undefined)
+    if (!("htmlBody" in value) || value["htmlBody"] === undefined)
         return false;
-    if (!('id' in value) || value['id'] === undefined)
+    if (!("id" in value) || value["id"] === undefined)
         return false;
-    if (!('subject' in value) || value['subject'] === undefined)
+    if (!("subject" in value) || value["subject"] === undefined)
         return false;
-    if (!('tenantId' in value) || value['tenantId'] === undefined)
+    if (!("tenantId" in value) || value["tenantId"] === undefined)
         return false;
-    if (!('type' in value) || value['type'] === undefined)
+    if (!("type" in value) || value["type"] === undefined)
         return false;
-    if (!('updatedAt' in value) || value['updatedAt'] === undefined)
+    if (!("updatedAt" in value) || value["updatedAt"] === undefined)
         return false;
     return true;
 }
@@ -46,13 +46,13 @@ function EmailTemplateFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'createdAt': (new Date(json['created_at'])),
-        'htmlBody': json['html_body'],
-        'id': json['id'],
-        'subject': json['subject'],
-        'tenantId': json['tenant_id'],
-        'type': json['type'],
-        'updatedAt': (new Date(json['updated_at'])),
+        createdAt: new Date(json["created_at"]),
+        htmlBody: json["html_body"],
+        id: json["id"],
+        subject: json["subject"],
+        tenantId: json["tenant_id"],
+        type: json["type"],
+        updatedAt: new Date(json["updated_at"]),
     };
 }
 function EmailTemplateToJSON(json) {
@@ -63,12 +63,12 @@ function EmailTemplateToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'created_at': value['createdAt'].toISOString(),
-        'html_body': value['htmlBody'],
-        'id': value['id'],
-        'subject': value['subject'],
-        'tenant_id': value['tenantId'],
-        'type': value['type'],
-        'updated_at': value['updatedAt'].toISOString(),
+        created_at: value["createdAt"].toISOString(),
+        html_body: value["htmlBody"],
+        id: value["id"],
+        subject: value["subject"],
+        tenant_id: value["tenantId"],
+        type: value["type"],
+        updated_at: value["updatedAt"].toISOString(),
     };
 }

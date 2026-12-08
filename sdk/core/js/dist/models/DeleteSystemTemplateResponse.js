@@ -22,7 +22,7 @@ exports.DeleteSystemTemplateResponseToJSONTyped = DeleteSystemTemplateResponseTo
  * Check if a given object implements the DeleteSystemTemplateResponse interface.
  */
 function instanceOfDeleteSystemTemplateResponse(value) {
-    if (!('message' in value) || value['message'] === undefined)
+    if (!("message" in value) || value["message"] === undefined)
         return false;
     return true;
 }
@@ -34,7 +34,7 @@ function DeleteSystemTemplateResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'message': json['message'],
+        message: json["message"],
     };
 }
 function DeleteSystemTemplateResponseToJSON(json) {
@@ -45,6 +45,6 @@ function DeleteSystemTemplateResponseToJSONTyped(value, ignoreDiscriminator = fa
         return value;
     }
     return {
-        'message': value['message'],
+        message: value["message"],
     };
 }

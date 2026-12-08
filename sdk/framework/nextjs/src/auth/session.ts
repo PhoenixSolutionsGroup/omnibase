@@ -1,7 +1,7 @@
 import {
+	AuthApi,
 	Configuration,
 	type SessionResponse,
-	V1AuthApi,
 } from "@omnibase/core-js";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
@@ -72,7 +72,7 @@ export async function getTokenSession(): Promise<
 	if (!token) return null;
 
 	try {
-		const api = new V1AuthApi(await getSessionConfiguration());
+		const api = new AuthApi(await getSessionConfiguration());
 		const response = await api.getSession();
 		return response?.session ?? null;
 	} catch {

@@ -22,9 +22,9 @@ exports.CreateRoleRequestToJSONTyped = CreateRoleRequestToJSONTyped;
  * Check if a given object implements the CreateRoleRequest interface.
  */
 function instanceOfCreateRoleRequest(value) {
-    if (!('permissions' in value) || value['permissions'] === undefined)
+    if (!("permissions" in value) || value["permissions"] === undefined)
         return false;
-    if (!('roleName' in value) || value['roleName'] === undefined)
+    if (!("roleName" in value) || value["roleName"] === undefined)
         return false;
     return true;
 }
@@ -36,8 +36,8 @@ function CreateRoleRequestFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'permissions': json['permissions'] == null ? null : json['permissions'],
-        'roleName': json['role_name'],
+        permissions: json["permissions"] == null ? null : json["permissions"],
+        roleName: json["role_name"],
     };
 }
 function CreateRoleRequestToJSON(json) {
@@ -48,7 +48,7 @@ function CreateRoleRequestToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'permissions': value['permissions'],
-        'role_name': value['roleName'],
+        permissions: value["permissions"],
+        role_name: value["roleName"],
     };
 }

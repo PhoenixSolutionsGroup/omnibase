@@ -33,7 +33,7 @@ func TestEmailSend(t *testing.T) {
 			Subject: "Send Test HTML",
 			Body:    "<p>hello</p>",
 		}
-		out, resp, err := client.V1ConfigurationAPI.SendEmailHTML(helpers.Ctx()).
+		out, resp, err := client.EmailAPI.SendEmailHTML(helpers.Ctx()).
 			SendHTMLRequest(req).Execute()
 		helpers.EnsureOK(t, resp, err, "sendEmailHTML")
 		require.NotNil(t, out)
@@ -55,7 +55,7 @@ func TestEmailSend(t *testing.T) {
 			Body:    "<p>hello</p>",
 			Plain:   &plain,
 		}
-		out, resp, err := client.V1ConfigurationAPI.SendEmailHTML(helpers.Ctx()).
+		out, resp, err := client.EmailAPI.SendEmailHTML(helpers.Ctx()).
 			SendHTMLRequest(req).Execute()
 		helpers.EnsureOK(t, resp, err, "sendEmailHTML multipart")
 		require.NotNil(t, out)
@@ -104,7 +104,7 @@ func TestEmailSend(t *testing.T) {
 			Subject: "Nope",
 			Body:    "<p>nope</p>",
 		}
-		_, resp, _ := client.V1ConfigurationAPI.SendEmailHTML(helpers.CtxWithUserTenant(memberID, tenant.Id)).
+		_, resp, _ := client.EmailAPI.SendEmailHTML(helpers.CtxWithUserTenant(memberID, tenant.Id)).
 			SendHTMLRequest(req).Execute()
 		require.NotNil(t, resp)
 		assert.Equal(t, http.StatusForbidden, resp.StatusCode)
@@ -116,7 +116,7 @@ func TestEmailSend(t *testing.T) {
 			Subject: "Owner Send",
 			Body:    "<p>owner</p>",
 		}
-		out, resp, err := client.V1ConfigurationAPI.SendEmailHTML(helpers.CtxWithUserTenant(ownerID, tenant.Id)).
+		out, resp, err := client.EmailAPI.SendEmailHTML(helpers.CtxWithUserTenant(ownerID, tenant.Id)).
 			SendHTMLRequest(req).Execute()
 		helpers.EnsureOK(t, resp, err, "sendEmailHTML owner")
 		require.NotNil(t, out)
@@ -124,7 +124,7 @@ func TestEmailSend(t *testing.T) {
 
 	t.Run("owner sends a tenant scoped template", func(t *testing.T) {
 		ttype := fmt.Sprintf("tenant-send-%s", id)
-		_, resp, err := client.V1ConfigurationAPI.CreateOrUpdateEmailTemplate(helpers.CtxWithUserTenant(ownerID, tenant.Id)).
+		_, resp, err := client.EmailAPI.CreateOrUpdateEmailTemplate(helpers.CtxWithUserTenant(ownerID, tenant.Id)).
 			UpsertTemplateRequest(sdk.UpsertTemplateRequest{
 				Type:     ttype,
 				Subject:  "Hello {{.Name}}",
@@ -133,7 +133,7 @@ func TestEmailSend(t *testing.T) {
 		helpers.EnsureOK(t, resp, err, "create tenant template for send")
 
 		to := fmt.Sprintf("recipient-%s@example.com", helpers.UniqueID())
-		out, resp, err := client.V1ConfigurationAPI.SendEmail(helpers.CtxWithUserTenant(ownerID, tenant.Id)).
+		out, resp, err := client.EmailAPI.SendEmail(helpers.CtxWithUserTenant(ownerID, tenant.Id)).
 			SendTemplateRequest(sdk.SendTemplateRequest{
 				To:           to,
 				TemplateType: ttype,
@@ -164,7 +164,7 @@ func TestEmailSend(t *testing.T) {
 				Subject: "Limit",
 				Body:    "<p>limit</p>",
 			}
-			_, resp, err := client.V1ConfigurationAPI.SendEmailHTML(helpers.CtxWithUserTenant(limitUser, limitTenant.Id)).
+			_, resp, err := client.EmailAPI.SendEmailHTML(helpers.CtxWithUserTenant(limitUser, limitTenant.Id)).
 				SendHTMLRequest(req).Execute()
 			helpers.EnsureOK(t, resp, err, fmt.Sprintf("rate limit send %d", i))
 		}
@@ -174,7 +174,7 @@ func TestEmailSend(t *testing.T) {
 			Subject: "Limit Over",
 			Body:    "<p>limit over</p>",
 		}
-		_, resp, _ := client.V1ConfigurationAPI.SendEmailHTML(helpers.CtxWithUserTenant(limitUser, limitTenant.Id)).
+		_, resp, _ := client.EmailAPI.SendEmailHTML(helpers.CtxWithUserTenant(limitUser, limitTenant.Id)).
 			SendHTMLRequest(req).Execute()
 		require.NotNil(t, resp)
 		assert.Equal(t, http.StatusTooManyRequests, resp.StatusCode)

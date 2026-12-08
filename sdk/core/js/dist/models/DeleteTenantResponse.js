@@ -22,7 +22,7 @@ exports.DeleteTenantResponseToJSONTyped = DeleteTenantResponseToJSONTyped;
  * Check if a given object implements the DeleteTenantResponse interface.
  */
 function instanceOfDeleteTenantResponse(value) {
-    if (!('message' in value) || value['message'] === undefined)
+    if (!("message" in value) || value["message"] === undefined)
         return false;
     return true;
 }
@@ -34,7 +34,7 @@ function DeleteTenantResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'message': json['message'],
+        message: json["message"],
     };
 }
 function DeleteTenantResponseToJSON(json) {
@@ -45,6 +45,6 @@ function DeleteTenantResponseToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'message': value['message'],
+        message: value["message"],
     };
 }

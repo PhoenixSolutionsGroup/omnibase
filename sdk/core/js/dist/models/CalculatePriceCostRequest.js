@@ -22,7 +22,7 @@ exports.CalculatePriceCostRequestToJSONTyped = CalculatePriceCostRequestToJSONTy
  * Check if a given object implements the CalculatePriceCostRequest interface.
  */
 function instanceOfCalculatePriceCostRequest(value) {
-    if (!('quantity' in value) || value['quantity'] === undefined)
+    if (!("quantity" in value) || value["quantity"] === undefined)
         return false;
     return true;
 }
@@ -34,7 +34,7 @@ function CalculatePriceCostRequestFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'quantity': json['quantity'],
+        quantity: json["quantity"],
     };
 }
 function CalculatePriceCostRequestToJSON(json) {
@@ -45,6 +45,6 @@ function CalculatePriceCostRequestToJSONTyped(value, ignoreDiscriminator = false
         return value;
     }
     return {
-        'quantity': value['quantity'],
+        quantity: value["quantity"],
     };
 }

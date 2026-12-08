@@ -64,7 +64,7 @@ paths:
         - AppKeyAuth: []
       summary: Get the active tenant for the authenticated user
       tags:
-        - V1Auth
+        - Auth
   /api/v1/auth/identity:
     get:
       operationId: getIdentity
@@ -100,7 +100,7 @@ paths:
         - CookieAuth: []
       summary: Get current identity
       tags:
-        - V1Auth
+        - Auth
   /api/v1/auth/logout:
     post:
       operationId: logout
@@ -167,7 +167,7 @@ paths:
         - CookieAuth: []
       summary: Logout user
       tags:
-        - V1Auth
+        - Auth
   /api/v1/auth/session:
     get:
       operationId: getSession
@@ -203,7 +203,7 @@ paths:
         - CookieAuth: []
       summary: Get current session
       tags:
-        - V1Auth
+        - Auth
   /api/v1/auth/tenants:
     get:
       operationId: listTenants
@@ -251,7 +251,7 @@ paths:
         - AppKeyAuth: []
       summary: List tenants the authenticated user belongs to
       tags:
-        - V1Auth
+        - Auth
   /api/v1/auth/users:
     post:
       operationId: createUser
@@ -325,7 +325,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Create a new user identity
       tags:
-        - V1Auth
+        - Auth
   /api/v1/auth/whoami:
     get:
       operationId: whoAmI
@@ -361,7 +361,7 @@ paths:
         - CookieAuth: []
       summary: Get authenticated user identity
       tags:
-        - V1Auth
+        - Auth
   /api/v1/database/migrations:
     post:
       description:
@@ -443,7 +443,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Apply database migrations
       tags:
-        - V1Database
+        - Database
   /api/v1/database/migrations/down:
     post:
       operationId: rollbackDatabaseMigrations
@@ -523,7 +523,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Roll back database migrations
       tags:
-        - V1Database
+        - Database
   /api/v1/database/migrations/platform:
     get:
       description:
@@ -561,7 +561,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Download the embedded platform migrations
       tags:
-        - V1Database
+        - Database
   /api/v1/database/migrations/status:
     post:
       operationId: getDatabaseMigrationStatus
@@ -638,7 +638,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Get applied and pending migrations
       tags:
-        - V1Database
+        - Database
   /api/v1/database/typegen:
     get:
       operationId: generateDatabaseTypes
@@ -722,7 +722,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Generate type definitions for the database schema
       tags:
-        - V1Database
+        - Database
   /api/v1/email/send:
     post:
       operationId: sendEmail
@@ -809,7 +809,7 @@ paths:
         - AppKeyAuth: []
       summary: Send an email using an app template
       tags:
-        - V1Configuration
+        - Email
   /api/v1/email/send/html:
     post:
       operationId: sendEmailHTML
@@ -886,7 +886,7 @@ paths:
         - AppKeyAuth: []
       summary: Send a raw HTML email
       tags:
-        - V1Configuration
+        - Email
   /api/v1/email/system-templates:
     get:
       operationId: getSystemEmailTemplates
@@ -931,7 +931,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Get all system email templates
       tags:
-        - V1Configuration
+        - Email
     post:
       operationId: createOrUpdateSystemEmailTemplate
       requestBody:
@@ -994,7 +994,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Create or update a system email template
       tags:
-        - V1Configuration
+        - Email
   /api/v1/email/system-templates/{name}:
     delete:
       operationId: deleteSystemEmailTemplate
@@ -1070,7 +1070,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Delete a system email template
       tags:
-        - V1Configuration
+        - Email
   /api/v1/email/system-templates/{name}/{type}:
     get:
       operationId: serveSystemEmailTemplate
@@ -1164,7 +1164,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Serve a system email template file
       tags:
-        - V1Configuration
+        - Email
   /api/v1/email/templates:
     get:
       operationId: getEmailTemplates
@@ -1212,7 +1212,7 @@ paths:
         - AppKeyAuth: []
       summary: Get all email templates
       tags:
-        - V1Configuration
+        - Email
     post:
       operationId: createOrUpdateEmailTemplate
       requestBody:
@@ -1278,7 +1278,7 @@ paths:
         - AppKeyAuth: []
       summary: Create or update email template
       tags:
-        - V1Configuration
+        - Email
   /api/v1/email/templates/{template_name}/{type}:
     get:
       operationId: serveEmailTemplate
@@ -1375,7 +1375,7 @@ paths:
         - AppKeyAuth: []
       summary: Serve an email template file
       tags:
-        - V1Configuration
+        - Email
   /api/v1/email/templates/{type}:
     delete:
       operationId: deleteEmailTemplate
@@ -1454,7 +1454,7 @@ paths:
         - AppKeyAuth: []
       summary: Delete email template
       tags:
-        - V1Configuration
+        - Email
   /api/v1/permissions/check:
     post:
       operationId: checkPermission
@@ -1521,7 +1521,7 @@ paths:
         - AppKeyAuth: []
       summary: Check permission
       tags:
-        - V1Permissions
+        - Permissions
   /api/v1/permissions/namespaces:
     post:
       operationId: deployPermissionNamespaces
@@ -1588,7 +1588,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Deploy Keto namespace configurations
       tags:
-        - V1Configuration
+        - Permissions
   /api/v1/permissions/relationships:
     delete:
       operationId: deleteRelationship
@@ -1662,7 +1662,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Delete relationship
       tags:
-        - V1Permissions
+        - Permissions
     post:
       operationId: createRelationship
       requestBody:
@@ -1735,7 +1735,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Create relationship
       tags:
-        - V1Permissions
+        - Permissions
   /api/v1/permissions/requirements:
     get:
       operationId: getPermissionRequirements
@@ -1758,7 +1758,7 @@ paths:
           description: Internal Server Error
       summary: Get required permission namespaces
       tags:
-        - V1Configuration
+        - Permissions
   /api/v1/requirements:
     get:
       operationId: getPlatformRequirements
@@ -1781,7 +1781,7 @@ paths:
           description: Internal Server Error
       summary: Get platform service requirements
       tags:
-        - V1Configuration
+        - Platform
   /api/v1/storage/credentials:
     get:
       description:
@@ -1836,7 +1836,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Get temporary S3 credentials
       tags:
-        - V1Storage
+        - Storage
   /api/v1/storage/download:
     post:
       description:
@@ -1917,7 +1917,7 @@ paths:
         - AppKeyAuth: []
       summary: Download file from storage
       tags:
-        - V1Storage
+        - Storage
   /api/v1/storage/make-public:
     post:
       description:
@@ -1998,7 +1998,7 @@ paths:
         - AppKeyAuth: []
       summary: Make a file publicly accessible
       tags:
-        - V1Storage
+        - Storage
   /api/v1/storage/object:
     delete:
       description:
@@ -2079,7 +2079,7 @@ paths:
         - AppKeyAuth: []
       summary: Delete file from storage
       tags:
-        - V1Storage
+        - Storage
   /api/v1/storage/upload:
     post:
       description:
@@ -2171,7 +2171,7 @@ paths:
         - AppKeyAuth: []
       summary: Upload file to storage
       tags:
-        - V1Storage
+        - Storage
   /api/v1/stripe/admin/config:
     get:
       operationId: getStripeConfigAdmin
@@ -2216,7 +2216,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Get full Stripe config (admin)
       tags:
-        - V1Stripe
+        - Stripe
     post:
       operationId: updateStripeConfig
       requestBody:
@@ -2279,7 +2279,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Update Stripe config
       tags:
-        - V1Configuration
+        - StripeConfig
   /api/v1/stripe/admin/config/archive-all:
     post:
       operationId: archiveAllStripeConfig
@@ -2343,7 +2343,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Archive all Stripe config
       tags:
-        - V1Configuration
+        - StripeConfig
   /api/v1/stripe/admin/config/history:
     get:
       operationId: getStripeConfigHistory
@@ -2420,7 +2420,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Get config history
       tags:
-        - V1Configuration
+        - StripeConfig
   /api/v1/stripe/admin/config/pull:
     get:
       operationId: pullStripeConfig
@@ -2465,7 +2465,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Pull config from Stripe
       tags:
-        - V1Configuration
+        - StripeConfig
   /api/v1/stripe/admin/config/status:
     post:
       operationId: getStripeConfigStatus
@@ -2529,7 +2529,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Get Stripe config status
       tags:
-        - V1Configuration
+        - StripeConfig
   /api/v1/stripe/admin/config/validate:
     post:
       operationId: validateStripeConfig
@@ -2594,7 +2594,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Validate Stripe config
       tags:
-        - V1Configuration
+        - StripeConfig
   /api/v1/stripe/admin/webhooks:
     get:
       operationId: listWebhooks
@@ -2639,7 +2639,7 @@ paths:
         - ServiceKeyAuth: []
       summary: List all webhooks
       tags:
-        - V1Stripe
+        - Stripe
   /api/v1/stripe/config:
     get:
       operationId: getStripeConfig
@@ -2662,7 +2662,7 @@ paths:
           description: Internal Server Error
       summary: Get public Stripe config
       tags:
-        - V1Stripe
+        - Stripe
   /api/v1/stripe/config/meters/{meter_id}:
     get:
       operationId: getMeterByID
@@ -2726,7 +2726,7 @@ paths:
           description: Internal Server Error
       summary: Get meter by ID
       tags:
-        - V1Stripe
+        - Stripe
   /api/v1/stripe/config/prices/{price_id}:
     get:
       operationId: getPriceByID
@@ -2790,7 +2790,7 @@ paths:
           description: Internal Server Error
       summary: Get price by ID
       tags:
-        - V1Stripe
+        - Stripe
   /api/v1/stripe/config/prices/{price_id}/calculate:
     post:
       operationId: calculatePriceCost
@@ -2860,7 +2860,7 @@ paths:
           description: Internal Server Error
       summary: Calculate cost for a price
       tags:
-        - V1Stripe
+        - Stripe
   /api/v1/stripe/config/products/{product_id}:
     get:
       operationId: getProductByID
@@ -2924,7 +2924,7 @@ paths:
           description: Internal Server Error
       summary: Get product by ID
       tags:
-        - V1Stripe
+        - Stripe
   /api/v1/stripe/schema:
     get:
       operationId: getStripeConfigSchema
@@ -2953,7 +2953,7 @@ paths:
           description: Internal Server Error
       summary: Get Stripe config schema
       tags:
-        - V1Configuration
+        - Stripe
   /api/v1/tenants:
     delete:
       operationId: deleteTenant
@@ -3021,7 +3021,7 @@ paths:
         - AppKeyAuth: []
       summary: Delete the current tenant
       tags:
-        - V1TenantsLifecycle
+        - Tenants
     post:
       operationId: createTenant
       requestBody:
@@ -3117,7 +3117,7 @@ paths:
         - AppKeyAuth: []
       summary: Create a tenant
       tags:
-        - V1TenantsLifecycle
+        - Tenants
   /api/v1/tenants/by-id/{tenant_id}:
     get:
       operationId: getTenantByID
@@ -3193,7 +3193,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Get tenant by ID
       tags:
-        - V1TenantsLifecycle
+        - Tenants
   /api/v1/tenants/by-stripe-customer/{stripe_customer_id}:
     get:
       operationId: getTenantByStripeCustomerID
@@ -3269,7 +3269,7 @@ paths:
         - ServiceKeyAuth: []
       summary: Get tenant by Stripe customer ID
       tags:
-        - V1TenantsLifecycle
+        - Tenants
   /api/v1/tenants/invites:
     post:
       operationId: createInvite
@@ -3346,7 +3346,7 @@ paths:
         - AppKeyAuth: []
       summary: Create a tenant invite
       tags:
-        - V1TenantsInvites
+        - Invites
   /api/v1/tenants/invites/accept:
     put:
       operationId: acceptInvite
@@ -3423,7 +3423,7 @@ paths:
         - AppKeyAuth: []
       summary: Accept a tenant invite
       tags:
-        - V1TenantsInvites
+        - Invites
   /api/v1/tenants/roles:
     get:
       operationId: listRoles
@@ -3474,7 +3474,7 @@ paths:
         - AppKeyAuth: []
       summary: List roles for the tenant
       tags:
-        - V1TenantsRoles
+        - Roles
     post:
       operationId: createRole
       requestBody:
@@ -3550,7 +3550,7 @@ paths:
         - AppKeyAuth: []
       summary: Create a role
       tags:
-        - V1TenantsRoles
+        - Roles
   /api/v1/tenants/roles/definitions:
     get:
       operationId: listRoleDefinitions
@@ -3622,7 +3622,7 @@ paths:
         - AppKeyAuth: []
       summary: List role definitions
       tags:
-        - V1TenantsRoles
+        - Roles
   /api/v1/tenants/roles/{role_id}:
     delete:
       operationId: deleteRole
@@ -3700,7 +3700,7 @@ paths:
         - AppKeyAuth: []
       summary: Delete a role
       tags:
-        - V1TenantsRoles
+        - Roles
     put:
       operationId: updateRole
       parameters:
@@ -3784,7 +3784,7 @@ paths:
         - AppKeyAuth: []
       summary: Update a role
       tags:
-        - V1TenantsRoles
+        - Roles
   /api/v1/tenants/switch-active:
     put:
       operationId: switchActiveTenant
@@ -3861,7 +3861,7 @@ paths:
         - AppKeyAuth: []
       summary: Switch the active tenant
       tags:
-        - V1TenantsLifecycle
+        - Tenants
   /api/v1/tenants/users:
     delete:
       operationId: removeTenantUser
@@ -3937,7 +3937,7 @@ paths:
         - AppKeyAuth: []
       summary: Remove a user from the tenant
       tags:
-        - V1TenantsUsers
+        - Members
     get:
       operationId: listTenantUsers
       responses:
@@ -3987,7 +3987,7 @@ paths:
         - AppKeyAuth: []
       summary: List users in the tenant
       tags:
-        - V1TenantsUsers
+        - Members
     put:
       operationId: updateTenantUserRole
       requestBody:
@@ -4063,7 +4063,7 @@ paths:
         - AppKeyAuth: []
       summary: Update a tenant user's role
       tags:
-        - V1TenantsUsers
+        - Members
 components:
   schemas:
     AcceptRequest:

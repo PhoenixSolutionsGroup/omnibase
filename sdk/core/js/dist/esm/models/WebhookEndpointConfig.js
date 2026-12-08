@@ -22,11 +22,11 @@ exports.WebhookEndpointConfigToJSONTyped = WebhookEndpointConfigToJSONTyped;
  * Check if a given object implements the WebhookEndpointConfig interface.
  */
 function instanceOfWebhookEndpointConfig(value) {
-    if (!('events' in value) || value['events'] === undefined)
+    if (!("events" in value) || value["events"] === undefined)
         return false;
-    if (!('id' in value) || value['id'] === undefined)
+    if (!("id" in value) || value["id"] === undefined)
         return false;
-    if (!('url' in value) || value['url'] === undefined)
+    if (!("url" in value) || value["url"] === undefined)
         return false;
     return true;
 }
@@ -38,10 +38,10 @@ function WebhookEndpointConfigFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'connect': json['connect'] == null ? undefined : json['connect'],
-        'events': json['events'] == null ? null : json['events'],
-        'id': json['id'],
-        'url': json['url'],
+        connect: json["connect"] == null ? undefined : json["connect"],
+        events: json["events"] == null ? null : json["events"],
+        id: json["id"],
+        url: json["url"],
     };
 }
 function WebhookEndpointConfigToJSON(json) {
@@ -52,9 +52,9 @@ function WebhookEndpointConfigToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'connect': value['connect'],
-        'events': value['events'],
-        'id': value['id'],
-        'url': value['url'],
+        connect: value["connect"],
+        events: value["events"],
+        id: value["id"],
+        url: value["url"],
     };
 }

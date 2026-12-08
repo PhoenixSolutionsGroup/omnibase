@@ -104,7 +104,7 @@ func TestTieredBillingPreview(t *testing.T) {
 	})
 
 	t.Run("public config exposes tiered price metadata", func(t *testing.T) {
-		out, resp, err := sb.Client.V1StripeAPI.GetStripeConfig(context.Background()).Execute()
+		out, resp, err := sb.Client.StripeAPI.GetStripeConfig(context.Background()).Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, resp.StatusCode)
 

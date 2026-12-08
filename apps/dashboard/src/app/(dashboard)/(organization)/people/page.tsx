@@ -1,8 +1,4 @@
-import {
-	type CreateRequest,
-	V1TenantsInvitesApi,
-	V1TenantsRolesApi,
-} from "@omnibase/core-js";
+import { type CreateRequest, InvitesApi, RolesApi } from "@omnibase/core-js";
 import { RoleCreator, UserInvite } from "@omnibase/shadcn";
 import { getOmnibaseConfiguration } from "@/lib/server";
 import { getAllProjects } from "@/utils/get-project";
@@ -10,7 +6,7 @@ import { getAllProjects } from "@/utils/get-project";
 async function inviteUser(data: CreateRequest) {
 	"use server";
 	const config = await getOmnibaseConfiguration();
-	const client = new V1TenantsInvitesApi(config);
+	const client = new InvitesApi(config);
 	const websiteUrl = process.env.NEXT_PUBLIC_WEBSITE_URL;
 
 	await client.createInvite({
@@ -25,7 +21,7 @@ async function inviteUser(data: CreateRequest) {
 async function createRole(role: { role_name: string; permissions: string[] }) {
 	"use server";
 	const config = await getOmnibaseConfiguration();
-	const client = new V1TenantsRolesApi(config);
+	const client = new RolesApi(config);
 	await client.createRole({
 		createRoleRequest: {
 			permissions: role.permissions,
@@ -37,7 +33,7 @@ async function createRole(role: { role_name: string; permissions: string[] }) {
 async function updateRole(role: { role_id: string; permissions: string[] }) {
 	"use server";
 	const config = await getOmnibaseConfiguration();
-	const client = new V1TenantsRolesApi(config);
+	const client = new RolesApi(config);
 	await client.updateRole({
 		roleId: role.role_id,
 		updateRoleRequest: {
@@ -48,7 +44,7 @@ async function updateRole(role: { role_id: string; permissions: string[] }) {
 
 export default async function Page() {
 	const config = await getOmnibaseConfiguration();
-	const client = new V1TenantsRolesApi(config);
+	const client = new RolesApi(config);
 
 	const roles = await client.listRoles();
 	const definitions = await client.listRoleDefinitions({ subject: "User" });

@@ -22,7 +22,7 @@ exports.AcceptRequestToJSONTyped = AcceptRequestToJSONTyped;
  * Check if a given object implements the AcceptRequest interface.
  */
 function instanceOfAcceptRequest(value) {
-    if (!('token' in value) || value['token'] === undefined)
+    if (!("token" in value) || value["token"] === undefined)
         return false;
     return true;
 }
@@ -34,7 +34,7 @@ function AcceptRequestFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'token': json['token'],
+        token: json["token"],
     };
 }
 function AcceptRequestToJSON(json) {
@@ -45,6 +45,6 @@ function AcceptRequestToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'token': value['token'],
+        token: value["token"],
     };
 }

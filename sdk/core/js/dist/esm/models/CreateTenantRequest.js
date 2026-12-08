@@ -22,11 +22,11 @@ exports.CreateTenantRequestToJSONTyped = CreateTenantRequestToJSONTyped;
  * Check if a given object implements the CreateTenantRequest interface.
  */
 function instanceOfCreateTenantRequest(value) {
-    if (!('billingEmail' in value) || value['billingEmail'] === undefined)
+    if (!("billingEmail" in value) || value["billingEmail"] === undefined)
         return false;
-    if (!('name' in value) || value['name'] === undefined)
+    if (!("name" in value) || value["name"] === undefined)
         return false;
-    if (!('type' in value) || value['type'] === undefined)
+    if (!("type" in value) || value["type"] === undefined)
         return false;
     return true;
 }
@@ -38,9 +38,9 @@ function CreateTenantRequestFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'billingEmail': json['billing_email'],
-        'name': json['name'],
-        'type': json['type'],
+        billingEmail: json["billing_email"],
+        name: json["name"],
+        type: json["type"],
     };
 }
 function CreateTenantRequestToJSON(json) {
@@ -51,8 +51,8 @@ function CreateTenantRequestToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'billing_email': value['billingEmail'],
-        'name': value['name'],
-        'type': value['type'],
+        billing_email: value["billingEmail"],
+        name: value["name"],
+        type: value["type"],
     };
 }

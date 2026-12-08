@@ -279,7 +279,7 @@ const usage = await response.json();
 ### Usage Chart Component
 
 ```tsx title="components/UsageChart.tsx"
-import { V1StripeApi } from '@omnibase/core-js';
+import { StripeApi } from '@omnibase/core-js';
 
 const CATEGORY_MAP = {
   compute: ['vks_', 'gcp_cloudrun_'],
@@ -306,7 +306,7 @@ function formatQuantity(priceId: string, quantity: number): string {
 }
 
 export function UsageChart({ lineItems }) {
-  const stripeApi = new V1StripeApi(config);
+  const stripeApi = new StripeApi(config);
 
   const itemsWithPrices = await Promise.all(
     lineItems.map(async (item) => {

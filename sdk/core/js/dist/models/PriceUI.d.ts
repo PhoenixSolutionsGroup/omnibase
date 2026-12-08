@@ -9,8 +9,8 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { PriceLimit } from './PriceLimit';
-import type { PriceDisplay } from './PriceDisplay';
+import type { PriceLimit } from "./PriceLimit";
+import type { PriceDisplay } from "./PriceDisplay";
 /**
  *
  * @export

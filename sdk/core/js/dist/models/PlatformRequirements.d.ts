@@ -9,8 +9,8 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { Platform } from './Platform';
-import type { Requirements } from './Requirements';
+import type { Platform } from "./Platform";
+import type { Requirements } from "./Requirements";
 /**
  *
  * @export

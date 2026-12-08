@@ -22,11 +22,11 @@ exports.CreateRequestToJSONTyped = CreateRequestToJSONTyped;
  * Check if a given object implements the CreateRequest interface.
  */
 function instanceOfCreateRequest(value) {
-    if (!('email' in value) || value['email'] === undefined)
+    if (!("email" in value) || value["email"] === undefined)
         return false;
-    if (!('inviteUrl' in value) || value['inviteUrl'] === undefined)
+    if (!("inviteUrl" in value) || value["inviteUrl"] === undefined)
         return false;
-    if (!('role' in value) || value['role'] === undefined)
+    if (!("role" in value) || value["role"] === undefined)
         return false;
     return true;
 }
@@ -38,9 +38,9 @@ function CreateRequestFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'email': json['email'],
-        'inviteUrl': json['invite_url'],
-        'role': json['role'],
+        email: json["email"],
+        inviteUrl: json["invite_url"],
+        role: json["role"],
     };
 }
 function CreateRequestToJSON(json) {
@@ -51,8 +51,8 @@ function CreateRequestToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'email': value['email'],
-        'invite_url': value['inviteUrl'],
-        'role': value['role'],
+        email: value["email"],
+        invite_url: value["inviteUrl"],
+        role: value["role"],
     };
 }

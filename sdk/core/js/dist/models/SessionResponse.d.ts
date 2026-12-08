@@ -9,9 +9,9 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { AuthTenant } from './AuthTenant';
-import type { Identity } from './Identity';
-import type { Session } from './Session';
+import type { AuthTenant } from "./AuthTenant";
+import type { Identity } from "./Identity";
+import type { Session } from "./Session";
 /**
  *
  * @export

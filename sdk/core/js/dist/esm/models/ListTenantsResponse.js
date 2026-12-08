@@ -23,7 +23,7 @@ const UserTenantListItem_1 = require("./UserTenantListItem");
  * Check if a given object implements the ListTenantsResponse interface.
  */
 function instanceOfListTenantsResponse(value) {
-    if (!('tenants' in value) || value['tenants'] === undefined)
+    if (!("tenants" in value) || value["tenants"] === undefined)
         return false;
     return true;
 }
@@ -35,7 +35,9 @@ function ListTenantsResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'tenants': (json['tenants'] == null ? null : json['tenants'].map(UserTenantListItem_1.UserTenantListItemFromJSON)),
+        tenants: json["tenants"] == null
+            ? null
+            : json["tenants"].map(UserTenantListItem_1.UserTenantListItemFromJSON),
     };
 }
 function ListTenantsResponseToJSON(json) {
@@ -46,6 +48,8 @@ function ListTenantsResponseToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'tenants': (value['tenants'] == null ? null : value['tenants'].map(UserTenantListItem_1.UserTenantListItemToJSON)),
+        tenants: value["tenants"] == null
+            ? null
+            : value["tenants"].map(UserTenantListItem_1.UserTenantListItemToJSON),
     };
 }

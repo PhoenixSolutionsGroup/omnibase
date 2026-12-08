@@ -16,13 +16,15 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 Object.defineProperty(exports, "__esModule", { value: true });
 /* tslint:disable */
 /* eslint-disable */
-__exportStar(require("./V1AuthApi"), exports);
-__exportStar(require("./V1ConfigurationApi"), exports);
-__exportStar(require("./V1DatabaseApi"), exports);
-__exportStar(require("./V1PermissionsApi"), exports);
-__exportStar(require("./V1StorageApi"), exports);
-__exportStar(require("./V1StripeApi"), exports);
-__exportStar(require("./V1TenantsInvitesApi"), exports);
-__exportStar(require("./V1TenantsLifecycleApi"), exports);
-__exportStar(require("./V1TenantsRolesApi"), exports);
-__exportStar(require("./V1TenantsUsersApi"), exports);
+__exportStar(require("./AuthApi"), exports);
+__exportStar(require("./DatabaseApi"), exports);
+__exportStar(require("./EmailApi"), exports);
+__exportStar(require("./InvitesApi"), exports);
+__exportStar(require("./MembersApi"), exports);
+__exportStar(require("./PermissionsApi"), exports);
+__exportStar(require("./PlatformApi"), exports);
+__exportStar(require("./RolesApi"), exports);
+__exportStar(require("./StorageApi"), exports);
+__exportStar(require("./StripeApi"), exports);
+__exportStar(require("./StripeConfigApi"), exports);
+__exportStar(require("./TenantsApi"), exports);

@@ -23,9 +23,9 @@ const EmailSystemTemplate_1 = require("./EmailSystemTemplate");
  * Check if a given object implements the UpsertSystemTemplateResponse interface.
  */
 function instanceOfUpsertSystemTemplateResponse(value) {
-    if (!('message' in value) || value['message'] === undefined)
+    if (!("message" in value) || value["message"] === undefined)
         return false;
-    if (!('template' in value) || value['template'] === undefined)
+    if (!("template" in value) || value["template"] === undefined)
         return false;
     return true;
 }
@@ -37,8 +37,8 @@ function UpsertSystemTemplateResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'message': json['message'],
-        'template': (0, EmailSystemTemplate_1.EmailSystemTemplateFromJSON)(json['template']),
+        message: json["message"],
+        template: (0, EmailSystemTemplate_1.EmailSystemTemplateFromJSON)(json["template"]),
     };
 }
 function UpsertSystemTemplateResponseToJSON(json) {
@@ -49,7 +49,7 @@ function UpsertSystemTemplateResponseToJSONTyped(value, ignoreDiscriminator = fa
         return value;
     }
     return {
-        'message': value['message'],
-        'template': (0, EmailSystemTemplate_1.EmailSystemTemplateToJSON)(value['template']),
+        message: value["message"],
+        template: (0, EmailSystemTemplate_1.EmailSystemTemplateToJSON)(value["template"]),
     };
 }

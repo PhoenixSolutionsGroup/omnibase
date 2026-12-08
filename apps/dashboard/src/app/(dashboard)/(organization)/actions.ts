@@ -1,6 +1,6 @@
 "use server";
 
-import { V1TenantsLifecycleApi } from "@omnibase/core-js";
+import { TenantsApi } from "@omnibase/core-js";
 import { revalidatePath } from "next/cache";
 import { getOmnibaseConfiguration } from "@/lib/server";
 
@@ -12,7 +12,7 @@ export async function switchTenant(formData: FormData) {
 	}
 
 	const config = await getOmnibaseConfiguration();
-	const tenantsApi = new V1TenantsLifecycleApi(config);
+	const tenantsApi = new TenantsApi(config);
 
 	try {
 		await tenantsApi.switchActiveTenant({

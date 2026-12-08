@@ -475,9 +475,9 @@ See [Enterprise Pricing](/guides/stripe/enterprise-pricing) for details.
 ### Get Price Details
 
 ```typescript
-import { V1StripeApi } from '@omnibase/core-js';
+import { StripeApi } from '@omnibase/core-js';
 
-const stripeApi = new V1StripeApi(config);
+const stripeApi = new StripeApi(config);
 
 // Get price by config ID
 const { data } = await stripeApi.getPriceByID({ priceId: 'pro_monthly' });

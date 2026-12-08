@@ -32,9 +32,9 @@ function PriceDisplayFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'customText': json['custom_text'] == null ? undefined : json['custom_text'],
-        'showCurrency': json['show_currency'] == null ? undefined : json['show_currency'],
-        'suffix': json['suffix'] == null ? undefined : json['suffix'],
+        customText: json["custom_text"] == null ? undefined : json["custom_text"],
+        showCurrency: json["show_currency"] == null ? undefined : json["show_currency"],
+        suffix: json["suffix"] == null ? undefined : json["suffix"],
     };
 }
 function PriceDisplayToJSON(json) {
@@ -45,8 +45,8 @@ function PriceDisplayToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'custom_text': value['customText'],
-        'show_currency': value['showCurrency'],
-        'suffix': value['suffix'],
+        custom_text: value["customText"],
+        show_currency: value["showCurrency"],
+        suffix: value["suffix"],
     };
 }

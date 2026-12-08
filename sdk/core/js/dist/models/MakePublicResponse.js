@@ -22,9 +22,9 @@ exports.MakePublicResponseToJSONTyped = MakePublicResponseToJSONTyped;
  * Check if a given object implements the MakePublicResponse interface.
  */
 function instanceOfMakePublicResponse(value) {
-    if (!('message' in value) || value['message'] === undefined)
+    if (!("message" in value) || value["message"] === undefined)
         return false;
-    if (!('path' in value) || value['path'] === undefined)
+    if (!("path" in value) || value["path"] === undefined)
         return false;
     return true;
 }
@@ -36,8 +36,8 @@ function MakePublicResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'message': json['message'],
-        'path': json['path'],
+        message: json["message"],
+        path: json["path"],
     };
 }
 function MakePublicResponseToJSON(json) {
@@ -48,7 +48,7 @@ function MakePublicResponseToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'message': value['message'],
-        'path': value['path'],
+        message: value["message"],
+        path: value["path"],
     };
 }

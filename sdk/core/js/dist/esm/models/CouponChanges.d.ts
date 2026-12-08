@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { CouponChange } from './CouponChange';
+import type { CouponChange } from "./CouponChange";
 /**
  *
  * @export

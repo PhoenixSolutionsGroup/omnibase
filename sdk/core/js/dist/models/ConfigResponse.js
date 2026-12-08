@@ -24,7 +24,7 @@ const StripeConfiguration_1 = require("./StripeConfiguration");
  * Check if a given object implements the ConfigResponse interface.
  */
 function instanceOfConfigResponse(value) {
-    if (!('message' in value) || value['message'] === undefined)
+    if (!("message" in value) || value["message"] === undefined)
         return false;
     return true;
 }
@@ -36,10 +36,14 @@ function ConfigResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'changes': json['changes'] == null ? undefined : (0, ConfigChanges_1.ConfigChangesFromJSON)(json['changes']),
-        'config': json['config'] == null ? undefined : (0, StripeConfiguration_1.StripeConfigurationFromJSON)(json['config']),
-        'errors': json['errors'] == null ? undefined : json['errors'],
-        'message': json['message'],
+        changes: json["changes"] == null
+            ? undefined
+            : (0, ConfigChanges_1.ConfigChangesFromJSON)(json["changes"]),
+        config: json["config"] == null
+            ? undefined
+            : (0, StripeConfiguration_1.StripeConfigurationFromJSON)(json["config"]),
+        errors: json["errors"] == null ? undefined : json["errors"],
+        message: json["message"],
     };
 }
 function ConfigResponseToJSON(json) {
@@ -50,9 +54,9 @@ function ConfigResponseToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'changes': (0, ConfigChanges_1.ConfigChangesToJSON)(value['changes']),
-        'config': (0, StripeConfiguration_1.StripeConfigurationToJSON)(value['config']),
-        'errors': value['errors'],
-        'message': value['message'],
+        changes: (0, ConfigChanges_1.ConfigChangesToJSON)(value["changes"]),
+        config: (0, StripeConfiguration_1.StripeConfigurationToJSON)(value["config"]),
+        errors: value["errors"],
+        message: value["message"],
     };
 }

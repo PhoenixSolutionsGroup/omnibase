@@ -22,11 +22,11 @@ exports.SendHTMLRequestToJSONTyped = SendHTMLRequestToJSONTyped;
  * Check if a given object implements the SendHTMLRequest interface.
  */
 function instanceOfSendHTMLRequest(value) {
-    if (!('body' in value) || value['body'] === undefined)
+    if (!("body" in value) || value["body"] === undefined)
         return false;
-    if (!('subject' in value) || value['subject'] === undefined)
+    if (!("subject" in value) || value["subject"] === undefined)
         return false;
-    if (!('to' in value) || value['to'] === undefined)
+    if (!("to" in value) || value["to"] === undefined)
         return false;
     return true;
 }
@@ -38,10 +38,10 @@ function SendHTMLRequestFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'body': json['body'],
-        'plain': json['plain'] == null ? undefined : json['plain'],
-        'subject': json['subject'],
-        'to': json['to'],
+        body: json["body"],
+        plain: json["plain"] == null ? undefined : json["plain"],
+        subject: json["subject"],
+        to: json["to"],
     };
 }
 function SendHTMLRequestToJSON(json) {
@@ -52,9 +52,9 @@ function SendHTMLRequestToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'body': value['body'],
-        'plain': value['plain'],
-        'subject': value['subject'],
-        'to': value['to'],
+        body: value["body"],
+        plain: value["plain"],
+        subject: value["subject"],
+        to: value["to"],
     };
 }

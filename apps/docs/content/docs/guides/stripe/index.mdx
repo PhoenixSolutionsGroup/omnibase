@@ -164,10 +164,10 @@ Fetch the configuration and create checkouts:
 <Tabs items={['Next.js', 'React', 'Core API']}>
 <Tab value="Next.js">
 ```tsx title="app/(dashboard)/subscriptions/page.tsx"
-import { V1StripeApi, V1PaymentsApi } from '@omnibase/core-js';
+import { StripeApi, V1PaymentsApi } from '@omnibase/core-js';
 
 export default async function SubscriptionsPage() {
-  const stripeApi = new V1StripeApi(config);
+  const stripeApi = new StripeApi(config);
   const paymentsApi = new V1PaymentsApi(config);
 
   // Get available plans
@@ -195,13 +195,13 @@ export default async function SubscriptionsPage() {
 <Tab value="React">
 ```tsx title="components/Pricing.tsx"
 import { useEffect, useState } from 'react';
-import { V1StripeApi, V1PaymentsApi, Product } from '@omnibase/core-js';
+import { StripeApi, V1PaymentsApi, Product } from '@omnibase/core-js';
 
 export function Pricing() {
   const [products, setProducts] = useState<Product[]>([]);
 
   useEffect(() => {
-    const stripeApi = new V1StripeApi(config);
+    const stripeApi = new StripeApi(config);
     stripeApi.getStripeConfig().then(({ data }) => {
       setProducts(data.products);
     });
@@ -226,7 +226,7 @@ export function Pricing() {
 
 <Tab value="Core API">
 ```typescript title="server/checkout.ts"
-import { Configuration, V1StripeApi, V1PaymentsApi } from '@omnibase/core-js';
+import { Configuration, StripeApi, V1PaymentsApi } from '@omnibase/core-js';
 
 const config = new Configuration({
   basePath: process.env.OMNIBASE_API_URL,
@@ -234,7 +234,7 @@ const config = new Configuration({
 });
 
 // Get configuration
-const stripeApi = new V1StripeApi(config);
+const stripeApi = new StripeApi(config);
 const { data: stripeConfig } = await stripeApi.getStripeConfig();
 
 // Create checkout session

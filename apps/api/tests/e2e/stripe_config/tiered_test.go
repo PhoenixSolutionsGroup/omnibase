@@ -44,7 +44,7 @@ func appendPriceToProduct(t *testing.T, cfg map[string]interface{}, productID st
 
 func findAdminPrice(t *testing.T, client *sdk.APIClient, priceID string) sdk.PriceWithStripeID {
 	t.Helper()
-	out, resp, err := client.V1StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
+	out, resp, err := client.StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
 	require.NoError(t, err)
 	require.Equal(t, http.StatusOK, resp.StatusCode)
 	require.NotNil(t, out)
@@ -105,7 +105,7 @@ func TestStripeConfigTieredPricing(t *testing.T) {
 			},
 		})
 
-		out, resp, err := sb.Client.V1ConfigurationAPI.UpdateStripeConfig(context.Background()).
+		out, resp, err := sb.Client.StripeConfigAPI.UpdateStripeConfig(context.Background()).
 			Body(cfg).
 			Execute()
 		require.NoError(t, err)
@@ -148,7 +148,7 @@ func TestStripeConfigTieredPricing(t *testing.T) {
 			},
 		})
 
-		out, resp, err := sb.Client.V1ConfigurationAPI.UpdateStripeConfig(context.Background()).
+		out, resp, err := sb.Client.StripeConfigAPI.UpdateStripeConfig(context.Background()).
 			Body(cfg).
 			Execute()
 		require.NoError(t, err)
@@ -184,7 +184,7 @@ func TestStripeConfigTieredPricing(t *testing.T) {
 			},
 		})
 
-		_, resp, err := sb.Client.V1ConfigurationAPI.UpdateStripeConfig(context.Background()).
+		_, resp, err := sb.Client.StripeConfigAPI.UpdateStripeConfig(context.Background()).
 			Body(cfg).
 			Execute()
 		require.NoError(t, err)

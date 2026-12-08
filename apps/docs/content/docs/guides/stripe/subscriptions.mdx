@@ -32,9 +32,9 @@ Omnibase provides a complete subscription management system built on Stripe, wit
 When a tenant is created with a `billing_email`, Omnibase automatically creates a Stripe customer:
 
 ```typescript
-import { V1TenantsApi } from '@omnibase/core-js';
+import { TenantsApi } from '@omnibase/core-js';
 
-const tenantsApi = new V1TenantsApi(config);
+const tenantsApi = new TenantsApi(config);
 
 // Create tenant with billing email
 const { data: tenant } = await tenantsApi.createTenant({
@@ -64,9 +64,9 @@ console.log(tenant.stripeCustomerId); // "cus_xxx..."
 ### List Tenant Subscriptions
 
 ```typescript
-import { V1TenantsApi } from '@omnibase/core-js';
+import { TenantsApi } from '@omnibase/core-js';
 
-const tenantsApi = new V1TenantsApi(config);
+const tenantsApi = new TenantsApi(config);
 
 const { data: subscriptions } = await tenantsApi.listTenantSubscriptions();
 
@@ -154,13 +154,13 @@ if (data.isActive) {
 ### Next.js Example
 
 ```tsx title="app/(dashboard)/subscriptions/page.tsx"
-import { V1StripeApi, V1TenantsApi, V1PaymentsApi } from '@omnibase/core-js';
+import { StripeApi, TenantsApi, V1PaymentsApi } from '@omnibase/core-js';
 import { redirect } from 'next/navigation';
 import { PricingTable } from '@omnibase/shadcn';
 
 export default async function SubscriptionsPage() {
-  const stripeApi = new V1StripeApi(config);
-  const tenantsApi = new V1TenantsApi(config);
+  const stripeApi = new StripeApi(config);
+  const tenantsApi = new TenantsApi(config);
   const paymentsApi = new V1PaymentsApi(config);
 
   // Get available plans

@@ -24,11 +24,11 @@ const PriceWithStripeID_1 = require("./PriceWithStripeID");
  * Check if a given object implements the ProductWithStripeIDs interface.
  */
 function instanceOfProductWithStripeIDs(value) {
-    if (!('id' in value) || value['id'] === undefined)
+    if (!("id" in value) || value["id"] === undefined)
         return false;
-    if (!('name' in value) || value['name'] === undefined)
+    if (!("name" in value) || value["name"] === undefined)
         return false;
-    if (!('prices' in value) || value['prices'] === undefined)
+    if (!("prices" in value) || value["prices"] === undefined)
         return false;
     return true;
 }
@@ -40,14 +40,16 @@ function ProductWithStripeIDsFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'description': json['description'] == null ? undefined : json['description'],
-        'id': json['id'],
-        'metadata': json['metadata'] == null ? undefined : json['metadata'],
-        'name': json['name'],
-        'prices': (json['prices'] == null ? null : json['prices'].map(PriceWithStripeID_1.PriceWithStripeIDFromJSON)),
-        'stripeId': json['stripe_id'] == null ? undefined : json['stripe_id'],
-        'type': json['type'] == null ? undefined : json['type'],
-        'ui': json['ui'] == null ? undefined : (0, ProductUI_1.ProductUIFromJSON)(json['ui']),
+        description: json["description"] == null ? undefined : json["description"],
+        id: json["id"],
+        metadata: json["metadata"] == null ? undefined : json["metadata"],
+        name: json["name"],
+        prices: json["prices"] == null
+            ? null
+            : json["prices"].map(PriceWithStripeID_1.PriceWithStripeIDFromJSON),
+        stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
+        type: json["type"] == null ? undefined : json["type"],
+        ui: json["ui"] == null ? undefined : (0, ProductUI_1.ProductUIFromJSON)(json["ui"]),
     };
 }
 function ProductWithStripeIDsToJSON(json) {
@@ -58,13 +60,15 @@ function ProductWithStripeIDsToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'description': value['description'],
-        'id': value['id'],
-        'metadata': value['metadata'],
-        'name': value['name'],
-        'prices': (value['prices'] == null ? null : value['prices'].map(PriceWithStripeID_1.PriceWithStripeIDToJSON)),
-        'stripe_id': value['stripeId'],
-        'type': value['type'],
-        'ui': (0, ProductUI_1.ProductUIToJSON)(value['ui']),
+        description: value["description"],
+        id: value["id"],
+        metadata: value["metadata"],
+        name: value["name"],
+        prices: value["prices"] == null
+            ? null
+            : value["prices"].map(PriceWithStripeID_1.PriceWithStripeIDToJSON),
+        stripe_id: value["stripeId"],
+        type: value["type"],
+        ui: (0, ProductUI_1.ProductUIToJSON)(value["ui"]),
     };
 }

@@ -338,9 +338,9 @@ The API returns all permission metadata including JSDoc annotations:
 <Tab value="TypeScript">
 
 ```typescript
-import { V1TenantsApi } from '@omnibase/core-js';
+import { TenantsApi } from '@omnibase/core-js';
 
-const tenantsApi = new V1TenantsApi(config);
+const tenantsApi = new TenantsApi(config);
 const { data } = await tenantsApi.getRoleDefinitions({
   subject: 'User',  // or 'ApiKey'
 });

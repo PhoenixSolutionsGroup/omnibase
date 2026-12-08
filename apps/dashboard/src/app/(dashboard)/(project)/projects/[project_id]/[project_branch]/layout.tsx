@@ -1,4 +1,4 @@
-import { V1AuthApi } from "@omnibase/core-js";
+import { AuthApi } from "@omnibase/core-js";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -38,7 +38,7 @@ export default async function ProjectLayout({
 	const projects = await getAllProjects();
 
 	const config = await getOmnibaseConfiguration();
-	const authApi = new V1AuthApi(config);
+	const authApi = new AuthApi(config);
 	const response = await authApi.listTenants();
 	const tenantItems = response.tenants ?? [];
 

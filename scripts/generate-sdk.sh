@@ -71,7 +71,8 @@ if [ "$SKIP_CLEAN" = false ]; then
   echo -e "${BLUE}[2/3] Cleaning existing SDK files...${NC}"
 
   if [ "$GENERATE_JS" = true ]; then
-    rm -rf sdk/core/js/src sdk/core/js/*.ts sdk/core/js/*.json sdk/core/js/*.md 2>/dev/null || true
+    rm -rf sdk/core/js
+    mkdir -p sdk/core/js
     echo -e "${GREEN}✓ JS SDK cleaned${NC}"
   fi
 

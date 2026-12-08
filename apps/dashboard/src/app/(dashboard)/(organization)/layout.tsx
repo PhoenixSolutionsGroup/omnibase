@@ -1,4 +1,4 @@
-import { V1AuthApi } from "@omnibase/core-js";
+import { AuthApi } from "@omnibase/core-js";
 import { protectedRoute } from "@omnibase/nextjs/auth";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
@@ -21,7 +21,7 @@ export default async function ProjectLayout({
 	await protectedRoute("/auth/login");
 
 	const config = await getOmnibaseConfiguration();
-	const authApi = new V1AuthApi(config);
+	const authApi = new AuthApi(config);
 
 	const response = await authApi.listTenants();
 	const tenantItems = response.tenants ?? [];

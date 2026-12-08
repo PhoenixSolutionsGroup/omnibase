@@ -9,8 +9,8 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { Tier } from './Tier';
-import type { PriceUI } from './PriceUI';
+import type { Tier } from "./Tier";
+import type { PriceUI } from "./PriceUI";
 /**
  *
  * @export

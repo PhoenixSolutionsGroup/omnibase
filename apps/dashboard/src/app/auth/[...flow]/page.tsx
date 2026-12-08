@@ -1,4 +1,4 @@
-import { V1TenantsInvitesApi, V1TenantsLifecycleApi } from "@omnibase/core-js";
+import { InvitesApi, TenantsApi } from "@omnibase/core-js";
 import { FlowRouter, protectedRoute } from "@omnibase/nextjs/auth";
 import {
 	ErrorForm,
@@ -118,7 +118,7 @@ export default function page({
 										}
 
 										const config = await getOmnibaseConfiguration();
-										const client = new V1TenantsLifecycleApi(config);
+										const client = new TenantsApi(config);
 										await client.createTenant({
 											createTenantRequest: {
 												name: organizationName,
@@ -138,7 +138,7 @@ export default function page({
 										}
 
 										const config = await getOmnibaseConfiguration();
-										const client = new V1TenantsInvitesApi(config);
+										const client = new InvitesApi(config);
 										await client.acceptInvite({
 											acceptRequest: {
 												token,

@@ -9,8 +9,8 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { ProductWithStripeIDs } from './ProductWithStripeIDs';
-import type { PriceWithStripeID } from './PriceWithStripeID';
+import type { ProductWithStripeIDs } from "./ProductWithStripeIDs";
+import type { PriceWithStripeID } from "./PriceWithStripeID";
 /**
  *
  * @export

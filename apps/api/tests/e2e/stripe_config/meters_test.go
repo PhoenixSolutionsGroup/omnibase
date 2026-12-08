@@ -32,7 +32,7 @@ func TestStripeConfigMeters(t *testing.T) {
 	t.Cleanup(func() { archiveAll(t, sb.Client) })
 
 	t.Run("create_meter_assigns_stripe_id", func(t *testing.T) {
-		out, resp, err := sb.Client.V1StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
+		out, resp, err := sb.Client.StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, resp.StatusCode)
 		require.NotNil(t, out)
@@ -61,13 +61,13 @@ func TestStripeConfigMeters(t *testing.T) {
 			},
 		})
 
-		_, resp, err := sb.Client.V1ConfigurationAPI.UpdateStripeConfig(context.Background()).
+		_, resp, err := sb.Client.StripeConfigAPI.UpdateStripeConfig(context.Background()).
 			Body(raw).
 			Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, resp.StatusCode)
 
-		adm, admResp, err := sb.Client.V1StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
+		adm, admResp, err := sb.Client.StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, admResp.StatusCode)
 		require.NotNil(t, adm)
@@ -86,7 +86,7 @@ func TestStripeConfigMeters(t *testing.T) {
 	})
 
 	t.Run("metered_price_references_correct_meter", func(t *testing.T) {
-		adm, resp, err := sb.Client.V1StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
+		adm, resp, err := sb.Client.StripeAPI.GetStripeConfigAdmin(context.Background()).Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, resp.StatusCode)
 		require.NotNil(t, adm)
@@ -134,7 +134,7 @@ func TestStripeConfigMeters(t *testing.T) {
 				},
 			},
 		}
-		_, resp, err := sb.Client.V1ConfigurationAPI.UpdateStripeConfig(context.Background()).
+		_, resp, err := sb.Client.StripeConfigAPI.UpdateStripeConfig(context.Background()).
 			Body(badCfg).
 			Execute()
 		require.Error(t, err)
@@ -169,7 +169,7 @@ func TestStripeConfigMeters(t *testing.T) {
 				},
 			},
 		}
-		_, resp, err := sb.Client.V1ConfigurationAPI.UpdateStripeConfig(context.Background()).
+		_, resp, err := sb.Client.StripeConfigAPI.UpdateStripeConfig(context.Background()).
 			Body(badCfg).
 			Execute()
 		require.Error(t, err)

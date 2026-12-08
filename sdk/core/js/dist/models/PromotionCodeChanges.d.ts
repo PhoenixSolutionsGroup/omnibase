@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { PromotionCodeChange } from './PromotionCodeChange';
+import type { PromotionCodeChange } from "./PromotionCodeChange";
 /**
  *
  * @export

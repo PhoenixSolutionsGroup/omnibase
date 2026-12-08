@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { ParsedNamespaceDefinition } from './ParsedNamespaceDefinition';
+import type { ParsedNamespaceDefinition } from "./ParsedNamespaceDefinition";
 /**
  *
  * @export

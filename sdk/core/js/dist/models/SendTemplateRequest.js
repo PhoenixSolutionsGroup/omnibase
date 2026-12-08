@@ -22,9 +22,9 @@ exports.SendTemplateRequestToJSONTyped = SendTemplateRequestToJSONTyped;
  * Check if a given object implements the SendTemplateRequest interface.
  */
 function instanceOfSendTemplateRequest(value) {
-    if (!('templateType' in value) || value['templateType'] === undefined)
+    if (!("templateType" in value) || value["templateType"] === undefined)
         return false;
-    if (!('to' in value) || value['to'] === undefined)
+    if (!("to" in value) || value["to"] === undefined)
         return false;
     return true;
 }
@@ -36,9 +36,9 @@ function SendTemplateRequestFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'data': json['data'] == null ? undefined : json['data'],
-        'templateType': json['template_type'],
-        'to': json['to'],
+        data: json["data"] == null ? undefined : json["data"],
+        templateType: json["template_type"],
+        to: json["to"],
     };
 }
 function SendTemplateRequestToJSON(json) {
@@ -49,8 +49,8 @@ function SendTemplateRequestToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'data': value['data'],
-        'template_type': value['templateType'],
-        'to': value['to'],
+        data: value["data"],
+        template_type: value["templateType"],
+        to: value["to"],
     };
 }

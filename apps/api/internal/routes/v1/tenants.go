@@ -77,10 +77,10 @@ func SetUpTenantRoutes(_ *gin.RouterGroup, api huma.API, d Deps) {
 		Auth:    authSvc,
 	})
 
-	lifecycleTag := []string{"V1TenantsLifecycle"}
-	invitesTag := []string{"V1TenantsInvites"}
-	rolesTag := []string{"V1TenantsRoles"}
-	usersTag := []string{"V1TenantsUsers"}
+	lifecycleTag := []string{"Tenants"}
+	invitesTag := []string{"Invites"}
+	rolesTag := []string{"Roles"}
+	usersTag := []string{"Members"}
 
 	tenantPermission := func(relation string) huma.Middlewares {
 		return huma.Middlewares{middleware.GinToHuma(d.RBAC.CheckTenantPermission(relation))}

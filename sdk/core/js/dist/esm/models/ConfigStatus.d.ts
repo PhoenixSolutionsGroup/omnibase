@@ -9,8 +9,8 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { ConfigStatusEntry } from './ConfigStatusEntry';
-import type { ConfigStatusSummary } from './ConfigStatusSummary';
+import type { ConfigStatusEntry } from "./ConfigStatusEntry";
+import type { ConfigStatusSummary } from "./ConfigStatusSummary";
 /**
  *
  * @export

@@ -22,17 +22,18 @@ exports.CalculatePriceCostResponseToJSONTyped = CalculatePriceCostResponseToJSON
  * Check if a given object implements the CalculatePriceCostResponse interface.
  */
 function instanceOfCalculatePriceCostResponse(value) {
-    if (!('billingScheme' in value) || value['billingScheme'] === undefined)
+    if (!("billingScheme" in value) || value["billingScheme"] === undefined)
         return false;
-    if (!('costCents' in value) || value['costCents'] === undefined)
+    if (!("costCents" in value) || value["costCents"] === undefined)
         return false;
-    if (!('currency' in value) || value['currency'] === undefined)
+    if (!("currency" in value) || value["currency"] === undefined)
         return false;
-    if (!('effectiveUnitCostCents' in value) || value['effectiveUnitCostCents'] === undefined)
+    if (!("effectiveUnitCostCents" in value) ||
+        value["effectiveUnitCostCents"] === undefined)
         return false;
-    if (!('priceId' in value) || value['priceId'] === undefined)
+    if (!("priceId" in value) || value["priceId"] === undefined)
         return false;
-    if (!('quantity' in value) || value['quantity'] === undefined)
+    if (!("quantity" in value) || value["quantity"] === undefined)
         return false;
     return true;
 }
@@ -44,13 +45,13 @@ function CalculatePriceCostResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'billingScheme': json['billing_scheme'],
-        'costCents': json['cost_cents'],
-        'currency': json['currency'],
-        'effectiveUnitCostCents': json['effective_unit_cost_cents'],
-        'priceId': json['price_id'],
-        'quantity': json['quantity'],
-        'tiersMode': json['tiers_mode'] == null ? undefined : json['tiers_mode'],
+        billingScheme: json["billing_scheme"],
+        costCents: json["cost_cents"],
+        currency: json["currency"],
+        effectiveUnitCostCents: json["effective_unit_cost_cents"],
+        priceId: json["price_id"],
+        quantity: json["quantity"],
+        tiersMode: json["tiers_mode"] == null ? undefined : json["tiers_mode"],
     };
 }
 function CalculatePriceCostResponseToJSON(json) {
@@ -61,12 +62,12 @@ function CalculatePriceCostResponseToJSONTyped(value, ignoreDiscriminator = fals
         return value;
     }
     return {
-        'billing_scheme': value['billingScheme'],
-        'cost_cents': value['costCents'],
-        'currency': value['currency'],
-        'effective_unit_cost_cents': value['effectiveUnitCostCents'],
-        'price_id': value['priceId'],
-        'quantity': value['quantity'],
-        'tiers_mode': value['tiersMode'],
+        billing_scheme: value["billingScheme"],
+        cost_cents: value["costCents"],
+        currency: value["currency"],
+        effective_unit_cost_cents: value["effectiveUnitCostCents"],
+        price_id: value["priceId"],
+        quantity: value["quantity"],
+        tiers_mode: value["tiersMode"],
     };
 }

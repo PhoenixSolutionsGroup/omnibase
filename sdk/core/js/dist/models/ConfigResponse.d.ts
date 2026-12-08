@@ -9,8 +9,8 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { ConfigChanges } from './ConfigChanges';
-import type { StripeConfiguration } from './StripeConfiguration';
+import type { ConfigChanges } from "./ConfigChanges";
+import type { StripeConfiguration } from "./StripeConfiguration";
 /**
  *
  * @export

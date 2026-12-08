@@ -94,13 +94,13 @@ bun add @omnibase/core-js
 ### Create a Tenant
 
 ```typescript
-import { Configuration, V1TenantsApi } from '@omnibase/core-js';
+import { Configuration, TenantsApi } from '@omnibase/core-js';
 
 const config = new Configuration({
   basePath: process.env.OMNIBASE_API_URL,
 });
 
-const tenantsApi = new V1TenantsApi(config);
+const tenantsApi = new TenantsApi(config);
 
 const { data } = await tenantsApi.createTenant({
   createTenantRequest: {
@@ -144,12 +144,12 @@ await tenantsApi.createInvite({
 ```tsx
 // Server Action for tenant switching
 'use server';
-import { V1TenantsApi } from '@omnibase/core-js';
+import { TenantsApi } from '@omnibase/core-js';
 import { revalidatePath } from 'next/cache';
 
 export async function switchTenant(formData: FormData) {
   const tenantId = formData.get('tenant_id') as string;
-  const tenantsApi = new V1TenantsApi(config);
+  const tenantsApi = new TenantsApi(config);
 
   await tenantsApi.switchActiveTenant({
     switchTenantRequest: { tenantId },
@@ -165,11 +165,11 @@ export async function switchTenant(formData: FormData) {
 
 ```tsx
 import { useCallback } from 'react';
-import { V1TenantsApi } from '@omnibase/core-js';
+import { TenantsApi } from '@omnibase/core-js';
 
 function TenantSwitcher({ tenants }) {
   const switchTenant = useCallback(async (tenantId: string) => {
-    const api = new V1TenantsApi(config);
+    const api = new TenantsApi(config);
     await api.switchActiveTenant({
       switchTenantRequest: { tenantId },
     });
@@ -191,14 +191,14 @@ function TenantSwitcher({ tenants }) {
 **Best for:** Server-to-server, custom implementations
 
 ```typescript
-import { Configuration, V1TenantsApi } from '@omnibase/core-js';
+import { Configuration, TenantsApi } from '@omnibase/core-js';
 
 const config = new Configuration({
   basePath: process.env.OMNIBASE_API_URL,
   headers: { 'X-Service-Key': process.env.OMNIBASE_SERVICE_KEY },
 });
 
-const tenantsApi = new V1TenantsApi(config);
+const tenantsApi = new TenantsApi(config);
 
 // Create tenant for a user
 const { data } = await tenantsApi.createTenant(

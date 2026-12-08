@@ -24,9 +24,9 @@ const PriceWithStripeID_1 = require("./PriceWithStripeID");
  * Check if a given object implements the GetPriceResponse interface.
  */
 function instanceOfGetPriceResponse(value) {
-    if (!('price' in value) || value['price'] === undefined)
+    if (!("price" in value) || value["price"] === undefined)
         return false;
-    if (!('product' in value) || value['product'] === undefined)
+    if (!("product" in value) || value["product"] === undefined)
         return false;
     return true;
 }
@@ -38,8 +38,8 @@ function GetPriceResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'price': (0, PriceWithStripeID_1.PriceWithStripeIDFromJSON)(json['price']),
-        'product': (0, ProductWithStripeIDs_1.ProductWithStripeIDsFromJSON)(json['product']),
+        price: (0, PriceWithStripeID_1.PriceWithStripeIDFromJSON)(json["price"]),
+        product: (0, ProductWithStripeIDs_1.ProductWithStripeIDsFromJSON)(json["product"]),
     };
 }
 function GetPriceResponseToJSON(json) {
@@ -50,7 +50,7 @@ function GetPriceResponseToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'price': (0, PriceWithStripeID_1.PriceWithStripeIDToJSON)(value['price']),
-        'product': (0, ProductWithStripeIDs_1.ProductWithStripeIDsToJSON)(value['product']),
+        price: (0, PriceWithStripeID_1.PriceWithStripeIDToJSON)(value["price"]),
+        product: (0, ProductWithStripeIDs_1.ProductWithStripeIDsToJSON)(value["product"]),
     };
 }

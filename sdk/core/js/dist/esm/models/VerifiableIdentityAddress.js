@@ -22,13 +22,13 @@ exports.VerifiableIdentityAddressToJSONTyped = VerifiableIdentityAddressToJSONTy
  * Check if a given object implements the VerifiableIdentityAddress interface.
  */
 function instanceOfVerifiableIdentityAddress(value) {
-    if (!('status' in value) || value['status'] === undefined)
+    if (!("status" in value) || value["status"] === undefined)
         return false;
-    if (!('value' in value) || value['value'] === undefined)
+    if (!("value" in value) || value["value"] === undefined)
         return false;
-    if (!('verified' in value) || value['verified'] === undefined)
+    if (!("verified" in value) || value["verified"] === undefined)
         return false;
-    if (!('via' in value) || value['via'] === undefined)
+    if (!("via" in value) || value["via"] === undefined)
         return false;
     return true;
 }
@@ -40,15 +40,17 @@ function VerifiableIdentityAddressFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'additionalProperties': json['AdditionalProperties'] == null ? undefined : json['AdditionalProperties'],
-        'createdAt': json['created_at'] == null ? undefined : (new Date(json['created_at'])),
-        'id': json['id'] == null ? undefined : json['id'],
-        'status': json['status'],
-        'updatedAt': json['updated_at'] == null ? undefined : (new Date(json['updated_at'])),
-        'value': json['value'],
-        'verified': json['verified'],
-        'verifiedAt': json['verified_at'] == null ? undefined : (new Date(json['verified_at'])),
-        'via': json['via'],
+        additionalProperties: json["AdditionalProperties"] == null
+            ? undefined
+            : json["AdditionalProperties"],
+        createdAt: json["created_at"] == null ? undefined : new Date(json["created_at"]),
+        id: json["id"] == null ? undefined : json["id"],
+        status: json["status"],
+        updatedAt: json["updated_at"] == null ? undefined : new Date(json["updated_at"]),
+        value: json["value"],
+        verified: json["verified"],
+        verifiedAt: json["verified_at"] == null ? undefined : new Date(json["verified_at"]),
+        via: json["via"],
     };
 }
 function VerifiableIdentityAddressToJSON(json) {
@@ -59,14 +61,20 @@ function VerifiableIdentityAddressToJSONTyped(value, ignoreDiscriminator = false
         return value;
     }
     return {
-        'AdditionalProperties': value['additionalProperties'],
-        'created_at': value['createdAt'] == null ? value['createdAt'] : value['createdAt'].toISOString(),
-        'id': value['id'],
-        'status': value['status'],
-        'updated_at': value['updatedAt'] == null ? value['updatedAt'] : value['updatedAt'].toISOString(),
-        'value': value['value'],
-        'verified': value['verified'],
-        'verified_at': value['verifiedAt'] == null ? value['verifiedAt'] : value['verifiedAt'].toISOString(),
-        'via': value['via'],
+        AdditionalProperties: value["additionalProperties"],
+        created_at: value["createdAt"] == null
+            ? value["createdAt"]
+            : value["createdAt"].toISOString(),
+        id: value["id"],
+        status: value["status"],
+        updated_at: value["updatedAt"] == null
+            ? value["updatedAt"]
+            : value["updatedAt"].toISOString(),
+        value: value["value"],
+        verified: value["verified"],
+        verified_at: value["verifiedAt"] == null
+            ? value["verifiedAt"]
+            : value["verifiedAt"].toISOString(),
+        via: value["via"],
     };
 }

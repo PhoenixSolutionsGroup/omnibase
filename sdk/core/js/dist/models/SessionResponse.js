@@ -25,9 +25,9 @@ const Session_1 = require("./Session");
  * Check if a given object implements the SessionResponse interface.
  */
 function instanceOfSessionResponse(value) {
-    if (!('identity' in value) || value['identity'] === undefined)
+    if (!("identity" in value) || value["identity"] === undefined)
         return false;
-    if (!('session' in value) || value['session'] === undefined)
+    if (!("session" in value) || value["session"] === undefined)
         return false;
     return true;
 }
@@ -39,9 +39,9 @@ function SessionResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'identity': (0, Identity_1.IdentityFromJSON)(json['identity']),
-        'session': (0, Session_1.SessionFromJSON)(json['session']),
-        'tenant': json['tenant'] == null ? undefined : (0, AuthTenant_1.AuthTenantFromJSON)(json['tenant']),
+        identity: (0, Identity_1.IdentityFromJSON)(json["identity"]),
+        session: (0, Session_1.SessionFromJSON)(json["session"]),
+        tenant: json["tenant"] == null ? undefined : (0, AuthTenant_1.AuthTenantFromJSON)(json["tenant"]),
     };
 }
 function SessionResponseToJSON(json) {
@@ -52,8 +52,8 @@ function SessionResponseToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'identity': (0, Identity_1.IdentityToJSON)(value['identity']),
-        'session': (0, Session_1.SessionToJSON)(value['session']),
-        'tenant': (0, AuthTenant_1.AuthTenantToJSON)(value['tenant']),
+        identity: (0, Identity_1.IdentityToJSON)(value["identity"]),
+        session: (0, Session_1.SessionToJSON)(value["session"]),
+        tenant: (0, AuthTenant_1.AuthTenantToJSON)(value["tenant"]),
     };
 }

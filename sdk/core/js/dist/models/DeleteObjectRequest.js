@@ -22,7 +22,7 @@ exports.DeleteObjectRequestToJSONTyped = DeleteObjectRequestToJSONTyped;
  * Check if a given object implements the DeleteObjectRequest interface.
  */
 function instanceOfDeleteObjectRequest(value) {
-    if (!('path' in value) || value['path'] === undefined)
+    if (!("path" in value) || value["path"] === undefined)
         return false;
     return true;
 }
@@ -34,7 +34,7 @@ function DeleteObjectRequestFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'path': json['path'],
+        path: json["path"],
     };
 }
 function DeleteObjectRequestToJSON(json) {
@@ -45,6 +45,6 @@ function DeleteObjectRequestToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'path': value['path'],
+        path: value["path"],
     };
 }

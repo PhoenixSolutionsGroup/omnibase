@@ -4,7 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 const codeExamples = {
 	tenant: {
 		language: "typescript",
-		code: `import { Configuration, V1AuthApi, V1TenantsApi } from '@omnibase/core-js';
+		code: `import { Configuration, AuthApi, TenantsApi } from '@omnibase/core-js';
 
 const config = new Configuration({
   basePath: 'https://api.omnibase.tech',
@@ -12,7 +12,7 @@ const config = new Configuration({
 });
 
 // Create a tenant (organization)
-const tenantsApi = new V1TenantsApi(config);
+const tenantsApi = new TenantsApi(config);
 const { data } = await tenantsApi.createTenant({
   createTenantRequest: {
     name: 'Acme Corporation',
@@ -25,9 +25,9 @@ console.log('Stripe Customer:', data.data.tenant.stripe_customer_id);`,
 	},
 	permission: {
 		language: "typescript",
-		code: `import { Configuration, V1PermissionsApi } from '@omnibase/core-js';
+		code: `import { Configuration, PermissionsApi } from '@omnibase/core-js';
 
-const permissionsApi = new V1PermissionsApi(config);
+const permissionsApi = new PermissionsApi(config);
 
 // Check if user can write to a project
 const { data } = await permissionsApi.checkPermission({

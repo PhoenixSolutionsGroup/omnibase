@@ -23,9 +23,9 @@ const EmailSystemTemplate_1 = require("./EmailSystemTemplate");
  * Check if a given object implements the ListSystemTemplatesResponse interface.
  */
 function instanceOfListSystemTemplatesResponse(value) {
-    if (!('count' in value) || value['count'] === undefined)
+    if (!("count" in value) || value["count"] === undefined)
         return false;
-    if (!('templates' in value) || value['templates'] === undefined)
+    if (!("templates" in value) || value["templates"] === undefined)
         return false;
     return true;
 }
@@ -37,8 +37,10 @@ function ListSystemTemplatesResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'count': json['count'],
-        'templates': (json['templates'] == null ? null : json['templates'].map(EmailSystemTemplate_1.EmailSystemTemplateFromJSON)),
+        count: json["count"],
+        templates: json["templates"] == null
+            ? null
+            : json["templates"].map(EmailSystemTemplate_1.EmailSystemTemplateFromJSON),
     };
 }
 function ListSystemTemplatesResponseToJSON(json) {
@@ -49,7 +51,9 @@ function ListSystemTemplatesResponseToJSONTyped(value, ignoreDiscriminator = fal
         return value;
     }
     return {
-        'count': value['count'],
-        'templates': (value['templates'] == null ? null : value['templates'].map(EmailSystemTemplate_1.EmailSystemTemplateToJSON)),
+        count: value["count"],
+        templates: value["templates"] == null
+            ? null
+            : value["templates"].map(EmailSystemTemplate_1.EmailSystemTemplateToJSON),
     };
 }

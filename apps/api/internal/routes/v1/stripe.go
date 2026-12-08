@@ -73,7 +73,7 @@ func SetUpStripeRoutes(group *gin.RouterGroup, root *gin.RouterGroup, api huma.A
 		Method:      http.MethodGet,
 		Path:        "/api/v1/stripe/schema",
 		Summary:     "Get Stripe config schema",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"Stripe"},
 	}, authn.AuthNone, nil, stripeHandler.GetSchema)
 
 	register(api, d.Auth, huma.Operation{
@@ -82,7 +82,7 @@ func SetUpStripeRoutes(group *gin.RouterGroup, root *gin.RouterGroup, api huma.A
 		Method:      http.MethodGet,
 		Path:        "/api/v1/stripe/config",
 		Summary:     "Get public Stripe config",
-		Tags:        []string{"V1Stripe"},
+		Tags:        []string{"Stripe"},
 	}, authn.AuthNone, nil, stripeHandler.GetConfig)
 
 	register(api, d.Auth, huma.Operation{
@@ -91,7 +91,7 @@ func SetUpStripeRoutes(group *gin.RouterGroup, root *gin.RouterGroup, api huma.A
 		Method:      http.MethodGet,
 		Path:        "/api/v1/stripe/config/prices/{price_id}",
 		Summary:     "Get price by ID",
-		Tags:        []string{"V1Stripe"},
+		Tags:        []string{"Stripe"},
 	}, authn.AuthNone, nil, stripeHandler.GetPriceByID)
 
 	register(api, d.Auth, huma.Operation{
@@ -100,7 +100,7 @@ func SetUpStripeRoutes(group *gin.RouterGroup, root *gin.RouterGroup, api huma.A
 		Method:      http.MethodPost,
 		Path:        "/api/v1/stripe/config/prices/{price_id}/calculate",
 		Summary:     "Calculate cost for a price",
-		Tags:        []string{"V1Stripe"},
+		Tags:        []string{"Stripe"},
 	}, authn.AuthNone, nil, stripeHandler.CalculatePriceCost)
 
 	register(api, d.Auth, huma.Operation{
@@ -109,7 +109,7 @@ func SetUpStripeRoutes(group *gin.RouterGroup, root *gin.RouterGroup, api huma.A
 		Method:      http.MethodGet,
 		Path:        "/api/v1/stripe/config/products/{product_id}",
 		Summary:     "Get product by ID",
-		Tags:        []string{"V1Stripe"},
+		Tags:        []string{"Stripe"},
 	}, authn.AuthNone, nil, stripeHandler.GetProductByID)
 
 	register(api, d.Auth, huma.Operation{
@@ -118,7 +118,7 @@ func SetUpStripeRoutes(group *gin.RouterGroup, root *gin.RouterGroup, api huma.A
 		Method:      http.MethodGet,
 		Path:        "/api/v1/stripe/config/meters/{meter_id}",
 		Summary:     "Get meter by ID",
-		Tags:        []string{"V1Stripe"},
+		Tags:        []string{"Stripe"},
 	}, authn.AuthNone, nil, stripeHandler.GetMeterByID)
 
 	register(api, d.Auth, huma.Operation{
@@ -127,7 +127,7 @@ func SetUpStripeRoutes(group *gin.RouterGroup, root *gin.RouterGroup, api huma.A
 		Method:      http.MethodGet,
 		Path:        "/api/v1/stripe/admin/config",
 		Summary:     "Get full Stripe config (admin)",
-		Tags:        []string{"V1Stripe"},
+		Tags:        []string{"Stripe"},
 	}, authn.AuthServiceKey, nil, stripeHandler.GetConfigAdmin)
 
 	register(api, d.Auth, huma.Operation{
@@ -136,7 +136,7 @@ func SetUpStripeRoutes(group *gin.RouterGroup, root *gin.RouterGroup, api huma.A
 		Method:      http.MethodGet,
 		Path:        "/api/v1/stripe/admin/config/history",
 		Summary:     "Get config history",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"StripeConfig"},
 	}, authn.AuthServiceKey, nil, stripeHandler.GetConfigHistory)
 
 	register(api, d.Auth, huma.Operation{
@@ -145,7 +145,7 @@ func SetUpStripeRoutes(group *gin.RouterGroup, root *gin.RouterGroup, api huma.A
 		Method:      http.MethodGet,
 		Path:        "/api/v1/stripe/admin/config/pull",
 		Summary:     "Pull config from Stripe",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"StripeConfig"},
 	}, authn.AuthServiceKey, nil, stripeHandler.PullConfig)
 
 	register(api, d.Auth, huma.Operation{
@@ -154,7 +154,7 @@ func SetUpStripeRoutes(group *gin.RouterGroup, root *gin.RouterGroup, api huma.A
 		Method:      http.MethodPost,
 		Path:        "/api/v1/stripe/admin/config",
 		Summary:     "Update Stripe config",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"StripeConfig"},
 	}, authn.AuthServiceKey, nil, stripeHandler.UpdateConfig)
 
 	register(api, d.Auth, huma.Operation{
@@ -163,7 +163,7 @@ func SetUpStripeRoutes(group *gin.RouterGroup, root *gin.RouterGroup, api huma.A
 		Method:      http.MethodPost,
 		Path:        "/api/v1/stripe/admin/config/validate",
 		Summary:     "Validate Stripe config",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"StripeConfig"},
 	}, authn.AuthServiceKey, nil, stripeHandler.ValidateConfig)
 
 	register(api, d.Auth, huma.Operation{
@@ -172,7 +172,7 @@ func SetUpStripeRoutes(group *gin.RouterGroup, root *gin.RouterGroup, api huma.A
 		Method:      http.MethodPost,
 		Path:        "/api/v1/stripe/admin/config/status",
 		Summary:     "Get Stripe config status",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"StripeConfig"},
 	}, authn.AuthServiceKey, nil, stripeHandler.GetConfigStatus)
 
 	register(api, d.Auth, huma.Operation{
@@ -181,7 +181,7 @@ func SetUpStripeRoutes(group *gin.RouterGroup, root *gin.RouterGroup, api huma.A
 		Method:      http.MethodPost,
 		Path:        "/api/v1/stripe/admin/config/archive-all",
 		Summary:     "Archive all Stripe config",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"StripeConfig"},
 	}, authn.AuthServiceKey, nil, stripeHandler.ArchiveAllConfig)
 
 	register(api, d.Auth, huma.Operation{
@@ -190,7 +190,7 @@ func SetUpStripeRoutes(group *gin.RouterGroup, root *gin.RouterGroup, api huma.A
 		Method:      http.MethodGet,
 		Path:        "/api/v1/stripe/admin/webhooks",
 		Summary:     "List all webhooks",
-		Tags:        []string{"V1Stripe"},
+		Tags:        []string{"Stripe"},
 	}, authn.AuthServiceKey, nil, stripeHandler.ListWebhooks)
 
 	logger.Logger.Info("Stripe routes registration completed")

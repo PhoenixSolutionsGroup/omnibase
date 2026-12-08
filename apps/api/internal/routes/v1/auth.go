@@ -43,7 +43,7 @@ func SetUpAuthRoutes(router *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodPost,
 		Path:        "/api/v1/auth/users",
 		Summary:     "Create a new user identity",
-		Tags:        []string{"V1Auth"},
+		Tags:        []string{"Auth"},
 	}, authn.AuthServiceKey, nil, authHandler.CreateUser)
 
 	register(api, d.Auth, huma.Operation{
@@ -52,7 +52,7 @@ func SetUpAuthRoutes(router *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodGet,
 		Path:        "/api/v1/auth/active-tenant",
 		Summary:     "Get the active tenant for the authenticated user",
-		Tags:        []string{"V1Auth"},
+		Tags:        []string{"Auth"},
 	}, authn.AuthSessionOrBackendKey, nil, authHandler.GetActiveTenant)
 
 	register(api, d.Auth, huma.Operation{
@@ -61,7 +61,7 @@ func SetUpAuthRoutes(router *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodGet,
 		Path:        "/api/v1/auth/tenants",
 		Summary:     "List tenants the authenticated user belongs to",
-		Tags:        []string{"V1Auth"},
+		Tags:        []string{"Auth"},
 	}, authn.AuthSessionOrBackendKey, nil, authHandler.ListTenants)
 
 	register(api, d.Auth, huma.Operation{
@@ -70,7 +70,7 @@ func SetUpAuthRoutes(router *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodGet,
 		Path:        "/api/v1/auth/session",
 		Summary:     "Get current session",
-		Tags:        []string{"V1Auth"},
+		Tags:        []string{"Auth"},
 	}, authn.AuthSession, nil, authHandler.GetSession)
 
 	register(api, d.Auth, huma.Operation{
@@ -79,7 +79,7 @@ func SetUpAuthRoutes(router *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodGet,
 		Path:        "/api/v1/auth/identity",
 		Summary:     "Get current identity",
-		Tags:        []string{"V1Auth"},
+		Tags:        []string{"Auth"},
 	}, authn.AuthSession, nil, authHandler.GetIdentity)
 
 	register(api, d.Auth, huma.Operation{
@@ -88,7 +88,7 @@ func SetUpAuthRoutes(router *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodPost,
 		Path:        "/api/v1/auth/logout",
 		Summary:     "Logout user",
-		Tags:        []string{"V1Auth"},
+		Tags:        []string{"Auth"},
 	}, authn.AuthSession, nil, authHandler.Logout)
 
 	register(api, d.Auth, huma.Operation{
@@ -97,7 +97,7 @@ func SetUpAuthRoutes(router *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodGet,
 		Path:        "/api/v1/auth/whoami",
 		Summary:     "Get authenticated user identity",
-		Tags:        []string{"V1Auth"},
+		Tags:        []string{"Auth"},
 	}, authn.AuthSession, nil, authHandler.WhoAmI)
 
 	logger.Logger.Info("Auth routes registration completed")

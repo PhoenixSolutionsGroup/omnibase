@@ -22,9 +22,9 @@ exports.ApplyMigrationsResponseToJSONTyped = ApplyMigrationsResponseToJSONTyped;
  * Check if a given object implements the ApplyMigrationsResponse interface.
  */
 function instanceOfApplyMigrationsResponse(value) {
-    if (!('message' in value) || value['message'] === undefined)
+    if (!("message" in value) || value["message"] === undefined)
         return false;
-    if (!('status' in value) || value['status'] === undefined)
+    if (!("status" in value) || value["status"] === undefined)
         return false;
     return true;
 }
@@ -36,8 +36,8 @@ function ApplyMigrationsResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'message': json['message'],
-        'status': json['status'],
+        message: json["message"],
+        status: json["status"],
     };
 }
 function ApplyMigrationsResponseToJSON(json) {
@@ -48,7 +48,7 @@ function ApplyMigrationsResponseToJSONTyped(value, ignoreDiscriminator = false) 
         return value;
     }
     return {
-        'message': value['message'],
-        'status': value['status'],
+        message: value["message"],
+        status: value["status"],
     };
 }

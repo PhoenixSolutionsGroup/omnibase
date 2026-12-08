@@ -22,7 +22,7 @@ exports.TierToJSONTyped = TierToJSONTyped;
  * Check if a given object implements the Tier interface.
  */
 function instanceOfTier(value) {
-    if (!('upTo' in value) || value['upTo'] === undefined)
+    if (!("upTo" in value) || value["upTo"] === undefined)
         return false;
     return true;
 }
@@ -34,9 +34,9 @@ function TierFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'flatAmount': json['flat_amount'] == null ? undefined : json['flat_amount'],
-        'unitAmount': json['unit_amount'] == null ? undefined : json['unit_amount'],
-        'upTo': json['up_to'],
+        flatAmount: json["flat_amount"] == null ? undefined : json["flat_amount"],
+        unitAmount: json["unit_amount"] == null ? undefined : json["unit_amount"],
+        upTo: json["up_to"],
     };
 }
 function TierToJSON(json) {
@@ -47,8 +47,8 @@ function TierToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'flat_amount': value['flatAmount'],
-        'unit_amount': value['unitAmount'],
-        'up_to': value['upTo'],
+        flat_amount: value["flatAmount"],
+        unit_amount: value["unitAmount"],
+        up_to: value["upTo"],
     };
 }

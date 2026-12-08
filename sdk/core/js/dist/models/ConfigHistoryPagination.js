@@ -22,17 +22,17 @@ exports.ConfigHistoryPaginationToJSONTyped = ConfigHistoryPaginationToJSONTyped;
  * Check if a given object implements the ConfigHistoryPagination interface.
  */
 function instanceOfConfigHistoryPagination(value) {
-    if (!('hasNext' in value) || value['hasNext'] === undefined)
+    if (!("hasNext" in value) || value["hasNext"] === undefined)
         return false;
-    if (!('hasPrev' in value) || value['hasPrev'] === undefined)
+    if (!("hasPrev" in value) || value["hasPrev"] === undefined)
         return false;
-    if (!('page' in value) || value['page'] === undefined)
+    if (!("page" in value) || value["page"] === undefined)
         return false;
-    if (!('perPage' in value) || value['perPage'] === undefined)
+    if (!("perPage" in value) || value["perPage"] === undefined)
         return false;
-    if (!('total' in value) || value['total'] === undefined)
+    if (!("total" in value) || value["total"] === undefined)
         return false;
-    if (!('totalPages' in value) || value['totalPages'] === undefined)
+    if (!("totalPages" in value) || value["totalPages"] === undefined)
         return false;
     return true;
 }
@@ -44,12 +44,12 @@ function ConfigHistoryPaginationFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'hasNext': json['has_next'],
-        'hasPrev': json['has_prev'],
-        'page': json['page'],
-        'perPage': json['per_page'],
-        'total': json['total'],
-        'totalPages': json['total_pages'],
+        hasNext: json["has_next"],
+        hasPrev: json["has_prev"],
+        page: json["page"],
+        perPage: json["per_page"],
+        total: json["total"],
+        totalPages: json["total_pages"],
     };
 }
 function ConfigHistoryPaginationToJSON(json) {
@@ -60,11 +60,11 @@ function ConfigHistoryPaginationToJSONTyped(value, ignoreDiscriminator = false) 
         return value;
     }
     return {
-        'has_next': value['hasNext'],
-        'has_prev': value['hasPrev'],
-        'page': value['page'],
-        'per_page': value['perPage'],
-        'total': value['total'],
-        'total_pages': value['totalPages'],
+        has_next: value["hasNext"],
+        has_prev: value["hasPrev"],
+        page: value["page"],
+        per_page: value["perPage"],
+        total: value["total"],
+        total_pages: value["totalPages"],
     };
 }

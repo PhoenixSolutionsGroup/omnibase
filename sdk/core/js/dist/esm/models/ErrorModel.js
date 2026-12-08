@@ -33,12 +33,14 @@ function ErrorModelFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'detail': json['detail'] == null ? undefined : json['detail'],
-        'errors': json['errors'] == null ? undefined : (json['errors'].map(ErrorDetail_1.ErrorDetailFromJSON)),
-        'instance': json['instance'] == null ? undefined : json['instance'],
-        'status': json['status'] == null ? undefined : json['status'],
-        'title': json['title'] == null ? undefined : json['title'],
-        'type': json['type'] == null ? undefined : json['type'],
+        detail: json["detail"] == null ? undefined : json["detail"],
+        errors: json["errors"] == null
+            ? undefined
+            : json["errors"].map(ErrorDetail_1.ErrorDetailFromJSON),
+        instance: json["instance"] == null ? undefined : json["instance"],
+        status: json["status"] == null ? undefined : json["status"],
+        title: json["title"] == null ? undefined : json["title"],
+        type: json["type"] == null ? undefined : json["type"],
     };
 }
 function ErrorModelToJSON(json) {
@@ -49,11 +51,13 @@ function ErrorModelToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'detail': value['detail'],
-        'errors': value['errors'] == null ? undefined : (value['errors'].map(ErrorDetail_1.ErrorDetailToJSON)),
-        'instance': value['instance'],
-        'status': value['status'],
-        'title': value['title'],
-        'type': value['type'],
+        detail: value["detail"],
+        errors: value["errors"] == null
+            ? undefined
+            : value["errors"].map(ErrorDetail_1.ErrorDetailToJSON),
+        instance: value["instance"],
+        status: value["status"],
+        title: value["title"],
+        type: value["type"],
     };
 }

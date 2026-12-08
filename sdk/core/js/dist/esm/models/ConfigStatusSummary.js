@@ -22,11 +22,11 @@ exports.ConfigStatusSummaryToJSONTyped = ConfigStatusSummaryToJSONTyped;
  * Check if a given object implements the ConfigStatusSummary interface.
  */
 function instanceOfConfigStatusSummary(value) {
-    if (!('drift' in value) || value['drift'] === undefined)
+    if (!("drift" in value) || value["drift"] === undefined)
         return false;
-    if (!('pending' in value) || value['pending'] === undefined)
+    if (!("pending" in value) || value["pending"] === undefined)
         return false;
-    if (!('untracked' in value) || value['untracked'] === undefined)
+    if (!("untracked" in value) || value["untracked"] === undefined)
         return false;
     return true;
 }
@@ -38,9 +38,9 @@ function ConfigStatusSummaryFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'drift': json['drift'],
-        'pending': json['pending'],
-        'untracked': json['untracked'],
+        drift: json["drift"],
+        pending: json["pending"],
+        untracked: json["untracked"],
     };
 }
 function ConfigStatusSummaryToJSON(json) {
@@ -51,8 +51,8 @@ function ConfigStatusSummaryToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'drift': value['drift'],
-        'pending': value['pending'],
-        'untracked': value['untracked'],
+        drift: value["drift"],
+        pending: value["pending"],
+        untracked: value["untracked"],
     };
 }

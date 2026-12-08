@@ -22,19 +22,19 @@ exports.EmailSystemTemplateToJSONTyped = EmailSystemTemplateToJSONTyped;
  * Check if a given object implements the EmailSystemTemplate interface.
  */
 function instanceOfEmailSystemTemplate(value) {
-    if (!('createdAt' in value) || value['createdAt'] === undefined)
+    if (!("createdAt" in value) || value["createdAt"] === undefined)
         return false;
-    if (!('htmlBody' in value) || value['htmlBody'] === undefined)
+    if (!("htmlBody" in value) || value["htmlBody"] === undefined)
         return false;
-    if (!('id' in value) || value['id'] === undefined)
+    if (!("id" in value) || value["id"] === undefined)
         return false;
-    if (!('name' in value) || value['name'] === undefined)
+    if (!("name" in value) || value["name"] === undefined)
         return false;
-    if (!('plaintextBody' in value) || value['plaintextBody'] === undefined)
+    if (!("plaintextBody" in value) || value["plaintextBody"] === undefined)
         return false;
-    if (!('subject' in value) || value['subject'] === undefined)
+    if (!("subject" in value) || value["subject"] === undefined)
         return false;
-    if (!('updatedAt' in value) || value['updatedAt'] === undefined)
+    if (!("updatedAt" in value) || value["updatedAt"] === undefined)
         return false;
     return true;
 }
@@ -46,13 +46,13 @@ function EmailSystemTemplateFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'createdAt': (new Date(json['created_at'])),
-        'htmlBody': json['html_body'],
-        'id': json['id'],
-        'name': json['name'],
-        'plaintextBody': json['plaintext_body'],
-        'subject': json['subject'],
-        'updatedAt': (new Date(json['updated_at'])),
+        createdAt: new Date(json["created_at"]),
+        htmlBody: json["html_body"],
+        id: json["id"],
+        name: json["name"],
+        plaintextBody: json["plaintext_body"],
+        subject: json["subject"],
+        updatedAt: new Date(json["updated_at"]),
     };
 }
 function EmailSystemTemplateToJSON(json) {
@@ -63,12 +63,12 @@ function EmailSystemTemplateToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'created_at': value['createdAt'].toISOString(),
-        'html_body': value['htmlBody'],
-        'id': value['id'],
-        'name': value['name'],
-        'plaintext_body': value['plaintextBody'],
-        'subject': value['subject'],
-        'updated_at': value['updatedAt'].toISOString(),
+        created_at: value["createdAt"].toISOString(),
+        html_body: value["htmlBody"],
+        id: value["id"],
+        name: value["name"],
+        plaintext_body: value["plaintextBody"],
+        subject: value["subject"],
+        updated_at: value["updatedAt"].toISOString(),
     };
 }

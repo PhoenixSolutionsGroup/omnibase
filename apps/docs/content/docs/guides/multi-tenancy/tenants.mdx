@@ -109,13 +109,13 @@ When you create a tenant, Omnibase automatically:
 ### Basic Creation
 
 ```typescript
-import { Configuration, V1TenantsApi } from '@omnibase/core-js';
+import { Configuration, TenantsApi } from '@omnibase/core-js';
 
 const config = new Configuration({
   basePath: process.env.OMNIBASE_API_URL,
 });
 
-const tenantsApi = new V1TenantsApi(config);
+const tenantsApi = new TenantsApi(config);
 
 const { data } = await tenantsApi.createTenant({
   createTenantRequest: {
@@ -136,9 +136,9 @@ console.log('JWT Token:', data.data.token);
 Users can belong to multiple tenants. List all tenants for the current user:
 
 ```typescript
-import { V1AuthApi } from '@omnibase/core-js';
+import { AuthApi } from '@omnibase/core-js';
 
-const authApi = new V1AuthApi(config);
+const authApi = new AuthApi(config);
 
 const { data } = await authApi.listTenants();
 
@@ -193,7 +193,7 @@ console.log('Your Role:', data.data.role);
 // app/actions.ts
 'use server';
 
-import { Configuration, V1TenantsApi } from '@omnibase/core-js';
+import { Configuration, TenantsApi } from '@omnibase/core-js';
 import { revalidatePath } from 'next/cache';
 import { cookies } from 'next/headers';
 
@@ -205,7 +205,7 @@ export async function switchTenant(formData: FormData) {
     // Pass cookies for authentication
   });
 
-  const tenantsApi = new V1TenantsApi(config);
+  const tenantsApi = new TenantsApi(config);
 
   await tenantsApi.switchActiveTenant({
     switchTenantRequest: { tenantId },

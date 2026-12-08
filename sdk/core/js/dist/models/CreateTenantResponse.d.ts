@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { TenantPayload } from './TenantPayload';
+import type { TenantPayload } from "./TenantPayload";
 /**
  *
  * @export

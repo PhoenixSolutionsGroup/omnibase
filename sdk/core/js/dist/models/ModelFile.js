@@ -22,9 +22,9 @@ exports.ModelFileToJSONTyped = ModelFileToJSONTyped;
  * Check if a given object implements the ModelFile interface.
  */
 function instanceOfModelFile(value) {
-    if (!('contents' in value) || value['contents'] === undefined)
+    if (!("contents" in value) || value["contents"] === undefined)
         return false;
-    if (!('name' in value) || value['name'] === undefined)
+    if (!("name" in value) || value["name"] === undefined)
         return false;
     return true;
 }
@@ -36,8 +36,8 @@ function ModelFileFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'contents': json['contents'],
-        'name': json['name'],
+        contents: json["contents"],
+        name: json["name"],
     };
 }
 function ModelFileToJSON(json) {
@@ -48,7 +48,7 @@ function ModelFileToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'contents': value['contents'],
-        'name': value['name'],
+        contents: value["contents"],
+        name: value["name"],
     };
 }

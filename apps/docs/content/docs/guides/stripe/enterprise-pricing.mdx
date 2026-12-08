@@ -73,14 +73,14 @@ Define enterprise template prices alongside regular prices:
 Apply a template to a tenant's subscription:
 
 ```typescript
-import { Configuration, V1StripeApi } from '@omnibase/core-js';
+import { Configuration, StripeApi } from '@omnibase/core-js';
 
 const config = new Configuration({
   basePath: process.env.OMNIBASE_API_URL,
   headers: { 'X-Service-Key': process.env.SERVICE_KEY },
 });
 
-const stripeApi = new V1StripeApi(config);
+const stripeApi = new StripeApi(config);
 
 const { data } = await stripeApi.applyEnterpriseTemplate({
   applyEnterpriseTemplateRequest: {

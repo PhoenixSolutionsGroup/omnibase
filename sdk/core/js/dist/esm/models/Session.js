@@ -25,7 +25,7 @@ const Identity_1 = require("./Identity");
  * Check if a given object implements the Session interface.
  */
 function instanceOfSession(value) {
-    if (!('id' in value) || value['id'] === undefined)
+    if (!("id" in value) || value["id"] === undefined)
         return false;
     return true;
 }
@@ -37,17 +37,27 @@ function SessionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'additionalProperties': json['AdditionalProperties'] == null ? undefined : json['AdditionalProperties'],
-        'active': json['active'] == null ? undefined : json['active'],
-        'authenticatedAt': json['authenticated_at'] == null ? undefined : (new Date(json['authenticated_at'])),
-        'authenticationMethods': json['authentication_methods'] == null ? undefined : (json['authentication_methods'].map(SessionAuthenticationMethod_1.SessionAuthenticationMethodFromJSON)),
-        'authenticatorAssuranceLevel': json['authenticator_assurance_level'] == null ? undefined : json['authenticator_assurance_level'],
-        'devices': json['devices'] == null ? undefined : (json['devices'].map(SessionDevice_1.SessionDeviceFromJSON)),
-        'expiresAt': json['expires_at'] == null ? undefined : (new Date(json['expires_at'])),
-        'id': json['id'],
-        'identity': json['identity'] == null ? undefined : (0, Identity_1.IdentityFromJSON)(json['identity']),
-        'issuedAt': json['issued_at'] == null ? undefined : (new Date(json['issued_at'])),
-        'tokenized': json['tokenized'] == null ? undefined : json['tokenized'],
+        additionalProperties: json["AdditionalProperties"] == null
+            ? undefined
+            : json["AdditionalProperties"],
+        active: json["active"] == null ? undefined : json["active"],
+        authenticatedAt: json["authenticated_at"] == null
+            ? undefined
+            : new Date(json["authenticated_at"]),
+        authenticationMethods: json["authentication_methods"] == null
+            ? undefined
+            : json["authentication_methods"].map(SessionAuthenticationMethod_1.SessionAuthenticationMethodFromJSON),
+        authenticatorAssuranceLevel: json["authenticator_assurance_level"] == null
+            ? undefined
+            : json["authenticator_assurance_level"],
+        devices: json["devices"] == null
+            ? undefined
+            : json["devices"].map(SessionDevice_1.SessionDeviceFromJSON),
+        expiresAt: json["expires_at"] == null ? undefined : new Date(json["expires_at"]),
+        id: json["id"],
+        identity: json["identity"] == null ? undefined : (0, Identity_1.IdentityFromJSON)(json["identity"]),
+        issuedAt: json["issued_at"] == null ? undefined : new Date(json["issued_at"]),
+        tokenized: json["tokenized"] == null ? undefined : json["tokenized"],
     };
 }
 function SessionToJSON(json) {
@@ -58,16 +68,26 @@ function SessionToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'AdditionalProperties': value['additionalProperties'],
-        'active': value['active'],
-        'authenticated_at': value['authenticatedAt'] == null ? value['authenticatedAt'] : value['authenticatedAt'].toISOString(),
-        'authentication_methods': value['authenticationMethods'] == null ? undefined : (value['authenticationMethods'].map(SessionAuthenticationMethod_1.SessionAuthenticationMethodToJSON)),
-        'authenticator_assurance_level': value['authenticatorAssuranceLevel'],
-        'devices': value['devices'] == null ? undefined : (value['devices'].map(SessionDevice_1.SessionDeviceToJSON)),
-        'expires_at': value['expiresAt'] == null ? value['expiresAt'] : value['expiresAt'].toISOString(),
-        'id': value['id'],
-        'identity': (0, Identity_1.IdentityToJSON)(value['identity']),
-        'issued_at': value['issuedAt'] == null ? value['issuedAt'] : value['issuedAt'].toISOString(),
-        'tokenized': value['tokenized'],
+        AdditionalProperties: value["additionalProperties"],
+        active: value["active"],
+        authenticated_at: value["authenticatedAt"] == null
+            ? value["authenticatedAt"]
+            : value["authenticatedAt"].toISOString(),
+        authentication_methods: value["authenticationMethods"] == null
+            ? undefined
+            : value["authenticationMethods"].map(SessionAuthenticationMethod_1.SessionAuthenticationMethodToJSON),
+        authenticator_assurance_level: value["authenticatorAssuranceLevel"],
+        devices: value["devices"] == null
+            ? undefined
+            : value["devices"].map(SessionDevice_1.SessionDeviceToJSON),
+        expires_at: value["expiresAt"] == null
+            ? value["expiresAt"]
+            : value["expiresAt"].toISOString(),
+        id: value["id"],
+        identity: (0, Identity_1.IdentityToJSON)(value["identity"]),
+        issued_at: value["issuedAt"] == null
+            ? value["issuedAt"]
+            : value["issuedAt"].toISOString(),
+        tokenized: value["tokenized"],
     };
 }

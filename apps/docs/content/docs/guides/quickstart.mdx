@@ -197,7 +197,7 @@ bun add @omnibase/core-js
 Create a user and tenant programmatically:
 
 ```typescript
-import { Configuration, V1AuthApi, V1TenantsLifecycleApi } from '@omnibase/core-js';
+import { Configuration, AuthApi, TenantsApi } from '@omnibase/core-js';
 
 const config = new Configuration({
   basePath: 'http://localhost:8080',
@@ -205,7 +205,7 @@ const config = new Configuration({
 });
 
 // Create a user
-const authApi = new V1AuthApi(config);
+const authApi = new AuthApi(config);
 const user = await authApi.createUser({
   createUserRequest: {
     email: 'admin@example.com',
@@ -217,7 +217,7 @@ const user = await authApi.createUser({
 console.log('User created:', user.id);
 
 // Create a tenant (organization). The creator becomes the tenant owner.
-const tenantsApi = new V1TenantsLifecycleApi(config);
+const tenantsApi = new TenantsApi(config);
 const { tenant, token } = await tenantsApi.createTenant({
   createTenantRequest: {
     name: 'Acme Corporation',

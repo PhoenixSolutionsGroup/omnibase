@@ -49,7 +49,7 @@ func SetUpEmailRoutes(_ *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodPost,
 		Path:        "/api/v1/email/templates",
 		Summary:     "Create or update email template",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"Email"},
 	}, authn.AuthSessionOrBackendKey, tenantPermission("manage_email_templates"), handler.CreateOrUpdateTemplate)
 
 	register(api, d.Auth, huma.Operation{
@@ -58,7 +58,7 @@ func SetUpEmailRoutes(_ *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodGet,
 		Path:        "/api/v1/email/templates",
 		Summary:     "Get all email templates",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"Email"},
 	}, authn.AuthSessionOrBackendKey, nil, handler.ListTemplates)
 
 	register(api, d.Auth, huma.Operation{
@@ -67,7 +67,7 @@ func SetUpEmailRoutes(_ *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodDelete,
 		Path:        "/api/v1/email/templates/{type}",
 		Summary:     "Delete email template",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"Email"},
 	}, authn.AuthSessionOrBackendKey, tenantPermission("manage_email_templates"), handler.DeleteTemplate)
 
 	register(api, d.Auth, huma.Operation{
@@ -76,7 +76,7 @@ func SetUpEmailRoutes(_ *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodPost,
 		Path:        "/api/v1/email/send",
 		Summary:     "Send an email using an app template",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"Email"},
 	}, authn.AuthSessionOrBackendKey, tenantPermission("send_email"), handler.Send)
 
 	register(api, d.Auth, huma.Operation{
@@ -85,7 +85,7 @@ func SetUpEmailRoutes(_ *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodPost,
 		Path:        "/api/v1/email/send/html",
 		Summary:     "Send a raw HTML email",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"Email"},
 	}, authn.AuthSessionOrBackendKey, tenantPermission("send_email"), handler.SendHTML)
 
 	register(api, d.Auth, huma.Operation{
@@ -94,7 +94,7 @@ func SetUpEmailRoutes(_ *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodGet,
 		Path:        "/api/v1/email/templates/{template_name}/{type}",
 		Summary:     "Serve an email template file",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"Email"},
 	}, authn.AuthSessionOrBackendKey, nil, handler.ServeTemplate)
 
 	register(api, d.Auth, huma.Operation{
@@ -103,7 +103,7 @@ func SetUpEmailRoutes(_ *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodPost,
 		Path:        "/api/v1/email/system-templates",
 		Summary:     "Create or update a system email template",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"Email"},
 	}, authn.AuthServiceKey, nil, handler.CreateOrUpdateSystemTemplate)
 
 	register(api, d.Auth, huma.Operation{
@@ -112,7 +112,7 @@ func SetUpEmailRoutes(_ *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodGet,
 		Path:        "/api/v1/email/system-templates",
 		Summary:     "Get all system email templates",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"Email"},
 	}, authn.AuthServiceKey, nil, handler.ListSystemTemplates)
 
 	register(api, d.Auth, huma.Operation{
@@ -121,7 +121,7 @@ func SetUpEmailRoutes(_ *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodDelete,
 		Path:        "/api/v1/email/system-templates/{name}",
 		Summary:     "Delete a system email template",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"Email"},
 	}, authn.AuthServiceKey, nil, handler.DeleteSystemTemplate)
 
 	register(api, d.Auth, huma.Operation{
@@ -130,7 +130,7 @@ func SetUpEmailRoutes(_ *gin.RouterGroup, api huma.API, d Deps) {
 		Method:      http.MethodGet,
 		Path:        "/api/v1/email/system-templates/{name}/{type}",
 		Summary:     "Serve a system email template file",
-		Tags:        []string{"V1Configuration"},
+		Tags:        []string{"Email"},
 	}, authn.AuthServiceKey, nil, handler.ServeSystemTemplate)
 
 	logger.Logger.Info("Email routes registration completed")

@@ -9,9 +9,9 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { VerifiableIdentityAddress } from './VerifiableIdentityAddress';
-import type { RecoveryIdentityAddress } from './RecoveryIdentityAddress';
-import type { IdentityCredentials } from './IdentityCredentials';
+import type { VerifiableIdentityAddress } from "./VerifiableIdentityAddress";
+import type { RecoveryIdentityAddress } from "./RecoveryIdentityAddress";
+import type { IdentityCredentials } from "./IdentityCredentials";
 /**
  *
  * @export

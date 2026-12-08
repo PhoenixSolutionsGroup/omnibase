@@ -9,8 +9,8 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { PendingMigration } from './PendingMigration';
-import type { AppliedMigration } from './AppliedMigration';
+import type { PendingMigration } from "./PendingMigration";
+import type { AppliedMigration } from "./AppliedMigration";
 /**
  *
  * @export

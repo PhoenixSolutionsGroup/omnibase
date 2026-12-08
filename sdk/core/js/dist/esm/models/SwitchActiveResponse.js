@@ -22,7 +22,7 @@ exports.SwitchActiveResponseToJSONTyped = SwitchActiveResponseToJSONTyped;
  * Check if a given object implements the SwitchActiveResponse interface.
  */
 function instanceOfSwitchActiveResponse(value) {
-    if (!('message' in value) || value['message'] === undefined)
+    if (!("message" in value) || value["message"] === undefined)
         return false;
     return true;
 }
@@ -34,7 +34,7 @@ function SwitchActiveResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'message': json['message'],
+        message: json["message"],
     };
 }
 function SwitchActiveResponseToJSON(json) {
@@ -45,6 +45,6 @@ function SwitchActiveResponseToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'message': value['message'],
+        message: value["message"],
     };
 }

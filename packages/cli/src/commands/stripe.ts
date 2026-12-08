@@ -8,8 +8,8 @@ import {
 	type Configuration,
 	type ListStripeWebhooksRow,
 	ResponseError,
-	V1ConfigurationApi,
-	V1StripeApi,
+	StripeApi,
+	StripeConfigApi,
 } from "@omnibase/core-js";
 import type { Command } from "commander";
 import { createOmnibaseSDKConfig } from "../utils/api-client";
@@ -217,7 +217,7 @@ async function logConfigChanges(
 		logger.newline();
 		logger.start("Retrieving webhook secrets...");
 		try {
-			const stripeApi = new V1StripeApi(sdkConfig);
+			const stripeApi = new StripeApi(sdkConfig);
 			const secretResponse = await stripeApi.listWebhooks();
 			const webhooks = secretResponse.webhooks || [];
 			logger.succeed("Webhook secrets retrieved");
@@ -399,7 +399,7 @@ export async function pushStripeConfig(envOverride?: string): Promise<void> {
 	const envConfig = await selectEnvironment(envOverride);
 	expandWebhookUrls(config, envConfig.name);
 	const sdkConfig = createOmnibaseSDKConfig(envConfig);
-	const configApi = new V1ConfigurationApi(sdkConfig);
+	const configApi = new StripeConfigApi(sdkConfig);
 
 	logger.succeed("Successfully loaded config");
 	logger.start("Pushing to Stripe...");
@@ -496,7 +496,7 @@ export function addStripeCommands(program: Command): void {
 				const envOverride = options.env || program.opts().env;
 				const envConfig = await selectEnvironment(envOverride);
 				const sdkConfig = createOmnibaseSDKConfig(envConfig);
-				const configApi = new V1ConfigurationApi(sdkConfig);
+				const configApi = new StripeConfigApi(sdkConfig);
 
 				await configApi.validateStripeConfig({
 					body: config,
@@ -545,7 +545,7 @@ export function addStripeCommands(program: Command): void {
 				const envConfig = await selectEnvironment(envOverride);
 				expandWebhookUrls(config, envConfig.name);
 				const sdkConfig = createOmnibaseSDKConfig(envConfig);
-				const configApi = new V1ConfigurationApi(sdkConfig);
+				const configApi = new StripeConfigApi(sdkConfig);
 
 				if (!options.json) {
 					logger.succeed("Successfully loaded config");
@@ -609,7 +609,7 @@ export function addStripeCommands(program: Command): void {
 				const envConfig = await selectEnvironment(envOverride);
 				expandWebhookUrls(config, envConfig.name);
 				const sdkConfig = createOmnibaseSDKConfig(envConfig);
-				const configApi = new V1ConfigurationApi(sdkConfig);
+				const configApi = new StripeConfigApi(sdkConfig);
 
 				logger.succeed("Successfully loaded config");
 				logger.start("Pushing configuration to Stripe...");
@@ -654,7 +654,7 @@ export function addStripeCommands(program: Command): void {
 				const envOverride = options.env || program.opts().env;
 				const envConfig = await selectEnvironment(envOverride);
 				const sdkConfig = createOmnibaseSDKConfig(envConfig);
-				const stripeApi = new V1StripeApi(sdkConfig);
+				const stripeApi = new StripeApi(sdkConfig);
 
 				const response = await stripeApi.getStripeConfig();
 				logger.succeed("Configuration retrieved successfully!");
@@ -712,7 +712,7 @@ export function addStripeCommands(program: Command): void {
 				const envOverride = options.env || program.opts().env;
 				const envConfig = await selectEnvironment(envOverride);
 				const sdkConfig = createOmnibaseSDKConfig(envConfig);
-				const configApi = new V1ConfigurationApi(sdkConfig);
+				const configApi = new StripeConfigApi(sdkConfig);
 
 				const response = await configApi.getStripeConfigHistory({
 					limit: parseInt(options.limit, 10),
@@ -792,7 +792,7 @@ export function addStripeCommands(program: Command): void {
 				const envOverride = options.env || program.opts().env;
 				const envConfig = await selectEnvironment(envOverride);
 				const sdkConfig = createOmnibaseSDKConfig(envConfig);
-				const configApi = new V1ConfigurationApi(sdkConfig);
+				const configApi = new StripeConfigApi(sdkConfig);
 
 				const response = await configApi.pullStripeConfig();
 				logger.succeed("Configuration pulled successfully from Stripe!");
@@ -857,7 +857,7 @@ export function addStripeCommands(program: Command): void {
 				const envOverride = options.env || program.opts().env;
 				const envConfig = await selectEnvironment(envOverride);
 				const sdkConfig = createOmnibaseSDKConfig(envConfig);
-				const stripeApi = new V1StripeApi(sdkConfig);
+				const stripeApi = new StripeApi(sdkConfig);
 
 				const response = await stripeApi.listWebhooks();
 				const webhooks = response.webhooks || [];
@@ -977,7 +977,7 @@ export function addStripeCommands(program: Command): void {
 				const envOverride = options.env || program.opts().env;
 				const envConfig = await selectEnvironment(envOverride);
 				const sdkConfig = createOmnibaseSDKConfig(envConfig);
-				const configApi = new V1ConfigurationApi(sdkConfig);
+				const configApi = new StripeConfigApi(sdkConfig);
 
 				const response = await configApi.archiveAllStripeConfig({
 					archiveAllInputBody: { force: options.all },
