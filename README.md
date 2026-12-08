@@ -53,12 +53,12 @@ Quick start guide at https://docs.omnibase.tech/docs/guides/quickstart
 SDKs available in multiple languages (currently **JavaScript/TypeScript** and **Go**).
 
 ```typescript
-import { Configuration, V1TenantsApi, V1PaymentsApi } from "@omnibase/core-js";
+import { Configuration, TenantsApi, V1PaymentsApi } from "@omnibase/core-js";
 
 const config = new Configuration({ basePath: "http://localhost:8080" });
 
 // Switch tenant context
-const tenants = new V1TenantsApi(config);
+const tenants = new TenantsApi(config);
 await tenants.switchActiveTenant({
 	switchTenantRequest: { tenantId: "tenant_123" },
 });
