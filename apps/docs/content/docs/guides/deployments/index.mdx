@@ -55,7 +55,7 @@ This starts the control plane (API, auth, permissions, Postgres, storage, email)
 ## Deploy
 
 ```bash
-omnibase cloud workers deploy
+omnibase workers deploy
 ```
 
 This builds, packages, and uploads one or more deployments to managed hosting:
@@ -70,9 +70,9 @@ Each deployment declares a `build.command` in its wrangler config. `wrangler dep
 Pick a deployment with `--name`, deploy them all with `--all`, or choose one interactively:
 
 ```bash
-omnibase cloud workers deploy --env main
-omnibase cloud workers deploy --env main --name dashboard
-omnibase cloud workers deploy --env main --all
+omnibase workers deploy --env main
+omnibase workers deploy --env main --name dashboard
+omnibase workers deploy --env main --all
 ```
 
 <Cards>

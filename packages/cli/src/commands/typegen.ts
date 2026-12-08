@@ -1,28 +1,15 @@
 import { select } from "@inquirer/prompts";
 import type { GenerateDatabaseTypesLanguageEnum } from "@omnibase/core-js";
 import type { Command } from "commander";
-import { DatabaseMigrationService } from "../../services/db/migrate";
-import { selectEnvironment } from "../../utils/environment";
-import { logger } from "../../utils/logger";
-import { dbMigrateCommands } from "./migrate";
-import { dbPolicyCommands } from "./policy";
+import { DatabaseMigrationService } from "../services/db/migrate";
+import { selectEnvironment } from "../utils/environment";
+import { logger } from "../utils/logger";
 
-export function addDbCommands(program: Command): void {
-	const db = program
-		.command("db")
-		.summary("Database management commands")
-		.description(
-			"Manage the database: migrations, RLS policies, and generated types.\n\n" +
-				"`migrate` creates, applies, and rolls back migrations; `policy` " +
-				"scaffolds row-level security policy files; `typegen` generates typed " +
-				"clients from the schema.",
-		);
-	dbMigrateCommands(db);
-	dbPolicyCommands(db);
-
+export function addTypegenCommands(program: Command): void {
 	const service = new DatabaseMigrationService();
 
-	db.command("typegen")
+	program
+		.command("typegen")
 		.summary("Generate types from the database schema")
 		.description(
 			"Generate a typed client from the database schema for one of " +
@@ -34,9 +21,9 @@ export function addDbCommands(program: Command): void {
 				"TypeScript, `omnibase.go` for Go, and `Omnibase.swift` for Swift.\n\n" +
 				"Before: the database must be running and reachable locally.\n\n" +
 				"```bash\n" +
-				"omnibase db typegen\n" +
-				"omnibase db typegen --language typescript\n" +
-				"omnibase db typegen -l go --schema public,analytics\n" +
+				"omnibase typegen\n" +
+				"omnibase typegen --language typescript\n" +
+				"omnibase typegen -l go --schema public,analytics\n" +
 				"```",
 		)
 		.option(

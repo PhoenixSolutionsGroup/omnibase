@@ -90,7 +90,7 @@ async function fetchBranches(projectId: string): Promise<BranchSummary[]> {
 	const baseUrl = getManagedHostingUrl();
 	if (!baseUrl)
 		throw new Error(
-			"No managed hosting URL configured. Login with 'omnibase cloud login'.",
+			"No managed hosting URL configured. Login with 'omnibase auth login'.",
 		);
 
 	const apiKey = getProfileApiKey();
@@ -237,7 +237,7 @@ export async function resolveEnvironment(
 
 	if (remote.length === 0 && !hasLocal) {
 		throw new Error(
-			"No environments available. Either set up omnibase/.env.local or connect to OmniBase Cloud with 'omnibase cloud login'.",
+			"No environments available. Either set up omnibase/.env.local or connect to OmniBase Cloud with 'omnibase auth login'.",
 		);
 	}
 

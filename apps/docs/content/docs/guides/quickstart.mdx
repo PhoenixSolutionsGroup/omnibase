@@ -392,10 +392,11 @@ docker ps
 docker logs omnibase-my-app-rest-api-1
 ```
 
-Or restart a single service with the CLI:
+Or restart the stack with the CLI:
 
 ```bash
-omnibase restart api
+omnibase stop
+omnibase start
 ```
 
 ### Stripe push fails

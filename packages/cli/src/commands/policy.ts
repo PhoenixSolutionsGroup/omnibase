@@ -2,8 +2,8 @@ import { execSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { Command } from "commander";
-import { findOmnibaseRoot } from "../../utils/environment";
-import { logger } from "../../utils/logger";
+import { findOmnibaseRoot } from "../utils/environment";
+import { logger } from "../utils/logger";
 
 const SCAFFOLD_TEMPLATE = (
 	table: string,
@@ -102,7 +102,7 @@ async function interactivePolicyCreate(
 	await writePolicyFile(policiesDir, selected);
 }
 
-export function dbPolicyCommands(program: Command): void {
+export function addPolicyCommands(program: Command): void {
 	const policy = program
 		.command("policy")
 		.summary("Database policy management")

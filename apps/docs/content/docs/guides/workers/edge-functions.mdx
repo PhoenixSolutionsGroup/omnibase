@@ -101,15 +101,15 @@ Your edge function is now running at `http://localhost:8787`
 Deploy your workers to Omnibase Cloud:
 
 ```bash
-omnibase cloud workers deploy
+omnibase workers deploy
 ```
 
 For specific environments:
 
 ```bash
-omnibase cloud workers deploy --env production
-omnibase cloud workers deploy --env staging
-omnibase cloud workers deploy --env dev
+omnibase workers deploy --env production
+omnibase workers deploy --env staging
+omnibase workers deploy --env dev
 ```
 
 Your function is now live globally on Cloudflare's edge network.
@@ -226,7 +226,7 @@ app.get("/api/secure", async (c) => {
 ```
 
 <Callout type="info">
-When you deploy with `omnibase cloud workers deploy --env production`, the CLI automatically reads from `omnibase/environments/.env.production` and injects those variables into your worker.
+When you deploy with `omnibase workers deploy --env production`, the CLI automatically reads from `omnibase/environments/.env.production` and injects those variables into your worker.
 </Callout>
 
 ---

@@ -3,6 +3,11 @@ import axios, { type AxiosInstance } from "axios";
 import { getActiveProfile } from "./credentials";
 import type { EnvironmentConfig } from "./environment";
 
+export function unwrapManagedHostingData<T>(body: unknown): T {
+	const record = body as { data?: T } | undefined;
+	return (record?.data ?? body) as T;
+}
+
 /**
  * Create SDK Configuration for core OmniBase operations.
  * Used for: database, permissions, stripe, email operations.
@@ -41,7 +46,7 @@ export function createOmnibaseSDKConfig(env: EnvironmentConfig): Configuration {
 export function createProfileClient(): AxiosInstance {
 	const profile = getActiveProfile();
 	if (!profile?.managed_hosting_url) {
-		throw new Error("Not logged in. Run 'omnibase cloud login' first.");
+		throw new Error("Not logged in. Run 'omnibase auth login' first.");
 	}
 
 	const headers: Record<string, string> = {

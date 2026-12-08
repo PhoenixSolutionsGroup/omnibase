@@ -14,7 +14,7 @@ export const zipMigrationsDir = (migrationsDir: string) => {
 	if (!fs.existsSync(migrationsDir)) {
 		throw new Error(
 			`No migrations directory found at ${migrationsDir}\n` +
-				`Run \`omnibase db migrate generate\` first to create migrations.`,
+				`Run \`omnibase migrate generate\` first to create migrations.`,
 		);
 	}
 
@@ -26,7 +26,7 @@ export const zipMigrationsDir = (migrationsDir: string) => {
 	if (dirs.length === 0) {
 		throw new Error(
 			`No migration directories found in ${migrationsDir}\n` +
-				`Run \`omnibase db migrate generate\` first to create migrations.`,
+				`Run \`omnibase migrate generate\` first to create migrations.`,
 		);
 	}
 
@@ -45,7 +45,7 @@ export const zipMigrationsDir = (migrationsDir: string) => {
 	if (fileCount === 0) {
 		throw new Error(
 			`No migration.sql files found in ${migrationsDir}/<dir>/\n` +
-				`Run \`omnibase db migrate generate\` first to create migrations.`,
+				`Run \`omnibase migrate generate\` first to create migrations.`,
 		);
 	}
 

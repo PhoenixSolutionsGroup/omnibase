@@ -1,31 +1,49 @@
-import * as fs from "node:fs";
-import * as path from "node:path";
-import AdmZip from "adm-zip";
 import type { Command } from "commander";
-import { findOmnibaseRoot, selectEnvironment } from "../utils/environment";
+import { DatabaseMigrationService } from "../services/db/migrate";
+import { getCommandContextWithEnv } from "../utils/context";
 import { handleCommandError } from "../utils/errors";
 import { logger } from "../utils/logger";
+import { userInput } from "../utils/user-input";
 
-/**
- * Add migration commands to the CLI
- */
-export function addMigrationCommands(program: Command): void {
+export function addMigrateCommands(program: Command): void {
 	const migrate = program
-		.command("migration")
-		.description("Apply database migrations to the API");
+		.command("migrate")
+		.summary("Database migration management")
+		.description(
+			"Create, apply, and roll back database migrations.\n\n" +
+				"Use `new` to scaffold a blank migration file, `generate` to produce " +
+				"migration SQL from your Prisma schema and RLS policies, `status` to " +
+				"list applied and pending migrations, `push` to apply pending " +
+				"migrations to the database, `reset` to drop and re-apply everything, " +
+				"and `down` to roll back applied migrations.",
+		);
+
+	const service = new DatabaseMigrationService();
 
 	migrate
 		.command("new")
-		.description("Create a new migration file")
+		.summary("Create a new database migration")
+		.description(
+			"Create a blank migration file with a timestamp prefix.\n\n" +
+				"Use this when you need to write custom SQL that doesn't come from " +
+				"the Prisma schema diff — for example, data backfills, extensions, " +
+				"or manual DDL.\n\n" +
+				"Before: ensure the migrations directory exists (or use `--dir`).\n" +
+				"After: edit the generated file with your SQL statements.\n\n" +
+				"```bash\n" +
+				"omnibase migrate new\n" +
+				"omnibase migrate new --name add_user_indexes\n" +
+				"```",
+		)
 		.option(
 			"-d, --dir <directory>",
 			"Directory to create migration file in",
-			"omnibase/db",
+			"omnibase/db/migrations",
 		)
 		.option("-n, --name <name>", "Migration name (will prompt if not provided)")
 		.action(async (options) => {
 			try {
-				await createMigration(options.dir, options.name);
+				await service.new(options.dir, options.name);
 			} catch (error) {
 				await handleCommandError(error);
 			}
@@ -33,189 +51,214 @@ export function addMigrationCommands(program: Command): void {
 
 	migrate
 		.command("push")
-		.description("Push migrations from the db directory")
+		.summary("Apply pending migrations to the database")
+		.description(
+			"Apply any pending migration files to the connected database.\n\n" +
+				"Run this after creating or generating migration files to apply them " +
+				"to your database. Uses the API endpoint for the selected environment.\n\n" +
+				"Before: ensure migration files exist in the migrations directory.\n" +
+				"After: the database schema is updated to match the applied migrations.\n\n" +
+				"```bash\n" +
+				"omnibase migrate push\n" +
+				"omnibase migrate push --env dev\n" +
+				"```",
+		)
 		.option(
 			"-d, --dir <directory>",
 			"Directory containing migration files",
-			"omnibase/db",
+			"omnibase/db/migrations",
 		)
 		.action(async (options) => {
 			try {
-				const parentOptions = program.opts();
-				const env = await selectEnvironment(parentOptions.env);
+				const ctx = await getCommandContextWithEnv(program);
 
-				if (!env.omnibaseServiceKey) {
-					throw new Error(
-						"OMNIBASE_SERVICE_KEY not found in environment configuration",
-					);
-				}
-
-				await applyMigrations(
-					env.omnibaseApiUrl,
-					env.omnibaseServiceKey,
-					options.dir,
-				);
+				await service.push(options.dir, ctx.env);
 			} catch (error) {
 				await handleCommandError(error);
 			}
 		});
-}
 
-/**
- * Create a new migration file with timestamp prefix
- */
-async function createMigration(
-	migrationsDir: string,
-	name?: string,
-): Promise<void> {
-	const projectRoot = findOmnibaseRoot();
-	const migrationsPath = path.join(projectRoot, migrationsDir);
-
-	// Ensure migrations directory exists
-	if (!fs.existsSync(migrationsPath)) {
-		fs.mkdirSync(migrationsPath, { recursive: true });
-		logger.info(`Created migrations directory: ${migrationsPath}`);
-	}
-
-	// Get migration name from user if not provided
-	let migrationName = name;
-	if (!migrationName) {
-		const readline = await import("node:readline");
-		const rl = readline.createInterface({
-			input: process.stdin,
-			output: process.stdout,
+	migrate
+		.command("status")
+		.summary("Show applied and pending migrations")
+		.description(
+			"Compare the local migration directory with the selected environment and " +
+				"print applied and pending migrations.\n\n" +
+				"The API validates the upload, checks Atlas checksums, and detects " +
+				"out-of-order migration files before reporting status.",
+		)
+		.option(
+			"-d, --dir <directory>",
+			"Directory containing migration files",
+			"omnibase/db/migrations",
+		)
+		.action(async (options) => {
+			try {
+				const ctx = await getCommandContextWithEnv(program);
+				const status = await service.status(options.dir, ctx.env);
+				logger.log(`Migration Status: ${status.status}`);
+				if (status.baseline) {
+					logger.log(`   Baseline: ${status.baseline}`);
+				}
+				if (status.current) {
+					logger.log(`   Current: ${status.current}`);
+				}
+				if (status.next) {
+					logger.log(`   Next: ${status.next}`);
+				}
+				if (status.applied.length > 0) {
+					logger.log("Applied:");
+					for (const migration of status.applied) {
+						logger.log(`   ${migration.version} ${migration.description}`);
+					}
+				}
+				if (status.pending.length > 0) {
+					logger.log("Pending:");
+					for (const migration of status.pending) {
+						logger.log(`   ${migration.version} ${migration.description}`);
+					}
+				}
+				if (status.outOfOrder && status.outOfOrder.length > 0) {
+					logger.warn("Out-of-order migrations:");
+					for (const migration of status.outOfOrder) {
+						logger.log(`   ${migration.version} ${migration.description}`);
+					}
+				}
+				if (status.error) {
+					logger.warn(status.error);
+				}
+			} catch (error) {
+				await handleCommandError(error);
+			}
 		});
 
-		migrationName = await new Promise<string>((resolve) => {
-			rl.question("Enter migration name: ", resolve);
-		});
+	migrate
+		.command("reset")
+		.summary("Drop all tables and re-apply all migrations (destructive)")
+		.description(
+			"Completely reset the database by dropping all tables and re-applying " +
+				"every migration from scratch.\n\n" +
+				"Use this during local development when you want a clean database state. " +
+				"This is **destructive** — all data will be lost.\n\n" +
+				"Before: ensure the database connection is configured and migrations exist.\n" +
+				"After: the database is recreated with all migrations applied.\n\n" +
+				"The command will prompt for confirmation unless `--yes` is provided.",
+		)
+		.option(
+			"-d, --dir <directory>",
+			"Directory containing migration files",
+			"omnibase/db/migrations",
+		)
+		.option("-y, --yes", "Skip confirmation prompt")
+		.action(async (options) => {
+			const ctx = await getCommandContextWithEnv(program);
+			const env = ctx.env;
 
-		rl.close();
-
-		if (!migrationName || migrationName.trim() === "") {
-			throw new Error("Migration name cannot be empty");
-		}
-	}
-
-	// Clean the migration name (remove special characters, replace spaces with underscores)
-	const cleanName = migrationName
-		.trim()
-		.toLowerCase()
-		.replace(/[^a-z0-9_\s-]/g, "")
-		.replace(/[\s-]+/g, "_");
-
-	// Generate timestamp (Unix timestamp in seconds for simplicity)
-	const timestamp = Math.floor(Date.now() / 1000);
-
-	// Create filename
-	const filename = `${timestamp}_${cleanName}.sql`;
-	const filePath = path.join(migrationsPath, filename);
-
-	// Create migration file with template content
-	const template = `-- Migration: ${migrationName}
--- Created: ${new Date().toISOString()}
-
--- Add your SQL migration here
--- Example:
--- CREATE TABLE IF NOT EXISTS example (
---     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
---     name TEXT NOT NULL,
---     created_at TIMESTAMP DEFAULT NOW()
--- );
-`;
-
-	fs.writeFileSync(filePath, template);
-
-	logger.succeed(`Created migration file: ${filename}`);
-	logger.log(`   Location: ${filePath}`);
-	logger.log(`   Edit the file to add your SQL migration commands`);
-}
-
-/**
- * Apply migrations by zipping SQL files and sending to API
- */
-async function applyMigrations(
-	apiUrl: string,
-	apiKey: string,
-	migrationsDir: string,
-): Promise<void> {
-	const projectRoot = findOmnibaseRoot();
-	const migrationsPath = path.join(projectRoot, migrationsDir);
-
-	// Verify migrations directory exists
-	if (!fs.existsSync(migrationsPath)) {
-		throw new Error(
-			`Migrations directory not found: ${migrationsPath}\n` +
-				`Please ensure the directory exists and contains .sql migration files.`,
-		);
-	}
-
-	// Get all .sql files from the directory
-	const sqlFiles = fs
-		.readdirSync(migrationsPath)
-		.filter((file) => file.endsWith(".sql"))
-		.sort();
-
-	if (sqlFiles.length === 0) {
-		throw new Error(
-			`No .sql files found in ${migrationsPath}\n` +
-				`Please add migration files (e.g., 001-seed.sql, 002-rls.sql)`,
-		);
-	}
-
-	logger.log(`Found ${sqlFiles.length} migration file(s):`);
-	for (const file of sqlFiles) {
-		logger.log(`   - ${file}`);
-	}
-
-	// Create zip file
-	const zip = new AdmZip();
-	for (const file of sqlFiles) {
-		const filePath = path.join(migrationsPath, file);
-		zip.addLocalFile(filePath);
-	}
-
-	// Generate zip buffer
-	const zipBuffer = zip.toBuffer();
-	logger.log(`Created migration archive (${zipBuffer.length} bytes)`);
-
-	// Use axios and form-data
-	const FormData = require("form-data");
-	const axios = require("axios");
-
-	const formData = new FormData();
-	formData.append("migrations", zipBuffer, {
-		filename: "migrations.zip",
-		contentType: "application/zip",
-	});
-
-	// Send to API
-	const endpoint = `${apiUrl}/api/v1/database/migrations`;
-	logger.start(`Uploading migrations to ${endpoint}...`);
-
-	try {
-		const headers: Record<string, string> = {
-			...formData.getHeaders(),
-		};
-
-		if (apiKey) {
-			headers["X-Service-Key"] = apiKey;
-		}
-
-		const response = await axios.post(endpoint, formData, { headers });
-
-		logger.succeed(response.data.message || "Migrations applied successfully");
-	} catch (error) {
-		if (error instanceof Error) {
-			if (error.message.includes("fetch")) {
+			if (env.name !== "local") {
 				throw new Error(
-					`Failed to connect to API at ${apiUrl}\n` +
-						`Please ensure the API is running and accessible.\n` +
-						`Original error: ${error.message}`,
+					"Reset is only available for the local environment.\n" +
+						"Use 'migrate push --env <name>' to apply migrations to a remote environment.",
 				);
 			}
-			throw error;
-		}
-		throw new Error(`Unknown error occurred: ${error}`);
-	}
+
+			if (!env.omnibaseServiceKey) {
+				throw new Error(
+					"OMNIBASE_SERVICE_KEY not found in environment configuration",
+				);
+			}
+
+			if (!options.yes) {
+				const input = await userInput(
+					"\x1b[31mWARNING: This will DROP ALL TABLES and re-apply migrations.\x1b[0m\nAll data will be lost. Are you sure? (yes/no): ",
+				);
+				if (input.toLocaleLowerCase() !== "yes") {
+					logger.info("Reset cancelled");
+					return;
+				}
+			}
+
+			await service.reset(options.dir, env);
+		});
+
+	migrate
+		.command("generate")
+		.summary("Generate migration files from Prisma schema + RLS policies")
+		.description(
+			"Generate migration SQL by diffing the Prisma schema against the " +
+				"applied migration history, then appending RLS policy changes.\n\n" +
+				"Use this as the primary way to create schema migrations. It uses a " +
+				"shadow database to replay the migration history and produce " +
+				"deterministic up/down diffs. RLS policies from `omnibase/db/policies/` " +
+				"are appended to the migration.\n\n" +
+				"Before: ensure your Prisma schema is up to date and a PostgreSQL " +
+				"instance is available for the shadow database.\n" +
+				"After: migration files are created in the migrations directory. " +
+				"Run `push` to apply them.\n\n" +
+				"```bash\n" +
+				"omnibase migrate generate\n" +
+				"omnibase migrate generate --name add_billing\n" +
+				"```",
+		)
+		.option(
+			"--db-url <url>",
+			"Database URL (defaults to postgresql://postgres:postgres@localhost:5432)",
+		)
+		.option(
+			"-d, --dir <directory>",
+			"Directory containing migration files",
+			"omnibase/db/migrations",
+		)
+		.option(
+			"-s, --schema-dir <director>",
+			"Directory containing prisma schema file",
+			"omnibase/db/schema",
+		)
+		.option(
+			"-p, --policy-dir <directory>",
+			"Directory containing Omnibase policy definitions",
+			"omnibase/db/policies",
+		)
+		.option("-n, --name <name>", "Migration name")
+		.action(async (options) => {
+			let name = options.name;
+			if (!name) name = await userInput("Migration name:");
+
+			logger.start("Generating migrations...");
+			await service.generate(
+				options.dir,
+				name,
+				options.schemaDir,
+				options.policyDir,
+				options.dbUrl,
+			);
+		});
+
+	migrate
+		.command("down")
+		.summary("Roll back one or more applied migrations")
+		.description(
+			"Roll back the most recent migration(s) by applying their down.sql files " +
+				"in reverse order.\n\n" +
+				"Use this to undo recently applied migrations during development. " +
+				"You can specify the number of steps or a target migration name.\n\n" +
+				"Before: ensure the API is running and the environment is configured.\n" +
+				"After: the specified migrations are rolled back from the database.",
+		)
+		.option(
+			"-d, --dir <directory>",
+			"Migrations directory",
+			"omnibase/db/migrations",
+		)
+		.option(
+			"-n, --name <name>",
+			"Specific migration dir name to rollback to (non-interactive)",
+		)
+		.option(
+			"--steps <number>",
+			"Number of steps to rollback (non-interactive, overrides --name)",
+		)
+		.action(async (options) => {
+			const ctx = await getCommandContextWithEnv(program);
+			await service.down(options.dir, ctx.env);
+		});
 }
