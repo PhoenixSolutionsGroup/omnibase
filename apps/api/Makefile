@@ -4,6 +4,12 @@ codegen:
 build:
 	go build ./...
 
+migrate:
+	go run ./cmd/migrate $(ARGS)
+
+migrate-validate:
+	go run ./cmd/migrate validate
+
 openapi:
 	@GIN_MODE=release LOG_LEVEL=ERROR API_VERSION=$${API_VERSION:-local} go run ./cmd/openapi docs/openapi.json
 

@@ -3,8 +3,8 @@ services:
   rest-api:
     image: ""
     build:
-      context: ../../../apps/api
-      dockerfile: Dockerfile
+      context: ../../..
+      dockerfile: apps/api/Dockerfile
     volumes:
       - ../../../apps/api:/app
     environment:
@@ -17,6 +17,12 @@ services:
         limits:
           memory: 512M
           cpus: "0.25"
+
+  db-migrate:
+    image: ""
+    build:
+      context: ../../..
+      dockerfile: apps/api/Dockerfile.migrate
 
   stripe-mock:
     image: stripe/stripe-mock:latest

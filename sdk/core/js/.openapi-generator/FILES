@@ -81,6 +81,8 @@ docs/ParsedNamespaceDefinition.md
 docs/PendingMigration.md
 docs/Platform.md
 docs/PlatformIdentity.md
+docs/PlatformMigrationFile.md
+docs/PlatformMigrationsResponse.md
 docs/PlatformRequirements.md
 docs/PlatformService.md
 docs/Price.md
@@ -239,6 +241,8 @@ src/models/ParsedNamespaceDefinition.ts
 src/models/PendingMigration.ts
 src/models/Platform.ts
 src/models/PlatformIdentity.ts
+src/models/PlatformMigrationFile.ts
+src/models/PlatformMigrationsResponse.ts
 src/models/PlatformRequirements.ts
 src/models/PlatformService.ts
 src/models/Price.ts

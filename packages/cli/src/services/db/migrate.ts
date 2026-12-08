@@ -211,7 +211,9 @@ export class DatabaseMigrationService {
 		name: string,
 		schemaDir: string,
 		policiesDir: string,
-		dbUrl?: string,
+		dbUrl: string | undefined,
+		apiUrl: string,
+		serviceKey?: string,
 	) {
 		ensureMigrationDir(migrationsDir);
 		const files = await generate({
@@ -219,6 +221,8 @@ export class DatabaseMigrationService {
 			schemaDir,
 			policiesDir,
 			dbUrl,
+			apiUrl,
+			serviceKey,
 			migrationName: name,
 		});
 		logger.succeed(`Generated ${files.length} file(s):`);

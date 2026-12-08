@@ -23,7 +23,11 @@ COPY apps/api ./
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build \
     -ldflags="-w -s" \
     -o /build/api \
-    ./cmd/server
+    ./cmd/server && \
+    CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build \
+    -ldflags="-w -s" \
+    -o /build/migrate \
+    ./cmd/migrate
 
 # Final stage
 FROM scratch
@@ -39,6 +43,7 @@ COPY --from=builder /tmp /tmp
 
 # Copy the binary
 COPY --from=builder /build/api /api
+COPY --from=builder /build/migrate /migrate
 COPY --from=atlas --chmod=0755 /atlas /atlas
 
 # Copy static files (schemas)

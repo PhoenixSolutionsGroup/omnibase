@@ -3,7 +3,7 @@ sql:
   - engine: "postgresql"
     queries: "internal/database/query/"
     schema:
-      - "../../packages/cli/docker/db/*.up.sql"
+      - "internal/migrations/sql/*.up.sql"
     gen:
       go:
         emit_json_tags: true

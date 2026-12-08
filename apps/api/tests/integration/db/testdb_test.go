@@ -3,14 +3,15 @@ package db_test
 import (
 	"context"
 	"fmt"
+	"io/fs"
 	"os"
-	"path/filepath"
-	"runtime"
 	"sort"
 	"strings"
 	"sync"
 	"testing"
 	"time"
+
+	"api/internal/migrations"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/stretchr/testify/require"
@@ -99,10 +100,9 @@ func execSQL(t *testing.T, conn *pgx.Conn, sql string) {
 
 func applyMigrationsThrough(t *testing.T, conn *pgx.Conn, through string) {
 	t.Helper()
-	_, thisFile, _, _ := runtime.Caller(0)
-	dir := filepath.Join(filepath.Dir(thisFile), "..", "..", "..", "..", "..",
-		"packages", "cli", "docker", "db")
-	entries, err := os.ReadDir(dir)
+	fsys, err := migrations.Platform()
+	require.NoError(t, err)
+	entries, err := fs.ReadDir(fsys, ".")
 	require.NoError(t, err)
 
 	var files []string
@@ -117,7 +117,7 @@ func applyMigrationsThrough(t *testing.T, conn *pgx.Conn, through string) {
 		if name[:len(through)] > through {
 			break
 		}
-		body, err := os.ReadFile(filepath.Join(dir, name))
+		body, err := fs.ReadFile(fsys, name)
 		require.NoError(t, err, name)
 		execSQL(t, conn, string(body))
 	}

@@ -46,6 +46,18 @@ func Test_omnibase_V1DatabaseAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test V1DatabaseAPIService GetPlatformMigrations", func(t *testing.T) {
+
+		t.Skip("skip test") // remove to run test
+
+		resp, httpRes, err := apiClient.V1DatabaseAPI.GetPlatformMigrations(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test V1DatabaseAPIService RollbackDatabaseMigrations", func(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test

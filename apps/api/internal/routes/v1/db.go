@@ -51,6 +51,16 @@ func SetUpDBRoutes(_ *gin.RouterGroup, api huma.API, d Deps) {
 	}, authn.AuthServiceKey, nil, handler.MigrationsDown)
 
 	register(api, d.Auth, huma.Operation{
+		OperationID: "getPlatformMigrations",
+		Errors:      []int{401, 500},
+		Method:      http.MethodGet,
+		Path:        "/api/v1/database/migrations/platform",
+		Summary:     "Download the embedded platform migrations",
+		Description: "Returns the platform baseline migrations embedded in the API. Used by the CLI to initialize a shadow database for migration generation.",
+		Tags:        []string{"V1Database"},
+	}, authn.AuthServiceKey, nil, handler.PlatformMigrations)
+
+	register(api, d.Auth, huma.Operation{
 		OperationID: "generateDatabaseTypes",
 		Errors:      []int{400, 401},
 		Method:      http.MethodGet,

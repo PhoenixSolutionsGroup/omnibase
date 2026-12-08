@@ -26,7 +26,7 @@ import { imageForVersion } from "./versions";
 
 const VERSION_COMPOSE_SERVICES: Record<string, string[]> = {
 	auth: ["auth", "auth-migrate"],
-	api: ["rest-api"],
+	api: ["rest-api", "db-migrate"],
 	perm: ["permissions", "permissions-migrate"],
 	postgrest: ["postgrest"],
 	postgres: ["postgres"],

@@ -36,15 +36,20 @@ services:
       retries: 10
 
   db-migrate:
-    image: migrate/migrate:latest
-    volumes:
-      - ../../../../packages/cli/docker/db:/migrations:z
-    command:
-      - "-path"
-      - "/migrations"
-      - "-database"
-      - "postgres://postgres:postgres@postgres:5432/db?sslmode=disable&x-migrations-table=migrations.init_migrations"
-      - "up"
+    image: ""
+    build:
+      context: ../../../..
+      dockerfile: apps/api/Dockerfile.migrate
+    entrypoint: ["/migrate"]
+    command: ["apply"]
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@postgres:5432/db?sslmode=disable
+      - AUTH_DB_USER=${AUTH_DB_USER:-auth}
+      - AUTH_DB_PASSWORD=${AUTH_DB_PASSWORD:-auth}
+      - PERM_DB_USER=${PERM_DB_USER:-perm}
+      - PERM_DB_PASSWORD=${PERM_DB_PASSWORD:-perm}
+      - AUTHENTICATOR_DB_USER=${AUTHENTICATOR_DB_USER:-authenticator}
+      - AUTHENTICATOR_DB_PASSWORD=${AUTHENTICATOR_DB_PASSWORD:-authenticator}
     depends_on:
       postgres:
         condition: service_healthy
@@ -52,14 +57,17 @@ services:
   postgrest:
     image: postgrest/postgrest:v14.3
     environment:
-      PGRST_DB_URI: postgres://postgres:postgres@postgres:5432/db
+      PGRST_DB_URI: postgres://${AUTHENTICATOR_DB_USER:-authenticator}:${AUTHENTICATOR_DB_PASSWORD:-authenticator}@pgbouncer:6432/db?sslmode=disable
       PGRST_DB_SCHEMAS: public
       PGRST_DB_ANON_ROLE: anon_user
+      PGRST_DB_PREPARED_STATEMENTS: "false"
       PGRST_JWT_SECRET: test-jwt-signing-key-for-integration-tests
       PGRST_SERVER_PORT: "3000"
     depends_on:
       db-migrate:
         condition: service_completed_successfully
+      pgbouncer:
+        condition: service_healthy
     ports:
       - target: 3000
         protocol: tcp
@@ -84,7 +92,7 @@ services:
       pgbouncer:
         condition: service_healthy
     environment:
-      - DSN=postgres://auth:auth@pgbouncer:6432/db?sslmode=disable&max_conns=20&max_idle_conns=4
+      - DSN=postgres://${AUTH_DB_USER:-auth}:${AUTH_DB_PASSWORD:-auth}@pgbouncer:6432/db?sslmode=disable&max_conns=20&max_idle_conns=4
       - WEBSITE_URL=http://127.0.0.1:3000
       - COOKIE_SECRET=test-cookie-secret-not-secure-but-long-enough-32
       - CIPHER_SECRET=integration-test-cipher-32chars0
@@ -140,7 +148,7 @@ services:
       pgbouncer:
         condition: service_healthy
     environment:
-      - DSN=postgres://permissions:permissions@pgbouncer:6432/db?sslmode=disable&max_conns=20&max_idle_conns=4
+      - DSN=postgres://${PERM_DB_USER:-perm}:${PERM_DB_PASSWORD:-perm}@pgbouncer:6432/db?sslmode=disable&max_conns=20&max_idle_conns=4
       - LOG_LEVEL=warn
     volumes:
       - ../fixtures/keto-namespaces:/etc/config/permissions/namespaces:z

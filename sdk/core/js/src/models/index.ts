@@ -80,6 +80,8 @@ export * from "./ParsedNamespaceDefinition";
 export * from "./PendingMigration";
 export * from "./Platform";
 export * from "./PlatformIdentity";
+export * from "./PlatformMigrationFile";
+export * from "./PlatformMigrationsResponse";
 export * from "./PlatformRequirements";
 export * from "./PlatformService";
 export * from "./Price";

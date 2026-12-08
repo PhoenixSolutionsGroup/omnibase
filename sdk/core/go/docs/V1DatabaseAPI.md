@@ -2,12 +2,13 @@
 
 All URIs are relative to _https://api.omnibase.tech_
 
-| Method                                                                        | HTTP request                                | Description                                       |
-| ----------------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------- |
-| [**GenerateDatabaseTypes**](V1DatabaseAPI.md#GenerateDatabaseTypes)           | **Get** /api/v1/database/typegen            | Generate type definitions for the database schema |
-| [**GetDatabaseMigrationStatus**](V1DatabaseAPI.md#GetDatabaseMigrationStatus) | **Post** /api/v1/database/migrations/status | Get applied and pending migrations                |
-| [**RollbackDatabaseMigrations**](V1DatabaseAPI.md#RollbackDatabaseMigrations) | **Post** /api/v1/database/migrations/down   | Roll back database migrations                     |
-| [**UploadDatabaseMigrations**](V1DatabaseAPI.md#UploadDatabaseMigrations)     | **Post** /api/v1/database/migrations        | Apply database migrations                         |
+| Method                                                                        | HTTP request                                 | Description                                       |
+| ----------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------- |
+| [**GenerateDatabaseTypes**](V1DatabaseAPI.md#GenerateDatabaseTypes)           | **Get** /api/v1/database/typegen             | Generate type definitions for the database schema |
+| [**GetDatabaseMigrationStatus**](V1DatabaseAPI.md#GetDatabaseMigrationStatus) | **Post** /api/v1/database/migrations/status  | Get applied and pending migrations                |
+| [**GetPlatformMigrations**](V1DatabaseAPI.md#GetPlatformMigrations)           | **Get** /api/v1/database/migrations/platform | Download the embedded platform migrations         |
+| [**RollbackDatabaseMigrations**](V1DatabaseAPI.md#RollbackDatabaseMigrations) | **Post** /api/v1/database/migrations/down    | Roll back database migrations                     |
+| [**UploadDatabaseMigrations**](V1DatabaseAPI.md#UploadDatabaseMigrations)     | **Post** /api/v1/database/migrations         | Apply database migrations                         |
 
 ## GenerateDatabaseTypes
 
@@ -125,6 +126,63 @@ Other parameters are passed through a pointer to a apiGetDatabaseMigrationStatus
 ### HTTP request headers
 
 - **Content-Type**: multipart/form-data
+- **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+## GetPlatformMigrations
+
+> PlatformMigrationsResponse GetPlatformMigrations(ctx).Execute()
+
+Download the embedded platform migrations
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go"
+)
+
+func main() {
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.V1DatabaseAPI.GetPlatformMigrations(context.Background()).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `V1DatabaseAPI.GetPlatformMigrations``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetPlatformMigrations`: PlatformMigrationsResponse
+	fmt.Fprintf(os.Stdout, "Response from `V1DatabaseAPI.GetPlatformMigrations`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetPlatformMigrationsRequest struct via the builder pattern
+
+### Return type
+
+[**PlatformMigrationsResponse**](PlatformMigrationsResponse.md)
+
+### Authorization
+
+[ServiceKeyAuth](../README.md#ServiceKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
