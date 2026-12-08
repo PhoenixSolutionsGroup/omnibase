@@ -1,9 +1,9 @@
 import {
 	type ListRolesByTenantRow,
+	MembersApi,
+	RolesApi,
+	TenantsApi,
 	type UserResponse,
-	V1TenantsLifecycleApi,
-	V1TenantsRolesApi,
-	V1TenantsUsersApi,
 } from "@omnibase/core-js";
 import { UserViewer } from "@omnibase/shadcn";
 import { getOmnibaseConfiguration } from "@/lib/server";
@@ -14,7 +14,7 @@ import { DeleteSection } from "./delete-section";
 async function removeUser(user_id: string) {
 	"use server";
 	const config = await getOmnibaseConfiguration();
-	const client = new V1TenantsUsersApi(config);
+	const client = new MembersApi(config);
 	await client.removeTenantUser({
 		deleteRequest: {
 			userId: user_id,
@@ -25,7 +25,7 @@ async function removeUser(user_id: string) {
 async function updateUserRole(user_id: string, role: string) {
 	"use server";
 	const config = await getOmnibaseConfiguration();
-	const client = new V1TenantsUsersApi(config);
+	const client = new MembersApi(config);
 	await client.updateTenantUserRole({
 		updateUserRoleRequest: {
 			role,
@@ -37,16 +37,16 @@ async function updateUserRole(user_id: string, role: string) {
 async function deleteTenantAction() {
 	"use server";
 	const config = await getOmnibaseConfiguration();
-	const client = new V1TenantsLifecycleApi(config);
+	const client = new TenantsApi(config);
 	await client.deleteTenant();
 }
 
 export default async function page() {
 	const config = await getOmnibaseConfiguration();
-	const usersClient = new V1TenantsUsersApi(config);
-	const rolesClient = new V1TenantsRolesApi(config);
+	const usersClient = new MembersApi(config);
+	const rolesClient = new RolesApi(config);
 
-	const client = new V1TenantsRolesApi(config);
+	const client = new RolesApi(config);
 	const definitions = (
 		await client.listRoleDefinitions({ subject: "ApiKey" })
 	).filter((definition) => definition.namespace === "Tenant");
