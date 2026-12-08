@@ -16,7 +16,7 @@ import (
 	"api/internal/migrations"
 )
 
-const defaultPlatformSchema = "migrations_platform"
+const defaultPlatformSchema = migrations.PlatformRevisionsSchema
 
 func main() {
 	if err := run(); err != nil {

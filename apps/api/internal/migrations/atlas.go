@@ -21,10 +21,11 @@ import (
 )
 
 const (
-	RevisionsSchema = "migrations"
-	dirFormat       = "golang-migrate"
-	maxFileSize     = 16 << 20
-	maxTotalSize    = 128 << 20
+	RevisionsSchema         = "migrations"
+	PlatformRevisionsSchema = "migrations_platform"
+	dirFormat               = "golang-migrate"
+	maxFileSize             = 16 << 20
+	maxTotalSize            = 128 << 20
 )
 
 var (
@@ -105,6 +106,18 @@ func (r Runner) revisionsSchema() string {
 
 func (r Runner) revisionsTable() string {
 	return pgx.Identifier{r.revisionsSchema(), "atlas_schema_revisions"}.Sanitize()
+}
+
+func (r Runner) baseSchemaMarkers() []string {
+	markers := []string{
+		"public._migrations",
+		"migrations.init_migrations",
+		`public."migrations.init_migrations"`,
+	}
+	if r.revisionsSchema() != PlatformRevisionsSchema {
+		markers = append(markers, pgx.Identifier{PlatformRevisionsSchema, "atlas_schema_revisions"}.Sanitize())
+	}
+	return markers
 }
 
 func (r Runner) Apply(ctx context.Context, upload *Upload, baseline string, allowDirty bool) (*ApplyResult, error) {
@@ -324,7 +337,7 @@ func (r Runner) Inspect(ctx context.Context) (*State, error) {
 		}
 	}
 
-	if err := conn.QueryRow(ctx, `SELECT to_regclass('public._migrations') IS NOT NULL OR to_regclass('migrations.init_migrations') IS NOT NULL OR to_regclass('public."migrations.init_migrations"') IS NOT NULL`).Scan(&st.BaseSchema); err != nil {
+	if err := conn.QueryRow(ctx, `SELECT coalesce(bool_or(to_regclass(m) IS NOT NULL), false) FROM unnest($1::text[]) AS m`, r.baseSchemaMarkers()).Scan(&st.BaseSchema); err != nil {
 		return nil, err
 	}
 

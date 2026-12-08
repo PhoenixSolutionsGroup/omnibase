@@ -134,6 +134,17 @@ func TestFirstRunAllowsDirtyPlatformSchema(t *testing.T) {
 	require.True(t, allowDirty)
 }
 
+func TestBaseSchemaMarkers_UserRunnerDetectsPlatformHistory(t *testing.T) {
+	require.Contains(t, Runner{}.baseSchemaMarkers(), `"migrations_platform"."atlas_schema_revisions"`)
+	require.Contains(t, Runner{RevisionsSchema: RevisionsSchema}.baseSchemaMarkers(), `"migrations_platform"."atlas_schema_revisions"`)
+}
+
+func TestBaseSchemaMarkers_PlatformRunnerIgnoresOwnHistory(t *testing.T) {
+	markers := Runner{RevisionsSchema: PlatformRevisionsSchema}.baseSchemaMarkers()
+	require.NotContains(t, markers, `"migrations_platform"."atlas_schema_revisions"`)
+	require.Contains(t, markers, "migrations.init_migrations")
+}
+
 func TestFirstRunUsesExistingAtlasHistory(t *testing.T) {
 	upload := &Upload{Files: []Migration{{Version: "100"}}}
 	baseline, allowDirty, err := FirstRun(&State{
