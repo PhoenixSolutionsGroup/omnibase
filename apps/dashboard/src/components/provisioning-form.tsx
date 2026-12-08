@@ -390,7 +390,7 @@ export function ProvisioningForm({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!selectedPlan) return;
+    if (!isBranchMode && !selectedPlan) return;
     setSubmitting(true);
 
     try {
@@ -404,9 +404,6 @@ export function ProvisioningForm({
             body: JSON.stringify({
               project_id: projectId,
               branch_name: formData.branch_name,
-              region: regionId,
-              plan_id: selectedPlan.id,
-              postgres_id: postgresId,
             }),
             credentials: "include",
           },
@@ -418,6 +415,7 @@ export function ProvisioningForm({
         toast.success("Branch creation initiated!");
         router.push(`/projects/${projectId}/${formData.branch_name}/dashboard`);
       } else {
+        if (!selectedPlan) return;
         if (!name.trim()) {
           throw new Error("Project name is required");
         }
@@ -504,11 +502,13 @@ export function ProvisioningForm({
           </div>
         </div>
 
-        <div className="space-y-4">
-          <div className="flex items-center gap-2">
-            <Server className="h-5 w-5" />
-            <h3 className="text-base font-medium">Tier</h3>
-          </div>
+        {!isBranchMode && (
+          <>
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <Server className="h-5 w-5" />
+                <h3 className="text-base font-medium">Tier</h3>
+              </div>
           {freeSharedEligible && (
             <p className="text-xs text-muted-foreground">
               {freeProjectsRemaining} free Shared{" "}
@@ -652,6 +652,8 @@ export function ProvisioningForm({
             />
           </div>
         )}
+          </>
+        )}
       </div>
       {/* Summary */}
       <div className="md:sticky md:top-4 md:self-start">
@@ -731,7 +733,10 @@ export function ProvisioningForm({
             <div className="flex">
               <Button
                 type="submit"
-                disabled={submitting || !tierId || !postgresId || !regionId}
+                disabled={
+                  submitting ||
+                  (!isBranchMode && (!tierId || !postgresId || !regionId))
+                }
                 size="lg"
                 className="w-full"
               >

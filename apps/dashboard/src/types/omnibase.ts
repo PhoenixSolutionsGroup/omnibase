@@ -392,7 +392,6 @@ export type Database = {
 				Row: {
 					clustersId: string | null;
 					created_at: string;
-					deployment_type: string;
 					error_message: string | null;
 					id: string;
 					name: string;
@@ -404,7 +403,6 @@ export type Database = {
 				Insert: {
 					clustersId?: string | null;
 					created_at?: string;
-					deployment_type?: string;
 					error_message?: string | null;
 					id?: string;
 					name: string;
@@ -416,7 +414,6 @@ export type Database = {
 				Update: {
 					clustersId?: string | null;
 					created_at?: string;
-					deployment_type?: string;
 					error_message?: string | null;
 					id?: string;
 					name?: string;
