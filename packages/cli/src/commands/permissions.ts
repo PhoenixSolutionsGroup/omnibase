@@ -1,7 +1,7 @@
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { V1ConfigurationApi } from "@omnibase/core-js";
+import { PermissionsApi } from "@omnibase/core-js";
 import {
 	type CreateRelationshipBody,
 	PermissionApi,
@@ -111,7 +111,7 @@ export class PermissionsCommand {
 
 		try {
 			const sdkConfig = createOmnibaseSDKConfig(env);
-			const configApi = new V1ConfigurationApi(sdkConfig);
+			const configApi = new PermissionsApi(sdkConfig);
 
 			const result = await configApi.deployPermissionNamespaces({
 				namespaces: new File([zipBuffer], "permissions.zip", {

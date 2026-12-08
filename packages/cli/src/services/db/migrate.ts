@@ -1,6 +1,6 @@
 import * as fs from "node:fs";
 import path from "node:path";
-import { V1DatabaseApi } from "@omnibase/core-js";
+import { DatabaseApi } from "@omnibase/core-js";
 import { createConfig } from "../../lib/omnibase";
 import {
 	type EnvironmentConfig,
@@ -116,7 +116,7 @@ export class DatabaseMigrationService {
 			basePath: vEnv.omnibaseApiUrl,
 		});
 
-		const client = new V1DatabaseApi(config);
+		const client = new DatabaseApi(config);
 		try {
 			const response = (await client.uploadDatabaseMigrations({
 				migrations: migrationsFile,
@@ -155,7 +155,7 @@ export class DatabaseMigrationService {
 			apiKey: vEnv.omnibaseServiceKey,
 			basePath: vEnv.omnibaseApiUrl,
 		});
-		const client = new V1DatabaseApi(config);
+		const client = new DatabaseApi(config);
 		const response = (await client.getDatabaseMigrationStatus({
 			migrations: migrationsFile,
 		})) as MigrationStatus;
@@ -237,7 +237,7 @@ export class DatabaseMigrationService {
 			apiKey: vEnv.omnibaseServiceKey,
 			basePath: vEnv.omnibaseApiUrl,
 		});
-		const client = new V1DatabaseApi(config);
+		const client = new DatabaseApi(config);
 
 		const zip = zipMigrationsDir(migrationsDir);
 		const zipBuffer = zip.toBuffer();
@@ -305,7 +305,7 @@ export class DatabaseMigrationService {
 			apiKey: vEnv.omnibaseServiceKey,
 			basePath: vEnv.omnibaseApiUrl,
 		});
-		const client = new V1DatabaseApi(config);
+		const client = new DatabaseApi(config);
 
 		try {
 			const data = await client.generateDatabaseTypes({ language, schemas });
