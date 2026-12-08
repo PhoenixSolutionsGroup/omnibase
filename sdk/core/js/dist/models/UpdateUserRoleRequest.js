@@ -22,9 +22,9 @@ exports.UpdateUserRoleRequestToJSONTyped = UpdateUserRoleRequestToJSONTyped;
  * Check if a given object implements the UpdateUserRoleRequest interface.
  */
 function instanceOfUpdateUserRoleRequest(value) {
-    if (!('role' in value) || value['role'] === undefined)
+    if (!("role" in value) || value["role"] === undefined)
         return false;
-    if (!('userId' in value) || value['userId'] === undefined)
+    if (!("userId" in value) || value["userId"] === undefined)
         return false;
     return true;
 }
@@ -36,8 +36,8 @@ function UpdateUserRoleRequestFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'role': json['role'],
-        'userId': json['user_id'],
+        role: json["role"],
+        userId: json["user_id"],
     };
 }
 function UpdateUserRoleRequestToJSON(json) {
@@ -48,7 +48,7 @@ function UpdateUserRoleRequestToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'role': value['role'],
-        'user_id': value['userId'],
+        role: value["role"],
+        user_id: value["userId"],
     };
 }

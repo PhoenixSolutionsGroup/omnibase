@@ -9,12 +9,12 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { MeterChanges } from './MeterChanges';
-import type { CouponChanges } from './CouponChanges';
-import type { PromotionCodeChanges } from './PromotionCodeChanges';
-import type { PriceChanges } from './PriceChanges';
-import type { ProductChanges } from './ProductChanges';
-import type { WebhookChanges } from './WebhookChanges';
+import type { MeterChanges } from "./MeterChanges";
+import type { CouponChanges } from "./CouponChanges";
+import type { PromotionCodeChanges } from "./PromotionCodeChanges";
+import type { PriceChanges } from "./PriceChanges";
+import type { ProductChanges } from "./ProductChanges";
+import type { WebhookChanges } from "./WebhookChanges";
 /**
  *
  * @export

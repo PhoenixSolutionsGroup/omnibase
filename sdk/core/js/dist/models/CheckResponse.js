@@ -22,7 +22,7 @@ exports.CheckResponseToJSONTyped = CheckResponseToJSONTyped;
  * Check if a given object implements the CheckResponse interface.
  */
 function instanceOfCheckResponse(value) {
-    if (!('allowed' in value) || value['allowed'] === undefined)
+    if (!("allowed" in value) || value["allowed"] === undefined)
         return false;
     return true;
 }
@@ -34,7 +34,7 @@ function CheckResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'allowed': json['allowed'],
+        allowed: json["allowed"],
     };
 }
 function CheckResponseToJSON(json) {
@@ -45,6 +45,6 @@ function CheckResponseToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'allowed': value['allowed'],
+        allowed: value["allowed"],
     };
 }

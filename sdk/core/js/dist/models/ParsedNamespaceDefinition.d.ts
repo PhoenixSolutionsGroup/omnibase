@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { RelationMetadata } from './RelationMetadata';
+import type { RelationMetadata } from "./RelationMetadata";
 /**
  *
  * @export

@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { ErrorDetail } from './ErrorDetail';
+import type { ErrorDetail } from "./ErrorDetail";
 /**
  *
  * @export

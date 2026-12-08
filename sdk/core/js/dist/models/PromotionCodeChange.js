@@ -22,11 +22,11 @@ exports.PromotionCodeChangeToJSONTyped = PromotionCodeChangeToJSONTyped;
  * Check if a given object implements the PromotionCodeChange interface.
  */
 function instanceOfPromotionCodeChange(value) {
-    if (!('action' in value) || value['action'] === undefined)
+    if (!("action" in value) || value["action"] === undefined)
         return false;
-    if (!('code' in value) || value['code'] === undefined)
+    if (!("code" in value) || value["code"] === undefined)
         return false;
-    if (!('promoId' in value) || value['promoId'] === undefined)
+    if (!("promoId" in value) || value["promoId"] === undefined)
         return false;
     return true;
 }
@@ -38,10 +38,10 @@ function PromotionCodeChangeFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'action': json['action'],
-        'code': json['code'],
-        'promoId': json['promo_id'],
-        'stripeId': json['stripe_id'] == null ? undefined : json['stripe_id'],
+        action: json["action"],
+        code: json["code"],
+        promoId: json["promo_id"],
+        stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
     };
 }
 function PromotionCodeChangeToJSON(json) {
@@ -52,9 +52,9 @@ function PromotionCodeChangeToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'action': value['action'],
-        'code': value['code'],
-        'promo_id': value['promoId'],
-        'stripe_id': value['stripeId'],
+        action: value["action"],
+        code: value["code"],
+        promo_id: value["promoId"],
+        stripe_id: value["stripeId"],
     };
 }

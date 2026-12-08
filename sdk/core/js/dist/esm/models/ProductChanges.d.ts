@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { ProductChange } from './ProductChange';
+import type { ProductChange } from "./ProductChange";
 /**
  *
  * @export

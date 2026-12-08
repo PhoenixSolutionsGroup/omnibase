@@ -22,11 +22,11 @@ exports.ConfigStatusEntryToJSONTyped = ConfigStatusEntryToJSONTyped;
  * Check if a given object implements the ConfigStatusEntry interface.
  */
 function instanceOfConfigStatusEntry(value) {
-    if (!('id' in value) || value['id'] === undefined)
+    if (!("id" in value) || value["id"] === undefined)
         return false;
-    if (!('kind' in value) || value['kind'] === undefined)
+    if (!("kind" in value) || value["kind"] === undefined)
         return false;
-    if (!('state' in value) || value['state'] === undefined)
+    if (!("state" in value) || value["state"] === undefined)
         return false;
     return true;
 }
@@ -38,12 +38,12 @@ function ConfigStatusEntryFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'id': json['id'],
-        'kind': json['kind'],
-        'name': json['name'] == null ? undefined : json['name'],
-        'reason': json['reason'] == null ? undefined : json['reason'],
-        'state': json['state'],
-        'stripeId': json['stripe_id'] == null ? undefined : json['stripe_id'],
+        id: json["id"],
+        kind: json["kind"],
+        name: json["name"] == null ? undefined : json["name"],
+        reason: json["reason"] == null ? undefined : json["reason"],
+        state: json["state"],
+        stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
     };
 }
 function ConfigStatusEntryToJSON(json) {
@@ -54,11 +54,11 @@ function ConfigStatusEntryToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'id': value['id'],
-        'kind': value['kind'],
-        'name': value['name'],
-        'reason': value['reason'],
-        'state': value['state'],
-        'stripe_id': value['stripeId'],
+        id: value["id"],
+        kind: value["kind"],
+        name: value["name"],
+        reason: value["reason"],
+        state: value["state"],
+        stripe_id: value["stripeId"],
     };
 }

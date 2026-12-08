@@ -49,25 +49,29 @@ type APIClient struct {
 
 	// API Services
 
-	V1AuthAPI *V1AuthAPIService
+	AuthAPI *AuthAPIService
 
-	V1ConfigurationAPI *V1ConfigurationAPIService
+	DatabaseAPI *DatabaseAPIService
 
-	V1DatabaseAPI *V1DatabaseAPIService
+	EmailAPI *EmailAPIService
 
-	V1PermissionsAPI *V1PermissionsAPIService
+	InvitesAPI *InvitesAPIService
 
-	V1StorageAPI *V1StorageAPIService
+	MembersAPI *MembersAPIService
 
-	V1StripeAPI *V1StripeAPIService
+	PermissionsAPI *PermissionsAPIService
 
-	V1TenantsInvitesAPI *V1TenantsInvitesAPIService
+	PlatformAPI *PlatformAPIService
 
-	V1TenantsLifecycleAPI *V1TenantsLifecycleAPIService
+	RolesAPI *RolesAPIService
 
-	V1TenantsRolesAPI *V1TenantsRolesAPIService
+	StorageAPI *StorageAPIService
 
-	V1TenantsUsersAPI *V1TenantsUsersAPIService
+	StripeAPI *StripeAPIService
+
+	StripeConfigAPI *StripeConfigAPIService
+
+	TenantsAPI *TenantsAPIService
 }
 
 type service struct {
@@ -86,16 +90,18 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.common.client = c
 
 	// API Services
-	c.V1AuthAPI = (*V1AuthAPIService)(&c.common)
-	c.V1ConfigurationAPI = (*V1ConfigurationAPIService)(&c.common)
-	c.V1DatabaseAPI = (*V1DatabaseAPIService)(&c.common)
-	c.V1PermissionsAPI = (*V1PermissionsAPIService)(&c.common)
-	c.V1StorageAPI = (*V1StorageAPIService)(&c.common)
-	c.V1StripeAPI = (*V1StripeAPIService)(&c.common)
-	c.V1TenantsInvitesAPI = (*V1TenantsInvitesAPIService)(&c.common)
-	c.V1TenantsLifecycleAPI = (*V1TenantsLifecycleAPIService)(&c.common)
-	c.V1TenantsRolesAPI = (*V1TenantsRolesAPIService)(&c.common)
-	c.V1TenantsUsersAPI = (*V1TenantsUsersAPIService)(&c.common)
+	c.AuthAPI = (*AuthAPIService)(&c.common)
+	c.DatabaseAPI = (*DatabaseAPIService)(&c.common)
+	c.EmailAPI = (*EmailAPIService)(&c.common)
+	c.InvitesAPI = (*InvitesAPIService)(&c.common)
+	c.MembersAPI = (*MembersAPIService)(&c.common)
+	c.PermissionsAPI = (*PermissionsAPIService)(&c.common)
+	c.PlatformAPI = (*PlatformAPIService)(&c.common)
+	c.RolesAPI = (*RolesAPIService)(&c.common)
+	c.StorageAPI = (*StorageAPIService)(&c.common)
+	c.StripeAPI = (*StripeAPIService)(&c.common)
+	c.StripeConfigAPI = (*StripeConfigAPIService)(&c.common)
+	c.TenantsAPI = (*TenantsAPIService)(&c.common)
 
 	return c
 }

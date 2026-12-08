@@ -33,9 +33,15 @@ function ProductChangesFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'archived': json['archived'] == null ? undefined : (json['archived'].map(ProductChange_1.ProductChangeFromJSON)),
-        'created': json['created'] == null ? undefined : (json['created'].map(ProductChange_1.ProductChangeFromJSON)),
-        'updated': json['updated'] == null ? undefined : (json['updated'].map(ProductChange_1.ProductChangeFromJSON)),
+        archived: json["archived"] == null
+            ? undefined
+            : json["archived"].map(ProductChange_1.ProductChangeFromJSON),
+        created: json["created"] == null
+            ? undefined
+            : json["created"].map(ProductChange_1.ProductChangeFromJSON),
+        updated: json["updated"] == null
+            ? undefined
+            : json["updated"].map(ProductChange_1.ProductChangeFromJSON),
     };
 }
 function ProductChangesToJSON(json) {
@@ -46,8 +52,14 @@ function ProductChangesToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'archived': value['archived'] == null ? undefined : (value['archived'].map(ProductChange_1.ProductChangeToJSON)),
-        'created': value['created'] == null ? undefined : (value['created'].map(ProductChange_1.ProductChangeToJSON)),
-        'updated': value['updated'] == null ? undefined : (value['updated'].map(ProductChange_1.ProductChangeToJSON)),
+        archived: value["archived"] == null
+            ? undefined
+            : value["archived"].map(ProductChange_1.ProductChangeToJSON),
+        created: value["created"] == null
+            ? undefined
+            : value["created"].map(ProductChange_1.ProductChangeToJSON),
+        updated: value["updated"] == null
+            ? undefined
+            : value["updated"].map(ProductChange_1.ProductChangeToJSON),
     };
 }

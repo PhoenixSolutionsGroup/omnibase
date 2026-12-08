@@ -22,11 +22,11 @@ exports.UpsertTemplateRequestToJSONTyped = UpsertTemplateRequestToJSONTyped;
  * Check if a given object implements the UpsertTemplateRequest interface.
  */
 function instanceOfUpsertTemplateRequest(value) {
-    if (!('htmlBody' in value) || value['htmlBody'] === undefined)
+    if (!("htmlBody" in value) || value["htmlBody"] === undefined)
         return false;
-    if (!('subject' in value) || value['subject'] === undefined)
+    if (!("subject" in value) || value["subject"] === undefined)
         return false;
-    if (!('type' in value) || value['type'] === undefined)
+    if (!("type" in value) || value["type"] === undefined)
         return false;
     return true;
 }
@@ -38,9 +38,9 @@ function UpsertTemplateRequestFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'htmlBody': json['html_body'],
-        'subject': json['subject'],
-        'type': json['type'],
+        htmlBody: json["html_body"],
+        subject: json["subject"],
+        type: json["type"],
     };
 }
 function UpsertTemplateRequestToJSON(json) {
@@ -51,8 +51,8 @@ function UpsertTemplateRequestToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'html_body': value['htmlBody'],
-        'subject': value['subject'],
-        'type': value['type'],
+        html_body: value["htmlBody"],
+        subject: value["subject"],
+        type: value["type"],
     };
 }

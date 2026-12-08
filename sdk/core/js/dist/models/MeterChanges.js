@@ -33,9 +33,15 @@ function MeterChangesFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'archived': json['archived'] == null ? undefined : (json['archived'].map(MeterChange_1.MeterChangeFromJSON)),
-        'created': json['created'] == null ? undefined : (json['created'].map(MeterChange_1.MeterChangeFromJSON)),
-        'updated': json['updated'] == null ? undefined : (json['updated'].map(MeterChange_1.MeterChangeFromJSON)),
+        archived: json["archived"] == null
+            ? undefined
+            : json["archived"].map(MeterChange_1.MeterChangeFromJSON),
+        created: json["created"] == null
+            ? undefined
+            : json["created"].map(MeterChange_1.MeterChangeFromJSON),
+        updated: json["updated"] == null
+            ? undefined
+            : json["updated"].map(MeterChange_1.MeterChangeFromJSON),
     };
 }
 function MeterChangesToJSON(json) {
@@ -46,8 +52,14 @@ function MeterChangesToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'archived': value['archived'] == null ? undefined : (value['archived'].map(MeterChange_1.MeterChangeToJSON)),
-        'created': value['created'] == null ? undefined : (value['created'].map(MeterChange_1.MeterChangeToJSON)),
-        'updated': value['updated'] == null ? undefined : (value['updated'].map(MeterChange_1.MeterChangeToJSON)),
+        archived: value["archived"] == null
+            ? undefined
+            : value["archived"].map(MeterChange_1.MeterChangeToJSON),
+        created: value["created"] == null
+            ? undefined
+            : value["created"].map(MeterChange_1.MeterChangeToJSON),
+        updated: value["updated"] == null
+            ? undefined
+            : value["updated"].map(MeterChange_1.MeterChangeToJSON),
     };
 }

@@ -22,7 +22,7 @@ exports.CreateRelationshipResponseToJSONTyped = CreateRelationshipResponseToJSON
  * Check if a given object implements the CreateRelationshipResponse interface.
  */
 function instanceOfCreateRelationshipResponse(value) {
-    if (!('message' in value) || value['message'] === undefined)
+    if (!("message" in value) || value["message"] === undefined)
         return false;
     return true;
 }
@@ -34,7 +34,7 @@ function CreateRelationshipResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'message': json['message'],
+        message: json["message"],
     };
 }
 function CreateRelationshipResponseToJSON(json) {
@@ -45,6 +45,6 @@ function CreateRelationshipResponseToJSONTyped(value, ignoreDiscriminator = fals
         return value;
     }
     return {
-        'message': value['message'],
+        message: value["message"],
     };
 }

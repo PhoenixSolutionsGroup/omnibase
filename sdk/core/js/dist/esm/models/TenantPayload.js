@@ -22,15 +22,15 @@ exports.TenantPayloadToJSONTyped = TenantPayloadToJSONTyped;
  * Check if a given object implements the TenantPayload interface.
  */
 function instanceOfTenantPayload(value) {
-    if (!('createdAt' in value) || value['createdAt'] === undefined)
+    if (!("createdAt" in value) || value["createdAt"] === undefined)
         return false;
-    if (!('id' in value) || value['id'] === undefined)
+    if (!("id" in value) || value["id"] === undefined)
         return false;
-    if (!('name' in value) || value['name'] === undefined)
+    if (!("name" in value) || value["name"] === undefined)
         return false;
-    if (!('type' in value) || value['type'] === undefined)
+    if (!("type" in value) || value["type"] === undefined)
         return false;
-    if (!('updatedAt' in value) || value['updatedAt'] === undefined)
+    if (!("updatedAt" in value) || value["updatedAt"] === undefined)
         return false;
     return true;
 }
@@ -42,12 +42,14 @@ function TenantPayloadFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'createdAt': (new Date(json['created_at'])),
-        'id': json['id'],
-        'name': json['name'],
-        'stripeCustomerId': json['stripe_customer_id'] == null ? undefined : json['stripe_customer_id'],
-        'type': json['type'],
-        'updatedAt': (new Date(json['updated_at'])),
+        createdAt: new Date(json["created_at"]),
+        id: json["id"],
+        name: json["name"],
+        stripeCustomerId: json["stripe_customer_id"] == null
+            ? undefined
+            : json["stripe_customer_id"],
+        type: json["type"],
+        updatedAt: new Date(json["updated_at"]),
     };
 }
 function TenantPayloadToJSON(json) {
@@ -58,11 +60,11 @@ function TenantPayloadToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'created_at': value['createdAt'].toISOString(),
-        'id': value['id'],
-        'name': value['name'],
-        'stripe_customer_id': value['stripeCustomerId'],
-        'type': value['type'],
-        'updated_at': value['updatedAt'].toISOString(),
+        created_at: value["createdAt"].toISOString(),
+        id: value["id"],
+        name: value["name"],
+        stripe_customer_id: value["stripeCustomerId"],
+        type: value["type"],
+        updated_at: value["updatedAt"].toISOString(),
     };
 }

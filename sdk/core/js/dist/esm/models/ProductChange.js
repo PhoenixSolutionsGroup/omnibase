@@ -22,11 +22,11 @@ exports.ProductChangeToJSONTyped = ProductChangeToJSONTyped;
  * Check if a given object implements the ProductChange interface.
  */
 function instanceOfProductChange(value) {
-    if (!('action' in value) || value['action'] === undefined)
+    if (!("action" in value) || value["action"] === undefined)
         return false;
-    if (!('productId' in value) || value['productId'] === undefined)
+    if (!("productId" in value) || value["productId"] === undefined)
         return false;
-    if (!('productName' in value) || value['productName'] === undefined)
+    if (!("productName" in value) || value["productName"] === undefined)
         return false;
     return true;
 }
@@ -38,11 +38,11 @@ function ProductChangeFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'action': json['action'],
-        'details': json['details'] == null ? undefined : json['details'],
-        'productId': json['product_id'],
-        'productName': json['product_name'],
-        'stripeId': json['stripe_id'] == null ? undefined : json['stripe_id'],
+        action: json["action"],
+        details: json["details"] == null ? undefined : json["details"],
+        productId: json["product_id"],
+        productName: json["product_name"],
+        stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
     };
 }
 function ProductChangeToJSON(json) {
@@ -53,10 +53,10 @@ function ProductChangeToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'action': value['action'],
-        'details': value['details'],
-        'product_id': value['productId'],
-        'product_name': value['productName'],
-        'stripe_id': value['stripeId'],
+        action: value["action"],
+        details: value["details"],
+        product_id: value["productId"],
+        product_name: value["productName"],
+        stripe_id: value["stripeId"],
     };
 }

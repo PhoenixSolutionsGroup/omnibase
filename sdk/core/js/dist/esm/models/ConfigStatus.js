@@ -24,13 +24,13 @@ const ConfigStatusSummary_1 = require("./ConfigStatusSummary");
  * Check if a given object implements the ConfigStatus interface.
  */
 function instanceOfConfigStatus(value) {
-    if (!('drift' in value) || value['drift'] === undefined)
+    if (!("drift" in value) || value["drift"] === undefined)
         return false;
-    if (!('pending' in value) || value['pending'] === undefined)
+    if (!("pending" in value) || value["pending"] === undefined)
         return false;
-    if (!('summary' in value) || value['summary'] === undefined)
+    if (!("summary" in value) || value["summary"] === undefined)
         return false;
-    if (!('untracked' in value) || value['untracked'] === undefined)
+    if (!("untracked" in value) || value["untracked"] === undefined)
         return false;
     return true;
 }
@@ -42,10 +42,16 @@ function ConfigStatusFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'drift': (json['drift'] == null ? null : json['drift'].map(ConfigStatusEntry_1.ConfigStatusEntryFromJSON)),
-        'pending': (json['pending'] == null ? null : json['pending'].map(ConfigStatusEntry_1.ConfigStatusEntryFromJSON)),
-        'summary': (0, ConfigStatusSummary_1.ConfigStatusSummaryFromJSON)(json['summary']),
-        'untracked': (json['untracked'] == null ? null : json['untracked'].map(ConfigStatusEntry_1.ConfigStatusEntryFromJSON)),
+        drift: json["drift"] == null
+            ? null
+            : json["drift"].map(ConfigStatusEntry_1.ConfigStatusEntryFromJSON),
+        pending: json["pending"] == null
+            ? null
+            : json["pending"].map(ConfigStatusEntry_1.ConfigStatusEntryFromJSON),
+        summary: (0, ConfigStatusSummary_1.ConfigStatusSummaryFromJSON)(json["summary"]),
+        untracked: json["untracked"] == null
+            ? null
+            : json["untracked"].map(ConfigStatusEntry_1.ConfigStatusEntryFromJSON),
     };
 }
 function ConfigStatusToJSON(json) {
@@ -56,9 +62,15 @@ function ConfigStatusToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'drift': (value['drift'] == null ? null : value['drift'].map(ConfigStatusEntry_1.ConfigStatusEntryToJSON)),
-        'pending': (value['pending'] == null ? null : value['pending'].map(ConfigStatusEntry_1.ConfigStatusEntryToJSON)),
-        'summary': (0, ConfigStatusSummary_1.ConfigStatusSummaryToJSON)(value['summary']),
-        'untracked': (value['untracked'] == null ? null : value['untracked'].map(ConfigStatusEntry_1.ConfigStatusEntryToJSON)),
+        drift: value["drift"] == null
+            ? null
+            : value["drift"].map(ConfigStatusEntry_1.ConfigStatusEntryToJSON),
+        pending: value["pending"] == null
+            ? null
+            : value["pending"].map(ConfigStatusEntry_1.ConfigStatusEntryToJSON),
+        summary: (0, ConfigStatusSummary_1.ConfigStatusSummaryToJSON)(value["summary"]),
+        untracked: value["untracked"] == null
+            ? null
+            : value["untracked"].map(ConfigStatusEntry_1.ConfigStatusEntryToJSON),
     };
 }

@@ -24,11 +24,11 @@ const AppliedMigration_1 = require("./AppliedMigration");
  * Check if a given object implements the StatusResult interface.
  */
 function instanceOfStatusResult(value) {
-    if (!('applied' in value) || value['applied'] === undefined)
+    if (!("applied" in value) || value["applied"] === undefined)
         return false;
-    if (!('pending' in value) || value['pending'] === undefined)
+    if (!("pending" in value) || value["pending"] === undefined)
         return false;
-    if (!('status' in value) || value['status'] === undefined)
+    if (!("status" in value) || value["status"] === undefined)
         return false;
     return true;
 }
@@ -40,14 +40,20 @@ function StatusResultFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'applied': (json['applied'] == null ? null : json['applied'].map(AppliedMigration_1.AppliedMigrationFromJSON)),
-        'baseline': json['baseline'] == null ? undefined : json['baseline'],
-        'current': json['current'] == null ? undefined : json['current'],
-        'error': json['error'] == null ? undefined : json['error'],
-        'next': json['next'] == null ? undefined : json['next'],
-        'outOfOrder': json['out_of_order'] == null ? undefined : (json['out_of_order'].map(PendingMigration_1.PendingMigrationFromJSON)),
-        'pending': (json['pending'] == null ? null : json['pending'].map(PendingMigration_1.PendingMigrationFromJSON)),
-        'status': json['status'],
+        applied: json["applied"] == null
+            ? null
+            : json["applied"].map(AppliedMigration_1.AppliedMigrationFromJSON),
+        baseline: json["baseline"] == null ? undefined : json["baseline"],
+        current: json["current"] == null ? undefined : json["current"],
+        error: json["error"] == null ? undefined : json["error"],
+        next: json["next"] == null ? undefined : json["next"],
+        outOfOrder: json["out_of_order"] == null
+            ? undefined
+            : json["out_of_order"].map(PendingMigration_1.PendingMigrationFromJSON),
+        pending: json["pending"] == null
+            ? null
+            : json["pending"].map(PendingMigration_1.PendingMigrationFromJSON),
+        status: json["status"],
     };
 }
 function StatusResultToJSON(json) {
@@ -58,13 +64,19 @@ function StatusResultToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'applied': (value['applied'] == null ? null : value['applied'].map(AppliedMigration_1.AppliedMigrationToJSON)),
-        'baseline': value['baseline'],
-        'current': value['current'],
-        'error': value['error'],
-        'next': value['next'],
-        'out_of_order': value['outOfOrder'] == null ? undefined : (value['outOfOrder'].map(PendingMigration_1.PendingMigrationToJSON)),
-        'pending': (value['pending'] == null ? null : value['pending'].map(PendingMigration_1.PendingMigrationToJSON)),
-        'status': value['status'],
+        applied: value["applied"] == null
+            ? null
+            : value["applied"].map(AppliedMigration_1.AppliedMigrationToJSON),
+        baseline: value["baseline"],
+        current: value["current"],
+        error: value["error"],
+        next: value["next"],
+        out_of_order: value["outOfOrder"] == null
+            ? undefined
+            : value["outOfOrder"].map(PendingMigration_1.PendingMigrationToJSON),
+        pending: value["pending"] == null
+            ? null
+            : value["pending"].map(PendingMigration_1.PendingMigrationToJSON),
+        status: value["status"],
     };
 }

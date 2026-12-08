@@ -22,9 +22,9 @@ exports.WhoAmIBodyToJSONTyped = WhoAmIBodyToJSONTyped;
  * Check if a given object implements the WhoAmIBody interface.
  */
 function instanceOfWhoAmIBody(value) {
-    if (!('authenticated' in value) || value['authenticated'] === undefined)
+    if (!("authenticated" in value) || value["authenticated"] === undefined)
         return false;
-    if (!('userId' in value) || value['userId'] === undefined)
+    if (!("userId" in value) || value["userId"] === undefined)
         return false;
     return true;
 }
@@ -36,8 +36,8 @@ function WhoAmIBodyFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'authenticated': json['authenticated'],
-        'userId': json['user_id'],
+        authenticated: json["authenticated"],
+        userId: json["user_id"],
     };
 }
 function WhoAmIBodyToJSON(json) {
@@ -48,7 +48,7 @@ function WhoAmIBodyToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'authenticated': value['authenticated'],
-        'user_id': value['userId'],
+        authenticated: value["authenticated"],
+        user_id: value["userId"],
     };
 }

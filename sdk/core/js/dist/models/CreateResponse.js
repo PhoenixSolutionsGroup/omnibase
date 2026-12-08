@@ -23,9 +23,9 @@ const AuthTenantInvite_1 = require("./AuthTenantInvite");
  * Check if a given object implements the CreateResponse interface.
  */
 function instanceOfCreateResponse(value) {
-    if (!('invite' in value) || value['invite'] === undefined)
+    if (!("invite" in value) || value["invite"] === undefined)
         return false;
-    if (!('message' in value) || value['message'] === undefined)
+    if (!("message" in value) || value["message"] === undefined)
         return false;
     return true;
 }
@@ -37,8 +37,8 @@ function CreateResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'invite': (0, AuthTenantInvite_1.AuthTenantInviteFromJSON)(json['invite']),
-        'message': json['message'],
+        invite: (0, AuthTenantInvite_1.AuthTenantInviteFromJSON)(json["invite"]),
+        message: json["message"],
     };
 }
 function CreateResponseToJSON(json) {
@@ -49,7 +49,7 @@ function CreateResponseToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'invite': (0, AuthTenantInvite_1.AuthTenantInviteToJSON)(value['invite']),
-        'message': value['message'],
+        invite: (0, AuthTenantInvite_1.AuthTenantInviteToJSON)(value["invite"]),
+        message: value["message"],
     };
 }

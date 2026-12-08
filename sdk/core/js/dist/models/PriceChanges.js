@@ -33,9 +33,15 @@ function PriceChangesFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'archived': json['archived'] == null ? undefined : (json['archived'].map(PriceChange_1.PriceChangeFromJSON)),
-        'created': json['created'] == null ? undefined : (json['created'].map(PriceChange_1.PriceChangeFromJSON)),
-        'updated': json['updated'] == null ? undefined : (json['updated'].map(PriceChange_1.PriceChangeFromJSON)),
+        archived: json["archived"] == null
+            ? undefined
+            : json["archived"].map(PriceChange_1.PriceChangeFromJSON),
+        created: json["created"] == null
+            ? undefined
+            : json["created"].map(PriceChange_1.PriceChangeFromJSON),
+        updated: json["updated"] == null
+            ? undefined
+            : json["updated"].map(PriceChange_1.PriceChangeFromJSON),
     };
 }
 function PriceChangesToJSON(json) {
@@ -46,8 +52,14 @@ function PriceChangesToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'archived': value['archived'] == null ? undefined : (value['archived'].map(PriceChange_1.PriceChangeToJSON)),
-        'created': value['created'] == null ? undefined : (value['created'].map(PriceChange_1.PriceChangeToJSON)),
-        'updated': value['updated'] == null ? undefined : (value['updated'].map(PriceChange_1.PriceChangeToJSON)),
+        archived: value["archived"] == null
+            ? undefined
+            : value["archived"].map(PriceChange_1.PriceChangeToJSON),
+        created: value["created"] == null
+            ? undefined
+            : value["created"].map(PriceChange_1.PriceChangeToJSON),
+        updated: value["updated"] == null
+            ? undefined
+            : value["updated"].map(PriceChange_1.PriceChangeToJSON),
     };
 }

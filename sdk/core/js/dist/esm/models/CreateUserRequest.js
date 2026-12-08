@@ -23,11 +23,11 @@ const IdentityName_1 = require("./IdentityName");
  * Check if a given object implements the CreateUserRequest interface.
  */
 function instanceOfCreateUserRequest(value) {
-    if (!('email' in value) || value['email'] === undefined)
+    if (!("email" in value) || value["email"] === undefined)
         return false;
-    if (!('name' in value) || value['name'] === undefined)
+    if (!("name" in value) || value["name"] === undefined)
         return false;
-    if (!('password' in value) || value['password'] === undefined)
+    if (!("password" in value) || value["password"] === undefined)
         return false;
     return true;
 }
@@ -39,9 +39,9 @@ function CreateUserRequestFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'email': json['email'],
-        'name': (0, IdentityName_1.IdentityNameFromJSON)(json['name']),
-        'password': json['password'],
+        email: json["email"],
+        name: (0, IdentityName_1.IdentityNameFromJSON)(json["name"]),
+        password: json["password"],
     };
 }
 function CreateUserRequestToJSON(json) {
@@ -52,8 +52,8 @@ function CreateUserRequestToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'email': value['email'],
-        'name': (0, IdentityName_1.IdentityNameToJSON)(value['name']),
-        'password': value['password'],
+        email: value["email"],
+        name: (0, IdentityName_1.IdentityNameToJSON)(value["name"]),
+        password: value["password"],
     };
 }

@@ -9,9 +9,9 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { SessionDevice } from './SessionDevice';
-import type { SessionAuthenticationMethod } from './SessionAuthenticationMethod';
-import type { Identity } from './Identity';
+import type { SessionDevice } from "./SessionDevice";
+import type { SessionAuthenticationMethod } from "./SessionAuthenticationMethod";
+import type { Identity } from "./Identity";
 /**
  *
  * @export

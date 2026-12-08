@@ -23,15 +23,15 @@ const RelationMetadata_1 = require("./RelationMetadata");
  * Check if a given object implements the ParsedNamespaceDefinition interface.
  */
 function instanceOfParsedNamespaceDefinition(value) {
-    if (!('file' in value) || value['file'] === undefined)
+    if (!("file" in value) || value["file"] === undefined)
         return false;
-    if (!('namespace' in value) || value['namespace'] === undefined)
+    if (!("namespace" in value) || value["namespace"] === undefined)
         return false;
-    if (!('permits' in value) || value['permits'] === undefined)
+    if (!("permits" in value) || value["permits"] === undefined)
         return false;
-    if (!('relations' in value) || value['relations'] === undefined)
+    if (!("relations" in value) || value["relations"] === undefined)
         return false;
-    if (!('subjectRelations' in value) || value['subjectRelations'] === undefined)
+    if (!("subjectRelations" in value) || value["subjectRelations"] === undefined)
         return false;
     return true;
 }
@@ -43,12 +43,14 @@ function ParsedNamespaceDefinitionFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'file': json['file'],
-        'namespace': json['namespace'],
-        'permits': json['permits'] == null ? null : json['permits'],
-        'relations': json['relations'] == null ? null : json['relations'],
-        'relationsMetadata': json['relations_metadata'] == null ? undefined : (json['relations_metadata'].map(RelationMetadata_1.RelationMetadataFromJSON)),
-        'subjectRelations': json['subject_relations'],
+        file: json["file"],
+        namespace: json["namespace"],
+        permits: json["permits"] == null ? null : json["permits"],
+        relations: json["relations"] == null ? null : json["relations"],
+        relationsMetadata: json["relations_metadata"] == null
+            ? undefined
+            : json["relations_metadata"].map(RelationMetadata_1.RelationMetadataFromJSON),
+        subjectRelations: json["subject_relations"],
     };
 }
 function ParsedNamespaceDefinitionToJSON(json) {
@@ -59,11 +61,13 @@ function ParsedNamespaceDefinitionToJSONTyped(value, ignoreDiscriminator = false
         return value;
     }
     return {
-        'file': value['file'],
-        'namespace': value['namespace'],
-        'permits': value['permits'],
-        'relations': value['relations'],
-        'relations_metadata': value['relationsMetadata'] == null ? undefined : (value['relationsMetadata'].map(RelationMetadata_1.RelationMetadataToJSON)),
-        'subject_relations': value['subjectRelations'],
+        file: value["file"],
+        namespace: value["namespace"],
+        permits: value["permits"],
+        relations: value["relations"],
+        relations_metadata: value["relationsMetadata"] == null
+            ? undefined
+            : value["relationsMetadata"].map(RelationMetadata_1.RelationMetadataToJSON),
+        subject_relations: value["subjectRelations"],
     };
 }

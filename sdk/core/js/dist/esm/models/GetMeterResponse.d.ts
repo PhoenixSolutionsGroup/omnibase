@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { MeterWithStripeID } from './MeterWithStripeID';
+import type { MeterWithStripeID } from "./MeterWithStripeID";
 /**
  *
  * @export

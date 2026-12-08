@@ -26,13 +26,13 @@ const IdentityCredentials_1 = require("./IdentityCredentials");
  * Check if a given object implements the Identity interface.
  */
 function instanceOfIdentity(value) {
-    if (!('id' in value) || value['id'] === undefined)
+    if (!("id" in value) || value["id"] === undefined)
         return false;
-    if (!('schemaId' in value) || value['schemaId'] === undefined)
+    if (!("schemaId" in value) || value["schemaId"] === undefined)
         return false;
-    if (!('schemaUrl' in value) || value['schemaUrl'] === undefined)
+    if (!("schemaUrl" in value) || value["schemaUrl"] === undefined)
         return false;
-    if (!('traits' in value) || value['traits'] === undefined)
+    if (!("traits" in value) || value["traits"] === undefined)
         return false;
     return true;
 }
@@ -44,21 +44,31 @@ function IdentityFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'additionalProperties': json['AdditionalProperties'] == null ? undefined : json['AdditionalProperties'],
-        'createdAt': json['created_at'] == null ? undefined : (new Date(json['created_at'])),
-        'credentials': json['credentials'] == null ? undefined : ((0, runtime_1.mapValues)(json['credentials'], IdentityCredentials_1.IdentityCredentialsFromJSON)),
-        'id': json['id'],
-        'metadataAdmin': json['metadata_admin'] == null ? undefined : json['metadata_admin'],
-        'metadataPublic': json['metadata_public'] == null ? undefined : json['metadata_public'],
-        'organizationId': json['organization_id'] == null ? undefined : json['organization_id'],
-        'recoveryAddresses': json['recovery_addresses'] == null ? undefined : (json['recovery_addresses'].map(RecoveryIdentityAddress_1.RecoveryIdentityAddressFromJSON)),
-        'schemaId': json['schema_id'],
-        'schemaUrl': json['schema_url'],
-        'state': json['state'] == null ? undefined : json['state'],
-        'stateChangedAt': json['state_changed_at'] == null ? undefined : (new Date(json['state_changed_at'])),
-        'traits': json['traits'],
-        'updatedAt': json['updated_at'] == null ? undefined : (new Date(json['updated_at'])),
-        'verifiableAddresses': json['verifiable_addresses'] == null ? undefined : (json['verifiable_addresses'].map(VerifiableIdentityAddress_1.VerifiableIdentityAddressFromJSON)),
+        additionalProperties: json["AdditionalProperties"] == null
+            ? undefined
+            : json["AdditionalProperties"],
+        createdAt: json["created_at"] == null ? undefined : new Date(json["created_at"]),
+        credentials: json["credentials"] == null
+            ? undefined
+            : (0, runtime_1.mapValues)(json["credentials"], IdentityCredentials_1.IdentityCredentialsFromJSON),
+        id: json["id"],
+        metadataAdmin: json["metadata_admin"] == null ? undefined : json["metadata_admin"],
+        metadataPublic: json["metadata_public"] == null ? undefined : json["metadata_public"],
+        organizationId: json["organization_id"] == null ? undefined : json["organization_id"],
+        recoveryAddresses: json["recovery_addresses"] == null
+            ? undefined
+            : json["recovery_addresses"].map(RecoveryIdentityAddress_1.RecoveryIdentityAddressFromJSON),
+        schemaId: json["schema_id"],
+        schemaUrl: json["schema_url"],
+        state: json["state"] == null ? undefined : json["state"],
+        stateChangedAt: json["state_changed_at"] == null
+            ? undefined
+            : new Date(json["state_changed_at"]),
+        traits: json["traits"],
+        updatedAt: json["updated_at"] == null ? undefined : new Date(json["updated_at"]),
+        verifiableAddresses: json["verifiable_addresses"] == null
+            ? undefined
+            : json["verifiable_addresses"].map(VerifiableIdentityAddress_1.VerifiableIdentityAddressFromJSON),
     };
 }
 function IdentityToJSON(json) {
@@ -69,20 +79,32 @@ function IdentityToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'AdditionalProperties': value['additionalProperties'],
-        'created_at': value['createdAt'] == null ? value['createdAt'] : value['createdAt'].toISOString(),
-        'credentials': value['credentials'] == null ? undefined : ((0, runtime_1.mapValues)(value['credentials'], IdentityCredentials_1.IdentityCredentialsToJSON)),
-        'id': value['id'],
-        'metadata_admin': value['metadataAdmin'],
-        'metadata_public': value['metadataPublic'],
-        'organization_id': value['organizationId'],
-        'recovery_addresses': value['recoveryAddresses'] == null ? undefined : (value['recoveryAddresses'].map(RecoveryIdentityAddress_1.RecoveryIdentityAddressToJSON)),
-        'schema_id': value['schemaId'],
-        'schema_url': value['schemaUrl'],
-        'state': value['state'],
-        'state_changed_at': value['stateChangedAt'] == null ? value['stateChangedAt'] : value['stateChangedAt'].toISOString(),
-        'traits': value['traits'],
-        'updated_at': value['updatedAt'] == null ? value['updatedAt'] : value['updatedAt'].toISOString(),
-        'verifiable_addresses': value['verifiableAddresses'] == null ? undefined : (value['verifiableAddresses'].map(VerifiableIdentityAddress_1.VerifiableIdentityAddressToJSON)),
+        AdditionalProperties: value["additionalProperties"],
+        created_at: value["createdAt"] == null
+            ? value["createdAt"]
+            : value["createdAt"].toISOString(),
+        credentials: value["credentials"] == null
+            ? undefined
+            : (0, runtime_1.mapValues)(value["credentials"], IdentityCredentials_1.IdentityCredentialsToJSON),
+        id: value["id"],
+        metadata_admin: value["metadataAdmin"],
+        metadata_public: value["metadataPublic"],
+        organization_id: value["organizationId"],
+        recovery_addresses: value["recoveryAddresses"] == null
+            ? undefined
+            : value["recoveryAddresses"].map(RecoveryIdentityAddress_1.RecoveryIdentityAddressToJSON),
+        schema_id: value["schemaId"],
+        schema_url: value["schemaUrl"],
+        state: value["state"],
+        state_changed_at: value["stateChangedAt"] == null
+            ? value["stateChangedAt"]
+            : value["stateChangedAt"].toISOString(),
+        traits: value["traits"],
+        updated_at: value["updatedAt"] == null
+            ? value["updatedAt"]
+            : value["updatedAt"].toISOString(),
+        verifiable_addresses: value["verifiableAddresses"] == null
+            ? undefined
+            : value["verifiableAddresses"].map(VerifiableIdentityAddress_1.VerifiableIdentityAddressToJSON),
     };
 }

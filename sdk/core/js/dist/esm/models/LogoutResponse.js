@@ -22,9 +22,9 @@ exports.LogoutResponseToJSONTyped = LogoutResponseToJSONTyped;
  * Check if a given object implements the LogoutResponse interface.
  */
 function instanceOfLogoutResponse(value) {
-    if (!('logoutToken' in value) || value['logoutToken'] === undefined)
+    if (!("logoutToken" in value) || value["logoutToken"] === undefined)
         return false;
-    if (!('logoutUrl' in value) || value['logoutUrl'] === undefined)
+    if (!("logoutUrl" in value) || value["logoutUrl"] === undefined)
         return false;
     return true;
 }
@@ -36,8 +36,8 @@ function LogoutResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'logoutToken': json['logout_token'],
-        'logoutUrl': json['logout_url'],
+        logoutToken: json["logout_token"],
+        logoutUrl: json["logout_url"],
     };
 }
 function LogoutResponseToJSON(json) {
@@ -48,7 +48,7 @@ function LogoutResponseToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'logout_token': value['logoutToken'],
-        'logout_url': value['logoutUrl'],
+        logout_token: value["logoutToken"],
+        logout_url: value["logoutUrl"],
     };
 }

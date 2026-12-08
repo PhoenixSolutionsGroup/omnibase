@@ -22,9 +22,9 @@ exports.SubjectSetRequestToJSONTyped = SubjectSetRequestToJSONTyped;
  * Check if a given object implements the SubjectSetRequest interface.
  */
 function instanceOfSubjectSetRequest(value) {
-    if (!('namespace' in value) || value['namespace'] === undefined)
+    if (!("namespace" in value) || value["namespace"] === undefined)
         return false;
-    if (!('object' in value) || value['object'] === undefined)
+    if (!("object" in value) || value["object"] === undefined)
         return false;
     return true;
 }
@@ -36,9 +36,9 @@ function SubjectSetRequestFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'namespace': json['namespace'],
-        'object': json['object'],
-        'relation': json['relation'] == null ? undefined : json['relation'],
+        namespace: json["namespace"],
+        object: json["object"],
+        relation: json["relation"] == null ? undefined : json["relation"],
     };
 }
 function SubjectSetRequestToJSON(json) {
@@ -49,8 +49,8 @@ function SubjectSetRequestToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'namespace': value['namespace'],
-        'object': value['object'],
-        'relation': value['relation'],
+        namespace: value["namespace"],
+        object: value["object"],
+        relation: value["relation"],
     };
 }

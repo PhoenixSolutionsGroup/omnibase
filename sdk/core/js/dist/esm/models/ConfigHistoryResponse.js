@@ -24,9 +24,9 @@ const ConfigHistoryPagination_1 = require("./ConfigHistoryPagination");
  * Check if a given object implements the ConfigHistoryResponse interface.
  */
 function instanceOfConfigHistoryResponse(value) {
-    if (!('configs' in value) || value['configs'] === undefined)
+    if (!("configs" in value) || value["configs"] === undefined)
         return false;
-    if (!('pagination' in value) || value['pagination'] === undefined)
+    if (!("pagination" in value) || value["pagination"] === undefined)
         return false;
     return true;
 }
@@ -38,8 +38,10 @@ function ConfigHistoryResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'configs': (json['configs'] == null ? null : json['configs'].map(ConfigHistoryItem_1.ConfigHistoryItemFromJSON)),
-        'pagination': (0, ConfigHistoryPagination_1.ConfigHistoryPaginationFromJSON)(json['pagination']),
+        configs: json["configs"] == null
+            ? null
+            : json["configs"].map(ConfigHistoryItem_1.ConfigHistoryItemFromJSON),
+        pagination: (0, ConfigHistoryPagination_1.ConfigHistoryPaginationFromJSON)(json["pagination"]),
     };
 }
 function ConfigHistoryResponseToJSON(json) {
@@ -50,7 +52,9 @@ function ConfigHistoryResponseToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'configs': (value['configs'] == null ? null : value['configs'].map(ConfigHistoryItem_1.ConfigHistoryItemToJSON)),
-        'pagination': (0, ConfigHistoryPagination_1.ConfigHistoryPaginationToJSON)(value['pagination']),
+        configs: value["configs"] == null
+            ? null
+            : value["configs"].map(ConfigHistoryItem_1.ConfigHistoryItemToJSON),
+        pagination: (0, ConfigHistoryPagination_1.ConfigHistoryPaginationToJSON)(value["pagination"]),
     };
 }

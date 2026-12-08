@@ -22,13 +22,13 @@ exports.DeployNamespacesResponseToJSONTyped = DeployNamespacesResponseToJSONType
  * Check if a given object implements the DeployNamespacesResponse interface.
  */
 function instanceOfDeployNamespacesResponse(value) {
-    if (!('managedMode' in value) || value['managedMode'] === undefined)
+    if (!("managedMode" in value) || value["managedMode"] === undefined)
         return false;
-    if (!('message' in value) || value['message'] === undefined)
+    if (!("message" in value) || value["message"] === undefined)
         return false;
-    if (!('path' in value) || value['path'] === undefined)
+    if (!("path" in value) || value["path"] === undefined)
         return false;
-    if (!('tenantId' in value) || value['tenantId'] === undefined)
+    if (!("tenantId" in value) || value["tenantId"] === undefined)
         return false;
     return true;
 }
@@ -40,12 +40,12 @@ function DeployNamespacesResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'managedMode': json['managed_mode'],
-        'message': json['message'],
-        'path': json['path'],
-        'rolesBackfilled': json['roles_backfilled'] == null ? undefined : json['roles_backfilled'],
-        'rolesSynced': json['roles_synced'] == null ? undefined : json['roles_synced'],
-        'tenantId': json['tenant_id'],
+        managedMode: json["managed_mode"],
+        message: json["message"],
+        path: json["path"],
+        rolesBackfilled: json["roles_backfilled"] == null ? undefined : json["roles_backfilled"],
+        rolesSynced: json["roles_synced"] == null ? undefined : json["roles_synced"],
+        tenantId: json["tenant_id"],
     };
 }
 function DeployNamespacesResponseToJSON(json) {
@@ -56,11 +56,11 @@ function DeployNamespacesResponseToJSONTyped(value, ignoreDiscriminator = false)
         return value;
     }
     return {
-        'managed_mode': value['managedMode'],
-        'message': value['message'],
-        'path': value['path'],
-        'roles_backfilled': value['rolesBackfilled'],
-        'roles_synced': value['rolesSynced'],
-        'tenant_id': value['tenantId'],
+        managed_mode: value["managedMode"],
+        message: value["message"],
+        path: value["path"],
+        roles_backfilled: value["rolesBackfilled"],
+        roles_synced: value["rolesSynced"],
+        tenant_id: value["tenantId"],
     };
 }

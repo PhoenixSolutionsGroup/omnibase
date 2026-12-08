@@ -23,9 +23,9 @@ const AuthTenant_1 = require("./AuthTenant");
  * Check if a given object implements the UserTenantListItem interface.
  */
 function instanceOfUserTenantListItem(value) {
-    if (!('isActive' in value) || value['isActive'] === undefined)
+    if (!("isActive" in value) || value["isActive"] === undefined)
         return false;
-    if (!('tenant' in value) || value['tenant'] === undefined)
+    if (!("tenant" in value) || value["tenant"] === undefined)
         return false;
     return true;
 }
@@ -37,8 +37,8 @@ function UserTenantListItemFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'isActive': json['is_active'],
-        'tenant': (0, AuthTenant_1.AuthTenantFromJSON)(json['tenant']),
+        isActive: json["is_active"],
+        tenant: (0, AuthTenant_1.AuthTenantFromJSON)(json["tenant"]),
     };
 }
 function UserTenantListItemToJSON(json) {
@@ -49,7 +49,7 @@ function UserTenantListItemToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'is_active': value['isActive'],
-        'tenant': (0, AuthTenant_1.AuthTenantToJSON)(value['tenant']),
+        is_active: value["isActive"],
+        tenant: (0, AuthTenant_1.AuthTenantToJSON)(value["tenant"]),
     };
 }

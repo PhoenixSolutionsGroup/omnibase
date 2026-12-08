@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { IdentityName } from './IdentityName';
+import type { IdentityName } from "./IdentityName";
 /**
  *
  * @export

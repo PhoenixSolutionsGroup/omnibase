@@ -22,7 +22,7 @@ exports.DownloadResponseToJSONTyped = DownloadResponseToJSONTyped;
  * Check if a given object implements the DownloadResponse interface.
  */
 function instanceOfDownloadResponse(value) {
-    if (!('downloadUrl' in value) || value['downloadUrl'] === undefined)
+    if (!("downloadUrl" in value) || value["downloadUrl"] === undefined)
         return false;
     return true;
 }
@@ -34,7 +34,7 @@ function DownloadResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'downloadUrl': json['download_url'],
+        downloadUrl: json["download_url"],
     };
 }
 function DownloadResponseToJSON(json) {
@@ -45,6 +45,6 @@ function DownloadResponseToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'download_url': value['downloadUrl'],
+        download_url: value["downloadUrl"],
     };
 }

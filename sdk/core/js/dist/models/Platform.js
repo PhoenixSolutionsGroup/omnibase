@@ -24,7 +24,7 @@ const PlatformService_1 = require("./PlatformService");
  * Check if a given object implements the Platform interface.
  */
 function instanceOfPlatform(value) {
-    if (!('services' in value) || value['services'] === undefined)
+    if (!("services" in value) || value["services"] === undefined)
         return false;
     return true;
 }
@@ -36,7 +36,7 @@ function PlatformFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'services': ((0, runtime_1.mapValues)(json['services'], PlatformService_1.PlatformServiceFromJSON)),
+        services: (0, runtime_1.mapValues)(json["services"], PlatformService_1.PlatformServiceFromJSON),
     };
 }
 function PlatformToJSON(json) {
@@ -47,6 +47,6 @@ function PlatformToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'services': ((0, runtime_1.mapValues)(value['services'], PlatformService_1.PlatformServiceToJSON)),
+        services: (0, runtime_1.mapValues)(value["services"], PlatformService_1.PlatformServiceToJSON),
     };
 }

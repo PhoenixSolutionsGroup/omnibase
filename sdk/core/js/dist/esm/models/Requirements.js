@@ -23,9 +23,9 @@ const ParsedNamespaceDefinition_1 = require("./ParsedNamespaceDefinition");
  * Check if a given object implements the Requirements interface.
  */
 function instanceOfRequirements(value) {
-    if (!('files' in value) || value['files'] === undefined)
+    if (!("files" in value) || value["files"] === undefined)
         return false;
-    if (!('namespaces' in value) || value['namespaces'] === undefined)
+    if (!("namespaces" in value) || value["namespaces"] === undefined)
         return false;
     return true;
 }
@@ -37,8 +37,10 @@ function RequirementsFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'files': json['files'] == null ? null : json['files'],
-        'namespaces': (json['namespaces'] == null ? null : json['namespaces'].map(ParsedNamespaceDefinition_1.ParsedNamespaceDefinitionFromJSON)),
+        files: json["files"] == null ? null : json["files"],
+        namespaces: json["namespaces"] == null
+            ? null
+            : json["namespaces"].map(ParsedNamespaceDefinition_1.ParsedNamespaceDefinitionFromJSON),
     };
 }
 function RequirementsToJSON(json) {
@@ -49,7 +51,9 @@ function RequirementsToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'files': value['files'],
-        'namespaces': (value['namespaces'] == null ? null : value['namespaces'].map(ParsedNamespaceDefinition_1.ParsedNamespaceDefinitionToJSON)),
+        files: value["files"],
+        namespaces: value["namespaces"] == null
+            ? null
+            : value["namespaces"].map(ParsedNamespaceDefinition_1.ParsedNamespaceDefinitionToJSON),
     };
 }

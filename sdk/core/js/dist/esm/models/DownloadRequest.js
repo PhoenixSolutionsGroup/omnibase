@@ -22,7 +22,7 @@ exports.DownloadRequestToJSONTyped = DownloadRequestToJSONTyped;
  * Check if a given object implements the DownloadRequest interface.
  */
 function instanceOfDownloadRequest(value) {
-    if (!('path' in value) || value['path'] === undefined)
+    if (!("path" in value) || value["path"] === undefined)
         return false;
     return true;
 }
@@ -34,7 +34,7 @@ function DownloadRequestFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'path': json['path'],
+        path: json["path"],
     };
 }
 function DownloadRequestToJSON(json) {
@@ -45,6 +45,6 @@ function DownloadRequestToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'path': value['path'],
+        path: value["path"],
     };
 }

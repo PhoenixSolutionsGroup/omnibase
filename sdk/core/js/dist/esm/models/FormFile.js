@@ -22,13 +22,13 @@ exports.FormFileToJSONTyped = FormFileToJSONTyped;
  * Check if a given object implements the FormFile interface.
  */
 function instanceOfFormFile(value) {
-    if (!('contentType' in value) || value['contentType'] === undefined)
+    if (!("contentType" in value) || value["contentType"] === undefined)
         return false;
-    if (!('filename' in value) || value['filename'] === undefined)
+    if (!("filename" in value) || value["filename"] === undefined)
         return false;
-    if (!('isSet' in value) || value['isSet'] === undefined)
+    if (!("isSet" in value) || value["isSet"] === undefined)
         return false;
-    if (!('size' in value) || value['size'] === undefined)
+    if (!("size" in value) || value["size"] === undefined)
         return false;
     return true;
 }
@@ -40,10 +40,10 @@ function FormFileFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'contentType': json['ContentType'],
-        'filename': json['Filename'],
-        'isSet': json['IsSet'],
-        'size': json['Size'],
+        contentType: json["ContentType"],
+        filename: json["Filename"],
+        isSet: json["IsSet"],
+        size: json["Size"],
     };
 }
 function FormFileToJSON(json) {
@@ -54,9 +54,9 @@ function FormFileToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'ContentType': value['contentType'],
-        'Filename': value['filename'],
-        'IsSet': value['isSet'],
-        'Size': value['size'],
+        ContentType: value["contentType"],
+        Filename: value["filename"],
+        IsSet: value["isSet"],
+        Size: value["size"],
     };
 }

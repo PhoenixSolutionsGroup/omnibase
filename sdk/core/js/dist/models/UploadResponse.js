@@ -22,11 +22,11 @@ exports.UploadResponseToJSONTyped = UploadResponseToJSONTyped;
  * Check if a given object implements the UploadResponse interface.
  */
 function instanceOfUploadResponse(value) {
-    if (!('id' in value) || value['id'] === undefined)
+    if (!("id" in value) || value["id"] === undefined)
         return false;
-    if (!('path' in value) || value['path'] === undefined)
+    if (!("path" in value) || value["path"] === undefined)
         return false;
-    if (!('uploadUrl' in value) || value['uploadUrl'] === undefined)
+    if (!("uploadUrl" in value) || value["uploadUrl"] === undefined)
         return false;
     return true;
 }
@@ -38,9 +38,9 @@ function UploadResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'id': json['id'],
-        'path': json['path'],
-        'uploadUrl': json['upload_url'],
+        id: json["id"],
+        path: json["path"],
+        uploadUrl: json["upload_url"],
     };
 }
 function UploadResponseToJSON(json) {
@@ -51,8 +51,8 @@ function UploadResponseToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'id': value['id'],
-        'path': value['path'],
-        'upload_url': value['uploadUrl'],
+        id: value["id"],
+        path: value["path"],
+        upload_url: value["uploadUrl"],
     };
 }

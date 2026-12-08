@@ -22,9 +22,9 @@ exports.PlatformIdentityToJSONTyped = PlatformIdentityToJSONTyped;
  * Check if a given object implements the PlatformIdentity interface.
  */
 function instanceOfPlatformIdentity(value) {
-    if (!('requiredTraits' in value) || value['requiredTraits'] === undefined)
+    if (!("requiredTraits" in value) || value["requiredTraits"] === undefined)
         return false;
-    if (!('schemaId' in value) || value['schemaId'] === undefined)
+    if (!("schemaId" in value) || value["schemaId"] === undefined)
         return false;
     return true;
 }
@@ -36,8 +36,8 @@ function PlatformIdentityFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'requiredTraits': json['required_traits'] == null ? null : json['required_traits'],
-        'schemaId': json['schema_id'],
+        requiredTraits: json["required_traits"] == null ? null : json["required_traits"],
+        schemaId: json["schema_id"],
     };
 }
 function PlatformIdentityToJSON(json) {
@@ -48,7 +48,7 @@ function PlatformIdentityToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'required_traits': value['requiredTraits'],
-        'schema_id': value['schemaId'],
+        required_traits: value["requiredTraits"],
+        schema_id: value["schemaId"],
     };
 }

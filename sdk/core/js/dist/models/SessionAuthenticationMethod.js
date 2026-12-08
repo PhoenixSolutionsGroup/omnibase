@@ -32,12 +32,14 @@ function SessionAuthenticationMethodFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'additionalProperties': json['AdditionalProperties'] == null ? undefined : json['AdditionalProperties'],
-        'aal': json['aal'] == null ? undefined : json['aal'],
-        'completedAt': json['completed_at'] == null ? undefined : (new Date(json['completed_at'])),
-        'method': json['method'] == null ? undefined : json['method'],
-        'organization': json['organization'] == null ? undefined : json['organization'],
-        'provider': json['provider'] == null ? undefined : json['provider'],
+        additionalProperties: json["AdditionalProperties"] == null
+            ? undefined
+            : json["AdditionalProperties"],
+        aal: json["aal"] == null ? undefined : json["aal"],
+        completedAt: json["completed_at"] == null ? undefined : new Date(json["completed_at"]),
+        method: json["method"] == null ? undefined : json["method"],
+        organization: json["organization"] == null ? undefined : json["organization"],
+        provider: json["provider"] == null ? undefined : json["provider"],
     };
 }
 function SessionAuthenticationMethodToJSON(json) {
@@ -48,11 +50,13 @@ function SessionAuthenticationMethodToJSONTyped(value, ignoreDiscriminator = fal
         return value;
     }
     return {
-        'AdditionalProperties': value['additionalProperties'],
-        'aal': value['aal'],
-        'completed_at': value['completedAt'] == null ? value['completedAt'] : value['completedAt'].toISOString(),
-        'method': value['method'],
-        'organization': value['organization'],
-        'provider': value['provider'],
+        AdditionalProperties: value["additionalProperties"],
+        aal: value["aal"],
+        completed_at: value["completedAt"] == null
+            ? value["completedAt"]
+            : value["completedAt"].toISOString(),
+        method: value["method"],
+        organization: value["organization"],
+        provider: value["provider"],
     };
 }

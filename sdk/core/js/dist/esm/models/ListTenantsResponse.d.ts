@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { UserTenantListItem } from './UserTenantListItem';
+import type { UserTenantListItem } from "./UserTenantListItem";
 /**
  *
  * @export

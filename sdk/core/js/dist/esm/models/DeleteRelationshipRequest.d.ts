@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { SubjectSetRequest } from './SubjectSetRequest';
+import type { SubjectSetRequest } from "./SubjectSetRequest";
 /**
  *
  * @export

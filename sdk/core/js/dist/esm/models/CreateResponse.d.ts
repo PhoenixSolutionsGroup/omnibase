@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { AuthTenantInvite } from './AuthTenantInvite';
+import type { AuthTenantInvite } from "./AuthTenantInvite";
 /**
  *
  * @export

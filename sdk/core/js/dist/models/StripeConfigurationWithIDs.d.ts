@@ -9,10 +9,10 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { MeterWithStripeID } from './MeterWithStripeID';
-import type { ProductWithStripeIDs } from './ProductWithStripeIDs';
-import type { CouponWithStripeID } from './CouponWithStripeID';
-import type { PromotionCodeWithStripeID } from './PromotionCodeWithStripeID';
+import type { MeterWithStripeID } from "./MeterWithStripeID";
+import type { ProductWithStripeIDs } from "./ProductWithStripeIDs";
+import type { CouponWithStripeID } from "./CouponWithStripeID";
+import type { PromotionCodeWithStripeID } from "./PromotionCodeWithStripeID";
 /**
  *
  * @export

@@ -9,9 +9,9 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { MeterCustomerMapping } from './MeterCustomerMapping';
-import type { MeterValueSettings } from './MeterValueSettings';
-import type { MeterDefaultAggregation } from './MeterDefaultAggregation';
+import type { MeterCustomerMapping } from "./MeterCustomerMapping";
+import type { MeterValueSettings } from "./MeterValueSettings";
+import type { MeterDefaultAggregation } from "./MeterDefaultAggregation";
 /**
  *
  * @export

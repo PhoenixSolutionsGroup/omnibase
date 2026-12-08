@@ -23,9 +23,9 @@ const PlatformIdentity_1 = require("./PlatformIdentity");
  * Check if a given object implements the PlatformService interface.
  */
 function instanceOfPlatformService(value) {
-    if (!('image' in value) || value['image'] === undefined)
+    if (!("image" in value) || value["image"] === undefined)
         return false;
-    if (!('version' in value) || value['version'] === undefined)
+    if (!("version" in value) || value["version"] === undefined)
         return false;
     return true;
 }
@@ -37,15 +37,19 @@ function PlatformServiceFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'anonRole': json['anon_role'] == null ? undefined : json['anon_role'],
-        'authenticatedRole': json['authenticated_role'] == null ? undefined : json['authenticated_role'],
-        'extensions': json['extensions'] == null ? undefined : json['extensions'],
-        'identity': json['identity'] == null ? undefined : (0, PlatformIdentity_1.PlatformIdentityFromJSON)(json['identity']),
-        'image': json['image'],
-        'roles': json['roles'] == null ? undefined : json['roles'],
-        'serviceRole': json['service_role'] == null ? undefined : json['service_role'],
-        'settings': json['settings'] == null ? undefined : json['settings'],
-        'version': json['version'],
+        anonRole: json["anon_role"] == null ? undefined : json["anon_role"],
+        authenticatedRole: json["authenticated_role"] == null
+            ? undefined
+            : json["authenticated_role"],
+        extensions: json["extensions"] == null ? undefined : json["extensions"],
+        identity: json["identity"] == null
+            ? undefined
+            : (0, PlatformIdentity_1.PlatformIdentityFromJSON)(json["identity"]),
+        image: json["image"],
+        roles: json["roles"] == null ? undefined : json["roles"],
+        serviceRole: json["service_role"] == null ? undefined : json["service_role"],
+        settings: json["settings"] == null ? undefined : json["settings"],
+        version: json["version"],
     };
 }
 function PlatformServiceToJSON(json) {
@@ -56,14 +60,14 @@ function PlatformServiceToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'anon_role': value['anonRole'],
-        'authenticated_role': value['authenticatedRole'],
-        'extensions': value['extensions'],
-        'identity': (0, PlatformIdentity_1.PlatformIdentityToJSON)(value['identity']),
-        'image': value['image'],
-        'roles': value['roles'],
-        'service_role': value['serviceRole'],
-        'settings': value['settings'],
-        'version': value['version'],
+        anon_role: value["anonRole"],
+        authenticated_role: value["authenticatedRole"],
+        extensions: value["extensions"],
+        identity: (0, PlatformIdentity_1.PlatformIdentityToJSON)(value["identity"]),
+        image: value["image"],
+        roles: value["roles"],
+        service_role: value["serviceRole"],
+        settings: value["settings"],
+        version: value["version"],
     };
 }

@@ -22,7 +22,7 @@ exports.UpdateRoleRequestToJSONTyped = UpdateRoleRequestToJSONTyped;
  * Check if a given object implements the UpdateRoleRequest interface.
  */
 function instanceOfUpdateRoleRequest(value) {
-    if (!('permissions' in value) || value['permissions'] === undefined)
+    if (!("permissions" in value) || value["permissions"] === undefined)
         return false;
     return true;
 }
@@ -34,7 +34,7 @@ function UpdateRoleRequestFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'permissions': json['permissions'] == null ? null : json['permissions'],
+        permissions: json["permissions"] == null ? null : json["permissions"],
     };
 }
 function UpdateRoleRequestToJSON(json) {
@@ -45,6 +45,6 @@ function UpdateRoleRequestToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'permissions': value['permissions'],
+        permissions: value["permissions"],
     };
 }

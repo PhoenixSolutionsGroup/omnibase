@@ -9,11 +9,11 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { Coupon } from './Coupon';
-import type { Meter } from './Meter';
-import type { PromotionCode } from './PromotionCode';
-import type { Product } from './Product';
-import type { WebhookEndpointConfig } from './WebhookEndpointConfig';
+import type { Coupon } from "./Coupon";
+import type { Meter } from "./Meter";
+import type { PromotionCode } from "./PromotionCode";
+import type { Product } from "./Product";
+import type { WebhookEndpointConfig } from "./WebhookEndpointConfig";
 /**
  *
  * @export

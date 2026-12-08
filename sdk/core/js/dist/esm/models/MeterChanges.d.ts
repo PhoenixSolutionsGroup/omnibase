@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { MeterChange } from './MeterChange';
+import type { MeterChange } from "./MeterChange";
 /**
  *
  * @export

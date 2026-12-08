@@ -23,9 +23,9 @@ const ListStripeWebhooksRow_1 = require("./ListStripeWebhooksRow");
  * Check if a given object implements the ListWebhooksResponse interface.
  */
 function instanceOfListWebhooksResponse(value) {
-    if (!('count' in value) || value['count'] === undefined)
+    if (!("count" in value) || value["count"] === undefined)
         return false;
-    if (!('webhooks' in value) || value['webhooks'] === undefined)
+    if (!("webhooks" in value) || value["webhooks"] === undefined)
         return false;
     return true;
 }
@@ -37,8 +37,10 @@ function ListWebhooksResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'count': json['count'],
-        'webhooks': (json['webhooks'] == null ? null : json['webhooks'].map(ListStripeWebhooksRow_1.ListStripeWebhooksRowFromJSON)),
+        count: json["count"],
+        webhooks: json["webhooks"] == null
+            ? null
+            : json["webhooks"].map(ListStripeWebhooksRow_1.ListStripeWebhooksRowFromJSON),
     };
 }
 function ListWebhooksResponseToJSON(json) {
@@ -49,7 +51,9 @@ function ListWebhooksResponseToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'count': value['count'],
-        'webhooks': (value['webhooks'] == null ? null : value['webhooks'].map(ListStripeWebhooksRow_1.ListStripeWebhooksRowToJSON)),
+        count: value["count"],
+        webhooks: value["webhooks"] == null
+            ? null
+            : value["webhooks"].map(ListStripeWebhooksRow_1.ListStripeWebhooksRowToJSON),
     };
 }

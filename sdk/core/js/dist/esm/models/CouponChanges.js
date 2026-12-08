@@ -33,9 +33,15 @@ function CouponChangesFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'archived': json['archived'] == null ? undefined : (json['archived'].map(CouponChange_1.CouponChangeFromJSON)),
-        'created': json['created'] == null ? undefined : (json['created'].map(CouponChange_1.CouponChangeFromJSON)),
-        'updated': json['updated'] == null ? undefined : (json['updated'].map(CouponChange_1.CouponChangeFromJSON)),
+        archived: json["archived"] == null
+            ? undefined
+            : json["archived"].map(CouponChange_1.CouponChangeFromJSON),
+        created: json["created"] == null
+            ? undefined
+            : json["created"].map(CouponChange_1.CouponChangeFromJSON),
+        updated: json["updated"] == null
+            ? undefined
+            : json["updated"].map(CouponChange_1.CouponChangeFromJSON),
     };
 }
 function CouponChangesToJSON(json) {
@@ -46,8 +52,14 @@ function CouponChangesToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'archived': value['archived'] == null ? undefined : (value['archived'].map(CouponChange_1.CouponChangeToJSON)),
-        'created': value['created'] == null ? undefined : (value['created'].map(CouponChange_1.CouponChangeToJSON)),
-        'updated': value['updated'] == null ? undefined : (value['updated'].map(CouponChange_1.CouponChangeToJSON)),
+        archived: value["archived"] == null
+            ? undefined
+            : value["archived"].map(CouponChange_1.CouponChangeToJSON),
+        created: value["created"] == null
+            ? undefined
+            : value["created"].map(CouponChange_1.CouponChangeToJSON),
+        updated: value["updated"] == null
+            ? undefined
+            : value["updated"].map(CouponChange_1.CouponChangeToJSON),
     };
 }

@@ -32,9 +32,9 @@ function ErrorDetailFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'location': json['location'] == null ? undefined : json['location'],
-        'message': json['message'] == null ? undefined : json['message'],
-        'value': json['value'] == null ? undefined : json['value'],
+        location: json["location"] == null ? undefined : json["location"],
+        message: json["message"] == null ? undefined : json["message"],
+        value: json["value"] == null ? undefined : json["value"],
     };
 }
 function ErrorDetailToJSON(json) {
@@ -45,8 +45,8 @@ function ErrorDetailToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'location': value['location'],
-        'message': value['message'],
-        'value': value['value'],
+        location: value["location"],
+        message: value["message"],
+        value: value["value"],
     };
 }

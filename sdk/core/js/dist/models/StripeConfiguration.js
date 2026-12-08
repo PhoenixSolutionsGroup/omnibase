@@ -27,9 +27,9 @@ const WebhookEndpointConfig_1 = require("./WebhookEndpointConfig");
  * Check if a given object implements the StripeConfiguration interface.
  */
 function instanceOfStripeConfiguration(value) {
-    if (!('products' in value) || value['products'] === undefined)
+    if (!("products" in value) || value["products"] === undefined)
         return false;
-    if (!('version' in value) || value['version'] === undefined)
+    if (!("version" in value) || value["version"] === undefined)
         return false;
     return true;
 }
@@ -41,12 +41,22 @@ function StripeConfigurationFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'coupons': json['coupons'] == null ? undefined : (json['coupons'].map(Coupon_1.CouponFromJSON)),
-        'meters': json['meters'] == null ? undefined : (json['meters'].map(Meter_1.MeterFromJSON)),
-        'products': (json['products'] == null ? null : json['products'].map(Product_1.ProductFromJSON)),
-        'promotionCodes': json['promotion_codes'] == null ? undefined : (json['promotion_codes'].map(PromotionCode_1.PromotionCodeFromJSON)),
-        'version': json['version'],
-        'webhooks': json['webhooks'] == null ? undefined : (json['webhooks'].map(WebhookEndpointConfig_1.WebhookEndpointConfigFromJSON)),
+        coupons: json["coupons"] == null
+            ? undefined
+            : json["coupons"].map(Coupon_1.CouponFromJSON),
+        meters: json["meters"] == null
+            ? undefined
+            : json["meters"].map(Meter_1.MeterFromJSON),
+        products: json["products"] == null
+            ? null
+            : json["products"].map(Product_1.ProductFromJSON),
+        promotionCodes: json["promotion_codes"] == null
+            ? undefined
+            : json["promotion_codes"].map(PromotionCode_1.PromotionCodeFromJSON),
+        version: json["version"],
+        webhooks: json["webhooks"] == null
+            ? undefined
+            : json["webhooks"].map(WebhookEndpointConfig_1.WebhookEndpointConfigFromJSON),
     };
 }
 function StripeConfigurationToJSON(json) {
@@ -57,11 +67,21 @@ function StripeConfigurationToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'coupons': value['coupons'] == null ? undefined : (value['coupons'].map(Coupon_1.CouponToJSON)),
-        'meters': value['meters'] == null ? undefined : (value['meters'].map(Meter_1.MeterToJSON)),
-        'products': (value['products'] == null ? null : value['products'].map(Product_1.ProductToJSON)),
-        'promotion_codes': value['promotionCodes'] == null ? undefined : (value['promotionCodes'].map(PromotionCode_1.PromotionCodeToJSON)),
-        'version': value['version'],
-        'webhooks': value['webhooks'] == null ? undefined : (value['webhooks'].map(WebhookEndpointConfig_1.WebhookEndpointConfigToJSON)),
+        coupons: value["coupons"] == null
+            ? undefined
+            : value["coupons"].map(Coupon_1.CouponToJSON),
+        meters: value["meters"] == null
+            ? undefined
+            : value["meters"].map(Meter_1.MeterToJSON),
+        products: value["products"] == null
+            ? null
+            : value["products"].map(Product_1.ProductToJSON),
+        promotion_codes: value["promotionCodes"] == null
+            ? undefined
+            : value["promotionCodes"].map(PromotionCode_1.PromotionCodeToJSON),
+        version: value["version"],
+        webhooks: value["webhooks"] == null
+            ? undefined
+            : value["webhooks"].map(WebhookEndpointConfig_1.WebhookEndpointConfigToJSON),
     };
 }

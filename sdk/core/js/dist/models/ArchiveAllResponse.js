@@ -22,15 +22,15 @@ exports.ArchiveAllResponseToJSONTyped = ArchiveAllResponseToJSONTyped;
  * Check if a given object implements the ArchiveAllResponse interface.
  */
 function instanceOfArchiveAllResponse(value) {
-    if (!('archiveErrors' in value) || value['archiveErrors'] === undefined)
+    if (!("archiveErrors" in value) || value["archiveErrors"] === undefined)
         return false;
-    if (!('archivedItems' in value) || value['archivedItems'] === undefined)
+    if (!("archivedItems" in value) || value["archivedItems"] === undefined)
         return false;
-    if (!('message' in value) || value['message'] === undefined)
+    if (!("message" in value) || value["message"] === undefined)
         return false;
-    if (!('totalArchived' in value) || value['totalArchived'] === undefined)
+    if (!("totalArchived" in value) || value["totalArchived"] === undefined)
         return false;
-    if (!('totalErrors' in value) || value['totalErrors'] === undefined)
+    if (!("totalErrors" in value) || value["totalErrors"] === undefined)
         return false;
     return true;
 }
@@ -42,12 +42,12 @@ function ArchiveAllResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'archiveErrors': json['archive_errors'] == null ? null : json['archive_errors'],
-        'archivedItems': json['archived_items'] == null ? null : json['archived_items'],
-        'message': json['message'],
-        'totalArchived': json['total_archived'],
-        'totalErrors': json['total_errors'],
-        'warning': json['warning'] == null ? undefined : json['warning'],
+        archiveErrors: json["archive_errors"] == null ? null : json["archive_errors"],
+        archivedItems: json["archived_items"] == null ? null : json["archived_items"],
+        message: json["message"],
+        totalArchived: json["total_archived"],
+        totalErrors: json["total_errors"],
+        warning: json["warning"] == null ? undefined : json["warning"],
     };
 }
 function ArchiveAllResponseToJSON(json) {
@@ -58,11 +58,11 @@ function ArchiveAllResponseToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'archive_errors': value['archiveErrors'],
-        'archived_items': value['archivedItems'],
-        'message': value['message'],
-        'total_archived': value['totalArchived'],
-        'total_errors': value['totalErrors'],
-        'warning': value['warning'],
+        archive_errors: value["archiveErrors"],
+        archived_items: value["archivedItems"],
+        message: value["message"],
+        total_archived: value["totalArchived"],
+        total_errors: value["totalErrors"],
+        warning: value["warning"],
     };
 }

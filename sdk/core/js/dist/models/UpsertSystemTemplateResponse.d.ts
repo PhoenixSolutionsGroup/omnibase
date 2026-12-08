@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { EmailSystemTemplate } from './EmailSystemTemplate';
+import type { EmailSystemTemplate } from "./EmailSystemTemplate";
 /**
  *
  * @export

@@ -32,7 +32,7 @@ function ArchiveAllInputBodyFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'force': json['force'] == null ? undefined : json['force'],
+        force: json["force"] == null ? undefined : json["force"],
     };
 }
 function ArchiveAllInputBodyToJSON(json) {
@@ -43,6 +43,6 @@ function ArchiveAllInputBodyToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'force': value['force'],
+        force: value["force"],
     };
 }

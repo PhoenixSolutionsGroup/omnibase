@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { PlatformIdentity } from './PlatformIdentity';
+import type { PlatformIdentity } from "./PlatformIdentity";
 /**
  *
  * @export

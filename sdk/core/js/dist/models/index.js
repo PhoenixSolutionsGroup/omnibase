@@ -96,6 +96,8 @@ __exportStar(require("./ParsedNamespaceDefinition"), exports);
 __exportStar(require("./PendingMigration"), exports);
 __exportStar(require("./Platform"), exports);
 __exportStar(require("./PlatformIdentity"), exports);
+__exportStar(require("./PlatformMigrationFile"), exports);
+__exportStar(require("./PlatformMigrationsResponse"), exports);
 __exportStar(require("./PlatformRequirements"), exports);
 __exportStar(require("./PlatformService"), exports);
 __exportStar(require("./Price"), exports);

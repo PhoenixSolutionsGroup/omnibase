@@ -33,9 +33,15 @@ function PromotionCodeChangesFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'created': json['created'] == null ? undefined : (json['created'].map(PromotionCodeChange_1.PromotionCodeChangeFromJSON)),
-        'deactivated': json['deactivated'] == null ? undefined : (json['deactivated'].map(PromotionCodeChange_1.PromotionCodeChangeFromJSON)),
-        'updated': json['updated'] == null ? undefined : (json['updated'].map(PromotionCodeChange_1.PromotionCodeChangeFromJSON)),
+        created: json["created"] == null
+            ? undefined
+            : json["created"].map(PromotionCodeChange_1.PromotionCodeChangeFromJSON),
+        deactivated: json["deactivated"] == null
+            ? undefined
+            : json["deactivated"].map(PromotionCodeChange_1.PromotionCodeChangeFromJSON),
+        updated: json["updated"] == null
+            ? undefined
+            : json["updated"].map(PromotionCodeChange_1.PromotionCodeChangeFromJSON),
     };
 }
 function PromotionCodeChangesToJSON(json) {
@@ -46,8 +52,14 @@ function PromotionCodeChangesToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'created': value['created'] == null ? undefined : (value['created'].map(PromotionCodeChange_1.PromotionCodeChangeToJSON)),
-        'deactivated': value['deactivated'] == null ? undefined : (value['deactivated'].map(PromotionCodeChange_1.PromotionCodeChangeToJSON)),
-        'updated': value['updated'] == null ? undefined : (value['updated'].map(PromotionCodeChange_1.PromotionCodeChangeToJSON)),
+        created: value["created"] == null
+            ? undefined
+            : value["created"].map(PromotionCodeChange_1.PromotionCodeChangeToJSON),
+        deactivated: value["deactivated"] == null
+            ? undefined
+            : value["deactivated"].map(PromotionCodeChange_1.PromotionCodeChangeToJSON),
+        updated: value["updated"] == null
+            ? undefined
+            : value["updated"].map(PromotionCodeChange_1.PromotionCodeChangeToJSON),
     };
 }

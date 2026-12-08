@@ -9,8 +9,8 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { ConfigHistoryItem } from './ConfigHistoryItem';
-import type { ConfigHistoryPagination } from './ConfigHistoryPagination';
+import type { ConfigHistoryItem } from "./ConfigHistoryItem";
+import type { ConfigHistoryPagination } from "./ConfigHistoryPagination";
 /**
  *
  * @export

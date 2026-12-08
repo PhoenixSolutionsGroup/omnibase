@@ -25,13 +25,14 @@ const MeterDefaultAggregation_1 = require("./MeterDefaultAggregation");
  * Check if a given object implements the MeterWithStripeID interface.
  */
 function instanceOfMeterWithStripeID(value) {
-    if (!('defaultAggregation' in value) || value['defaultAggregation'] === undefined)
+    if (!("defaultAggregation" in value) ||
+        value["defaultAggregation"] === undefined)
         return false;
-    if (!('displayName' in value) || value['displayName'] === undefined)
+    if (!("displayName" in value) || value["displayName"] === undefined)
         return false;
-    if (!('eventName' in value) || value['eventName'] === undefined)
+    if (!("eventName" in value) || value["eventName"] === undefined)
         return false;
-    if (!('id' in value) || value['id'] === undefined)
+    if (!("id" in value) || value["id"] === undefined)
         return false;
     return true;
 }
@@ -43,13 +44,17 @@ function MeterWithStripeIDFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'customerMapping': json['customer_mapping'] == null ? undefined : (0, MeterCustomerMapping_1.MeterCustomerMappingFromJSON)(json['customer_mapping']),
-        'defaultAggregation': (0, MeterDefaultAggregation_1.MeterDefaultAggregationFromJSON)(json['default_aggregation']),
-        'displayName': json['display_name'],
-        'eventName': json['event_name'],
-        'id': json['id'],
-        'stripeId': json['stripe_id'] == null ? undefined : json['stripe_id'],
-        'valueSettings': json['value_settings'] == null ? undefined : (0, MeterValueSettings_1.MeterValueSettingsFromJSON)(json['value_settings']),
+        customerMapping: json["customer_mapping"] == null
+            ? undefined
+            : (0, MeterCustomerMapping_1.MeterCustomerMappingFromJSON)(json["customer_mapping"]),
+        defaultAggregation: (0, MeterDefaultAggregation_1.MeterDefaultAggregationFromJSON)(json["default_aggregation"]),
+        displayName: json["display_name"],
+        eventName: json["event_name"],
+        id: json["id"],
+        stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
+        valueSettings: json["value_settings"] == null
+            ? undefined
+            : (0, MeterValueSettings_1.MeterValueSettingsFromJSON)(json["value_settings"]),
     };
 }
 function MeterWithStripeIDToJSON(json) {
@@ -60,12 +65,12 @@ function MeterWithStripeIDToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'customer_mapping': (0, MeterCustomerMapping_1.MeterCustomerMappingToJSON)(value['customerMapping']),
-        'default_aggregation': (0, MeterDefaultAggregation_1.MeterDefaultAggregationToJSON)(value['defaultAggregation']),
-        'display_name': value['displayName'],
-        'event_name': value['eventName'],
-        'id': value['id'],
-        'stripe_id': value['stripeId'],
-        'value_settings': (0, MeterValueSettings_1.MeterValueSettingsToJSON)(value['valueSettings']),
+        customer_mapping: (0, MeterCustomerMapping_1.MeterCustomerMappingToJSON)(value["customerMapping"]),
+        default_aggregation: (0, MeterDefaultAggregation_1.MeterDefaultAggregationToJSON)(value["defaultAggregation"]),
+        display_name: value["displayName"],
+        event_name: value["eventName"],
+        id: value["id"],
+        stripe_id: value["stripeId"],
+        value_settings: (0, MeterValueSettings_1.MeterValueSettingsToJSON)(value["valueSettings"]),
     };
 }

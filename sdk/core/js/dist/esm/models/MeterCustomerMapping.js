@@ -22,9 +22,9 @@ exports.MeterCustomerMappingToJSONTyped = MeterCustomerMappingToJSONTyped;
  * Check if a given object implements the MeterCustomerMapping interface.
  */
 function instanceOfMeterCustomerMapping(value) {
-    if (!('eventPayloadKey' in value) || value['eventPayloadKey'] === undefined)
+    if (!("eventPayloadKey" in value) || value["eventPayloadKey"] === undefined)
         return false;
-    if (!('type' in value) || value['type'] === undefined)
+    if (!("type" in value) || value["type"] === undefined)
         return false;
     return true;
 }
@@ -36,8 +36,8 @@ function MeterCustomerMappingFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'eventPayloadKey': json['event_payload_key'],
-        'type': json['type'],
+        eventPayloadKey: json["event_payload_key"],
+        type: json["type"],
     };
 }
 function MeterCustomerMappingToJSON(json) {
@@ -48,7 +48,7 @@ function MeterCustomerMappingToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'event_payload_key': value['eventPayloadKey'],
-        'type': value['type'],
+        event_payload_key: value["eventPayloadKey"],
+        type: value["type"],
     };
 }

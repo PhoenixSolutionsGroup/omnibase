@@ -22,13 +22,13 @@ exports.RelationMetadataResponseToJSONTyped = RelationMetadataResponseToJSONType
  * Check if a given object implements the RelationMetadataResponse interface.
  */
 function instanceOfRelationMetadataResponse(value) {
-    if (!('displayName' in value) || value['displayName'] === undefined)
+    if (!("displayName" in value) || value["displayName"] === undefined)
         return false;
-    if (!('group' in value) || value['group'] === undefined)
+    if (!("group" in value) || value["group"] === undefined)
         return false;
-    if (!('name' in value) || value['name'] === undefined)
+    if (!("name" in value) || value["name"] === undefined)
         return false;
-    if (!('subGroup' in value) || value['subGroup'] === undefined)
+    if (!("subGroup" in value) || value["subGroup"] === undefined)
         return false;
     return true;
 }
@@ -40,10 +40,10 @@ function RelationMetadataResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'displayName': json['display_name'],
-        'group': json['group'],
-        'name': json['name'],
-        'subGroup': json['sub_group'],
+        displayName: json["display_name"],
+        group: json["group"],
+        name: json["name"],
+        subGroup: json["sub_group"],
     };
 }
 function RelationMetadataResponseToJSON(json) {
@@ -54,9 +54,9 @@ function RelationMetadataResponseToJSONTyped(value, ignoreDiscriminator = false)
         return value;
     }
     return {
-        'display_name': value['displayName'],
-        'group': value['group'],
-        'name': value['name'],
-        'sub_group': value['subGroup'],
+        display_name: value["displayName"],
+        group: value["group"],
+        name: value["name"],
+        sub_group: value["subGroup"],
     };
 }

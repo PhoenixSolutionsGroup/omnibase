@@ -22,7 +22,7 @@ exports.MeterDefaultAggregationToJSONTyped = MeterDefaultAggregationToJSONTyped;
  * Check if a given object implements the MeterDefaultAggregation interface.
  */
 function instanceOfMeterDefaultAggregation(value) {
-    if (!('formula' in value) || value['formula'] === undefined)
+    if (!("formula" in value) || value["formula"] === undefined)
         return false;
     return true;
 }
@@ -34,7 +34,7 @@ function MeterDefaultAggregationFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'formula': json['formula'],
+        formula: json["formula"],
     };
 }
 function MeterDefaultAggregationToJSON(json) {
@@ -45,6 +45,6 @@ function MeterDefaultAggregationToJSONTyped(value, ignoreDiscriminator = false) 
         return value;
     }
     return {
-        'formula': value['formula'],
+        formula: value["formula"],
     };
 }

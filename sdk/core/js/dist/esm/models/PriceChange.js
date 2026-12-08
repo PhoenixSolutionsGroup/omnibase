@@ -22,11 +22,11 @@ exports.PriceChangeToJSONTyped = PriceChangeToJSONTyped;
  * Check if a given object implements the PriceChange interface.
  */
 function instanceOfPriceChange(value) {
-    if (!('action' in value) || value['action'] === undefined)
+    if (!("action" in value) || value["action"] === undefined)
         return false;
-    if (!('priceId' in value) || value['priceId'] === undefined)
+    if (!("priceId" in value) || value["priceId"] === undefined)
         return false;
-    if (!('productId' in value) || value['productId'] === undefined)
+    if (!("productId" in value) || value["productId"] === undefined)
         return false;
     return true;
 }
@@ -38,10 +38,10 @@ function PriceChangeFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'action': json['action'],
-        'priceId': json['price_id'],
-        'productId': json['product_id'],
-        'stripeId': json['stripe_id'] == null ? undefined : json['stripe_id'],
+        action: json["action"],
+        priceId: json["price_id"],
+        productId: json["product_id"],
+        stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
     };
 }
 function PriceChangeToJSON(json) {
@@ -52,9 +52,9 @@ function PriceChangeToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'action': value['action'],
-        'price_id': value['priceId'],
-        'product_id': value['productId'],
-        'stripe_id': value['stripeId'],
+        action: value["action"],
+        price_id: value["priceId"],
+        product_id: value["productId"],
+        stripe_id: value["stripeId"],
     };
 }
