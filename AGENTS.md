@@ -12,7 +12,7 @@ This repository contains the open-source OmniBase platform: the REST API, CLI, S
 - **Payments** — Stripe checkout, invoices, subscriptions, metered usage, and customer portal.
 - **Email** — templates and send APIs.
 - **Workers** — Bun edge functions, cron jobs, and queues. The deployment `path` in `omnibase.toml` points at the worker directory, which can be the whole application.
-- **Managed hosting** — branches, domains, environment variables, and deploys through `omnibase cloud`.
+- **Managed hosting** — branches, domains, environment variables, and deploys through the omnibase CLI.
 - **SDKs** — `@omnibase/core-js`, `@omnibase/nextjs`, `@omnibase/react`, and `@omnibase/shadcn`.
 
 ## Documentation

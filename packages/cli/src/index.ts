@@ -6,15 +6,18 @@ import * as path from "node:path";
 import { Command } from "commander";
 import packageJson from "../package.json";
 import { addAuthCommands } from "./commands/auth";
-import { addCloudCommands } from "./commands/cloud";
-import { addDbCommands } from "./commands/db";
+import { addBranchCommands } from "./commands/branch";
+import { addConfigCommands } from "./commands/config";
 import { addDocsCommands } from "./commands/docs";
+import { addDomainsCommands } from "./commands/domains";
 import { addEmailCommands } from "./commands/email";
-import { addEnvironmentCommands } from "./commands/environment";
+import { addMigrateCommands } from "./commands/migrate";
 import { addPermissionsCommands } from "./commands/permissions";
-import { addRestartCommands } from "./commands/restart";
+import { addPolicyCommands } from "./commands/policy";
 import { addStripeCommands } from "./commands/stripe";
 import { addSyncCommands } from "./commands/sync";
+import { addTypegenCommands } from "./commands/typegen";
+import { addWorkersCommands } from "./commands/workers";
 import { writeAgentPointers } from "./utils/agent-files";
 import {
 	loadConfig,
@@ -270,7 +273,7 @@ program
 			"(and `omnibase/.env.local` for the local environment), plus the " +
 			"deployment's wrangler " +
 			"`[vars]` after `{VAR}` interpolation. See the env resolution model on " +
-			"the [`cloud env`](/cli/cloud/env) page.\n\n" +
+			"the [`config`](/cli/config) page.\n\n" +
 			"```bash\n" +
 			"omnibase start\n" +
 			"omnibase start -d\n" +
@@ -488,34 +491,18 @@ program
 		}
 	});
 
-// Add environment commands
-addEnvironmentCommands(program);
-
-// Add permissions commands
 addPermissionsCommands(program);
-
-// Add auth commands
 addAuthCommands(program);
-
-// Add stripe commands
 addStripeCommands(program);
-
-// Add email commands
 addEmailCommands(program);
-
-// Add database commands
-addDbCommands(program);
-
-// Add cloud commands
-addCloudCommands(program);
-
-// Add sync commands
+addMigrateCommands(program);
+addPolicyCommands(program);
+addTypegenCommands(program);
+addBranchCommands(program);
+addConfigCommands(program);
+addWorkersCommands(program);
+addDomainsCommands(program);
 addSyncCommands(program);
-
-// Add restart commands
-addRestartCommands(program);
-
-// Add docs commands
 addDocsCommands(program);
 
 if (require.main === module) {

@@ -179,7 +179,7 @@ jobs:
             echo "::error::OMNIBASE_API_KEY repository secret is required"
             exit 1
           fi
-          bun packages/cli/src/index.ts cloud login "$OMNIBASE_API_KEY" \
+          bun packages/cli/src/index.ts auth login "$OMNIBASE_API_KEY" \
             --url https://api.omnibase.tech \
             --name ci
 
@@ -193,7 +193,7 @@ jobs:
           if [ -n "$COOKIE_DOMAIN" ]; then
             COOKIE_ARGS=(--cookie-domain "$COOKIE_DOMAIN")
           fi
-          bun packages/cli/src/index.ts cloud branch env "$DEPLOY_ENV" \
+          bun packages/cli/src/index.ts branch env "$DEPLOY_ENV" \
             --worker-domain "$WORKER_DOMAIN" \
             "${COOKIE_ARGS[@]}" \
             --output "$ENV_FILE"
@@ -207,4 +207,4 @@ jobs:
           ' >> "$ENV_FILE"
 
       - name: Deploy ${{ matrix.app }}
-        run: bun packages/cli/src/index.ts --env "$DEPLOY_ENV" cloud workers deploy --name "${{ matrix.app }}"
+        run: bun packages/cli/src/index.ts --env "$DEPLOY_ENV" workers deploy --name "${{ matrix.app }}"

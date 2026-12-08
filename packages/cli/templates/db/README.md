@@ -8,10 +8,10 @@ This directory contains SQL migration files that can be applied to your OmniBase
 
 ```bash
 # Interactive mode (prompts for name)
-omnibase db migrate new
+omnibase migrate new
 
 # Or provide name directly
-omnibase db migrate new --name create_users_table
+omnibase migrate new --name create_users_table
 ```
 
 This creates a timestamped migration file like `1729507200_create_users_table.sql`.
@@ -24,12 +24,12 @@ Add your SQL commands to the generated file.
 
 ```bash
 # Apply to default environment
-omnibase db migrate apply
+omnibase migrate apply
 ```
 
 ## File Naming Convention
 
-Migration files are automatically named with timestamps when using `omnibase db migrate new`:
+Migration files are automatically named with timestamps when using `omnibase migrate new`:
 
 - `{TIMESTAMP}_{description}.sql` (e.g., `1729507200_create_users_table.sql`)
 
@@ -47,23 +47,23 @@ Uploaded migrations are applied with Atlas. Existing golang-migrate histories ar
 
 ```bash
 # Interactive mode
-omnibase db migrate new
+omnibase migrate new
 
 # With name flag
-omnibase db migrate new --name add_user_indexes
+omnibase migrate new --name add_user_indexes
 
 # Custom directory
-omnibase db migrate new --dir custom/migrations --name init_schema
+omnibase migrate new --dir custom/migrations --name init_schema
 ```
 
 ### Apply Migrations
 
 ```bash
 # Default directory (omnibase/db/)
-omnibase db migrate push
+omnibase migrate push
 
 # Specific environment
-omnibase db migrate push --env prod
+omnibase migrate push --env prod
 ```
 
 ## Requirements
@@ -74,7 +74,7 @@ omnibase db migrate push --env prod
 
 ## Example Migration File
 
-When you run `omnibase db migrate new`, a file is created with this template:
+When you run `omnibase migrate new`, a file is created with this template:
 
 **1729507200_create_users.sql:**
 

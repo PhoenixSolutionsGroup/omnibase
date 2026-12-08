@@ -24,8 +24,6 @@ jobs:
     env:
       BRANCH_NAME: pr-${{ github.event.pull_request.number }}
       MANAGED_HOSTING_API_URL: https://api.omnibase.tech
-      PREVIEW_REGION: ${{ vars.OMNIBASE_PREVIEW_REGION || 'eu' }}
-      PREVIEW_TIER: ${{ vars.OMNIBASE_PREVIEW_TIER || 'shared_starter' }}
       WORKER_DOMAIN: ${{ vars.OMNIBASE_WORKER_DOMAIN || 'workers.omnibase.tech' }}
       COOKIE_DOMAIN: ${{ vars.OMNIBASE_COOKIE_DOMAIN }}
     steps:
@@ -61,22 +59,13 @@ jobs:
             echo "::error::OMNIBASE_API_KEY repository secret is required"
             exit 1
           fi
-          bun packages/cli/src/index.ts cloud login "$OMNIBASE_API_KEY" \
+          bun packages/cli/src/index.ts auth login "$OMNIBASE_API_KEY" \
             --url "$MANAGED_HOSTING_API_URL" \
             --name ci
 
       - name: Provision branch
-        env:
-          OMNIBASE_BILLING_EMAIL: ${{ secrets.OMNIBASE_BILLING_EMAIL }}
         run: |
-          if [ -z "$OMNIBASE_BILLING_EMAIL" ]; then
-            echo "::error::OMNIBASE_BILLING_EMAIL repository secret is required"
-            exit 1
-          fi
-          bun packages/cli/src/index.ts cloud branch ensure "$BRANCH_NAME" \
-            --region "$PREVIEW_REGION" \
-            --tier "$PREVIEW_TIER" \
-            --email "$OMNIBASE_BILLING_EMAIL" \
+          bun packages/cli/src/index.ts branch ensure "$BRANCH_NAME" \
             --timeout 1800 \
             --health-timeout 600 \
             --json > "$RUNNER_TEMP/branch.json"
@@ -93,7 +82,7 @@ jobs:
           if [ -n "$COOKIE_DOMAIN" ]; then
             COOKIE_ARGS=(--cookie-domain "$COOKIE_DOMAIN")
           fi
-          bun packages/cli/src/index.ts cloud branch env "$BRANCH_NAME" \
+          bun packages/cli/src/index.ts branch env "$BRANCH_NAME" \
             --worker-domain "$WORKER_DOMAIN" \
             "${COOKIE_ARGS[@]}" \
             --output "$ENV_FILE"
@@ -112,10 +101,10 @@ jobs:
           append_env COOKIE_SECRET "$PREVIEW_COOKIE_SECRET"
 
       - name: Sync branch data
-        run: bun packages/cli/src/index.ts --env "$BRANCH_NAME" sync permissions db env
+        run: bun packages/cli/src/index.ts --env "$BRANCH_NAME" sync permissions db config
 
       - name: Deploy Next.js apps
-        run: bun packages/cli/src/index.ts --env "$BRANCH_NAME" cloud workers deploy --all
+        run: bun packages/cli/src/index.ts --env "$BRANCH_NAME" workers deploy --all
 
       - name: Resolve preview URLs
         id: preview
@@ -214,13 +203,13 @@ jobs:
             echo "::error::OMNIBASE_API_KEY repository secret is required"
             exit 1
           fi
-          bun packages/cli/src/index.ts cloud login "$OMNIBASE_API_KEY" \
+          bun packages/cli/src/index.ts auth login "$OMNIBASE_API_KEY" \
             --url "$MANAGED_HOSTING_API_URL" \
             --name ci
 
       - name: Delete branch
         run: |
-          bun packages/cli/src/index.ts cloud branch rm "$BRANCH_NAME" --if-exists
+          bun packages/cli/src/index.ts branch rm "$BRANCH_NAME" --if-exists
 
       - name: Update preview comment
         env:

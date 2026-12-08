@@ -57,7 +57,7 @@ bun install
 bun dev
 
 # Deploy to Omnibase
-omnibase cloud workers deploy
+omnibase workers deploy
 ```
 
 Your worker will be deployed globally on Cloudflare's edge network via Omnibase.
@@ -187,7 +187,7 @@ app.get("/api/data", async (c) => {
 ```
 
 <Callout type="info">
-When you deploy with `omnibase cloud workers deploy --env production`, the CLI resolves variables from `omnibase/.env.production` and injects them into the build and the packaged worker.
+When you deploy with `omnibase workers deploy --env production`, the CLI resolves variables from `omnibase/.env.production` and injects them into the build and the packaged worker.
 </Callout>
 
 ## Deployment
@@ -208,15 +208,15 @@ Access at `http://localhost:8787`
 Deploy your workers to Omnibase Cloud:
 
 ```bash
-omnibase cloud workers deploy
+omnibase workers deploy
 ```
 
 For specific environments:
 
 ```bash
-omnibase cloud workers deploy --env production
-omnibase cloud workers deploy --env staging
-omnibase cloud workers deploy --env dev
+omnibase workers deploy --env production
+omnibase workers deploy --env staging
+omnibase workers deploy --env dev
 ```
 
 Your worker will be deployed globally on Cloudflare's edge network and accessible at your project's worker URL.

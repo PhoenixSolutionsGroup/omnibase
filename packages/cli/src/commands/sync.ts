@@ -4,7 +4,7 @@ import { DatabaseMigrationService } from "../services/db/migrate";
 import { getCommandContextWithEnv } from "../utils/context";
 import { selectEnvironment } from "../utils/environment";
 import { logger } from "../utils/logger";
-import { pushEnvConfig } from "./cloud";
+import { pushEnvConfig } from "./config";
 import { pushEmailTemplates } from "./email";
 import { pushPermissions } from "./permissions";
 import { pushStripeConfig } from "./stripe";
@@ -47,8 +47,8 @@ const SERVICES: SyncService[] = [
 		push: pushStripeConfig,
 	},
 	{
-		name: "env",
-		label: "Environment",
+		name: "config",
+		label: "Config",
 		description: "Environment configuration (cloud only)",
 		push: pushEnvConfig,
 		cloudOnly: true,
@@ -117,7 +117,7 @@ export function addSyncCommands(program: Command): void {
 			"Push local project configuration to the selected environment.\n\n" +
 				"Available services: `permissions` (Ory Keto namespaces), `db` (SQL " +
 				"migration files), `email` (HTML templates), `stripe` (product/price " +
-				"config), and `env` (environment config, cloud only).\n\n" +
+				"config), and `config` (environment config, cloud only).\n\n" +
 				"With no arguments an interactive multi-select shows the available " +
 				"services (all pre-checked). Pass service names directly, or `all` to " +
 				"sync every service available for the environment. Cloud-only services " +

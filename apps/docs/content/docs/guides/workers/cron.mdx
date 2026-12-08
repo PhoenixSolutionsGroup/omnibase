@@ -103,7 +103,7 @@ async function performScheduledTask(env: EnvVars) {
 Deploy your worker with the cron schedules:
 
 ```bash
-omnibase cloud workers deploy --env production
+omnibase workers deploy --env production
 ```
 
 Your cron jobs are now active and will run according to the defined schedules.
@@ -466,9 +466,9 @@ Deploy your worker with cron schedules:
 
 ```bash
 # Deploy to specific environment
-omnibase cloud workers deploy --env production
-omnibase cloud workers deploy --env staging
-omnibase cloud workers deploy --env dev
+omnibase workers deploy --env production
+omnibase workers deploy --env staging
+omnibase workers deploy --env dev
 ```
 
 The CLI automatically reads cron schedules from `wrangler.toml` and configures them on Cloudflare Workers.
