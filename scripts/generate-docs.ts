@@ -1141,55 +1141,52 @@ async function generateOpenAPIDocs(): Promise<void> {
 	const schemas = spec.components?.schemas ?? {};
 	if (spec.info) spec.info.version = apiVersion;
 
-	const tagMap: Record<string, string> = {
-		V1Auth: "V1 Auth",
-		V1Configuration: "V1 Configuration",
-		V1Database: "V1 Database",
-		V1Payments: "V1 Payments",
-		V1Permissions: "V1 Permissions",
-		V1Storage: "V1 Storage",
-		V1Stripe: "V1 Stripe",
-		V1TenantsLifecycle: "V1 Tenants",
-		V1TenantsSubscriptions: "V1 Tenants",
-		V1TenantsRoles: "V1 Tenants",
-		V1TenantsUsers: "V1 Tenants",
-		V1TenantsInvites: "V1 Tenants",
-	};
 	const tagOrder = [
-		"V1 Auth",
-		"V1 Configuration",
-		"V1 Database",
-		"V1 Payments",
-		"V1 Permissions",
-		"V1 Storage",
-		"V1 Stripe",
-		"V1 Tenants",
+		"Auth",
+		"Tenants",
+		"Members",
+		"Invites",
+		"Roles",
+		"Permissions",
+		"Platform",
+		"Storage",
+		"Database",
+		"Stripe",
+		"StripeConfig",
+		"Email",
 	];
 
 	const tagDescriptions: Record<string, string> = {
 		Auth: "Sessions, identities, and tenant switching",
-		Configuration: "Database migrations, email templates, and Stripe config",
-		Database: "Migration status and database type generation",
-		Payments: "Checkout, invoices, metered usage, and customer portals",
+		Tenants: "Tenant lifecycle and active tenant",
+		Members: "Tenant members and their assigned roles",
+		Invites: "Tenant invitations and acceptance",
+		Roles: "Tenant role definitions and assignments",
 		Permissions: "Relationship-based access control checks",
+		Platform: "Platform service requirements",
 		Storage: "File uploads, downloads, and object visibility",
+		Database: "Migration status and database type generation",
 		Stripe: "Products, prices, meters, and webhook configuration",
-		Tenants: "Tenants, roles, subscriptions, and invitations",
+		StripeConfig: "Stripe configuration management and history",
+		Email: "Email templates and sending",
 	};
 
 	const tagIcons: Record<string, string> = {
 		Auth: "KeyRound",
-		Configuration: "Settings",
-		Database: "Database",
-		Payments: "CreditCard",
+		Tenants: "Building2",
+		Members: "Users",
+		Invites: "UserPlus",
+		Roles: "UserCog",
 		Permissions: "Shield",
+		Platform: "Settings",
 		Storage: "HardDrive",
+		Database: "Database",
 		Stripe: "Layers",
-		Tenants: "Users",
+		StripeConfig: "Settings",
+		Email: "Mail",
 	};
 
-	const displayTag = (tag: string) =>
-		tagMap[tag] ?? tag.replace(/^(V\d+)\s*(.+)$/i, "$1 $2");
+	const displayTag = (tag: string) => tag;
 
 	const tags = new Set<string>();
 	for (const operations of Object.values(spec.paths ?? {})) {
@@ -1392,13 +1389,16 @@ async function generateOpenAPIDocs(): Promise<void> {
 
 		const icons = [
 			"KeyRound",
-			"Settings",
-			"Database",
-			"CreditCard",
-			"Shield",
-			"HardDrive",
-			"Layers",
+			"Building2",
 			"Users",
+			"UserPlus",
+			"UserCog",
+			"Shield",
+			"Settings",
+			"HardDrive",
+			"Database",
+			"Layers",
+			"Mail",
 			"Box",
 		];
 		await writeFile(
