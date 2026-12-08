@@ -1016,114 +1016,9 @@ export function findPostgresById(
 	return (plan.postgres ?? []).find((postgres) => postgres.id === postgresId);
 }
 
-async function fetchManagedPlans(
-	api: ReturnType<typeof createProfileClient>,
-): Promise<ManagedPlan[]> {
-	const response = await api.get("/api/v1/projects/plans");
-	return response.data?.tiers ?? [];
-}
-
-async function resolveBranchTarget(
-	api: ReturnType<typeof createProfileClient>,
-	options: { plan?: string; postgres?: string; region?: string },
-): Promise<{ planId: string; postgresId: string; region: string }> {
-	const needsPlans = !options.plan || !options.postgres || !options.region;
-	let plans: ManagedPlan[] = [];
-
-	if (needsPlans) {
-		try {
-			plans = await fetchManagedPlans(api);
-		} catch {
-			plans = [];
-		}
-	}
-
-	let plan: ManagedPlan | undefined;
-	if (options.plan && plans.length > 0) {
-		plan = findPlanById(plans, options.plan);
-		if (!plan) {
-			throw new Error(
-				`Unknown plan '${options.plan}'. Available plans: ${plans.map((p) => p.id).join(", ")}`,
-			);
-		}
-	} else if (options.plan) {
-		plan = { id: options.plan };
-	} else if (plans.length > 0) {
-		plan = await select({
-			message: "Plan:",
-			choices: plans.map((p) => ({
-				name: `${p.display_name ?? p.name ?? p.id} (${p.id})`,
-				value: p,
-			})),
-		});
-	} else {
-		return {
-			planId: await input({ message: "Plan ID:", default: "shared_tier" }),
-			postgresId:
-				options.postgres ??
-				(await input({ message: "Postgres ID:", default: "postgres_shared" })),
-			region:
-				options.region ?? (await input({ message: "Region:", default: "eu" })),
-		};
-	}
-
-	let postgresId = options.postgres;
-	if (postgresId) {
-		if (
-			(plan.postgres ?? []).length > 0 &&
-			!findPostgresById(plan, postgresId)
-		) {
-			throw new Error(
-				`Postgres '${postgresId}' is not available for plan '${plan.id}'. Available: ${(plan.postgres ?? []).map((p) => p.id).join(", ")}`,
-			);
-		}
-	} else if ((plan.postgres ?? []).length > 0) {
-		const postgres = await select({
-			message: "Postgres:",
-			choices: (plan.postgres ?? []).map((p) => ({
-				name: `${p.name} (${p.id})`,
-				value: p.id,
-			})),
-		});
-		postgresId = postgres;
-	} else {
-		postgresId = await input({
-			message: "Postgres ID:",
-			default: "postgres_shared",
-		});
-	}
-
-	let region = options.region;
-	if (region) {
-		if (
-			(plan.regions ?? []).length > 0 &&
-			!plan.regions?.some((r) => r.id === region)
-		) {
-			throw new Error(
-				`Region '${region}' is not available for plan '${plan.id}'. Available: ${plan.regions?.map((r) => r.id).join(", ")}`,
-			);
-		}
-	} else if ((plan.regions ?? []).length > 0) {
-		region = await select({
-			message: "Region:",
-			choices: (plan.regions ?? []).map((r) => ({
-				name: `${r.name} (${r.id})`,
-				value: r.id,
-			})),
-		});
-	} else {
-		region = await input({ message: "Region:", default: "eu" });
-	}
-
-	return { planId: plan.id, postgresId, region };
-}
-
 async function branchNew(options: {
 	projectId?: string;
 	name?: string;
-	region?: string;
-	plan?: string;
-	postgres?: string;
 }): Promise<void> {
 	const root = findOmnibaseRoot();
 	const config = loadConfig(root);
@@ -1135,7 +1030,6 @@ async function branchNew(options: {
 		(await input({ message: "Project ID:" }));
 	const branchName =
 		options.name ?? (await input({ message: "Branch name:", default: "dev" }));
-	const target = await resolveBranchTarget(api, options);
 
 	logger.start(`Creating branch '${branchName}'...`);
 
@@ -1143,9 +1037,6 @@ async function branchNew(options: {
 		const response = await api.post("/api/v1/project_branches", {
 			project_id: projectId,
 			branch_name: branchName,
-			region: target.region,
-			plan_id: target.planId,
-			postgres_id: target.postgresId,
 		});
 
 		const data = response.data;
@@ -1206,9 +1097,6 @@ async function branchEnsure(
 	branchName: string,
 	options: {
 		projectId?: string;
-		region?: string;
-		plan?: string;
-		postgres?: string;
 		wait?: boolean;
 		timeout?: string;
 		healthTimeout?: string;
@@ -1228,19 +1116,10 @@ async function branchEnsure(
 		if (!quiet)
 			logger.succeed(`Reusing branch '${branch.name}' (${branch.id})`);
 	} else {
-		if (!options.region || !options.plan || !options.postgres) {
-			throw new Error(
-				"--region, --plan, and --postgres are required when creating a branch",
-			);
-		}
-
 		if (!quiet) logger.start(`Creating branch '${branchName}'...`);
 		const response = await api.post("/api/v1/project_branches", {
 			project_id: projectId,
 			branch_name: branchName,
-			region: options.region,
-			plan_id: options.plan,
-			postgres_id: options.postgres,
 		});
 		branch = {
 			id: response.data.branch_id,
@@ -1988,21 +1867,16 @@ export function addCloudCommands(program: Command): void {
 		.description(
 			"Provision a new branch (environment) for the project.\n\n" +
 				"The project ID comes from `--project-id` or the `project_id` in " +
-				"omnibase.toml, and is prompted for if neither is set. Plan, Postgres, " +
-				"and region default to pickers fed by the managed hosting plans " +
-				"endpoint.\n\n" +
+				"omnibase.toml, and is prompted for if neither is set.\n\n" +
 				"After: provisioning starts asynchronously. Once complete, use the " +
 				"branch with `--env <branch>` on other commands.\n\n" +
 				"```bash\n" +
 				"omnibase cloud branch new --name staging\n" +
-				"omnibase cloud branch new --project-id proj_123 --name dev --region eu --plan shared_tier --postgres postgres_shared\n" +
+				"omnibase cloud branch new --project-id proj_123 --name dev\n" +
 				"```",
 		)
 		.option("--project-id <id>", "Project ID")
 		.option("--name <name>", "Branch name")
-		.option("--region <region>", "Region ID (e.g. eu, syd)")
-		.option("--plan <id>", "Plan ID (e.g. shared_tier)")
-		.option("--postgres <id>", "Postgres ID (e.g. postgres_shared)")
 		.action(async (cmdOptions) => {
 			try {
 				await branchNew(cmdOptions);
@@ -2018,19 +1892,15 @@ export function addCloudCommands(program: Command): void {
 			"Idempotently provision a branch and wait until it is active and its " +
 				"API reports ready.\n\n" +
 				"An existing live branch with the same name is reused, so this is safe " +
-				"to run on every CI job. When no branch exists, `--region`, `--plan`, " +
-				"and `--postgres` are required.\n\n" +
+				"to run on every CI job.\n\n" +
 				"With `--json`, prints a single JSON object instead of log output. Use " +
 				"`--no-wait` to return as soon as provisioning starts.\n\n" +
 				"```bash\n" +
-				"omnibase cloud branch ensure pr-123 --region eu --plan shared_tier --postgres postgres_shared\n" +
-				"omnibase cloud branch ensure pr-123 --region eu --plan shared_tier --postgres postgres_shared --json\n" +
+				"omnibase cloud branch ensure pr-123\n" +
+				"omnibase cloud branch ensure pr-123 --json\n" +
 				"```",
 		)
 		.option("--project-id <id>", "Project ID")
-		.option("--region <region>", "Region ID (e.g. eu, syd)")
-		.option("--plan <id>", "Plan ID (e.g. shared_tier)")
-		.option("--postgres <id>", "Postgres ID (e.g. postgres_shared)")
 		.option("--no-wait", "Return immediately after provisioning starts")
 		.option("--timeout <seconds>", "Provisioning timeout in seconds", "1800")
 		.option(
