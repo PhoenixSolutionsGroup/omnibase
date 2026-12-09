@@ -28,14 +28,65 @@ export interface NamespaceComparison {
 }
 
 const API_PATHS = "/api/v1/permissions/requirements";
+const REPOSITORY = "PhoenixSolutionsGroup/omnibase";
+const PERMISSIONS_SOURCE = "apps/api/permissions";
+
+type FetchFn = (url: string, init?: RequestInit) => Promise<Response>;
 
 export function permissionsDir(root: string): string {
 	return path.join(root, "omnibase", "permissions");
 }
 
+export function permissionsGitRef(apiVersion: string): string {
+	if (apiVersion === "latest") return "main";
+	return `api-v${apiVersion.replace(/^v/, "")}`;
+}
+
+export async function fetchBaseNamespaceFiles(
+	apiVersion: string,
+	fetchFn: FetchFn = fetch,
+): Promise<NamespaceFile[]> {
+	const ref = permissionsGitRef(apiVersion);
+	const listUrl = `https://api.github.com/repos/${REPOSITORY}/contents/${PERMISSIONS_SOURCE}?ref=${encodeURIComponent(ref)}`;
+
+	const listRes = await fetchFn(listUrl, {
+		headers: { Accept: "application/vnd.github+json" },
+		signal: AbortSignal.timeout(10_000),
+	});
+	if (!listRes.ok) {
+		throw new Error(`Failed to list permission namespaces (${listRes.status})`);
+	}
+
+	const entries = (await listRes.json()) as Array<{
+		name: string;
+		type: string;
+		download_url: string | null;
+	}>;
+	if (!Array.isArray(entries)) {
+		throw new Error("Permission namespace listing was not a directory");
+	}
+
+	const files = entries.filter(
+		(entry) => entry.type === "file" && entry.name.endsWith(".ts"),
+	);
+
+	return Promise.all(
+		files.map(async (entry) => {
+			const url =
+				entry.download_url ??
+				`https://raw.githubusercontent.com/${REPOSITORY}/${ref}/${PERMISSIONS_SOURCE}/${entry.name}`;
+			const res = await fetchFn(url, { signal: AbortSignal.timeout(10_000) });
+			if (!res.ok) {
+				throw new Error(`Failed to download ${entry.name} (${res.status})`);
+			}
+			return { name: entry.name, contents: await res.text() };
+		}),
+	);
+}
+
 export async function fetchPermissionRequirements(
 	apiUrl: string,
-	fetchFn: typeof fetch = fetch,
+	fetchFn: FetchFn = fetch,
 ): Promise<PermissionRequirements | null> {
 	const res = await fetchFn(`${apiUrl.replace(/\/$/, "")}${API_PATHS}`, {
 		signal: AbortSignal.timeout(10_000),

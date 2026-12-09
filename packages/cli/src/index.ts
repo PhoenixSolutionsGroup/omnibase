@@ -34,6 +34,10 @@ import {
 import { findOmnibaseRoot, loadLocalEnvironment } from "./utils/environment";
 import { logger } from "./utils/logger";
 import {
+	fetchBaseNamespaceFiles,
+	writeNamespaceFiles,
+} from "./utils/permission-namespaces";
+import {
 	type EffectiveVersions,
 	loadPlatformRequirements,
 	resolveApiVersion,
@@ -78,7 +82,7 @@ function createTemplateFiles(targetDir: string): void {
 	writeAgentPointers(targetDir);
 }
 
-async function pinTemplateVersions(targetDir: string): Promise<void> {
+async function pinTemplateVersions(targetDir: string): Promise<string> {
 	const tomlPath = path.join(targetDir, "omnibase", "omnibase.toml");
 	const versions = await fetchLatestVersions();
 	const apiVersion = versions.api ?? "latest";
@@ -89,6 +93,27 @@ async function pinTemplateVersions(targetDir: string): Promise<void> {
 	}
 	const toml = fs.readFileSync(tomlPath, "utf-8");
 	fs.writeFileSync(tomlPath, pinVersionsInToml(toml, { api: apiVersion }));
+	return apiVersion;
+}
+
+async function scaffoldPermissions(
+	targetDir: string,
+	apiVersion: string,
+): Promise<void> {
+	const dir = path.join(targetDir, "omnibase", "permissions");
+	fs.mkdirSync(dir, { recursive: true });
+
+	try {
+		const files = await fetchBaseNamespaceFiles(apiVersion);
+		const written = writeNamespaceFiles(targetDir, files);
+		if (written.length > 0) {
+			logger.succeed(`Added ${written.length} permission namespace file(s)`);
+		}
+	} catch {
+		logger.warn(
+			`Could not fetch base permissions for api ${apiVersion}; run 'omnibase start' then 'omnibase permissions fix' to add them`,
+		);
+	}
 }
 
 async function resolvePlatformVersions(
@@ -168,8 +193,10 @@ program
 	.description(
 		"Scaffold an `omnibase/` directory with the project template files.\n\n" +
 			"Creates `omnibase/omnibase.toml`, `omnibase/.env.local`, a Stripe " +
-			"config, and the default `omnibase/db/` layout. If an `omnibase/` " +
-			"directory already exists the command exits without changing anything.\n\n" +
+			"config, the default `omnibase/db/` layout, and `omnibase/permissions/` " +
+			"with the base namespaces from the pinned API release's Git tag. If an " +
+			"`omnibase/` directory already exists the command exits without changing " +
+			"anything.\n\n" +
 			"The generated `omnibase.toml` pins `api` to the latest published " +
 			"version. Auth, permissions, PostgREST, and Postgres resolve from that " +
 			"API release's platform requirements, so new projects don't pick up " +
@@ -196,7 +223,8 @@ program
 
 		logger.start("Initializing omnibase project...");
 		createTemplateFiles(currentDir);
-		await pinTemplateVersions(currentDir);
+		const apiVersion = await pinTemplateVersions(currentDir);
+		await scaffoldPermissions(currentDir, apiVersion);
 		logger.succeed("Project initialized successfully");
 		logger.newline();
 		logger.log("Next steps:");

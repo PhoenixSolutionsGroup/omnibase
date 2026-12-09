@@ -24,6 +24,7 @@ This project uses OmniBase, an open-source backend for authentication, multi-ten
 - `omnibase/auth/` — Kratos identity schema and OIDC mappers
 - `omnibase/email/` — email templates
 - `omnibase/stripe/` — Stripe product configuration
+- `omnibase/workers/` — sample worker deployment
 - Application code — wherever the deployment `path` points in `omnibase/omnibase.toml`; this can be the whole project, not only a directory inside `omnibase/`.
 
 ## Documentation

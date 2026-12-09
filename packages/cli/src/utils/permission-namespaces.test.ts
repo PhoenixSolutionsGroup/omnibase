@@ -1,9 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import {
 	compareNamespaceSource,
+	fetchBaseNamespaceFiles,
 	fixNamespaceSource,
 	type NamespaceFile,
 	type NamespaceRequirement,
+	permissionsGitRef,
 } from "./permission-namespaces";
 
 const apiFile: NamespaceFile = {
@@ -145,5 +147,69 @@ describe("fixNamespaceSource", () => {
 		expect(comparison.missingClass).toBe(false);
 		expect(comparison.missingRelations).toEqual([]);
 		expect(comparison.missingPermits).toEqual([]);
+	});
+});
+
+describe("permissionsGitRef", () => {
+	test("maps API versions to release tags", () => {
+		expect(permissionsGitRef("0.25.2")).toBe("api-v0.25.2");
+		expect(permissionsGitRef("v0.25.2")).toBe("api-v0.25.2");
+	});
+
+	test("falls back to main when the API version is unresolved", () => {
+		expect(permissionsGitRef("latest")).toBe("main");
+	});
+});
+
+describe("fetchBaseNamespaceFiles", () => {
+	test("downloads every .ts file at the API tag", async () => {
+		const requested: string[] = [];
+		const fakeFetch = async (url: string) => {
+			requested.push(url);
+
+			if (url.startsWith("https://api.github.com/")) {
+				return new Response(
+					JSON.stringify([
+						{
+							name: "tenants.ts",
+							type: "file",
+							download_url: "https://raw.example/tenants.ts",
+						},
+						{
+							name: "embed.go",
+							type: "file",
+							download_url: "https://raw.example/embed.go",
+						},
+						{ name: "types.ts", type: "file", download_url: null },
+					]),
+				);
+			}
+			if (url === "https://raw.example/tenants.ts") {
+				return new Response("tenant source");
+			}
+			if (
+				url ===
+				"https://raw.githubusercontent.com/PhoenixSolutionsGroup/omnibase/api-v0.25.2/apps/api/permissions/types.ts"
+			) {
+				return new Response("types source");
+			}
+			return new Response("not found", { status: 404 });
+		};
+
+		const files = await fetchBaseNamespaceFiles("0.25.2", fakeFetch);
+
+		expect(files).toEqual([
+			{ name: "tenants.ts", contents: "tenant source" },
+			{ name: "types.ts", contents: "types source" },
+		]);
+		expect(requested[0]).toContain("ref=api-v0.25.2");
+	});
+
+	test("fails when the tag listing is unavailable", async () => {
+		const fakeFetch = async () => new Response("missing", { status: 404 });
+
+		await expect(fetchBaseNamespaceFiles("9.9.9", fakeFetch)).rejects.toThrow(
+			"Failed to list permission namespaces (404)",
+		);
 	});
 });
