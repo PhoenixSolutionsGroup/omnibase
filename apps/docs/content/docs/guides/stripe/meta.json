@@ -7,11 +7,8 @@
 		"products-prices",
 		"coupons-promotions",
 		"webhooks",
-		"subscriptions",
 		"metering",
-		"checkout-portal",
-		"invoices",
-		"enterprise-pricing",
+		"proxy",
 		"ui-components"
 	]
 }

@@ -216,17 +216,27 @@ Response:
 
 ```json
 {
+  "count": 1,
   "webhooks": [
     {
-      "id": "main_webhook",
+      "id": "8f3c7e8e-1f5d-4e1d-9b1f-0a6b2c9d4e11",
+      "config_id": "4c1d2a86-3f4b-4c0a-8d8c-2f6a1b7e9d32",
       "stripe_id": "we_1ABC123...",
       "url": "https://api.example.com/api/stripe/webhook",
       "events": ["invoice.paid", "customer.subscription.created"],
       "connect": false,
-      "secret": "whsec_xxxxxxxxxxxxx"
+      "secret": "whsec_xxxxxxxxxxxxx",
+      "created_at": "2026-01-15T10:30:00Z",
+      "updated_at": "2026-01-15T10:30:00Z"
     }
   ]
 }
+```
+
+The facade equivalent:
+
+```ts
+const { count, webhooks } = await omnibase.stripe.listWebhooks();
 ```
 
 ## Handling Webhooks
@@ -441,10 +451,6 @@ stripe trigger invoice.paid
 stripe trigger payment_intent.succeeded
 ```
 
-<Callout type="info">
-See [Testing Guide](/guides/stripe/testing) for comprehensive webhook testing strategies.
-</Callout>
-
 ## Best Practices
 
 1. **Verify Signatures** — Always verify webhook signatures in production
@@ -461,6 +467,5 @@ See [Testing Guide](/guides/stripe/testing) for comprehensive webhook testing st
 
 ## Related
 
-- [Subscriptions](/guides/stripe/subscriptions) — Handling subscription events
-- [Invoices](/guides/stripe/invoices) — Invoice webhook processing
-- [Testing](/guides/stripe/testing) — Testing webhook handlers
+- [Stripe Proxy](/docs/guides/stripe/proxy) — Calling Stripe for subscription and invoice data
+- [Testing](/docs/guides/stripe/testing) — Testing webhook handlers

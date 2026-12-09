@@ -23,7 +23,14 @@ Products represent what you sell, and prices define how much customers pay. Omni
   "type": "service",
   "metadata": { "tier": "pro" },
   "stripe_id": "prod_xxx",
-  "prices": [],
+  "prices": [
+    {
+      "id": "pro_monthly",
+      "amount": 4900,
+      "currency": "usd",
+      "interval": "month"
+    }
+  ],
   "ui": {}
 }
 ```
@@ -72,7 +79,7 @@ The simplest pricing model charges a fixed amount:
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | `id` | `string` | Yes | Unique price identifier |
-| `amount` | `number` | Yes | Price in smallest currency unit (cents for USD) |
+| `amount` | `number` | Conditional | Price in the smallest currency unit; required for `per_unit`, omitted for `tiered` |
 | `currency` | `string` | Yes | 3-letter ISO currency code (lowercase) |
 | `interval` | `string` | No | Billing interval: `day`, `week`, `month`, `year` |
 | `interval_count` | `integer` | No | Number of intervals between billings (default: 1) |
@@ -170,11 +177,11 @@ Total: $75
 }
 ```
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `up_to` | `integer` or `"inf"` | Upper limit of this tier. Use `"inf"` for the final tier |
-| `flat_amount` | `integer` | Flat fee for this tier (in cents) |
-| `unit_amount` | `integer` | Per-unit price for this tier (in cents) |
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `up_to` | `integer`, `null`, or `"inf"` | Yes | Upper limit of this tier. The final tier must be `"inf"` |
+| `flat_amount` | `integer` | No | Flat fee for this tier (in cents) |
+| `unit_amount` | `integer` | No | Per-unit price for this tier (in cents) |
 
 <Callout type="warn">
 The final tier must have `"up_to": "inf"` to handle any quantity.
@@ -196,59 +203,31 @@ For high-volume usage pricing, you may need sub-cent amounts:
 
 Omnibase supports decimal amounts for precise pricing.
 
-## Free Tiers
+## Free Tier
 
-Unlike Stripe, Omnibase supports $0 prices:
+The free product and price must use the config ID `free`. Only that exact ID stays local and bypasses Stripe:
 
 ```json
 {
   "id": "free",
-  "amount": 0,
-  "currency": "usd",
-  "interval": "month",
-  "ui": {
-    "price_display": {
-      "custom_text": "Free"
+  "name": "Free",
+  "prices": [
+    {
+      "id": "free",
+      "amount": 0,
+      "currency": "usd",
+      "interval": "month",
+      "ui": {
+        "price_display": {
+          "custom_text": "Free"
+        }
+      }
     }
-  }
+  ]
 }
 ```
 
-Free prices are stored in PostgreSQL and bypass Stripe checkout.
-
-## Enterprise Pricing
-
-### Template-Based Pricing
-
-Create discount templates for enterprise tiers:
-
-```json
-{
-  "id": "pro_monthly_enterprise_tier1",
-  "amount": 4410,
-  "currency": "usd",
-  "interval": "month",
-  "public": false,
-  "enterprise_template": "tier1_10pct_off"
-}
-```
-
-### Custom Per-Tenant Pricing
-
-Create custom pricing for specific customers:
-
-```json
-{
-  "id": "pro_monthly_acme",
-  "amount": 3920,
-  "currency": "usd",
-  "interval": "month",
-  "public": false,
-  "enterprise_id": "acme_corp"
-}
-```
-
-See [Enterprise Pricing](/guides/stripe/enterprise-pricing) for details.
+A `$0` price with any other ID is synced to Stripe normally.
 
 ## UI Configuration
 
@@ -472,47 +451,47 @@ See [Enterprise Pricing](/guides/stripe/enterprise-pricing) for details.
 
 ## API Usage
 
-### Get Price Details
-
 ```typescript
-import { StripeApi } from '@omnibase/core-js';
+import { Configuration, createClient } from "@omnibase/core-js";
 
-const stripeApi = new StripeApi(config);
+const omnibase = createClient(
+  new Configuration({
+    basePath: process.env.OMNIBASE_API_URL ?? "http://localhost:8080",
+  }),
+);
 
-// Get price by config ID
-const { data } = await stripeApi.getPriceByID({ priceId: 'pro_monthly' });
-console.log(data.price.amount); // 4900
-console.log(data.product.name); // "Pro Plan"
+const result = await omnibase.stripe.getPriceByID({
+  priceId: "pro_monthly",
+});
+console.log(result.price.amount); // 4900
+console.log(result.product.name); // "Pro"
 ```
 
 ### Calculate Cost
 
 ```typescript
-// Calculate cost for a quantity
-const { data } = await stripeApi.calculatePriceCost({
-  priceId: 'api_calls_tiered',
-  calculatePriceCostRequest: { quantity: 15000 },
+const cost = await omnibase.stripe.calculatePriceCost({
+  priceId: "api_calls_tiered",
+  body: { quantity: 15000 },
 });
 
-console.log(data.cost_cents); // Cost in cents
-console.log(data.effective_unit_cost_cents); // Average cost per unit
-console.log(data.tiers_mode); // "graduated" or "volume"
+console.log(cost.costCents);
+console.log(cost.effectiveUnitCostCents);
+console.log(cost.tiersMode); // "graduated" or "volume"
 ```
 
 ### Get All Products
 
 ```typescript
-const { data: stripeConfig } = await stripeApi.getStripeConfig();
+const { config } = await omnibase.stripe.getStripeConfig();
 
-// Filter to public products
-const publicProducts = stripeConfig.products.filter(p =>
-  p.prices.some(price => price.public !== false)
+const publicProducts = (config.products ?? []).filter((product) =>
+  (product.prices ?? []).some((price) => price.public !== false),
 );
 ```
 
 ## Related
 
-- [Configuration Guide](/guides/stripe/configuration) — Full configuration reference
-- [Metering](/guides/stripe/metering) — Usage-based pricing with meters
-- [Enterprise Pricing](/guides/stripe/enterprise-pricing) — Custom pricing for enterprises
-- [Checkout & Portal](/guides/stripe/checkout-portal) — Creating checkout sessions
+- [Configuration Guide](/docs/guides/stripe/configuration) — Full configuration reference
+- [Metering](/docs/guides/stripe/metering) — Usage-based pricing with meters
+- [Stripe Proxy](/docs/guides/stripe/proxy) — Creating checkout sessions and subscriptions

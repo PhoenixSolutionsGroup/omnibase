@@ -267,8 +267,6 @@ CREATE TABLE auth.tenants (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   name TEXT NOT NULL,
   stripe_customer_id TEXT,
-  enterprise_template TEXT,
-  enterprise_id TEXT,
   type TEXT NOT NULL DEFAULT 'organization',
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()

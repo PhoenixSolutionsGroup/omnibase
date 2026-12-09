@@ -315,7 +315,7 @@ Prices created: 3
 ```
 
 <Cards>
-  <Card href="/guides/stripe/configuration" title="Stripe Configuration" icon={<CreditCard />}>
+  <Card href="/docs/guides/stripe/configuration" title="Stripe Configuration" icon={<CreditCard />}>
     Version control, metered billing, webhooks, and the config schema
   </Card>
 </Cards>
@@ -324,23 +324,36 @@ Prices created: 3
 
 ## 8. Create a Checkout Session
 
-Now create a checkout session for your tenant:
+Now create a checkout session through the Stripe proxy:
 
 ```typescript
-import { V1PaymentsApi } from '@omnibase/core-js';
-
-const paymentsApi = new V1PaymentsApi(config);
-
-const { url } = await paymentsApi.createCheckout({
-  createCheckoutRequest: {
-    priceId: 'pro_monthly',
-    successUrl: 'http://localhost:3000/success',
-    cancelUrl: 'http://localhost:3000/pricing',
-  },
+const params = new URLSearchParams({
+  customer: tenantId,
+  mode: 'subscription',
+  'line_items[0][price]': 'pro_monthly',
+  'line_items[0][quantity]': '1',
+  success_url: 'http://localhost:3000/success',
+  cancel_url: 'http://localhost:3000/pricing',
 });
 
-console.log('Checkout URL:', url);
-// Redirect user to url
+const response = await fetch(
+  `${process.env.OMNIBASE_API_URL}/stripe/v1/checkout/sessions`,
+  {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+      'X-Service-Key': process.env.OMNIBASE_SERVICE_KEY!,
+    },
+    body: params,
+  },
+);
+
+if (!response.ok) {
+  throw new Error(await response.text());
+}
+
+const session = await response.json();
+console.log('Checkout URL:', session.url);
 ```
 
 ---
@@ -356,7 +369,7 @@ You now have a working Omnibase setup with:
 
 - [Project Configuration](/guides/configuration) — `omnibase.toml` and environment files
 - [Multi-Tenancy Guide](/guides/multi-tenancy) — Deep dive into tenant isolation, invitations, and RBAC
-- [Stripe Guide](/guides/stripe) — Subscriptions, invoices, metering, and webhooks
+- [Stripe Guide](/docs/guides/stripe) — Configuration, proxy, metering, and webhooks
 - [Self-Hosting Guide](/self-hosting) — Production deployment options
 - [API Reference](/api) — Complete API documentation
 

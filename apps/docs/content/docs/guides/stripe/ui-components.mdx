@@ -25,15 +25,20 @@ The `PricingTable` component displays your Stripe products with pricing, feature
 
 ```tsx
 import { PricingTable } from '@omnibase/shadcn';
-import { StripeApi } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/core-js';
+
+const omnibase = createClient(
+  new Configuration({
+    basePath: process.env.OMNIBASE_API_URL ?? 'http://localhost:8080',
+  }),
+);
 
 export default async function PricingPage() {
-  const stripeApi = new StripeApi(config);
-  const { data: stripeConfig } = await stripeApi.getStripeConfig();
+  const { config } = await omnibase.stripe.getStripeConfig();
 
   return (
     <PricingTable
-      products={stripeConfig.products}
+      products={config.products ?? []}
       onPriceSelect={(priceId, productId) => {
         console.log(`Selected: ${priceId} from ${productId}`);
       }}
@@ -111,34 +116,51 @@ Products with `ui.highlighted: true` display a "Most Popular" badge:
 ### Complete Example
 
 ```tsx title="app/(dashboard)/subscriptions/page.tsx"
-import { StripeApi, TenantsApi, V1PaymentsApi, Product } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/core-js';
 import { PricingTable } from '@omnibase/shadcn';
 import { redirect } from 'next/navigation';
 
+const omnibase = createClient(
+  new Configuration({
+    basePath: process.env.OMNIBASE_API_URL ?? 'http://localhost:8080',
+  }),
+);
+
 export default async function SubscriptionsPage() {
-  const stripeApi = new StripeApi(config);
-  const tenantsApi = new TenantsApi(config);
-
-  const [{ data: stripeConfig }, { data: subscriptions }] = await Promise.all([
-    stripeApi.getStripeConfig(),
-    tenantsApi.listTenantSubscriptions(),
-  ]);
-
-  const currentPriceId = subscriptions?.[0]?.configPriceId;
+  const { config } = await omnibase.stripe.getStripeConfig();
 
   async function handleCheckout(priceId: string) {
     'use server';
-    const paymentsApi = new V1PaymentsApi(config);
-    const { data } = await paymentsApi.createCheckout({
-      createCheckoutRequest: {
-        priceId,
-        successUrl: `${process.env.APP_URL}/subscriptions?success=true`,
-        cancelUrl: `${process.env.APP_URL}/subscriptions`,
-        trialPeriodDays: 14,
-        allowPromotionCodes: true,
-      },
+
+    const params = new URLSearchParams({
+      customer: tenantId,
+      mode: 'subscription',
+      'line_items[0][price]': priceId,
+      'line_items[0][quantity]': '1',
+      trial_period_days: '14',
+      allow_promotion_codes: 'true',
+      success_url: `${process.env.APP_URL}/subscriptions?success=true`,
+      cancel_url: `${process.env.APP_URL}/subscriptions`,
     });
-    redirect(data.url!);
+
+    const response = await fetch(
+      `${process.env.OMNIBASE_API_URL}/stripe/v1/checkout/sessions`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'X-Service-Key': process.env.OMNIBASE_SERVICE_KEY!,
+        },
+        body: params,
+      },
+    );
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    const session = await response.json();
+    redirect(session.url);
   }
 
   return (
@@ -151,8 +173,7 @@ export default async function SubscriptionsPage() {
       </div>
 
       <PricingTable
-        products={stripeConfig.products as Product[]}
-        selectedPriceId={currentPriceId}
+        products={config.products ?? []}
         onPriceSelect={handleCheckout}
         showPricingToggle
         defaultInterval="month"
@@ -257,9 +278,9 @@ For free tiers or custom pricing:
   "currency": "usd",
   "interval": "month",
   "ui": {
-    "priceDisplay": {
-      "customText": "Free",
-      "showCurrency": false
+    "price_display": {
+      "custom_text": "Free",
+      "show_currency": false
     }
   }
 }
@@ -275,8 +296,8 @@ Renders as: **Free** (instead of $0.00)
   "amount": 0,
   "currency": "usd",
   "ui": {
-    "priceDisplay": {
-      "customText": "Custom"
+    "price_display": {
+      "custom_text": "Custom"
     }
   }
 }
@@ -367,18 +388,18 @@ Other currencies display the currency code.
 
 ## Sorting Products
 
-Products are sorted by `ui.sortOrder`:
+Products are sorted by `ui.sort_order`:
 
 ```json
 [
-  { "id": "free", "ui": { "sortOrder": 1 } },
-  { "id": "starter", "ui": { "sortOrder": 2 } },
-  { "id": "pro", "ui": { "sortOrder": 3 } },
-  { "id": "enterprise", "ui": { "sortOrder": 4 } }
+  { "id": "free", "ui": { "sort_order": 1 } },
+  { "id": "starter", "ui": { "sort_order": 2 } },
+  { "id": "pro", "ui": { "sort_order": 3 } },
+  { "id": "enterprise", "ui": { "sort_order": 4 } }
 ]
 ```
 
-Lower numbers appear first. Products without `sortOrder` appear at the end.
+Lower numbers appear first. Products without `sort_order` appear at the end.
 
 ## TenantCreator
 
@@ -475,6 +496,5 @@ Available stories:
 
 ## Related
 
-- [Products & Prices](/guides/stripe/products-prices) — Configure product UI
-- [Checkout & Portal](/guides/stripe/checkout-portal) — Handle price selection
-- [Subscriptions](/guides/stripe/subscriptions) — Display current subscription
+- [Products & Prices](/docs/guides/stripe/products-prices) — Configure product UI
+- [Stripe Proxy](/docs/guides/stripe/proxy) — Handle checkout and subscriptions

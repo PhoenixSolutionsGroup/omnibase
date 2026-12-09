@@ -1,0 +1,203 @@
+---
+title: Stripe Proxy
+description: Call the Stripe API through OmniBase with tenant and config ID resolution
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+# Stripe Proxy
+
+OmniBase exposes a Stripe-compatible proxy:
+
+```
+{OMNIBASE_API_URL}/stripe/v1/*
+```
+
+The path after `/stripe` is forwarded to Stripe. In self-hosted deployments the API uses the server's Stripe secret key. In managed hosting the request goes through managed hosting, so the application never holds a Stripe secret.
+
+```bash
+curl -X POST "$OMNIBASE_API_URL/stripe/v1/customers" \
+  -H "X-Service-Key: $OMNIBASE_SERVICE_KEY" \
+  --data-urlencode "email=user@example.com"
+```
+
+## Authentication
+
+Use the OmniBase service key for server-to-server calls:
+
+| Header | Value |
+|--------|-------|
+| `X-Service-Key` | `OMNIBASE_SERVICE_KEY` |
+| `Authorization` | `Bearer <OMNIBASE_SERVICE_KEY>` |
+
+Session-authenticated browser calls also work when the session token is forwarded; the tenant comes from the session.
+
+The service key is a server-side credential. Do not expose it to browsers or mobile apps.
+
+## Tenant resolution
+
+Service-key requests can act for a tenant in either of these ways:
+
+- send `X-Tenant-Id: <tenant-uuid>`
+- put the tenant UUID in the Stripe `customer` field
+
+If `customer` is a tenant UUID, the proxy loads the tenant, creates a Stripe customer on first use, stores the customer ID on the tenant, and replaces the value before forwarding.
+
+For these endpoints the customer is injected automatically when omitted:
+
+| Endpoint | Location |
+|----------|----------|
+| `POST /v1/checkout/sessions` | form `customer` |
+| `POST /v1/billing_portal/sessions` | form `customer` |
+| `POST /v1/subscriptions` | form `customer` |
+| `POST /v1/invoices` | form `customer` |
+| `POST /v1/invoiceitems` | form `customer` |
+| `POST /v1/billing/meter_events` | `payload[customer]` by default |
+| `GET /v1/subscriptions` | query `customer` |
+| `GET /v1/invoices` | query `customer` |
+| `GET /v1/invoiceitems` | query `customer` |
+| `GET /v1/checkout/sessions` | query `customer` |
+| `GET /v1/payment_methods` | query `customer` |
+
+Other endpoints are forwarded unchanged. A `customer` value that is neither the tenant UUID nor the tenant's Stripe customer ID returns `400`.
+
+<Callout type="warning">
+Customer injection requires `application/x-www-form-urlencoded`. JSON bodies are forwarded as-is and are not inspected for `customer`.
+</Callout>
+
+## Config ID resolution
+
+Use OmniBase config IDs anywhere Stripe expects an ID:
+
+| Stripe field | Config value | Example |
+|--------------|--------------|---------|
+| `price` | Price ID | `pro_monthly` |
+| `product` | Product ID | `pro` |
+| `coupon` | Coupon ID | `launch_50` |
+| `promotion_code` | Promotion code ID | `summer` |
+
+Resolution applies to:
+
+- path IDs on `/v1/prices/*`, `/v1/products/*`, `/v1/coupons/*`, and `/v1/promotion_codes/*`
+- form and query keys named `price`, `product`, `coupon`, or `promotion_code`
+- nested keys such as `line_items[0][price]`
+
+Existing Stripe IDs (for example `price_1ABC...`) are passed through. An unknown config ID returns `422` with the failing field. Keys under `metadata[...]` are never rewritten.
+
+Every substitution is returned in the `Omnibase-Resolved-Ids` response header:
+
+```
+Omnibase-Resolved-Ids: price:pro_monthly->price_1ABC..., customer->cus_123
+```
+
+Send `Omnibase-Resolve-Ids: false` to disable both ID resolution and customer injection.
+
+## Meter events
+
+`POST /v1/billing/meter_events` is form-encoded. The proxy injects the tenant's customer into the meter payload. The customer field defaults to `payload[customer]`; a meter in the applied config can override it with `customer_payload_key`.
+
+Meter IDs themselves are not config IDs; send the Stripe meter `event_name` that your price's `meter` maps to.
+
+## Blocked writes
+
+Products, prices, coupons, promotion codes, and billing meters are managed from configuration. Non-`GET`/`HEAD` writes to these paths return `403`:
+
+```
+/v1/products
+/v1/prices
+/v1/coupons
+/v1/promotion_codes
+/v1/billing/meters
+```
+
+Use `omnibase stripe push` or `omnibase.stripe.config.updateStripeConfig()` instead.
+
+## Managed hosting
+
+With managed hosting, the API forwards to the managed-hosting Stripe proxy and sends the branch credentials. The Stripe secret stays in managed hosting. The request and response contract is unchanged.
+
+## Local example
+
+With `omnibase start`, the API runs on `http://localhost:8080` and uses the Stripe test key from the local environment.
+
+### curl
+
+```bash
+curl -X POST "$OMNIBASE_API_URL/stripe/v1/checkout/sessions" \
+  -H "X-Service-Key: $OMNIBASE_SERVICE_KEY" \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  --data-urlencode "customer=$TENANT_ID" \
+  --data-urlencode "mode=subscription" \
+  --data-urlencode "line_items[0][price]=pro_monthly" \
+  --data-urlencode "line_items[0][quantity]=1" \
+  --data-urlencode "success_url=https://example.com/success" \
+  --data-urlencode "cancel_url=https://example.com/pricing"
+```
+
+### Go
+
+```go
+backends := stripe.NewBackendsWithConfig(&stripe.BackendConfig{
+    URL: stripe.String(os.Getenv("OMNIBASE_API_URL") + "/stripe"),
+})
+client := stripe.NewClient(
+    os.Getenv("OMNIBASE_SERVICE_KEY"),
+    stripe.WithBackends(backends),
+)
+
+session, err := client.V1CheckoutSessions.Create(ctx, &stripe.CheckoutSessionCreateParams{
+    Customer: stripe.String(tenantID.String()),
+    Mode:     stripe.String(string(stripe.CheckoutSessionModeSubscription)),
+    LineItems: []*stripe.CheckoutSessionCreateLineItemParams{
+        {Price: stripe.String("pro_monthly"), Quantity: stripe.Int64(1)},
+    },
+    SuccessURL: stripe.String("https://example.com/success"),
+    CancelURL:  stripe.String("https://example.com/pricing"),
+})
+```
+
+### Node
+
+Stripe's Node SDK does not accept a path in `host`. For the proxy, either use `fetch` or provide a custom `httpClient` that prefixes requests with `/stripe`:
+
+```ts
+const body = new URLSearchParams({
+  customer: tenantId,
+  mode: "subscription",
+  "line_items[0][price]": "pro_monthly",
+  "line_items[0][quantity]": "1",
+  success_url: "https://example.com/success",
+  cancel_url: "https://example.com/pricing",
+});
+
+const response = await fetch(
+  `${process.env.OMNIBASE_API_URL}/stripe/v1/checkout/sessions`,
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "X-Service-Key": process.env.OMNIBASE_SERVICE_KEY!,
+    },
+    body,
+  },
+);
+
+if (!response.ok) {
+  throw new Error(await response.text());
+}
+
+const session = await response.json();
+```
+
+## Errors
+
+| Status | Meaning |
+|--------|---------|
+| `400` | Missing or mismatched tenant/customer, or a JSON body where customer injection requires a form |
+| `401` | Missing or invalid service key/session |
+| `403` | Write to a config-managed Stripe resource |
+| `404` | Tenant not found |
+| `422` | Unknown OmniBase config ID |
+| `5xx` | Upstream Stripe or managed-host error |
+
+Stripe errors keep Stripe's status and response body.

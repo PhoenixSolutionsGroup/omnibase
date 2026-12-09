@@ -323,42 +323,49 @@ Create multiple promotion codes for the same coupon to track different campaigns
 
 ### At Checkout
 
-Enable promotion codes in checkout:
+Allow customers to enter any promotion code:
 
 ```typescript
-import { V1PaymentsApi } from '@omnibase/core-js';
-
-const paymentsApi = new V1PaymentsApi(config);
-
-// Allow customers to enter any promotion code
-const { data } = await paymentsApi.createCheckout({
-  createCheckoutRequest: {
-    priceId: 'pro_monthly',
-    successUrl: 'https://example.com/success',
-    cancelUrl: 'https://example.com/pricing',
-    allowPromotionCodes: true,
-  },
+const params = new URLSearchParams({
+  customer: tenantId,
+  mode: "subscription",
+  "line_items[0][price]": "pro_monthly",
+  "line_items[0][quantity]": "1",
+  allow_promotion_codes: "true",
+  success_url: "https://example.com/success",
+  cancel_url: "https://example.com/pricing",
 });
+
+const response = await fetch(
+  `${process.env.OMNIBASE_API_URL}/stripe/v1/checkout/sessions`,
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "X-Service-Key": process.env.OMNIBASE_SERVICE_KEY!,
+    },
+    body: params,
+  },
+);
 ```
 
 ### Pre-Applied Code
 
-Apply a specific promotion code automatically:
+Apply a promotion code from your config automatically. The proxy resolves the config ID to the Stripe promotion code:
 
 ```typescript
-const { data } = await paymentsApi.createCheckout({
-  createCheckoutRequest: {
-    priceId: 'pro_monthly',
-    successUrl: 'https://example.com/success',
-    cancelUrl: 'https://example.com/pricing',
-    promotionCode: 'WELCOME50',
-  },
+const params = new URLSearchParams({
+  customer: tenantId,
+  mode: "subscription",
+  "line_items[0][price]": "pro_monthly",
+  "line_items[0][quantity]": "1",
+  "discounts[0][promotion_code]": "WELCOME50",
+  success_url: "https://example.com/success",
+  cancel_url: "https://example.com/pricing",
 });
 ```
 
-<Callout type="warn">
-You cannot use both `allowPromotionCodes` and `promotionCode` at the same time.
-</Callout>
+Do not combine `allow_promotion_codes` with `discounts` in the same checkout session.
 
 ## Management
 
@@ -410,6 +417,6 @@ Fields that require coupon recreation:
 
 ## Related
 
-- [Checkout & Portal](/guides/stripe/checkout-portal) — Using promotion codes at checkout
-- [Configuration Guide](/guides/stripe/configuration) — Full configuration reference
-- [Testing](/guides/stripe/testing) — Testing promotion code flows
+- [Stripe Proxy](/docs/guides/stripe/proxy) — Using promotion codes at checkout
+- [Configuration Guide](/docs/guides/stripe/configuration) — Full configuration reference
+- [Testing](/docs/guides/stripe/testing) — Testing promotion code flows

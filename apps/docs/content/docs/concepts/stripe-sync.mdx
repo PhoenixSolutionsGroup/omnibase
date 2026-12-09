@@ -1,191 +1,122 @@
 ---
 title: Stripe Sync
-description: How the Stripe configuration sync mechanism works
+description: How OmniBase identifies, applies, and reconciles Stripe configuration
 ---
 
 # How Stripe Sync Works
 
-Omnibase's "Stripe as Code" approach stores billing configuration in PostgreSQL and syncs it to Stripe. This page explains the mechanism.
-
-## The Problem
-
-Stripe has limitations for configuration management:
-
-1. **Immutable history** — Products/prices with payments can't be deleted
-2. **No version control** — No way to track changes over time
-3. **No rollback** — Can't revert to a previous configuration
-4. **Environment drift** — Hard to keep dev/staging/prod in sync
-
-## The Solution
-
-Omnibase introduces a database-backed configuration layer:
+OmniBase treats JSON files as the source of truth for Stripe configuration, applies them to Stripe, and keeps enough state in PostgreSQL to detect drift and preserve history.
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                  YOUR APPLICATION                        │
-├─────────────────────────────────────────────────────────┤
-│  stripe/                                                 │
-│  ├── products.config.json                               │
-│  ├── enterprise.config.json                             │
-│  └── metered.config.json                                │
-└─────────────────────────────────────────────────────────┘
-                           │
-                           │ omnibase stripe push
-                           ▼
-┌─────────────────────────────────────────────────────────┐
-│                  OMNIBASE API                            │
-├─────────────────────────────────────────────────────────┤
-│  1. Validate configuration                              │
-│  2. Compute diff with current state                     │
-│  3. Apply changes to Stripe                             │
-│  4. Store version in PostgreSQL                         │
-└─────────────────────────────────────────────────────────┘
-                           │
-              ┌────────────┴────────────┐
-              ▼                         ▼
-┌─────────────────────┐    ┌─────────────────────┐
-│     POSTGRESQL      │    │       STRIPE        │
-├─────────────────────┤    ├─────────────────────┤
-│  stripe_configs     │    │  Products           │
-│  ├── id             │    │  Prices             │
-│  ├── version        │    │  Meters             │
-│  ├── config (JSONB) │    │  Coupons            │
-│  ├── created_at     │    │  Webhooks           │
-│  └── changes        │    │                     │
-└─────────────────────┘    └─────────────────────┘
+omnibase/stripe/*.config.json
+            │
+            │  merge + validate
+            ▼
+      OmniBase API  ──────────────►  Stripe
+            │                         products, prices, meters,
+            │                         coupons, promotion codes, webhooks
+            ▼
+      PostgreSQL
+      ├── stripe.stripe_configs      applied config + version + timestamps
+      └── stripe.stripe_webhooks     endpoint URLs + encrypted signing secrets
 ```
 
-## Config ID vs Stripe ID
+## Identity lives in Stripe metadata
 
-Omnibase maintains a mapping between your config IDs and Stripe IDs:
+OmniBase does not rely on a separate ID mapping table. Products, coupons, and promotion codes carry:
 
-```
-Config ID          →    Stripe ID
-───────────────────────────────────
-pro_plan           →    prod_ABC123xyz
-pro_monthly        →    price_DEF456abc
-pro_yearly         →    price_GHI789def
-```
+| Metadata key | Meaning |
+|--------------|---------|
+| `omnibase_id` | Your config ID (for example `pro`) |
+| `omnibase_managed` | `"true"` for objects owned by OmniBase |
+| `omnibase_hash` | Hash of the managed fields used to detect drift |
 
-This means:
-- Your code always uses stable config IDs
-- Stripe IDs can change (e.g., when recreating resources)
-- Environment portability (same config, different Stripe accounts)
+Prices additionally use the config ID as their Stripe `lookup_key`. This is how OmniBase finds a price without requiring the Stripe ID in your files. Meters are matched by `event_name`; webhook endpoints by their configured ID and URL.
 
-## The Diff Algorithm
+Identity limits, enforced during validation:
 
-When you push a configuration, Omnibase:
+- metadata keys: at most 50 total, including the 3 managed keys
+- metadata key length: 40 characters
+- metadata value length: 500 characters
+- price `lookup_key` / config ID: 200 characters
 
-1. **Fetches current state** — Gets the latest config from PostgreSQL
-2. **Computes diff** — Determines what changed
-3. **Plans operations** — Decides create/update/archive for each resource
-4. **Applies to Stripe** — Makes API calls to Stripe
-5. **Records version** — Stores the new config with changes
+## Applying a config
 
-### Example Diff
+`omnibase stripe push` (or `POST /api/v1/stripe/admin/config`) runs:
 
-```json
-{
-  "products": {
-    "created": [{ "productId": "enterprise", "productName": "Enterprise" }],
-    "updated": [{ "productId": "pro", "productName": "Professional" }],
-    "archived": []
-  },
-  "prices": {
-    "created": [{ "priceId": "enterprise_monthly", "productId": "enterprise" }],
-    "updated": [],
-    "archived": [{ "priceId": "old_price", "productId": "pro" }]
-  }
-}
-```
+1. **Merge** all `*.config.json` files under `omnibase/stripe/`.
+2. **Validate** schema and business rules.
+3. **Load** the last applied config from `stripe.stripe_configs`.
+4. **Fetch** matching live objects from Stripe using metadata and lookup keys.
+5. **Reconcile** each resource: create, update, reactivate, or archive.
+6. **Store** the new config, version, and change summary.
+7. **Persist** webhook signing secrets encrypted in `stripe.stripe_webhooks`.
 
-## Archiving vs Deleting
+The proxy's config ID mappings and meter payload mappings are derived from the latest applied config, not from separate mapping tables.
 
-Stripe doesn't allow deleting resources with history. Omnibase handles this by:
+## Reconciliation rules
 
-1. **Archiving** — Marks the resource as inactive in Stripe
-2. **Removing from config** — Excludes from future syncs
-3. **Preserving history** — Maintains audit trail
+- Existing objects are matched by `omnibase_id` metadata and, for prices, by `lookup_key`.
+- Removed objects are archived (`active: false`), not deleted; Stripe keeps history.
+- Re-adding an archived price reuses it when the product and managed hash still match.
+- Changing an immutable price field (amount or currency) creates a new Stripe price and archives the old one.
+- A product or price with config ID exactly `free` stays local and is not sent to Stripe. Any other `$0` price is synced normally.
+- Unmanaged Stripe objects are left alone.
 
-```
-Active Price                    Archived Price
-────────────────────────────────────────────────
-visible in API: yes    →       visible: no
-usable for new subs: yes  →    usable: no
-existing subs: work     →      existing: still work
-```
-
-## Version History
-
-Every configuration change creates a new version:
-
-```sql
-SELECT id, version, created_at FROM stripe_configs ORDER BY created_at DESC;
-
--- id        │ version │ created_at
--- ──────────┼─────────┼─────────────────────
--- uuid-5    │ 2.1.0   │ 2024-01-15 10:30:00
--- uuid-4    │ 2.0.0   │ 2024-01-10 14:20:00
--- uuid-3    │ 1.2.0   │ 2024-01-05 09:15:00
--- uuid-2    │ 1.1.0   │ 2024-01-02 16:45:00
--- uuid-1    │ 1.0.0   │ 2024-01-01 12:00:00
-```
-
-View history via CLI:
+## Drift detection
 
 ```bash
-omnibase stripe history
+omnibase stripe status
+omnibase stripe status --fail-on-drift
 ```
 
-## Free Tier Support
+`status` compares three views:
 
-Stripe doesn't allow $0 prices. Omnibase handles this:
+| View | Source |
+|------|--------|
+| Local | merged `omnibase/stripe/*.config.json` |
+| Applied | latest row in `stripe.stripe_configs` |
+| Live | Stripe objects matched by metadata/lookup key |
 
-1. **Stores free prices in PostgreSQL** — Full config including $0 prices
-2. **Skips Stripe sync for free prices** — Doesn't create in Stripe
-3. **Handles checkout specially** — Free tier bypasses Stripe checkout
+Reasons include missing objects, archived objects, changed metadata, changed lookup keys, and hash mismatches. Use `--fail-on-drift` in CI to fail when live Stripe no longer matches the applied config.
 
-```json
-{
-  "id": "free_plan",
-  "name": "Free",
-  "prices": [{
-    "id": "free_monthly",
-    "amount": 0,  // Omnibase handles this
-    "currency": "usd",
-    "interval": "month"
-  }]
-}
+## Version history
+
+Every successful push inserts a row into `stripe.stripe_configs` with the full merged config JSON, version, and timestamps:
+
+```bash
+omnibase stripe history --limit 10
 ```
 
-## Pulling Existing Config
+This history powers status comparisons and gives you an audit trail without making PostgreSQL the editable source of truth.
 
-Import from an existing Stripe account:
+## Webhook secrets
+
+Webhook endpoints are created in Stripe during a push. The signing secret is encrypted and stored in `stripe.stripe_webhooks`, linked to the config version that created it. Retrieve it through the webhook API instead of reading the database directly.
+
+## Pulling existing config
 
 ```bash
 omnibase stripe pull
 ```
 
-This:
-1. Fetches all products, prices, meters from Stripe
-2. Generates config IDs based on Stripe metadata or names
-3. Creates a local configuration file
-4. You can then customize and push
+`pull` reads live Stripe objects, restores config IDs from `omnibase_id`/`lookup_key`, strips managed metadata, and writes a local config file. From there you can edit and push it like any other config.
 
-## Multi-File Configs
+## Multi-file configs
 
-Omnibase merges all `*.config.json` files in `omnibase/stripe/`:
+All `*.config.json` files in `omnibase/stripe/` are merged before pushing:
 
 ```
 omnibase/stripe/
-├── core.config.json      # Base products
-├── enterprise.config.json # Enterprise tier
-└── addons.config.json    # Add-on products
+├── core.config.json
+├── metered.config.json
+└── addons.config.json
 ```
 
-All files are merged before pushing, allowing modular organization.
+The API request is always the merged config, so `version` and `products` are required even when each file omits them.
 
-## Related Topics
+## Related topics
 
-- [Stripe Configuration Guide](/guides/stripe-config) — How to configure
-- [API Reference: Stripe](/api/stripe) — Stripe API endpoints
+- [Stripe Configuration](/docs/guides/stripe/configuration)
+- [Stripe Proxy](/docs/guides/stripe/proxy)
+- [Webhooks](/docs/guides/stripe/webhooks)

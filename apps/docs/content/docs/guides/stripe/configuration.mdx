@@ -14,17 +14,26 @@ Omnibase uses JSON configuration files to define your Stripe billing setup. This
 
 ## Configuration Schema
 
-Every configuration file must include a `version` and at least one `product`:
+The merged configuration must include a `version` and at least one product. Individual files can omit fields; the API request is always the merged result:
 
 ```json title="omnibase/stripe/config.json"
 {
   "$schema": "https://dashboard.omnibase.tech/api/stripe-config.schema.json",
   "version": "1.0.0",
-  "webhooks": [],
-  "meters": [],
-  "products": [],
-  "coupons": [],
-  "promotion_codes": []
+  "products": [
+    {
+      "id": "pro",
+      "name": "Pro",
+      "prices": [
+        {
+          "id": "pro_monthly",
+          "amount": 4900,
+          "currency": "usd",
+          "interval": "month"
+        }
+      ]
+    }
+  ]
 }
 ```
 
@@ -271,6 +280,15 @@ omnibase stripe validate
 
 Returns validation errors if the configuration is invalid.
 
+### Check Status
+
+```bash
+omnibase stripe status
+omnibase stripe status --fail-on-drift
+```
+
+Compares local files, the last applied config, and live Stripe objects. `--fail-on-drift` exits non-zero when live Stripe has drifted.
+
 ### View History
 
 ```bash
@@ -279,7 +297,7 @@ omnibase stripe history --limit 10
 
 Shows recent configuration versions with timestamps and change summaries.
 
-### Reset
+### Archive All
 
 <Callout type="warn">
 This is a destructive operation. It archives all products, prices, meters, coupons, and promotion codes in Stripe.
@@ -289,69 +307,55 @@ This is a destructive operation. It archives all products, prices, meters, coupo
 omnibase stripe reset
 ```
 
+The API equivalent is `POST /api/v1/stripe/admin/config/archive-all`.
+
 ## API Endpoints
 
-### Get Configuration Schema
+Public endpoints:
 
-```bash
-GET /api/v1/stripe/schema
+| Method | Path |
+|--------|------|
+| `GET` | `/api/v1/stripe/schema` |
+| `GET` | `/api/v1/stripe/config` |
+| `GET` | `/api/v1/stripe/config/prices/{price_id}` |
+| `POST` | `/api/v1/stripe/config/prices/{price_id}/calculate` |
+| `GET` | `/api/v1/stripe/config/products/{product_id}` |
+| `GET` | `/api/v1/stripe/config/meters/{meter_id}` |
+
+Admin endpoints require `X-Service-Key` (or `Authorization: Bearer`):
+
+| Method | Path | Purpose |
+|--------|------|---------|
+| `GET` | `/api/v1/stripe/admin/config` | Full config, including private prices |
+| `POST` | `/api/v1/stripe/admin/config` | Apply a config |
+| `POST` | `/api/v1/stripe/admin/config/validate` | Validate without applying |
+| `POST` | `/api/v1/stripe/admin/config/status` | Local/applied/live drift report |
+| `GET` | `/api/v1/stripe/admin/config/history?limit=10&offset=0` | Applied config history |
+| `GET` | `/api/v1/stripe/admin/config/pull` | Build a config from Stripe |
+| `POST` | `/api/v1/stripe/admin/config/archive-all` | Archive all managed resources |
+
+The request body for update, validate, and status is `StripeConfigRequest`: the merged config with `version` and `products`. Schema errors return `422`; business-rule failures return `400`.
+
+```ts
+import { Configuration, createClient } from "@omnibase/core-js";
+
+const omnibase = createClient(
+  new Configuration({
+    basePath: process.env.OMNIBASE_API_URL ?? "http://localhost:8080",
+    apiKey: (name) =>
+      name === "X-Service-Key" ? (process.env.OMNIBASE_SERVICE_KEY ?? "") : "",
+  }),
+);
+
+const { config } = await omnibase.stripe.getStripeConfig();
+await omnibase.stripe.config.validateStripeConfig(config);
+const status = await omnibase.stripe.config.getStripeConfigStatus(config);
+await omnibase.stripe.config.updateStripeConfig(config);
+await omnibase.stripe.config.archiveAllStripeConfig({ force: false });
+const history = await omnibase.stripe.config.getStripeConfigHistory({
+  limit: 10,
+});
 ```
-
-Returns the JSON schema for validating configuration files. Useful for IDE autocomplete.
-
-### Get Public Configuration
-
-```bash
-GET /api/v1/stripe/config
-```
-
-Returns the current configuration with only `public: true` prices visible.
-
-### Get Admin Configuration
-
-```bash
-GET /api/v1/stripe/admin/config
-# Header: X-Service-Key: your-service-key
-```
-
-Returns the full configuration including private/enterprise prices.
-
-### Update Configuration
-
-```bash
-POST /api/v1/stripe/admin/config
-Content-Type: application/json
-X-Service-Key: your-service-key
-
-{
-  "version": "1.0.1",
-  "products": [...]
-}
-```
-
-### Validate Configuration
-
-```bash
-POST /api/v1/stripe/admin/config/validate
-Content-Type: application/json
-X-Service-Key: your-service-key
-
-{
-  "version": "1.0.0",
-  "products": [...]
-}
-```
-
-Returns validation result without applying changes.
-
-### Get Configuration History
-
-```bash
-GET /api/v1/stripe/admin/config/history?limit=10&offset=0
-X-Service-Key: your-service-key
-```
-
-Returns paginated configuration history.
 
 ## Change Detection
 
@@ -361,24 +365,30 @@ When you push a configuration, Omnibase calculates a diff and reports:
 {
   "changes": {
     "products": {
-      "created": ["pro"],
-      "updated": ["starter"],
-      "archived": ["legacy_plan"]
+      "created": [
+        {
+          "action": "created",
+          "product_id": "pro",
+          "product_name": "Pro",
+          "stripe_id": "prod_ABC123"
+        }
+      ],
+      "updated": [],
+      "archived": [
+        {
+          "action": "archived",
+          "product_id": "legacy_plan",
+          "product_name": "Legacy",
+          "stripe_id": "prod_OLD456"
+        }
+      ]
     },
     "prices": {
-      "created": ["pro_monthly", "pro_yearly"],
+      "created": [
+        { "action": "created", "price_id": "pro_monthly", "product_id": "pro" }
+      ],
       "updated": [],
-      "archived": ["legacy_price"]
-    },
-    "meters": {
-      "created": [],
-      "updated": [],
-      "deactivated": []
-    },
-    "webhooks": {
-      "created": ["main_webhook"],
-      "updated": [],
-      "unchanged": []
+      "archived": []
     }
   }
 }
@@ -394,28 +404,9 @@ Omnibase archives resources instead of deleting them because Stripe doesn't allo
 
 ## ID Mapping
 
-Every Stripe object Omnibase manages carries its config ID. Products, coupons, promotion codes and webhooks store it in `metadata.omnibase_id`. Prices also use it as their `lookup_key`. Meters have no metadata and are matched by `event_name`.
+Products, coupons, and promotion codes carry their config ID in `metadata.omnibase_id`. Prices also use it as their `lookup_key`. Meters are matched by `event_name`; webhook endpoints are matched by their configured ID and URL.
 
-Products and prices can also carry user metadata. It is synced to Stripe, and removing a key from the config removes it from Stripe. See [Products & Prices](/guides/stripe/products-prices#metadata) for limits and reserved keys.
-
-### Convert IDs
-
-Resolve a Stripe ID (for example from a webhook payload) to its config ID. Requires the service key or an app key.
-
-```bash
-GET /api/v1/stripe/convert/stripe-id/price_1ABC123
-```
-
-Returns:
-
-```json
-{
-  "stripe_id": "price_1ABC123...",
-  "config_id": "pro_monthly",
-  "item_type": "price",
-  "config_uuid": "8f3c..."
-}
-```
+Products and prices can also carry user metadata. It is synced to Stripe, and removing a key from the config removes it from Stripe. See [Products & Prices](/docs/guides/stripe/products-prices#metadata) for limits and reserved keys.
 
 ## Validation Rules
 
@@ -432,6 +423,10 @@ Returns:
 - Billing interval must be `day`, `week`, `month`, or `year`
 - Tiered prices must have `billing_scheme: "tiered"` and a `tiers` array
 - Metered prices must reference a defined meter
+- Product/price IDs are used as Stripe `lookup_key` values and are limited to 200 characters
+- Metadata is limited to 50 keys total, including the 3 `omnibase_*` keys; keys are capped at 40 characters and values at 500 characters
+- `omnibase_id`, `omnibase_managed`, and `omnibase_hash` are reserved metadata keys
+- Only the product and price with config ID exactly `free` stay local; any other `$0` price is synced to Stripe
 
 ### Duplicate Detection
 
@@ -471,7 +466,7 @@ This associates your config ID with an existing Stripe resource.
 
 ## Related
 
-- [Products & Prices](/guides/stripe/products-prices) — Detailed product and pricing configuration
-- [Webhooks](/guides/stripe/webhooks) — Webhook endpoint configuration
-- [Metering](/guides/stripe/metering) — Usage-based billing configuration
-- [Testing](/guides/stripe/testing) — Testing your configuration
+- [Products & Prices](/docs/guides/stripe/products-prices) — Detailed product and pricing configuration
+- [Webhooks](/docs/guides/stripe/webhooks) — Webhook endpoint configuration
+- [Metering](/docs/guides/stripe/metering) — Usage-based billing configuration
+- [Stripe Proxy](/docs/guides/stripe/proxy) — Calling Stripe for checkout and subscriptions

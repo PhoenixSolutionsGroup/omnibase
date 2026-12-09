@@ -1,24 +1,27 @@
 ---
 title: Stripe Integration Overview
-description: Learn how Omnibase handles billing, subscriptions, and payment processing with Stripe
+description: Configure Stripe as code and call Stripe through the OmniBase proxy
 ---
 
 import { Card, Cards } from 'fumadocs-ui/components/card';
 import { Callout } from 'fumadocs-ui/components/callout';
-import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
-import { File, Folder, Files } from 'fumadocs-ui/components/files';
-import { CreditCard, Package, Tag, Webhook, Receipt, Gauge, ShoppingCart, FileText, Building2, Palette } from 'lucide-react';
+import { CreditCard, Package, Tag, Webhook, Gauge, Palette, ArrowLeftRight } from 'lucide-react';
 
 # Stripe Integration
 
-Omnibase provides a comprehensive "Stripe as Code" approach to billing configuration, enabling version control, rollbacks, audit trails, and enterprise-grade payment processing.
+OmniBase has two Stripe surfaces:
+
+1. **Billing configuration as code** — products, prices, meters, coupons, promotion codes, and webhooks live in `omnibase/stripe/*.config.json`, are validated and synced to Stripe, and are exposed through the OmniBase API.
+2. **Stripe proxy** — `POST {API}/stripe/v1/*` forwards any Stripe API call, injects the tenant's Stripe customer, and resolves OmniBase config IDs to Stripe IDs.
+
+Use the OmniBase client for configuration. Use the Stripe proxy (or an official Stripe SDK pointed at it) for checkout, subscriptions, invoices, payment methods, and meter events.
 
 ## Key Features
 
 <Cards>
   <Card title="Configuration as Code" icon={<CreditCard />} href="/docs/guides/stripe/configuration">
-    Version-controlled billing configuration with JSON/YAML
+    Version-controlled billing configuration with JSON
   </Card>
   <Card title="Products & Prices" icon={<Package />} href="/docs/guides/stripe/products-prices">
     Define products with multiple pricing tiers and intervals
@@ -29,56 +32,118 @@ Omnibase provides a comprehensive "Stripe as Code" approach to billing configura
   <Card title="Webhooks" icon={<Webhook />} href="/docs/guides/stripe/webhooks">
     Configure webhook endpoints for event handling
   </Card>
-  <Card title="Subscriptions" icon={<Receipt />} href="/docs/guides/stripe/subscriptions">
-    Manage recurring billing and subscription lifecycle
+  <Card title="Metering" icon={<Gauge />} href="/docs/guides/stripe/metering">
+    Define billing meters for usage-based prices
   </Card>
-  <Card title="Usage-Based Billing" icon={<Gauge />} href="/docs/guides/stripe/metering">
-    Implement metered billing with billing meters
-  </Card>
-  <Card title="Checkout & Portal" icon={<ShoppingCart />} href="/docs/guides/stripe/checkout-portal">
-    Integrate Stripe Checkout and Customer Portal
-  </Card>
-  <Card title="Invoices" icon={<FileText />} href="/docs/guides/stripe/invoices">
-    Create and manage invoices programmatically
-  </Card>
-  <Card title="Enterprise Pricing" icon={<Building2 />} href="/docs/guides/stripe/enterprise-pricing">
-    Custom pricing templates for enterprise customers
+  <Card title="Stripe Proxy" icon={<ArrowLeftRight />} href="/docs/guides/stripe/proxy">
+    Call Stripe directly with tenant and config ID resolution
   </Card>
   <Card title="UI Components" icon={<Palette />} href="/docs/guides/stripe/ui-components">
     Pre-built shadcn components for pricing tables and billing UI
   </Card>
 </Cards>
 
-## The Problem with Native Stripe
+## How it works
 
-Stripe's configuration presents several challenges for production systems:
+| Layer | Responsibility |
+|-------|----------------|
+| `omnibase/stripe/*.config.json` | Source of truth for products, prices, meters, coupons, promotion codes, and webhooks |
+| `omnibase stripe push` | Validates the merged config and syncs it to Stripe |
+| PostgreSQL | Stores config history, meter mappings, and webhook secrets |
+| Stripe metadata | Identifies managed objects with `omnibase_id`, `omnibase_managed`, and `omnibase_hash` |
+| `{API}/stripe/v1/*` | Proxies Stripe API calls for the current tenant |
 
-| Challenge | Description |
-|-----------|-------------|
-| **Immutability** | Products and prices with payment history cannot be deleted |
-| **No Version Control** | No built-in rollback or history tracking |
-| **Environment Sync** | Difficult to sync configurations between dev/staging/prod |
-| **Free Tiers** | Stripe doesn't natively support $0 prices |
-| **Enterprise Pricing** | No built-in support for custom per-customer pricing |
+<Callout type="info">
+Only a product or price whose config ID is exactly `free` is stored locally without a Stripe object. A `$0` price with any other ID is synced to Stripe normally.
+</Callout>
 
-## Omnibase Solution
+## Two clients
 
-Omnibase stores your Stripe configuration in PostgreSQL and syncs it to Stripe, providing:
+### OmniBase client
 
-- **Version Control** — Every configuration change is tracked with full history
-- **Rollbacks** — Revert to any previous configuration instantly
-- **Audit Trails** — Complete history of all billing changes with timestamps
-- **Free Tiers** — Support $0 pricing stored locally (bypasses Stripe's limitation)
-- **Config ID Mapping** — Human-readable IDs (`pro_monthly`) mapped to Stripe IDs (`price_1ABC...`)
-- **Enterprise Pricing** — Template-based and custom per-tenant pricing
+Use the generated facade for configuration and public billing data. It returns typed models directly, without a `{ data }` wrapper.
+
+```ts title="server/omnibase.ts"
+import { Configuration, createClient } from "@omnibase/core-js";
+
+export const omnibase = createClient(
+  new Configuration({
+    basePath: process.env.OMNIBASE_API_URL ?? "http://localhost:8080",
+    apiKey: (name) =>
+      name === "X-Service-Key" ? (process.env.OMNIBASE_SERVICE_KEY ?? "") : "",
+  }),
+);
+
+const { config } = await omnibase.stripe.getStripeConfig();
+const price = await omnibase.stripe.getPriceByID({ priceId: "pro_monthly" });
+const cost = await omnibase.stripe.calculatePriceCost({
+  priceId: "pro_monthly",
+  body: { quantity: 10 },
+});
+```
+
+Admin operations live under `omnibase.stripe.config`:
+
+```ts
+await omnibase.stripe.config.updateStripeConfig(config);
+await omnibase.stripe.config.validateStripeConfig(config);
+await omnibase.stripe.config.getStripeConfigStatus(config);
+await omnibase.stripe.config.archiveAllStripeConfig({ force: false });
+const history = await omnibase.stripe.config.getStripeConfigHistory({
+  limit: 10,
+});
+```
+
+### Stripe client through the proxy
+
+Point an official Stripe SDK at `{API}/stripe` and use your OmniBase service key as the Stripe API key. The tenant UUID is passed as the Stripe `customer` value.
+
+```go title="server/billing.go"
+backends := stripe.NewBackendsWithConfig(&stripe.BackendConfig{
+    URL: stripe.String(os.Getenv("OMNIBASE_API_URL") + "/stripe"),
+})
+client := stripe.NewClient(
+    os.Getenv("OMNIBASE_SERVICE_KEY"),
+    stripe.WithBackends(backends),
+)
+
+session, err := client.V1CheckoutSessions.Create(ctx, &stripe.CheckoutSessionCreateParams{
+    Customer: stripe.String(tenantID.String()),
+    Mode:     stripe.String(string(stripe.CheckoutSessionModeSubscription)),
+    LineItems: []*stripe.CheckoutSessionCreateLineItemParams{
+        {Price: stripe.String("pro_monthly"), Quantity: stripe.Int64(1)},
+    },
+    SuccessURL: stripe.String("https://example.com/success"),
+    CancelURL:  stripe.String("https://example.com/cancel"),
+})
+```
+
+For Node, use `fetch` against the proxy or a Stripe client with a custom HTTP client that prefixes `/stripe`. Do not ship the service key to a browser. See [Stripe Proxy](/docs/guides/stripe/proxy) for the full contract.
 
 ## Quick Start
 
 <Steps>
 <Step>
-### Create Your Configuration
+### Start OmniBase locally
 
-Create a configuration file in your project:
+```bash
+omnibase start
+```
+
+This starts the OmniBase API on `http://localhost:8080` and loads the service key from `omnibase/.env.local`.
+
+Set the service key for your application:
+
+```bash title=".env.local"
+OMNIBASE_API_URL=http://localhost:8080
+OMNIBASE_SERVICE_KEY=VERY_SECRET_KEY
+```
+</Step>
+
+<Step>
+### Create your configuration
+
+Create a configuration file in `omnibase/stripe/`:
 
 ```json title="omnibase/stripe/subscriptions.config.json"
 {
@@ -86,21 +151,18 @@ Create a configuration file in your project:
   "version": "1.0.0",
   "products": [
     {
-      "id": "starter",
-      "name": "Starter Plan",
-      "description": "Perfect for individuals",
+      "id": "free",
+      "name": "Free",
+      "description": "Local-only free tier",
       "type": "service",
       "prices": [
         {
-          "id": "starter_monthly",
+          "id": "free",
           "amount": 0,
           "currency": "usd",
           "interval": "month",
           "public": true,
-          "ui": {
-            "display_name": "Free",
-            "price_display": { "custom_text": "Free" }
-          }
+          "ui": { "display_name": "Free" }
         }
       ]
     },
@@ -134,308 +196,80 @@ Create a configuration file in your project:
   ]
 }
 ```
+
+The API always receives the merged configuration, so `version` and `products` are required in the request even though individual files can be split.
 </Step>
 
 <Step>
-### Push to Stripe
-
-Use the CLI to validate and push your configuration:
+### Push and inspect
 
 ```bash
-# Validate configuration without pushing
 omnibase stripe validate
-
-# Push configuration to Stripe
+omnibase stripe status
 omnibase stripe push
 ```
 
-This will:
-1. Validate your configuration against the JSON schema
-2. Create/update products and prices in Stripe
-3. Store the configuration version in PostgreSQL
-4. Generate config ID to Stripe ID mappings
+`status` compares local files, the last applied config, and live Stripe objects. Use `--fail-on-drift` in CI.
 </Step>
 
 <Step>
-### Use in Your Application
-
-Fetch the configuration and create checkouts:
-
-<Tabs items={['Next.js', 'React', 'Core API']}>
-<Tab value="Next.js">
-```tsx title="app/(dashboard)/subscriptions/page.tsx"
-import { StripeApi, V1PaymentsApi } from '@omnibase/core-js';
-
-export default async function SubscriptionsPage() {
-  const stripeApi = new StripeApi(config);
-  const paymentsApi = new V1PaymentsApi(config);
-
-  // Get available plans
-  const { data: stripeConfig } = await stripeApi.getStripeConfig();
-
-  async function checkout(priceId: string) {
-    'use server';
-    const { data } = await paymentsApi.createCheckout({
-      createCheckoutRequest: {
-        priceId,
-        successUrl: `${process.env.APP_URL}/subscriptions?success=true`,
-        cancelUrl: `${process.env.APP_URL}/subscriptions`,
-        trialPeriodDays: 14,
-        allowPromotionCodes: true,
-      },
-    });
-    redirect(data.url);
-  }
-
-  return <PricingTable products={stripeConfig.products} onSelect={checkout} />;
-}
-```
-</Tab>
-
-<Tab value="React">
-```tsx title="components/Pricing.tsx"
-import { useEffect, useState } from 'react';
-import { StripeApi, V1PaymentsApi, Product } from '@omnibase/core-js';
-
-export function Pricing() {
-  const [products, setProducts] = useState<Product[]>([]);
-
-  useEffect(() => {
-    const stripeApi = new StripeApi(config);
-    stripeApi.getStripeConfig().then(({ data }) => {
-      setProducts(data.products);
-    });
-  }, []);
-
-  const handleCheckout = async (priceId: string) => {
-    const paymentsApi = new V1PaymentsApi(config);
-    const { data } = await paymentsApi.createCheckout({
-      createCheckoutRequest: {
-        priceId,
-        successUrl: `${window.location.origin}/success`,
-        cancelUrl: window.location.href,
-      },
-    });
-    window.location.href = data.url;
-  };
-
-  return <PricingTable products={products} onSelect={handleCheckout} />;
-}
-```
-</Tab>
-
-<Tab value="Core API">
-```typescript title="server/checkout.ts"
-import { Configuration, StripeApi, V1PaymentsApi } from '@omnibase/core-js';
-
-const config = new Configuration({
-  basePath: process.env.OMNIBASE_API_URL,
-  headers: { Cookie: cookieHeader },
-});
-
-// Get configuration
-const stripeApi = new StripeApi(config);
-const { data: stripeConfig } = await stripeApi.getStripeConfig();
-
-// Create checkout session
-const paymentsApi = new V1PaymentsApi(config);
-const { data: checkout } = await paymentsApi.createCheckout({
-  createCheckoutRequest: {
-    priceId: 'pro_monthly',
-    successUrl: 'https://example.com/success',
-    cancelUrl: 'https://example.com/pricing',
-  },
-});
-
-console.log('Checkout URL:', checkout.url);
-```
-</Tab>
-</Tabs>
-</Step>
-</Steps>
-
-## Using the Official Stripe SDKs
-
-OmniBase exposes a Stripe-compatible proxy at `/stripe`. Point an official Stripe SDK at that base URL and use your OmniBase API service key as the Stripe API key:
-
-```text
-https://your-omnibase-api/stripe/v1/...
-```
-
-The proxy accepts `Authorization: Bearer <OMNIBASE_API_SERVICE_KEY>` and still accepts `X-Service-Key` for existing clients.
-
-For tenant-scoped calls, pass the OmniBase tenant UUID as the Stripe `customer` value:
-
-```go
-session, err := client.V1CheckoutSessions.Create(ctx, &stripe.CheckoutSessionCreateParams{
-    Customer: stripe.String(tenantID.String()),
-    Mode:     stripe.String(string(stripe.CheckoutSessionModeSubscription)),
-    LineItems: []*stripe.CheckoutSessionCreateLineItemParams{
-        {Price: stripe.String("pro_monthly"), Quantity: stripe.Int64(1)},
-    },
-    SuccessURL: stripe.String("https://example.com/success"),
-    CancelURL:  stripe.String("https://example.com/cancel"),
-})
-```
-
-The proxy resolves the tenant, creates the tenant's Stripe customer if needed, and forwards the real `cus_...` value. Requests without a `customer` value are forwarded unchanged, and passing an existing `cus_...` value passes through. The `Omnibase-Resolved-Ids` response header lists the IDs the proxy resolved.
-
-### Go
-
-```go
-backends := stripe.NewBackendsWithConfig(&stripe.BackendConfig{
-    URL: stripe.String("https://your-omnibase-api/stripe"),
-})
-client := stripe.NewClient(os.Getenv("OMNIBASE_API_SERVICE_KEY"), stripe.WithBackends(backends))
-```
-
-### Node
-
-`stripe-node` does not accept a path in `host`, so set the path explicitly. `basePath` is a private field today:
+### Fetch the config
 
 ```ts
-import Stripe from "stripe";
+const { config } = await omnibase.stripe.getStripeConfig();
 
-const stripe = new Stripe(process.env.OMNIBASE_API_SERVICE_KEY!, {
-  host: "your-omnibase-api",
-});
-
-(stripe as any)._setApiField("basePath", "/stripe/v1/");
-
-await stripe.checkout.sessions.create({
-  customer: tenantId,
-  mode: "subscription",
-  line_items: [{ price: "pro_monthly", quantity: 1 }],
-  success_url: "https://example.com/success",
-  cancel_url: "https://example.com/cancel",
-});
-```
-
-If you do not want to rely on `basePath`, configure a custom `httpClient` that prefixes requests with `/stripe`. The SDK still sends `Authorization`; the custom client only needs to rewrite the path. The OmniBase service key is a server-side credential; do not ship it to browsers or mobile apps.
-
-## Architecture Overview
-
-```
-┌─────────────────┐     ┌──────────────────┐     ┌─────────────┐
-│  Config Files   │────▶│  Omnibase API    │────▶│   Stripe    │
-│  (JSON/YAML)    │     │  (PostgreSQL)    │     │   (Live)    │
-└─────────────────┘     └──────────────────┘     └─────────────┘
-        │                       │                       │
-        │                       ▼                       │
-        │               ┌──────────────────┐            │
-        │               │  ID Mappings     │            │
-        │               │  config_id ↔     │◀───────────┘
-        │               │  stripe_id       │
-        │               └──────────────────┘
-        │                       │
-        ▼                       ▼
-┌─────────────────┐     ┌──────────────────┐
-│  Version        │     │  Change          │
-│  History        │     │  Detection       │
-└─────────────────┘     └──────────────────┘
-```
-
-**Key Components:**
-
-1. **Configuration Files** — JSON files defining products, prices, meters, webhooks, coupons
-2. **PostgreSQL Storage** — Versioned configuration with full history
-3. **ID Mapping** — Bi-directional mapping between config IDs and Stripe IDs
-4. **Stripe Sync** — Intelligent diffing and synchronization to Stripe API
-
-## Configuration File Structure
-
-Omnibase supports multiple configuration files for better organization:
-
-<Files>
-  <Folder name="omnibase" defaultOpen>
-    <Folder name="stripe" defaultOpen>
-      <File name="webhook.config.json" />
-      <File name="subscriptions.config.json" />
-      <File name="usage-billing.config.json" />
-      <File name="enterprise.config.json" />
-    </Folder>
-  </Folder>
-</Files>
-
-Each file follows the same schema with optional sections:
-
-```json
-{
-  "$schema": "https://dashboard.omnibase.tech/api/stripe-config.schema.json",
-  "version": "1.0.0",
-  "webhooks": [],      // Optional: Webhook endpoints
-  "meters": [],        // Optional: Billing meters for metered pricing
-  "products": [],      // Required: At least one product
-  "coupons": [],       // Optional: Discount coupons
-  "promotion_codes": [] // Optional: Promotion codes for coupons
+for (const product of config.products ?? []) {
+  for (const price of product.prices ?? []) {
+    console.log(price.id, price.amount, price.currency);
+  }
 }
 ```
+</Step>
 
-## Supported Currencies
+<Step>
+### Create a checkout session
 
-Omnibase supports 20 currencies:
+```ts
+const response = await fetch(
+  `${process.env.OMNIBASE_API_URL}/stripe/v1/checkout/sessions`,
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "X-Service-Key": process.env.OMNIBASE_SERVICE_KEY!,
+    },
+    body: new URLSearchParams({
+      customer: tenantId,
+      mode: "subscription",
+      "line_items[0][price]": "pro_monthly",
+      "line_items[0][quantity]": "1",
+      success_url: "https://example.com/success",
+      cancel_url: "https://example.com/pricing",
+    }),
+  },
+);
 
-| Currency | Code | Currency | Code |
-|----------|------|----------|------|
-| US Dollar | `usd` | Euro | `eur` |
-| British Pound | `gbp` | Canadian Dollar | `cad` |
-| Australian Dollar | `aud` | Japanese Yen | `jpy` |
-| Indian Rupee | `inr` | Brazilian Real | `brl` |
-| Mexican Peso | `mxn` | Singapore Dollar | `sgd` |
-| Hong Kong Dollar | `hkd` | New Zealand Dollar | `nzd` |
-| Swiss Franc | `chf` | Swedish Krona | `sek` |
-| Danish Krone | `dkk` | Norwegian Krone | `nok` |
-| Polish Zloty | `pln` | Czech Koruna | `czk` |
-| Israeli Shekel | `ils` | South African Rand | `zar` |
+const session = await response.json();
+redirect(session.url);
+```
 
-## CLI Commands
-
-| Command | Description |
-|---------|-------------|
-| `omnibase stripe push` | Push local configuration to Stripe |
-| `omnibase stripe pull` | Pull configuration from Stripe account |
-| `omnibase stripe validate` | Validate configuration without pushing |
-| `omnibase stripe history` | View configuration version history |
-| `omnibase stripe webhook secret` | Retrieve webhook signing secrets |
-
-## API Endpoints
-
-### Public Endpoints (No Auth Required)
-
-| Endpoint | Description |
-|----------|-------------|
-| `GET /api/v1/stripe/schema` | Get JSON schema for configuration |
-| `GET /api/v1/stripe/config` | Get public configuration (filtered) |
-| `GET /api/v1/stripe/config/prices/:id` | Get price by config ID |
-| `GET /api/v1/stripe/config/products/:id` | Get product by config ID |
-| `GET /api/v1/stripe/config/meters/:id` | Get meter by config ID |
-| `POST /api/v1/stripe/config/prices/:id/calculate` | Calculate cost for quantity |
-
-### Admin Endpoints (Service Key Required)
-
-| Endpoint | Description |
-|----------|-------------|
-| `GET /api/v1/stripe/admin/config` | Get full configuration (unfiltered) |
-| `POST /api/v1/stripe/admin/config` | Update configuration |
-| `GET /api/v1/stripe/admin/config/history` | Get configuration history |
-| `GET /api/v1/stripe/admin/config/pull` | Pull from Stripe |
-| `POST /api/v1/stripe/admin/config/validate` | Validate configuration |
-| `POST /api/v1/stripe/admin/config/reset` | Reset/archive all resources |
-| `GET /api/v1/stripe/admin/webhooks` | List webhooks with secrets |
+The proxy replaces the tenant UUID with the tenant's Stripe customer ID and resolves `pro_monthly` to the Stripe price ID.
+</Step>
+</Steps>
 
 ## What's Next?
 
 <Cards>
   <Card title="Configuration Guide" href="/docs/guides/stripe/configuration">
-    Deep dive into the configuration schema and options
+    Schema, validation rules, and CLI commands
+  </Card>
+  <Card title="Stripe Proxy" href="/docs/guides/stripe/proxy">
+    Auth, tenant resolution, config ID resolution, and blocked writes
   </Card>
   <Card title="Products & Prices" href="/docs/guides/stripe/products-prices">
-    Learn about product types, pricing models, and UI configuration
+    Per-unit, tiered, and metered pricing
   </Card>
   <Card title="Webhooks" href="/docs/guides/stripe/webhooks">
-    Set up webhook endpoints for billing events
-  </Card>
-  <Card title="Subscriptions" href="/docs/guides/stripe/subscriptions">
-    Implement subscription management in your app
+    Webhook endpoints, signing secrets, and local testing
   </Card>
 </Cards>
