@@ -31,6 +31,7 @@ func main() {
 
 	doc := api.OpenAPI()
 	openapiexamples.AddErrorExamples(doc)
+	doc.Tags = openapiexamples.TagObjects()
 
 	spec, err := json.MarshalIndent(doc, "", "  ")
 	if err != nil {

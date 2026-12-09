@@ -1,0 +1,56 @@
+spec = "apps/api/docs/openapi.json"
+namespace_extension = "x-namespace"
+client_name = "Client"
+
+[[pre]]
+command = ["bun", "run", "generate:openapi"]
+
+[[target]]
+language = "typescript"
+out = "sdk/core/js"
+facade_out = "sdk/core/js/facade"
+types_import = "../generated"
+clean = ["{{out}}/generated", "{{out}}/facade", "{{out}}/src", "{{out}}/docs"]
+
+[[target.base]]
+command = ["bash", "scripts/generate-base-js.sh", "{{spec}}", "{{tmp}}/base"]
+
+[[target.assemble]]
+from = "{{tmp}}/base/src"
+to = "{{out}}/generated"
+
+[[target.render]]
+path = "{{out}}/index.ts"
+template_file = "sdk/templates/js/index.ts.tmpl"
+
+[[target.render]]
+path = "{{out}}/tsconfig.json"
+template_file = "sdk/templates/js/tsconfig.json.tmpl"
+
+[[target.render]]
+path = "{{out}}/tsconfig.esm.json"
+template_file = "sdk/templates/js/tsconfig.esm.json.tmpl"
+
+[[target]]
+language = "go"
+out = "sdk/core/go"
+facade_out = "sdk/core/go/facade"
+go_package = "facade"
+types_import = "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go"
+clean = ["{{out}}/*.go", "{{out}}/api", "{{out}}/docs", "{{out}}/test", "{{out}}/facade"]
+
+[[target.base]]
+command = ["bash", "scripts/generate-base-go.sh", "{{spec}}", "{{tmp}}/base"]
+
+[[target.assemble]]
+from = "{{tmp}}/base"
+to = "{{out}}"
+
+[[post]]
+command = ["bunx", "biome", "format", "--write", "sdk/core"]
+
+[[post]]
+command = ["gofmt", "-w", "sdk/core/go"]
+
+[[post]]
+command = ["bun", "run", "--cwd", "sdk/core/js", "build"]

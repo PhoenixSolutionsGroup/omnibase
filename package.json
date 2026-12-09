@@ -5,7 +5,8 @@
 	"private": true,
 	"scripts": {
 		"generate:openapi": "./scripts/bundle-openapi.sh",
-		"generate:sdk": "./scripts/generate-sdk.sh",
+		"generate:sdk": "go -C packages/openapi-facade run . -c ../../openapi-facade.toml",
+		"generate:facade": "go -C packages/openapi-facade run . -c ../../openapi-facade.toml --only-facade",
 		"generate:docs": "bun ./scripts/generate-docs.ts",
 		"generate:changelogs": "bun ./scripts/generate-changelogs.ts",
 		"generate:docs:typedoc": "bun ./scripts/generate-docs.ts --typedoc",
@@ -41,7 +42,7 @@
 	},
 	"workspaces": [
 		"sdk/*/*",
-		"packages/*",
+		"packages/cli",
 		"apps/*"
 	],
 	"peerDependencies": {

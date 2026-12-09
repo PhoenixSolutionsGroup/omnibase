@@ -9607,5 +9607,79 @@
 			"description": "Production server",
 			"url": "https://api.omnibase.tech"
 		}
+	],
+	"tags": [
+		{
+			"description": "Sessions, identities, and tenant switching",
+			"name": "Auth",
+			"x-icon": "KeyRound",
+			"x-namespace": ["auth"]
+		},
+		{
+			"description": "Tenant lifecycle and active tenant",
+			"name": "Tenants",
+			"x-icon": "Building2",
+			"x-namespace": ["tenants"]
+		},
+		{
+			"description": "Tenant members and their assigned roles",
+			"name": "Members",
+			"x-icon": "Users",
+			"x-namespace": ["tenants", "members"]
+		},
+		{
+			"description": "Tenant invitations and acceptance",
+			"name": "Invites",
+			"x-icon": "UserPlus",
+			"x-namespace": ["tenants", "invites"]
+		},
+		{
+			"description": "Tenant role definitions and assignments",
+			"name": "Roles",
+			"x-icon": "UserCog",
+			"x-namespace": ["tenants", "roles"]
+		},
+		{
+			"description": "Relationship-based access control checks",
+			"name": "Permissions",
+			"x-icon": "Shield",
+			"x-namespace": ["permissions"]
+		},
+		{
+			"description": "Platform service requirements",
+			"name": "Platform",
+			"x-icon": "Settings",
+			"x-namespace": ["platform"]
+		},
+		{
+			"description": "File uploads, downloads, and object visibility",
+			"name": "Storage",
+			"x-icon": "HardDrive",
+			"x-namespace": ["storage"]
+		},
+		{
+			"description": "Migration status and database type generation",
+			"name": "Database",
+			"x-icon": "Database",
+			"x-namespace": ["database"]
+		},
+		{
+			"description": "Products, prices, meters, and webhook configuration",
+			"name": "Stripe",
+			"x-icon": "Layers",
+			"x-namespace": ["stripe"]
+		},
+		{
+			"description": "Stripe configuration management and history",
+			"name": "StripeConfig",
+			"x-icon": "Settings",
+			"x-namespace": ["stripe", "config"]
+		},
+		{
+			"description": "Email templates and sending",
+			"name": "Email",
+			"x-icon": "Mail",
+			"x-namespace": ["email"]
+		}
 	]
 }
