@@ -10,6 +10,8 @@
 		"ignoreUnknown": false,
 		"includes": [
 			"**",
+			"!apps/docs/**/*.md",
+			"!apps/docs/**/*.mdx",
 			"!sdk/core/**/*.go",
 			"!sdk/core/**/*.mod",
 			"!sdk/core/**/*.sum",

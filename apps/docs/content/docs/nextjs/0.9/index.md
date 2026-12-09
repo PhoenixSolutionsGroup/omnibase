@@ -1,6 +1,6 @@
 ---
-
-## title: "nextjs"
+title: "nextjs"
+---
 
 # @omnibase/nextjs
 

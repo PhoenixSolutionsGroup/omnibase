@@ -1,6 +1,6 @@
 ---
-
-## title: "Functions"
+title: "Functions"
+---
 
 # Functions
 
@@ -16,14 +16,12 @@ Defined in: .docgen/nextjs-0.10/sdk/framework/nextjs/src/auth/session.ts:40
 
 `Promise`\<`void`\>
 
----
+***
 
 ### createSessionTokenExchangeHandler()
 
 ```ts
-function createSessionTokenExchangeHandler(
-	__namedParameters,
-): (req) => Promise<Response>;
+function createSessionTokenExchangeHandler(__namedParameters): (req) => Promise<Response>;
 ```
 
 Defined in: .docgen/nextjs-0.10/sdk/framework/nextjs/src/auth/session.ts:114
@@ -35,13 +33,13 @@ the resulting session token in the first-party cookie.
 
 #### Parameters
 
-| Parameter                          | Type                                                                                                       |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `__namedParameters`                | \{ `api_url`: `string`; `cookie_domain?`: `string`; `login_path?`: `string`; `success_path?`: `string`; \} |
-| `__namedParameters.api_url`        | `string`                                                                                                   |
-| `__namedParameters.cookie_domain?` | `string`                                                                                                   |
-| `__namedParameters.login_path?`    | `string`                                                                                                   |
-| `__namedParameters.success_path?`  | `string`                                                                                                   |
+| Parameter | Type |
+| ------ | ------ |
+| `__namedParameters` | \{ `api_url`: `string`; `cookie_domain?`: `string`; `login_path?`: `string`; `success_path?`: `string`; \} |
+| `__namedParameters.api_url` | `string` |
+| `__namedParameters.cookie_domain?` | `string` |
+| `__namedParameters.login_path?` | `string` |
+| `__namedParameters.success_path?` | `string` |
 
 #### Returns
 
@@ -51,15 +49,15 @@ the resulting session token in the first-party cookie.
 
 ##### Parameters
 
-| Parameter | Type      |
-| --------- | --------- |
-| `req`     | `Request` |
+| Parameter | Type |
+| ------ | ------ |
+| `req` | `Request` |
 
 ##### Returns
 
 `Promise`\<`Response`\>
 
----
+***
 
 ### exchangeSessionToken()
 
@@ -74,16 +72,16 @@ initialization, one from the `return_to` redirect) for a session token.
 
 #### Parameters
 
-| Parameter      | Type     |
-| -------------- | -------- |
-| `initCode`     | `string` |
+| Parameter | Type |
+| ------ | ------ |
+| `initCode` | `string` |
 | `returnToCode` | `string` |
 
 #### Returns
 
 `Promise`\<`string` \| `null`\>
 
----
+***
 
 ### getSessionConfiguration()
 
@@ -100,7 +98,7 @@ Configuration that authenticates API calls with the session token
 
 `Promise`\<`Configuration`\>
 
----
+***
 
 ### getSessionToken()
 
@@ -114,7 +112,7 @@ Defined in: .docgen/nextjs-0.10/sdk/framework/nextjs/src/auth/session.ts:24
 
 `Promise`\<`string` \| `undefined`\>
 
----
+***
 
 ### getTokenSession()
 
@@ -131,7 +129,7 @@ underlying Kratos session, or null when there is no token or it is invalid.
 
 `Promise`\<`Session` \| `null`\>
 
----
+***
 
 ### setSessionToken()
 
@@ -143,9 +141,9 @@ Defined in: .docgen/nextjs-0.10/sdk/framework/nextjs/src/auth/session.ts:29
 
 #### Parameters
 
-| Parameter       | Type     |
-| --------------- | -------- |
-| `token`         | `string` |
+| Parameter | Type |
+| ------ | ------ |
+| `token` | `string` |
 | `cookieDomain?` | `string` |
 
 #### Returns

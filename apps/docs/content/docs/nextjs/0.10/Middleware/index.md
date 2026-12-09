@@ -1,6 +1,6 @@
 ---
-
-## title: "Middleware"
+title: "Middleware"
+---
 
 # Middleware
 
@@ -12,7 +12,6 @@ Ory Kratos authentication and tenant membership validation into a single,
 easy-to-configure middleware solution.
 
 Key features:
-
 - **Authentication**: Ory Kratos integration with automatic session management
 - **Tenant Validation**: Configurable tenant membership checking for protected routes
 - **Cookie Management**: Secure handling of authentication cookies
@@ -26,12 +25,12 @@ enabled), then delegating to Ory middleware for authentication.
 
 ```typescript
 // middleware.ts - Basic setup at the root of your Next.js project
-import { createOmniBaseMiddleware } from "@omnibase/nextjs/middleware";
+import { createOmniBaseMiddleware } from '@omnibase/nextjs/middleware';
 
 export const middleware = createOmniBaseMiddleware();
 
 export const config = {
-	matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)']
 };
 ```
 
@@ -45,9 +44,9 @@ export const config = {
 
 ```ts
 type OmnibaseMiddlewareConfig = {
-	tenant_check: boolean;
-	tenant_check_paths: string[];
-	tenant_check_redirect_url: string;
+  tenant_check: boolean;
+  tenant_check_paths: string[];
+  tenant_check_redirect_url: string;
 };
 ```
 
@@ -64,9 +63,9 @@ users who are not part of a tenant.
 
 ```typescript
 const config: OmnibaseMiddlewareConfig = {
-	tenant_check: true,
-	tenant_check_paths: ["/dashboard/*", "/settings"],
-	tenant_check_redirect_url: "/onboarding",
+  tenant_check: true,
+  tenant_check_paths: ['/dashboard/*', '/settings'],
+  tenant_check_redirect_url: '/onboarding'
 };
 ```
 
@@ -89,7 +88,7 @@ Enable or disable tenant membership checking
 ###### Default Value
 
 ```ts
-true;
+true
 ```
 
 ##### tenant\_check\_paths
@@ -106,7 +105,7 @@ Supports exact matches and wildcard patterns (e.g., '/dashboard/*')
 ###### Default Value
 
 ```ts
-["/"];
+['/']
 ```
 
 ##### tenant\_check\_redirect\_url
@@ -122,17 +121,15 @@ URL to redirect users who are not part of a tenant
 ###### Default Value
 
 ```ts
-"/auth/onboarding";
+'/auth/onboarding'
 ```
 
----
+***
 
 ### createOmniBaseMiddleware()
 
 ```ts
-function createOmniBaseMiddleware(
-	config?,
-): (req) => Promise<NextResponse<unknown>>;
+function createOmniBaseMiddleware(config?): (req) => Promise<NextResponse<unknown>>;
 ```
 
 Defined in: .docgen/nextjs-0.10/sdk/framework/nextjs/src/middleware/middleware.ts:94
@@ -144,22 +141,20 @@ It intercepts incoming requests to verify user authentication via Ory and
 optionally checks if authenticated users belong to a tenant.
 
 The middleware performs the following operations in order:
-
 1. Retrieves the current user session
 2. Validates tenant membership for configured paths (if enabled)
 3. Delegates remaining authentication to Ory middleware
 
 Path matching supports both exact matches and wildcard patterns:
-
 - Exact: '/dashboard' matches only '/dashboard'
 - Prefix: '/dashboard' also matches '/dashboard/settings'
 - Wildcard: '/api/*' matches all paths starting with '/api/'
 
 #### Parameters
 
-| Parameter | Type                                                    | Default value   | Description                                             |
-| --------- | ------------------------------------------------------- | --------------- | ------------------------------------------------------- |
-| `config`  | [`OmnibaseMiddlewareConfig`](#omnibasemiddlewareconfig) | `defaultConfig` | Configuration object for middleware behavior (optional) |
+| Parameter | Type | Default value | Description |
+| ------ | ------ | ------ | ------ |
+| `config` | [`OmnibaseMiddlewareConfig`](#omnibasemiddlewareconfig) | `defaultConfig` | Configuration object for middleware behavior (optional) |
 
 #### Returns
 
@@ -171,9 +166,9 @@ Next.js middleware function that can be exported from middleware.ts
 
 ##### Parameters
 
-| Parameter | Type          |
-| --------- | ------------- |
-| `req`     | `NextRequest` |
+| Parameter | Type |
+| ------ | ------ |
+| `req` | `NextRequest` |
 
 ##### Returns
 
@@ -183,12 +178,12 @@ Next.js middleware function that can be exported from middleware.ts
 
 ```typescript
 // middleware.ts - Basic usage with default configuration
-import { createOmniBaseMiddleware } from "@omnibase/nextjs/middleware";
+import { createOmniBaseMiddleware } from '@omnibase/nextjs/middleware';
 
 export const middleware = createOmniBaseMiddleware();
 
 export const config = {
-	matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)']
 };
 ```
 

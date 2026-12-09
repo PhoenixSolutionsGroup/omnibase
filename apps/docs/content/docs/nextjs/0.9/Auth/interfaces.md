@@ -1,6 +1,6 @@
 ---
-
-## title: "Interfaces"
+title: "Interfaces"
+---
 
 # Interfaces
 
