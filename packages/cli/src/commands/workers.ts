@@ -95,6 +95,12 @@ async function deployWorkers(
 
 	for (const dep of targets) {
 		const workersDir = path.join(root, "omnibase", dep.path ?? dep.name);
+		if (!fs.existsSync(workersDir)) continue;
+		await assertWorkerDeploySupported(workersDir, dep.name);
+	}
+
+	for (const dep of targets) {
+		const workersDir = path.join(root, "omnibase", dep.path ?? dep.name);
 
 		if (!fs.existsSync(workersDir)) {
 			logger.fail(
@@ -216,6 +222,8 @@ interface WranglerConfig {
 	name?: unknown;
 	main?: string;
 	assets?: WranglerAssets;
+	triggers?: { crons?: unknown };
+	queues?: { producers?: unknown; consumers?: unknown };
 	[key: string]: unknown;
 }
 
@@ -244,6 +252,35 @@ async function loadWranglerConfig(workersDir: string): Promise<WranglerConfig> {
 	}
 	throw new Error(
 		`No wrangler.jsonc, wrangler.json, or wrangler.toml found in ${workersDir}.`,
+	);
+}
+
+function hasEntries(value: unknown): boolean {
+	return Array.isArray(value) && value.length > 0;
+}
+
+export async function assertWorkerDeploySupported(
+	workersDir: string,
+	deploymentName?: string,
+): Promise<void> {
+	const config = await loadWranglerConfig(workersDir);
+	const features: string[] = [];
+
+	if (hasEntries(config.triggers?.crons)) features.push("cron triggers");
+	if (
+		hasEntries(config.queues?.producers) ||
+		hasEntries(config.queues?.consumers)
+	) {
+		features.push("queues");
+	}
+
+	if (features.length === 0) return;
+
+	const label = deploymentName
+		? `Deployment '${deploymentName}'`
+		: "This deployment";
+	throw new Error(
+		`${label} declares ${features.join(" and ")}, which managed hosting does not support yet. Remove them from the wrangler config.`,
 	);
 }
 
@@ -387,7 +424,10 @@ export function addWorkersCommands(program: Command): void {
 				"[`config`](/cli/config) page.\n\n" +
 				"Caveats: values in `[vars]` are visible in the deployed worker — put " +
 				"secrets in `wrangler secret` or the managed-hosting secrets API, not in " +
-				"`[vars]`. Unresolved `{VAR}` values are left literal and the CLI warns.\n\n" +
+				"`[vars]`. Unresolved `{VAR}` values are left literal and the CLI warns. " +
+				"Managed hosting does not support Cloudflare cron triggers or queues " +
+				"yet; deploys fail before upload when the wrangler config declares " +
+				"`triggers.crons` or `queues`.\n\n" +
 				"```bash\n" +
 				"omnibase workers deploy --env dev\n" +
 				"omnibase workers deploy --env staging --name api\n" +

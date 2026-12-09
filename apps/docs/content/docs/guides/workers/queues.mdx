@@ -11,9 +11,13 @@ import { Tabs, Tab } from 'fumadocs-ui/components/tabs';
 
 Process background jobs asynchronously with guaranteed delivery. Perfect for heavy processing, email sending, webhook retries, and any task that shouldn't block your API responses.
 
+<Callout type="warn">
+**Coming soon.** Cloudflare Queues are not supported by Omnibase managed hosting yet. `omnibase workers deploy` rejects workers that declare `queues`. Follow the [roadmap](/roadmap) for updates.
+</Callout>
+
 ## What Are Queues?
 
-Queues enable asynchronous message passing between workers. Send messages to a queue from your API endpoints, then process them in the background with automatic retries and guaranteed delivery.
+Queues enable asynchronous message passing between workers. Send messages to a queue from your API endpoints, then process them in the background with automatic retries and guaranteed delivery. Managed hosting support for queues is coming soon.
 
 ### Key Features
 
@@ -112,15 +116,15 @@ export default {
 </Step>
 
 <Step>
-### Deploy
+### Deploy (coming soon)
 
-Deploy your worker with queue configuration:
+`omnibase workers deploy` rejects queue configuration until managed hosting support ships. Once available, deploy with:
 
 ```bash
 omnibase workers deploy --env production
 ```
 
-Your queue is now active and will process messages in the background.
+Your queue will process messages in the background.
 </Step>
 </Steps>
 
@@ -406,15 +410,15 @@ Larger batch sizes improve throughput but increase processing time. Start with 1
 
 ---
 
-## Deployment
+## Deployment (coming soon)
 
-Deploy your worker with queue configuration:
+Once managed hosting supports queues, deploy your worker with queue configuration:
 
 ```bash
 omnibase workers deploy --env production
 ```
 
-Queues are automatically created when you deploy. No additional setup required.
+Queues will be created automatically when you deploy. No additional setup required.
 
 ---
 

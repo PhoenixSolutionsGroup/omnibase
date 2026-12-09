@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import JSZip from "jszip";
-import { packageWorkerBundle } from "./workers";
+import { assertWorkerDeploySupported, packageWorkerBundle } from "./workers";
 
 function makeWorkersDir(root: string): string {
 	const workersDir = join(root, "omnibase", "workers");
@@ -52,6 +52,71 @@ test("packageWorkerBundle leaves undeclared vars and unresolved {VAR} untouched"
 		expect(config.vars.WEBSITE_URL).toBe("{WEBSITE_URL}");
 		expect(config.vars.DATABASE_URL).toBe("literal-db-url");
 		expect(JSON.stringify(config.vars)).not.toContain("super-secret");
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+function makeWranglerDir(root: string, wrangler: string): string {
+	const workersDir = join(root, "omnibase", "workers");
+	mkdirSync(workersDir, { recursive: true });
+	writeFileSync(join(workersDir, "wrangler.toml"), wrangler);
+	return workersDir;
+}
+
+test("assertWorkerDeploySupported rejects cron triggers", async () => {
+	const root = mkdtempSync(join(tmpdir(), "omni-worker-"));
+	try {
+		const workersDir = makeWranglerDir(
+			root,
+			`name = "api"
+main = "src/index.ts"
+
+[triggers]
+crons = ["0 * * * *"]
+`,
+		);
+
+		await expect(
+			assertWorkerDeploySupported(workersDir, "api"),
+		).rejects.toThrow(
+			"Deployment 'api' declares cron triggers, which managed hosting does not support yet",
+		);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test("assertWorkerDeploySupported rejects queues", async () => {
+	const root = mkdtempSync(join(tmpdir(), "omni-worker-"));
+	try {
+		const workersDir = makeWranglerDir(
+			root,
+			`name = "api"
+main = "src/index.ts"
+
+[[queues.producers]]
+queue = "jobs"
+binding = "JOBS"
+`,
+		);
+
+		await expect(
+			assertWorkerDeploySupported(workersDir, "api"),
+		).rejects.toThrow(
+			"Deployment 'api' declares queues, which managed hosting does not support yet",
+		);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test("assertWorkerDeploySupported accepts a plain worker", async () => {
+	const root = mkdtempSync(join(tmpdir(), "omni-worker-"));
+	try {
+		await expect(
+			assertWorkerDeploySupported(makeWorkersDir(root), "dashboard"),
+		).resolves.toBeUndefined();
 	} finally {
 		rmSync(root, { recursive: true, force: true });
 	}

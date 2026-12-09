@@ -29,7 +29,7 @@ Before: the branch must be provisioned (has a branch ID) and a profile must be c
 
 Environment variables: `{VAR}` references in the wrangler `[vars]` resolve from the branch env file. See the env resolution model on the [`cloud env`](/cli/cloud/env) page.
 
-Caveats: values in `[vars]` are visible in the deployed worker — put secrets in `wrangler secret` or the managed-hosting secrets API, not in `[vars]`. Unresolved `{VAR}` values are left literal and the CLI warns.
+Caveats: values in `[vars]` are visible in the deployed worker — put secrets in `wrangler secret` or the managed-hosting secrets API, not in `[vars]`. Unresolved `{VAR}` values are left literal and the CLI warns. Managed hosting does not support Cloudflare cron triggers or queues yet; deploys fail before upload when the wrangler config declares `triggers.crons` or `queues`.
 
 ```bash
 omnibase cloud workers deploy --env dev

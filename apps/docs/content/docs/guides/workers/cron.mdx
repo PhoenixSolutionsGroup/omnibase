@@ -10,9 +10,13 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 
 Schedule automated tasks that run on Cloudflare's global network. Perfect for periodic data syncing, cleanup jobs, report generation, and API polling.
 
+<Callout type="warn">
+**Coming soon.** Cloudflare cron triggers are not supported by Omnibase managed hosting yet. `omnibase workers deploy` rejects workers that declare `triggers.crons`. Follow the [roadmap](/roadmap) for updates.
+</Callout>
+
 ## What Are Cron Jobs?
 
-Cron jobs are scheduled tasks that run automatically at specified times or intervals. Omnibase Workers support cron triggers, allowing you to execute code on a schedule without managing servers or infrastructure.
+Cron jobs are scheduled tasks that run automatically at specified times or intervals. Cloudflare Workers support cron triggers, allowing you to execute code on a schedule without managing servers or infrastructure. Managed hosting support for cron triggers is coming soon.
 
 ### Key Features
 
@@ -98,15 +102,15 @@ async function performScheduledTask(env: EnvVars) {
 </Step>
 
 <Step>
-### Deploy
+### Deploy (coming soon)
 
-Deploy your worker with the cron schedules:
+`omnibase workers deploy` rejects cron triggers until managed hosting support ships. Once available, deploy with the cron schedules:
 
 ```bash
 omnibase workers deploy --env production
 ```
 
-Your cron jobs are now active and will run according to the defined schedules.
+Your cron jobs will run according to the defined schedules.
 </Step>
 </Steps>
 
@@ -460,9 +464,9 @@ async scheduled(event, env, ctx) {
 
 ---
 
-## Deployment
+## Deployment (coming soon)
 
-Deploy your worker with cron schedules:
+Once managed hosting supports cron triggers, deploy your worker with cron schedules:
 
 ```bash
 # Deploy to specific environment
@@ -471,10 +475,10 @@ omnibase workers deploy --env staging
 omnibase workers deploy --env dev
 ```
 
-The CLI automatically reads cron schedules from `wrangler.toml` and configures them on Cloudflare Workers.
+The CLI will read cron schedules from `wrangler.toml` and configure them on Cloudflare Workers.
 
 <Callout type="info">
-Cron schedules are updated every time you deploy. You don't need to manually configure them separately.
+Cron schedules will update every time you deploy. You won't need to manually configure them separately.
 </Callout>
 
 ---
