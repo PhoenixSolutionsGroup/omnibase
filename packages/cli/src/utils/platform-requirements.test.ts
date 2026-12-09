@@ -1,11 +1,13 @@
 import { describe, expect, test } from "bun:test";
-import { mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
 	DEFAULT_PLATFORM_REQUIREMENTS,
+	fetchLatestApiVersion,
 	fetchPlatformRequirements,
 	loadPlatformRequirements,
+	resolveApiVersion,
 	resolveEffectiveVersions,
 } from "./platform-requirements";
 
@@ -106,6 +108,65 @@ test("fetchPlatformRequirements returns null when the release has no manifest", 
 	expect(await fetchPlatformRequirements("0.0.0", fakeFetch)).toBeNull();
 });
 
+describe("fetchLatestApiVersion", () => {
+	test("picks the newest api tag", async () => {
+		const fakeFetch = async () =>
+			new Response(
+				JSON.stringify([
+					{ ref: "refs/tags/api-v0.10.0" },
+					{ ref: "refs/tags/api-v0.25.2" },
+					{ ref: "refs/tags/api-v0.25.1" },
+					{ ref: "refs/tags/cli-v9.9.9" },
+				]),
+			);
+		expect(await fetchLatestApiVersion(fakeFetch)).toBe("0.25.2");
+	});
+
+	test("ignores non-semver api tags", async () => {
+		const fakeFetch = async () =>
+			new Response(
+				JSON.stringify([
+					{ ref: "refs/tags/api-vlatest" },
+					{ ref: "refs/tags/api-v0.1.0-rc.1" },
+					{ ref: "refs/tags/api-v0.1.0" },
+				]),
+			);
+		expect(await fetchLatestApiVersion(fakeFetch)).toBe("0.1.0");
+	});
+
+	test("returns null when GitHub is unavailable", async () => {
+		const notOk = async () => new Response("", { status: 500 });
+		const offline = async () => {
+			throw new Error("offline");
+		};
+		expect(await fetchLatestApiVersion(notOk)).toBeNull();
+		expect(await fetchLatestApiVersion(offline)).toBeNull();
+	});
+});
+
+describe("resolveApiVersion", () => {
+	test("keeps pinned versions without querying GitHub", async () => {
+		let called = false;
+		const fakeFetch = async () => {
+			called = true;
+			return new Response("[]");
+		};
+		expect(await resolveApiVersion("0.24.0", fakeFetch)).toBe("0.24.0");
+		expect(called).toBe(false);
+	});
+
+	test("resolves latest to the newest api tag", async () => {
+		const fakeFetch = async () =>
+			new Response(JSON.stringify([{ ref: "refs/tags/api-v0.25.2" }]));
+		expect(await resolveApiVersion("latest", fakeFetch)).toBe("0.25.2");
+	});
+
+	test("falls back to latest when the tag lookup fails", async () => {
+		const fakeFetch = async () => new Response("", { status: 502 });
+		expect(await resolveApiVersion("latest", fakeFetch)).toBe("latest");
+	});
+});
+
 test("loadPlatformRequirements falls back to built-in defaults", async () => {
 	const cacheDir = mkdtempSync(join(tmpdir(), "omni-req-cache-"));
 	try {
@@ -118,6 +179,22 @@ test("loadPlatformRequirements falls back to built-in defaults", async () => {
 		);
 		expect(resolved.requirements).toEqual(DEFAULT_PLATFORM_REQUIREMENTS);
 		expect(resolved.versions.auth).toBe("v25.4.0");
+	} finally {
+		rmSync(cacheDir, { recursive: true, force: true });
+	}
+});
+
+test("loadPlatformRequirements does not cache the latest alias", async () => {
+	const cacheDir = mkdtempSync(join(tmpdir(), "omni-req-latest-"));
+	try {
+		const fakeFetch = async () => new Response("", { status: 404 });
+		await loadPlatformRequirements(
+			"latest",
+			{ api: "latest" },
+			fakeFetch,
+			cacheDir,
+		);
+		expect(existsSync(join(cacheDir, "latest.json"))).toBe(false);
 	} finally {
 		rmSync(cacheDir, { recursive: true, force: true });
 	}

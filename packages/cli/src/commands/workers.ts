@@ -243,7 +243,7 @@ async function loadWranglerConfig(workersDir: string): Promise<WranglerConfig> {
 		}
 	}
 	throw new Error(
-		"No wrangler.jsonc, wrangler.json, or wrangler.toml found in omnibase/workers.",
+		`No wrangler.jsonc, wrangler.json, or wrangler.toml found in ${workersDir}.`,
 	);
 }
 
@@ -372,8 +372,9 @@ export function addWorkersCommands(program: Command): void {
 				"4. Package the bundle plus any `[assets]` into a self-contained zip, " +
 				"   with the deployment's `wrangler.json` `[vars]` interpolated at " +
 				"   package time.\n" +
-				"5. Upload the bundle to managed hosting, which runs " +
-				"   `wrangler deploy --dispatch-namespace` and returns the live URL.\n\n" +
+				"5. Upload the bundle to managed hosting, which uploads it to " +
+				"   Cloudflare's dispatch namespace through the API and returns the live " +
+				"   URL.\n\n" +
 				"When a project has a single deployment it deploys directly; with " +
 				"multiple deployments you are prompted to select one. `--name` picks a " +
 				"specific deployment by name and `--all` deploys every deployment.\n\n" +

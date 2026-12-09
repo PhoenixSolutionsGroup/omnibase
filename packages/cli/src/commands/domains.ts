@@ -281,8 +281,8 @@ export function addDomainsCommands(program: Command): void {
 		.description(
 			"Attach an activated account-level domain to a worker on the current " +
 				"branch.\n\n" +
-				"`--worker` is required and names the deployment (matching the name in " +
-				"omnibase.toml or `omnibase/workers/`). For wildcard domains use " +
+				"`--worker` is required and names the deployment (matching a " +
+				"`[[deployments]]` name in omnibase.toml). For wildcard domains use " +
 				"`--hostname` to choose the concrete hostname to route.\n\n" +
 				"Before: the domain must be active (see `omnibase domains status`).\n\n" +
 				"```bash\n" +

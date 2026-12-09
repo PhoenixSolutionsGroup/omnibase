@@ -36,6 +36,7 @@ import { logger } from "./utils/logger";
 import {
 	type EffectiveVersions,
 	loadPlatformRequirements,
+	resolveApiVersion,
 } from "./utils/platform-requirements";
 import {
 	formatStartSummary,
@@ -77,37 +78,34 @@ function createTemplateFiles(targetDir: string): void {
 	writeAgentPointers(targetDir);
 }
 
-async function pinTemplateVersions(
-	targetDir: string,
-): Promise<Record<string, string> | null> {
+async function pinTemplateVersions(targetDir: string): Promise<void> {
 	const tomlPath = path.join(targetDir, "omnibase", "omnibase.toml");
 	const versions = await fetchLatestVersions();
-	const apiVersion = versions.api;
-	if (!apiVersion) {
+	const apiVersion = versions.api ?? "latest";
+	if (!versions.api) {
 		logger.warn(
-			"Could not resolve the latest api version from Docker Hub; [versions] left unpinned",
+			'Could not resolve the latest api version from Docker Hub; pinning [versions] api = "latest"',
 		);
-		return null;
 	}
 	const toml = fs.readFileSync(tomlPath, "utf-8");
 	fs.writeFileSync(tomlPath, pinVersionsInToml(toml, { api: apiVersion }));
-	return { api: apiVersion };
 }
 
 async function resolvePlatformVersions(
 	config: OmnibaseConfig,
 ): Promise<EffectiveVersions> {
-	const apiVersion = config.versions?.api;
-	if (!apiVersion) {
+	const requestedApi = config.versions?.api;
+	if (!requestedApi) {
 		throw new Error(
 			"[versions] api is required; pin it in omnibase.toml so auth, permissions, PostgREST and Postgres resolve from the matching API release",
 		);
 	}
 
-	const { versions } = await loadPlatformRequirements(
-		apiVersion,
-		config.versions ?? {},
-	);
+	const apiVersion = await resolveApiVersion(requestedApi);
+	const { versions } = await loadPlatformRequirements(apiVersion, {
+		...(config.versions ?? {}),
+		api: apiVersion,
+	});
 	return versions;
 }
 
@@ -176,7 +174,8 @@ program
 			"version. Auth, permissions, PostgREST, and Postgres resolve from that " +
 			"API release's platform requirements, so new projects don't pick up " +
 			"breaking images without an API bump. If Docker Hub can't be reached, " +
-			"the block stays commented out and `omnibase start` uses built-in defaults.\n\n" +
+			"`api` is pinned to `latest`, and `omnibase start` resolves the newest " +
+			"published API release before loading its platform requirements.\n\n" +
 			"```bash\n" +
 			"omnibase init\n" +
 			"```\n\n" +
@@ -205,7 +204,9 @@ program
 			"  1. Edit omnibase/omnibase.toml with your project configuration",
 		);
 		logger.log("  2. Add secrets to omnibase/.env.local");
-		logger.log("  3. Edit stripe.config.json with your Stripe products");
+		logger.log(
+			"  3. Edit omnibase/stripe/example.config.json with your Stripe products",
+		);
 		logger.log("  4. Run 'omnibase start' to begin development");
 	});
 
@@ -248,8 +249,9 @@ program
 	.summary("Start services and deployment dev servers")
 	.description(
 		"Start the local control-plane services with Docker Compose, then spawn " +
-			"a dev server for every deployment configured in omnibase.toml (or " +
-			"`omnibase/workers/`).\n\n" +
+			"a dev server for every deployment configured under `[[deployments]]` " +
+			"in omnibase.toml. With no deployments configured it starts the control " +
+			"plane only.\n\n" +
 			"The control plane runs in the foreground with `docker compose up`; " +
 			"container and dev-server logs are held back until the API reports ready, " +
 			"then stream normally. Press Ctrl+C to stop everything. Pass `-d` to start " +

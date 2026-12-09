@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { logger } from "./logger";
+import { latestSemverTag } from "./versions";
 
 export interface PlatformService {
 	image: string;
@@ -37,6 +38,8 @@ export interface ResolvedPlatform {
 
 export const GITHUB_REPO = "PhoenixSolutionsGroup/omnibase";
 export const PLATFORM_REQUIREMENTS_PATH = "apps/api/requirements/platform.json";
+const API_TAGS_PATH = "git/matching-refs/tags/api-v";
+const API_TAG = /^refs\/tags\/api-v(.+)$/;
 
 export const DEFAULT_PLATFORM_REQUIREMENTS: PlatformRequirements = {
 	services: {
@@ -54,6 +57,47 @@ const VERSION_TO_SERVICE: Record<keyof EffectiveVersions, string> = {
 	postgrest: "postgrest",
 	postgres: "postgres",
 };
+
+export async function fetchLatestApiVersion(
+	fetchFn: typeof fetch = fetch,
+): Promise<string | null> {
+	try {
+		const res = await fetchFn(
+			`https://api.github.com/repos/${GITHUB_REPO}/${API_TAGS_PATH}`,
+			{
+				headers: { Accept: "application/vnd.github+json" },
+				signal: AbortSignal.timeout(10_000),
+			},
+		);
+		if (!res.ok) return null;
+
+		const refs = (await res.json()) as Array<{ ref?: string }>;
+		const versions = refs
+			.map((entry) => API_TAG.exec(entry.ref ?? "")?.[1])
+			.filter((version): version is string => Boolean(version));
+		return latestSemverTag(versions);
+	} catch {
+		return null;
+	}
+}
+
+export async function resolveApiVersion(
+	requested: string,
+	fetchFn: typeof fetch = fetch,
+): Promise<string> {
+	if (requested !== "latest") return requested;
+
+	const resolved = await fetchLatestApiVersion(fetchFn);
+	if (!resolved) {
+		logger.warn(
+			'[versions] api = "latest" could not be resolved; using built-in platform defaults',
+		);
+		return requested;
+	}
+
+	logger.info(`[versions] api = "latest" resolved to ${resolved}`);
+	return resolved;
+}
 
 export async function fetchPlatformRequirements(
 	apiVersion: string,
@@ -188,7 +232,10 @@ export async function loadPlatformRequirements(
 	fetchFn: typeof fetch = fetch,
 	cacheDir: string = defaultRequirementsCacheDir(),
 ): Promise<ResolvedPlatform> {
-	const cached = readCachedRequirements(apiVersion, cacheDir);
+	const cacheable = apiVersion !== "latest";
+	const cached = cacheable
+		? readCachedRequirements(apiVersion, cacheDir)
+		: null;
 	if (cached) {
 		return {
 			requirements: cached,
@@ -201,13 +248,15 @@ export async function loadPlatformRequirements(
 		const fetched = await fetchPlatformRequirements(apiVersion, fetchFn);
 		if (fetched) {
 			requirements = fetched;
-			writeCachedRequirements(apiVersion, cacheDir, fetched);
+			if (cacheable) writeCachedRequirements(apiVersion, cacheDir, fetched);
 		} else {
-			writeCachedRequirements(
-				apiVersion,
-				cacheDir,
-				DEFAULT_PLATFORM_REQUIREMENTS,
-			);
+			if (cacheable) {
+				writeCachedRequirements(
+					apiVersion,
+					cacheDir,
+					DEFAULT_PLATFORM_REQUIREMENTS,
+				);
+			}
 			logger.warn(
 				`No platform requirements published for api ${apiVersion}; using built-in defaults`,
 			);

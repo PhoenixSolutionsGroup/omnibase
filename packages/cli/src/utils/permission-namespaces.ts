@@ -28,8 +28,6 @@ export interface NamespaceComparison {
 }
 
 const API_PATHS = "/api/v1/permissions/requirements";
-const GITHUB_REPO = "PhoenixSolutionsGroup/omnibase";
-const GITHUB_NAMESPACES_PATH = "apps/api/permissions";
 
 export function permissionsDir(root: string): string {
 	return path.join(root, "omnibase", "permissions");
@@ -47,46 +45,6 @@ export async function fetchPermissionRequirements(
 		throw new Error(`Failed to fetch permission requirements (${res.status})`);
 	}
 	return (await res.json()) as PermissionRequirements;
-}
-
-export async function fetchNamespaceFilesFromGithub(
-	apiVersion: string,
-	fetchFn: typeof fetch = fetch,
-): Promise<NamespaceFile[]> {
-	const ref = `api-v${apiVersion}`;
-	const listRes = await fetchFn(
-		`https://api.github.com/repos/${GITHUB_REPO}/contents/${GITHUB_NAMESPACES_PATH}?ref=${ref}`,
-		{
-			headers: { Accept: "application/vnd.github+json" },
-			signal: AbortSignal.timeout(10_000),
-		},
-	);
-	if (!listRes.ok) {
-		throw new Error(`GitHub returned ${listRes.status} for ${ref}`);
-	}
-
-	const entries = (await listRes.json()) as Array<{
-		name: string;
-		type: string;
-	}>;
-	const names = entries
-		.filter((entry) => entry.type === "file" && entry.name.endsWith(".ts"))
-		.map((entry) => entry.name);
-
-	const files = await Promise.all(
-		names.map(async (name) => {
-			const rawRes = await fetchFn(
-				`https://raw.githubusercontent.com/${GITHUB_REPO}/${ref}/${GITHUB_NAMESPACES_PATH}/${name}`,
-				{ signal: AbortSignal.timeout(10_000) },
-			);
-			if (!rawRes.ok) {
-				throw new Error(`GitHub returned ${rawRes.status} for ${ref}/${name}`);
-			}
-			return { name, contents: await rawRes.text() };
-		}),
-	);
-
-	return files;
 }
 
 export function writeNamespaceFiles(
