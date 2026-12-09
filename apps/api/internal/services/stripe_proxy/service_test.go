@@ -29,13 +29,15 @@ func (f *fakeResolver) ProxyConfig(context.Context) (*ProxyConfig, error) {
 }
 
 type fakeTenants struct {
-	tenant   Tenant
-	err      error
-	customer string
-	sets     int
+	tenant    Tenant
+	err       error
+	customer  string
+	sets      int
+	gotTenant uuid.UUID
 }
 
-func (f *fakeTenants) Get(context.Context, uuid.UUID) (Tenant, error) {
+func (f *fakeTenants) Get(_ context.Context, tenantID uuid.UUID) (Tenant, error) {
+	f.gotTenant = tenantID
 	if f.err != nil {
 		return Tenant{}, f.err
 	}
@@ -167,6 +169,128 @@ func TestForward_ResolvesIDsAndInjectsCustomer(t *testing.T) {
 	assert.Empty(t, capture.headers.Get("X-Tenant-Id"))
 	assert.Contains(t, resp.Header.Get("Omnibase-Resolved-Ids"), "line_items[0][price]=pro_monthly->price_123")
 	assert.Contains(t, resp.Header.Get("Omnibase-Resolved-Ids"), "customer->cus_123")
+}
+
+func TestForward_InfersTenantFromCustomerUUID(t *testing.T) {
+	capture := &capture{}
+	upstream := newUpstream(t, capture)
+	defer upstream.Close()
+
+	tenantID := uuid.New()
+	tenants := &fakeTenants{tenant: Tenant{Name: "Acme", CustomerID: "cus_123"}}
+	svc := newService(upstream.URL, false, &fakeResolver{cfg: &ProxyConfig{}}, tenants, &fakeBilling{})
+	form := url.Values{"customer": {tenantID.String()}}
+
+	resp, err := forward(t, svc, Request{
+		Method: http.MethodPost,
+		Path:   "/v1/subscriptions",
+		Form:   form,
+		Body:   []byte(form.Encode()),
+		IsForm: true,
+	})
+	require.NoError(t, err)
+	defer resp.Body.Close()
+
+	assert.Equal(t, tenantID, tenants.gotTenant)
+	assert.Equal(t, "cus_123", capture.form.Get("customer"))
+	assert.Contains(t, resp.Header.Get("Omnibase-Resolved-Ids"), "customer=tenant:"+tenantID.String()+"->cus_123")
+}
+
+func TestForward_InfersTenantFromCustomerQuery(t *testing.T) {
+	capture := &capture{}
+	upstream := newUpstream(t, capture)
+	defer upstream.Close()
+
+	tenantID := uuid.New()
+	tenants := &fakeTenants{tenant: Tenant{CustomerID: "cus_123"}}
+	svc := newService(upstream.URL, false, &fakeResolver{cfg: &ProxyConfig{}}, tenants, &fakeBilling{})
+
+	resp, err := forward(t, svc, Request{
+		Method: http.MethodGet,
+		Path:   "/v1/subscriptions",
+		Query:  url.Values{"customer": {tenantID.String()}},
+	})
+	require.NoError(t, err)
+	defer resp.Body.Close()
+
+	assert.Equal(t, tenantID, tenants.gotTenant)
+	assert.Equal(t, "cus_123", capture.query.Get("customer"))
+}
+
+func TestForward_InfersTenantFromMeterCustomerUUID(t *testing.T) {
+	capture := &capture{}
+	upstream := newUpstream(t, capture)
+	defer upstream.Close()
+
+	tenantID := uuid.New()
+	resolver := &fakeResolver{cfg: &ProxyConfig{
+		MeterCustomerValues: map[string]string{"api_calls": "customer_id"},
+	}}
+	tenants := &fakeTenants{tenant: Tenant{CustomerID: "cus_123"}}
+	svc := newService(upstream.URL, false, resolver, tenants, &fakeBilling{})
+	form := url.Values{
+		"event_name":           {"api_calls"},
+		"payload[customer_id]": {tenantID.String()},
+		"payload[units]":       {"1"},
+	}
+
+	resp, err := forward(t, svc, Request{
+		Method: http.MethodPost,
+		Path:   "/v1/billing/meter_events",
+		Form:   form,
+		Body:   []byte(form.Encode()),
+		IsForm: true,
+	})
+	require.NoError(t, err)
+	defer resp.Body.Close()
+
+	assert.Equal(t, tenantID, tenants.gotTenant)
+	assert.Equal(t, "cus_123", capture.form.Get("payload[customer_id]"))
+}
+
+func TestForward_PassesThroughStripeCustomerWithoutTenant(t *testing.T) {
+	capture := &capture{}
+	upstream := newUpstream(t, capture)
+	defer upstream.Close()
+
+	tenants := &fakeTenants{tenant: Tenant{CustomerID: "cus_123"}}
+	svc := newService(upstream.URL, false, &fakeResolver{cfg: &ProxyConfig{}}, tenants, &fakeBilling{})
+	form := url.Values{"customer": {"cus_123"}}
+
+	resp, err := forward(t, svc, Request{
+		Method: http.MethodPost,
+		Path:   "/v1/subscriptions",
+		Form:   form,
+		Body:   []byte(form.Encode()),
+		IsForm: true,
+	})
+	require.NoError(t, err)
+	defer resp.Body.Close()
+
+	assert.Equal(t, uuid.Nil, tenants.gotTenant)
+	assert.Equal(t, "cus_123", capture.form.Get("customer"))
+}
+
+func TestForward_UnknownTenantUUIDInCustomer(t *testing.T) {
+	capture := &capture{}
+	upstream := newUpstream(t, capture)
+	defer upstream.Close()
+
+	svc := newService(upstream.URL, false, &fakeResolver{cfg: &ProxyConfig{}}, &fakeTenants{err: ErrTenantNotFound}, &fakeBilling{})
+	form := url.Values{"customer": {uuid.New().String()}}
+
+	_, err := forward(t, svc, Request{
+		Method: http.MethodPost,
+		Path:   "/v1/subscriptions",
+		Form:   form,
+		Body:   []byte(form.Encode()),
+		IsForm: true,
+	})
+	require.Error(t, err)
+	var serviceErr *Error
+	require.ErrorAs(t, err, &serviceErr)
+	assert.Equal(t, http.StatusNotFound, serviceErr.Status)
+	assert.Equal(t, 0, capture.hits)
 }
 
 func TestForward_ResolvesPathAndQuery(t *testing.T) {

@@ -135,8 +135,8 @@ func (s *Service) Forward(ctx context.Context, req Request) (*http.Response, err
 	var resolved []string
 	if req.ResolveIDs {
 		needsIDs := hasIDCandidates(path, form, query)
-		needsMeterConfig := isMeterEvent(req.Method, path) && req.TenantID != uuid.Nil
-		if needsIDs || needsMeterConfig {
+		isMeter := isMeterEvent(req.Method, path)
+		if needsIDs || isMeter {
 			if s.resolver == nil {
 				return nil, &Error{Status: http.StatusInternalServerError, Message: "stripe config resolver is not configured"}
 			}
@@ -145,6 +145,9 @@ func (s *Service) Forward(ctx context.Context, req Request) (*http.Response, err
 			if err != nil {
 				return nil, &Error{Status: http.StatusInternalServerError, Message: "resolve stripe config", Err: err}
 			}
+		}
+		if req.TenantID == uuid.Nil {
+			req.TenantID = inferTenantID(req.Method, path, form, query, cfg)
 		}
 		if needsIDs {
 			var err error
@@ -239,6 +242,38 @@ func resolveIDs(path *string, form, query url.Values, cfg *ProxyConfig) ([]strin
 	resolved = append(resolved, formResolved...)
 	resolved = append(resolved, queryResolved...)
 	return resolved, nil
+}
+
+func inferTenantID(method, path string, form, query url.Values, cfg *ProxyConfig) uuid.UUID {
+	if tenantID, ok := tenantIDFromCustomer(form.Get("customer")); ok {
+		return tenantID
+	}
+	if tenantID, ok := tenantIDFromCustomer(query.Get("customer")); ok {
+		return tenantID
+	}
+	if isMeterEvent(method, path) {
+		key := defaultMeterCustomerPayloadKey
+		if cfg != nil {
+			if configured := cfg.MeterCustomerValues[form.Get("event_name")]; configured != "" {
+				key = configured
+			}
+		}
+		if tenantID, ok := tenantIDFromCustomer(form.Get("payload[" + key + "]")); ok {
+			return tenantID
+		}
+	}
+	return uuid.Nil
+}
+
+func tenantIDFromCustomer(value string) (uuid.UUID, bool) {
+	if value == "" {
+		return uuid.Nil, false
+	}
+	tenantID, err := uuid.Parse(value)
+	if err != nil {
+		return uuid.Nil, false
+	}
+	return tenantID, true
 }
 
 func (s *Service) injectCustomer(ctx context.Context, req Request, path string, form, query url.Values, cfg *ProxyConfig) ([]string, error) {
