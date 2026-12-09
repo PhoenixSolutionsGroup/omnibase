@@ -22,29 +22,28 @@ exports.SendResponseToJSONTyped = SendResponseToJSONTyped;
  * Check if a given object implements the SendResponse interface.
  */
 function instanceOfSendResponse(value) {
-    if (!("message" in value) || value["message"] === undefined)
-        return false;
-    return true;
+	if (!("message" in value) || value["message"] === undefined) return false;
+	return true;
 }
 function SendResponseFromJSON(json) {
-    return SendResponseFromJSONTyped(json, false);
+	return SendResponseFromJSONTyped(json, false);
 }
 function SendResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        message: json["message"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		message: json["message"],
+	};
 }
 function SendResponseToJSON(json) {
-    return SendResponseToJSONTyped(json, false);
+	return SendResponseToJSONTyped(json, false);
 }
 function SendResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        message: value["message"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		message: value["message"],
+	};
 }

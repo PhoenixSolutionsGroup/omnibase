@@ -15,86 +15,92 @@
  * @interface Coupon
  */
 export interface Coupon {
-    /**
-     *
-     * @type {number}
-     * @memberof Coupon
-     */
-    amountOff?: number;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof Coupon
-     */
-    appliesTo?: Array<string> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof Coupon
-     */
-    currency?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof Coupon
-     */
-    duration: string;
-    /**
-     *
-     * @type {number}
-     * @memberof Coupon
-     */
-    durationInMonths?: number;
-    /**
-     *
-     * @type {string}
-     * @memberof Coupon
-     */
-    id: string;
-    /**
-     *
-     * @type {number}
-     * @memberof Coupon
-     */
-    maxRedemptions?: number;
-    /**
-     *
-     * @type {{ [key: string]: string; }}
-     * @memberof Coupon
-     */
-    metadata?: {
-        [key: string]: string;
-    };
-    /**
-     *
-     * @type {string}
-     * @memberof Coupon
-     */
-    name?: string;
-    /**
-     *
-     * @type {number}
-     * @memberof Coupon
-     */
-    percentOff?: number;
-    /**
-     *
-     * @type {number}
-     * @memberof Coupon
-     */
-    redeemBy?: number;
-    /**
-     *
-     * @type {string}
-     * @memberof Coupon
-     */
-    stripeId?: string;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof Coupon
+	 */
+	amountOff?: number;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof Coupon
+	 */
+	appliesTo?: Array<string> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Coupon
+	 */
+	currency?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Coupon
+	 */
+	duration: string;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof Coupon
+	 */
+	durationInMonths?: number;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Coupon
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof Coupon
+	 */
+	maxRedemptions?: number;
+	/**
+	 *
+	 * @type {{ [key: string]: string; }}
+	 * @memberof Coupon
+	 */
+	metadata?: {
+		[key: string]: string;
+	};
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Coupon
+	 */
+	name?: string;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof Coupon
+	 */
+	percentOff?: number;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof Coupon
+	 */
+	redeemBy?: number;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Coupon
+	 */
+	stripeId?: string;
 }
 /**
  * Check if a given object implements the Coupon interface.
  */
 export declare function instanceOfCoupon(value: object): value is Coupon;
 export declare function CouponFromJSON(json: any): Coupon;
-export declare function CouponFromJSONTyped(json: any, ignoreDiscriminator: boolean): Coupon;
+export declare function CouponFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): Coupon;
 export declare function CouponToJSON(json: any): Coupon;
-export declare function CouponToJSONTyped(value?: Coupon | null, ignoreDiscriminator?: boolean): any;
+export declare function CouponToJSONTyped(
+	value?: Coupon | null,
+	ignoreDiscriminator?: boolean,
+): any;

@@ -10,31 +10,48 @@
  * Do not edit the class manually.
  */
 import * as runtime from "../runtime";
-import type { AcceptRequest, AcceptResponse, CreateRequest, CreateResponse } from "../models/index";
+import type {
+	AcceptRequest,
+	AcceptResponse,
+	CreateRequest,
+	CreateResponse,
+} from "../models/index";
 export interface AcceptInviteRequest {
-    acceptRequest: AcceptRequest;
+	acceptRequest: AcceptRequest;
 }
 export interface CreateInviteRequest {
-    createRequest: CreateRequest;
+	createRequest: CreateRequest;
 }
 /**
  *
  */
 export declare class InvitesApi extends runtime.BaseAPI {
-    /**
-     * Accept a tenant invite
-     */
-    acceptInviteRaw(requestParameters: AcceptInviteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AcceptResponse>>;
-    /**
-     * Accept a tenant invite
-     */
-    acceptInvite(requestParameters: AcceptInviteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AcceptResponse>;
-    /**
-     * Create a tenant invite
-     */
-    createInviteRaw(requestParameters: CreateInviteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateResponse>>;
-    /**
-     * Create a tenant invite
-     */
-    createInvite(requestParameters: CreateInviteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateResponse>;
+	/**
+	 * Accept a tenant invite
+	 */
+	acceptInviteRaw(
+		requestParameters: AcceptInviteRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<AcceptResponse>>;
+	/**
+	 * Accept a tenant invite
+	 */
+	acceptInvite(
+		requestParameters: AcceptInviteRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<AcceptResponse>;
+	/**
+	 * Create a tenant invite
+	 */
+	createInviteRaw(
+		requestParameters: CreateInviteRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<CreateResponse>>;
+	/**
+	 * Create a tenant invite
+	 */
+	createInvite(
+		requestParameters: CreateInviteRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<CreateResponse>;
 }

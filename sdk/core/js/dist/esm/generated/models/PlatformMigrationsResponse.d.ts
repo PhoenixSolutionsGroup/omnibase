@@ -16,18 +16,30 @@ import type { PlatformMigrationFile } from "./PlatformMigrationFile";
  * @interface PlatformMigrationsResponse
  */
 export interface PlatformMigrationsResponse {
-    /**
-     *
-     * @type {Array<PlatformMigrationFile>}
-     * @memberof PlatformMigrationsResponse
-     */
-    files: Array<PlatformMigrationFile> | null;
+	/**
+	 *
+	 * @type {Array<PlatformMigrationFile>}
+	 * @memberof PlatformMigrationsResponse
+	 */
+	files: Array<PlatformMigrationFile> | null;
 }
 /**
  * Check if a given object implements the PlatformMigrationsResponse interface.
  */
-export declare function instanceOfPlatformMigrationsResponse(value: object): value is PlatformMigrationsResponse;
-export declare function PlatformMigrationsResponseFromJSON(json: any): PlatformMigrationsResponse;
-export declare function PlatformMigrationsResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): PlatformMigrationsResponse;
-export declare function PlatformMigrationsResponseToJSON(json: any): PlatformMigrationsResponse;
-export declare function PlatformMigrationsResponseToJSONTyped(value?: PlatformMigrationsResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfPlatformMigrationsResponse(
+	value: object,
+): value is PlatformMigrationsResponse;
+export declare function PlatformMigrationsResponseFromJSON(
+	json: any,
+): PlatformMigrationsResponse;
+export declare function PlatformMigrationsResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): PlatformMigrationsResponse;
+export declare function PlatformMigrationsResponseToJSON(
+	json: any,
+): PlatformMigrationsResponse;
+export declare function PlatformMigrationsResponseToJSONTyped(
+	value?: PlatformMigrationsResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

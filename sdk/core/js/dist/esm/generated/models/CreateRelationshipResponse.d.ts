@@ -15,18 +15,30 @@
  * @interface CreateRelationshipResponse
  */
 export interface CreateRelationshipResponse {
-    /**
-     *
-     * @type {string}
-     * @memberof CreateRelationshipResponse
-     */
-    message: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CreateRelationshipResponse
+	 */
+	message: string;
 }
 /**
  * Check if a given object implements the CreateRelationshipResponse interface.
  */
-export declare function instanceOfCreateRelationshipResponse(value: object): value is CreateRelationshipResponse;
-export declare function CreateRelationshipResponseFromJSON(json: any): CreateRelationshipResponse;
-export declare function CreateRelationshipResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRelationshipResponse;
-export declare function CreateRelationshipResponseToJSON(json: any): CreateRelationshipResponse;
-export declare function CreateRelationshipResponseToJSONTyped(value?: CreateRelationshipResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfCreateRelationshipResponse(
+	value: object,
+): value is CreateRelationshipResponse;
+export declare function CreateRelationshipResponseFromJSON(
+	json: any,
+): CreateRelationshipResponse;
+export declare function CreateRelationshipResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): CreateRelationshipResponse;
+export declare function CreateRelationshipResponseToJSON(
+	json: any,
+): CreateRelationshipResponse;
+export declare function CreateRelationshipResponseToJSONTyped(
+	value?: CreateRelationshipResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

@@ -16,18 +16,30 @@ import type { AuthTenant } from "./AuthTenant";
  * @interface ActiveTenantResponse
  */
 export interface ActiveTenantResponse {
-    /**
-     *
-     * @type {AuthTenant}
-     * @memberof ActiveTenantResponse
-     */
-    tenant?: AuthTenant;
+	/**
+	 *
+	 * @type {AuthTenant}
+	 * @memberof ActiveTenantResponse
+	 */
+	tenant?: AuthTenant;
 }
 /**
  * Check if a given object implements the ActiveTenantResponse interface.
  */
-export declare function instanceOfActiveTenantResponse(value: object): value is ActiveTenantResponse;
-export declare function ActiveTenantResponseFromJSON(json: any): ActiveTenantResponse;
-export declare function ActiveTenantResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): ActiveTenantResponse;
-export declare function ActiveTenantResponseToJSON(json: any): ActiveTenantResponse;
-export declare function ActiveTenantResponseToJSONTyped(value?: ActiveTenantResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfActiveTenantResponse(
+	value: object,
+): value is ActiveTenantResponse;
+export declare function ActiveTenantResponseFromJSON(
+	json: any,
+): ActiveTenantResponse;
+export declare function ActiveTenantResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ActiveTenantResponse;
+export declare function ActiveTenantResponseToJSON(
+	json: any,
+): ActiveTenantResponse;
+export declare function ActiveTenantResponseToJSONTyped(
+	value?: ActiveTenantResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

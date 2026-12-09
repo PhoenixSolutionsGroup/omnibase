@@ -15,30 +15,38 @@
  * @interface PriceDisplay
  */
 export interface PriceDisplay {
-    /**
-     *
-     * @type {string}
-     * @memberof PriceDisplay
-     */
-    customText?: string;
-    /**
-     *
-     * @type {boolean}
-     * @memberof PriceDisplay
-     */
-    showCurrency?: boolean;
-    /**
-     *
-     * @type {string}
-     * @memberof PriceDisplay
-     */
-    suffix?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PriceDisplay
+	 */
+	customText?: string;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof PriceDisplay
+	 */
+	showCurrency?: boolean;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PriceDisplay
+	 */
+	suffix?: string;
 }
 /**
  * Check if a given object implements the PriceDisplay interface.
  */
-export declare function instanceOfPriceDisplay(value: object): value is PriceDisplay;
+export declare function instanceOfPriceDisplay(
+	value: object,
+): value is PriceDisplay;
 export declare function PriceDisplayFromJSON(json: any): PriceDisplay;
-export declare function PriceDisplayFromJSONTyped(json: any, ignoreDiscriminator: boolean): PriceDisplay;
+export declare function PriceDisplayFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): PriceDisplay;
 export declare function PriceDisplayToJSON(json: any): PriceDisplay;
-export declare function PriceDisplayToJSONTyped(value?: PriceDisplay | null, ignoreDiscriminator?: boolean): any;
+export declare function PriceDisplayToJSONTyped(
+	value?: PriceDisplay | null,
+	ignoreDiscriminator?: boolean,
+): any;

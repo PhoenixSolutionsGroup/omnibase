@@ -16,24 +16,36 @@ import type { EmailSystemTemplate } from "./EmailSystemTemplate";
  * @interface UpsertSystemTemplateResponse
  */
 export interface UpsertSystemTemplateResponse {
-    /**
-     *
-     * @type {string}
-     * @memberof UpsertSystemTemplateResponse
-     */
-    message: string;
-    /**
-     *
-     * @type {EmailSystemTemplate}
-     * @memberof UpsertSystemTemplateResponse
-     */
-    template: EmailSystemTemplate;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UpsertSystemTemplateResponse
+	 */
+	message: string;
+	/**
+	 *
+	 * @type {EmailSystemTemplate}
+	 * @memberof UpsertSystemTemplateResponse
+	 */
+	template: EmailSystemTemplate;
 }
 /**
  * Check if a given object implements the UpsertSystemTemplateResponse interface.
  */
-export declare function instanceOfUpsertSystemTemplateResponse(value: object): value is UpsertSystemTemplateResponse;
-export declare function UpsertSystemTemplateResponseFromJSON(json: any): UpsertSystemTemplateResponse;
-export declare function UpsertSystemTemplateResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpsertSystemTemplateResponse;
-export declare function UpsertSystemTemplateResponseToJSON(json: any): UpsertSystemTemplateResponse;
-export declare function UpsertSystemTemplateResponseToJSONTyped(value?: UpsertSystemTemplateResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfUpsertSystemTemplateResponse(
+	value: object,
+): value is UpsertSystemTemplateResponse;
+export declare function UpsertSystemTemplateResponseFromJSON(
+	json: any,
+): UpsertSystemTemplateResponse;
+export declare function UpsertSystemTemplateResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): UpsertSystemTemplateResponse;
+export declare function UpsertSystemTemplateResponseToJSON(
+	json: any,
+): UpsertSystemTemplateResponse;
+export declare function UpsertSystemTemplateResponseToJSONTyped(
+	value?: UpsertSystemTemplateResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

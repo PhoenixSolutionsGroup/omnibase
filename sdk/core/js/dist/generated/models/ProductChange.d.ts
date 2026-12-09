@@ -15,42 +15,50 @@
  * @interface ProductChange
  */
 export interface ProductChange {
-    /**
-     *
-     * @type {string}
-     * @memberof ProductChange
-     */
-    action: string;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof ProductChange
-     */
-    details?: Array<string> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof ProductChange
-     */
-    productId: string;
-    /**
-     *
-     * @type {string}
-     * @memberof ProductChange
-     */
-    productName: string;
-    /**
-     *
-     * @type {string}
-     * @memberof ProductChange
-     */
-    stripeId?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ProductChange
+	 */
+	action: string;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof ProductChange
+	 */
+	details?: Array<string> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ProductChange
+	 */
+	productId: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ProductChange
+	 */
+	productName: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ProductChange
+	 */
+	stripeId?: string;
 }
 /**
  * Check if a given object implements the ProductChange interface.
  */
-export declare function instanceOfProductChange(value: object): value is ProductChange;
+export declare function instanceOfProductChange(
+	value: object,
+): value is ProductChange;
 export declare function ProductChangeFromJSON(json: any): ProductChange;
-export declare function ProductChangeFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProductChange;
+export declare function ProductChangeFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ProductChange;
 export declare function ProductChangeToJSON(json: any): ProductChange;
-export declare function ProductChangeToJSONTyped(value?: ProductChange | null, ignoreDiscriminator?: boolean): any;
+export declare function ProductChangeToJSONTyped(
+	value?: ProductChange | null,
+	ignoreDiscriminator?: boolean,
+): any;

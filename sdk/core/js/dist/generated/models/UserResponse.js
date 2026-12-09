@@ -22,45 +22,40 @@ exports.UserResponseToJSONTyped = UserResponseToJSONTyped;
  * Check if a given object implements the UserResponse interface.
  */
 function instanceOfUserResponse(value) {
-    if (!("email" in value) || value["email"] === undefined)
-        return false;
-    if (!("firstName" in value) || value["firstName"] === undefined)
-        return false;
-    if (!("lastName" in value) || value["lastName"] === undefined)
-        return false;
-    if (!("role" in value) || value["role"] === undefined)
-        return false;
-    if (!("userId" in value) || value["userId"] === undefined)
-        return false;
-    return true;
+	if (!("email" in value) || value["email"] === undefined) return false;
+	if (!("firstName" in value) || value["firstName"] === undefined) return false;
+	if (!("lastName" in value) || value["lastName"] === undefined) return false;
+	if (!("role" in value) || value["role"] === undefined) return false;
+	if (!("userId" in value) || value["userId"] === undefined) return false;
+	return true;
 }
 function UserResponseFromJSON(json) {
-    return UserResponseFromJSONTyped(json, false);
+	return UserResponseFromJSONTyped(json, false);
 }
 function UserResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        email: json["email"],
-        firstName: json["first_name"],
-        lastName: json["last_name"],
-        role: json["role"],
-        userId: json["user_id"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		email: json["email"],
+		firstName: json["first_name"],
+		lastName: json["last_name"],
+		role: json["role"],
+		userId: json["user_id"],
+	};
 }
 function UserResponseToJSON(json) {
-    return UserResponseToJSONTyped(json, false);
+	return UserResponseToJSONTyped(json, false);
 }
 function UserResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        email: value["email"],
-        first_name: value["firstName"],
-        last_name: value["lastName"],
-        role: value["role"],
-        user_id: value["userId"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		email: value["email"],
+		first_name: value["firstName"],
+		last_name: value["lastName"],
+		role: value["role"],
+		user_id: value["userId"],
+	};
 }

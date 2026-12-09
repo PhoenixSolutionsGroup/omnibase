@@ -22,37 +22,34 @@ exports.CreateRequestToJSONTyped = CreateRequestToJSONTyped;
  * Check if a given object implements the CreateRequest interface.
  */
 function instanceOfCreateRequest(value) {
-    if (!("email" in value) || value["email"] === undefined)
-        return false;
-    if (!("inviteUrl" in value) || value["inviteUrl"] === undefined)
-        return false;
-    if (!("role" in value) || value["role"] === undefined)
-        return false;
-    return true;
+	if (!("email" in value) || value["email"] === undefined) return false;
+	if (!("inviteUrl" in value) || value["inviteUrl"] === undefined) return false;
+	if (!("role" in value) || value["role"] === undefined) return false;
+	return true;
 }
 function CreateRequestFromJSON(json) {
-    return CreateRequestFromJSONTyped(json, false);
+	return CreateRequestFromJSONTyped(json, false);
 }
 function CreateRequestFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        email: json["email"],
-        inviteUrl: json["invite_url"],
-        role: json["role"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		email: json["email"],
+		inviteUrl: json["invite_url"],
+		role: json["role"],
+	};
 }
 function CreateRequestToJSON(json) {
-    return CreateRequestToJSONTyped(json, false);
+	return CreateRequestToJSONTyped(json, false);
 }
 function CreateRequestToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        email: value["email"],
-        invite_url: value["inviteUrl"],
-        role: value["role"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		email: value["email"],
+		invite_url: value["inviteUrl"],
+		role: value["role"],
+	};
 }

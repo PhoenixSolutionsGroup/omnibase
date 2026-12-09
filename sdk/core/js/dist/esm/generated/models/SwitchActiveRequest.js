@@ -22,29 +22,28 @@ exports.SwitchActiveRequestToJSONTyped = SwitchActiveRequestToJSONTyped;
  * Check if a given object implements the SwitchActiveRequest interface.
  */
 function instanceOfSwitchActiveRequest(value) {
-    if (!("tenantId" in value) || value["tenantId"] === undefined)
-        return false;
-    return true;
+	if (!("tenantId" in value) || value["tenantId"] === undefined) return false;
+	return true;
 }
 function SwitchActiveRequestFromJSON(json) {
-    return SwitchActiveRequestFromJSONTyped(json, false);
+	return SwitchActiveRequestFromJSONTyped(json, false);
 }
 function SwitchActiveRequestFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        tenantId: json["tenant_id"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		tenantId: json["tenant_id"],
+	};
 }
 function SwitchActiveRequestToJSON(json) {
-    return SwitchActiveRequestToJSONTyped(json, false);
+	return SwitchActiveRequestToJSONTyped(json, false);
 }
 function SwitchActiveRequestToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        tenant_id: value["tenantId"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		tenant_id: value["tenantId"],
+	};
 }

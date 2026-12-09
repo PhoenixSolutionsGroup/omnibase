@@ -23,43 +23,49 @@ const MeterChange_1 = require("./MeterChange");
  * Check if a given object implements the MeterChanges interface.
  */
 function instanceOfMeterChanges(value) {
-    return true;
+	return true;
 }
 function MeterChangesFromJSON(json) {
-    return MeterChangesFromJSONTyped(json, false);
+	return MeterChangesFromJSONTyped(json, false);
 }
 function MeterChangesFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        archived: json["archived"] == null
-            ? undefined
-            : json["archived"].map(MeterChange_1.MeterChangeFromJSON),
-        created: json["created"] == null
-            ? undefined
-            : json["created"].map(MeterChange_1.MeterChangeFromJSON),
-        updated: json["updated"] == null
-            ? undefined
-            : json["updated"].map(MeterChange_1.MeterChangeFromJSON),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		archived:
+			json["archived"] == null
+				? undefined
+				: json["archived"].map(MeterChange_1.MeterChangeFromJSON),
+		created:
+			json["created"] == null
+				? undefined
+				: json["created"].map(MeterChange_1.MeterChangeFromJSON),
+		updated:
+			json["updated"] == null
+				? undefined
+				: json["updated"].map(MeterChange_1.MeterChangeFromJSON),
+	};
 }
 function MeterChangesToJSON(json) {
-    return MeterChangesToJSONTyped(json, false);
+	return MeterChangesToJSONTyped(json, false);
 }
 function MeterChangesToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        archived: value["archived"] == null
-            ? undefined
-            : value["archived"].map(MeterChange_1.MeterChangeToJSON),
-        created: value["created"] == null
-            ? undefined
-            : value["created"].map(MeterChange_1.MeterChangeToJSON),
-        updated: value["updated"] == null
-            ? undefined
-            : value["updated"].map(MeterChange_1.MeterChangeToJSON),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		archived:
+			value["archived"] == null
+				? undefined
+				: value["archived"].map(MeterChange_1.MeterChangeToJSON),
+		created:
+			value["created"] == null
+				? undefined
+				: value["created"].map(MeterChange_1.MeterChangeToJSON),
+		updated:
+			value["updated"] == null
+				? undefined
+				: value["updated"].map(MeterChange_1.MeterChangeToJSON),
+	};
 }

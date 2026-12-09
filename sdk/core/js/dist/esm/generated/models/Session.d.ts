@@ -18,78 +18,84 @@ import type { Identity } from "./Identity";
  * @interface Session
  */
 export interface Session {
-    /**
-     *
-     * @type {object}
-     * @memberof Session
-     */
-    additionalProperties?: object;
-    /**
-     *
-     * @type {boolean}
-     * @memberof Session
-     */
-    active?: boolean;
-    /**
-     *
-     * @type {Date}
-     * @memberof Session
-     */
-    authenticatedAt?: Date;
-    /**
-     *
-     * @type {Array<SessionAuthenticationMethod>}
-     * @memberof Session
-     */
-    authenticationMethods?: Array<SessionAuthenticationMethod> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof Session
-     */
-    authenticatorAssuranceLevel?: string;
-    /**
-     *
-     * @type {Array<SessionDevice>}
-     * @memberof Session
-     */
-    devices?: Array<SessionDevice> | null;
-    /**
-     *
-     * @type {Date}
-     * @memberof Session
-     */
-    expiresAt?: Date;
-    /**
-     *
-     * @type {string}
-     * @memberof Session
-     */
-    id: string;
-    /**
-     *
-     * @type {Identity}
-     * @memberof Session
-     */
-    identity?: Identity;
-    /**
-     *
-     * @type {Date}
-     * @memberof Session
-     */
-    issuedAt?: Date;
-    /**
-     *
-     * @type {string}
-     * @memberof Session
-     */
-    tokenized?: string;
+	/**
+	 *
+	 * @type {object}
+	 * @memberof Session
+	 */
+	additionalProperties?: object;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof Session
+	 */
+	active?: boolean;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof Session
+	 */
+	authenticatedAt?: Date;
+	/**
+	 *
+	 * @type {Array<SessionAuthenticationMethod>}
+	 * @memberof Session
+	 */
+	authenticationMethods?: Array<SessionAuthenticationMethod> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Session
+	 */
+	authenticatorAssuranceLevel?: string;
+	/**
+	 *
+	 * @type {Array<SessionDevice>}
+	 * @memberof Session
+	 */
+	devices?: Array<SessionDevice> | null;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof Session
+	 */
+	expiresAt?: Date;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Session
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {Identity}
+	 * @memberof Session
+	 */
+	identity?: Identity;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof Session
+	 */
+	issuedAt?: Date;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Session
+	 */
+	tokenized?: string;
 }
 /**
  * Check if a given object implements the Session interface.
  */
 export declare function instanceOfSession(value: object): value is Session;
 export declare function SessionFromJSON(json: any): Session;
-export declare function SessionFromJSONTyped(json: any, ignoreDiscriminator: boolean): Session;
+export declare function SessionFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): Session;
 export declare function SessionToJSON(json: any): Session;
-export declare function SessionToJSONTyped(value?: Session | null, ignoreDiscriminator?: boolean): any;
+export declare function SessionToJSONTyped(
+	value?: Session | null,
+	ignoreDiscriminator?: boolean,
+): any;

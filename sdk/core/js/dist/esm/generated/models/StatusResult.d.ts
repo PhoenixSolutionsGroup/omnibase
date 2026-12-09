@@ -17,60 +17,68 @@ import type { AppliedMigration } from "./AppliedMigration";
  * @interface StatusResult
  */
 export interface StatusResult {
-    /**
-     *
-     * @type {Array<AppliedMigration>}
-     * @memberof StatusResult
-     */
-    applied: Array<AppliedMigration> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof StatusResult
-     */
-    baseline?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof StatusResult
-     */
-    current?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof StatusResult
-     */
-    error?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof StatusResult
-     */
-    next?: string;
-    /**
-     *
-     * @type {Array<PendingMigration>}
-     * @memberof StatusResult
-     */
-    outOfOrder?: Array<PendingMigration> | null;
-    /**
-     *
-     * @type {Array<PendingMigration>}
-     * @memberof StatusResult
-     */
-    pending: Array<PendingMigration> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof StatusResult
-     */
-    status: string;
+	/**
+	 *
+	 * @type {Array<AppliedMigration>}
+	 * @memberof StatusResult
+	 */
+	applied: Array<AppliedMigration> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof StatusResult
+	 */
+	baseline?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof StatusResult
+	 */
+	current?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof StatusResult
+	 */
+	error?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof StatusResult
+	 */
+	next?: string;
+	/**
+	 *
+	 * @type {Array<PendingMigration>}
+	 * @memberof StatusResult
+	 */
+	outOfOrder?: Array<PendingMigration> | null;
+	/**
+	 *
+	 * @type {Array<PendingMigration>}
+	 * @memberof StatusResult
+	 */
+	pending: Array<PendingMigration> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof StatusResult
+	 */
+	status: string;
 }
 /**
  * Check if a given object implements the StatusResult interface.
  */
-export declare function instanceOfStatusResult(value: object): value is StatusResult;
+export declare function instanceOfStatusResult(
+	value: object,
+): value is StatusResult;
 export declare function StatusResultFromJSON(json: any): StatusResult;
-export declare function StatusResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): StatusResult;
+export declare function StatusResultFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): StatusResult;
 export declare function StatusResultToJSON(json: any): StatusResult;
-export declare function StatusResultToJSONTyped(value?: StatusResult | null, ignoreDiscriminator?: boolean): any;
+export declare function StatusResultToJSONTyped(
+	value?: StatusResult | null,
+	ignoreDiscriminator?: boolean,
+): any;

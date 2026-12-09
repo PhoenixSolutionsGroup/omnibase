@@ -1,19 +1,17 @@
 # [0.14.0](https://github.com/PhoenixSolutionsGroup/omnibase/compare/cli-v0.13.0...cli-v0.14.0) (2026-12-02)
 
-
 ### Bug Fixes
 
-* add namespace to migrate env vars ([d0604b1](https://github.com/PhoenixSolutionsGroup/omnibase/commit/d0604b1dd018fdb63bcd8207441fb34404244034))
-
+- add namespace to migrate env vars ([d0604b1](https://github.com/PhoenixSolutionsGroup/omnibase/commit/d0604b1dd018fdb63bcd8207441fb34404244034))
 
 ### Features
 
-* add auth scaffold to templates ([#237](https://github.com/PhoenixSolutionsGroup/omnibase/issues/237)) ([ef6fad4](https://github.com/PhoenixSolutionsGroup/omnibase/commit/ef6fad46a4a98f816659e7c0f6e1c94265cf014c))
-* all kratos config available in omnibase.toml ([#236](https://github.com/PhoenixSolutionsGroup/omnibase/issues/236)) ([c978fb6](https://github.com/PhoenixSolutionsGroup/omnibase/commit/c978fb6ebb5380e886037de44c845bd40b1de6dd))
-* api owned platform versions req ([#249](https://github.com/PhoenixSolutionsGroup/omnibase/issues/249)) ([8e44fbb](https://github.com/PhoenixSolutionsGroup/omnibase/commit/8e44fbb7ce55c776a5594ec6f7fd0cc13f5d0669))
-* deprecate omnibase-auth for vanilla kratos ([#239](https://github.com/PhoenixSolutionsGroup/omnibase/issues/239)) ([2ac3652](https://github.com/PhoenixSolutionsGroup/omnibase/commit/2ac36523c18e6357511b9216ea46e4ce8846ee6c))
-* deprecate omnibase-permissions ([#238](https://github.com/PhoenixSolutionsGroup/omnibase/issues/238)) ([fe9d1ba](https://github.com/PhoenixSolutionsGroup/omnibase/commit/fe9d1ba6b57a5bfa8cfccadf725473f6ea57c3e5))
-* use Atlas for database migrations ([#234](https://github.com/PhoenixSolutionsGroup/omnibase/issues/234)) ([9653a71](https://github.com/PhoenixSolutionsGroup/omnibase/commit/9653a716fdd09970e26da8567e3dcbedbbeb8a50))
+- add auth scaffold to templates ([#237](https://github.com/PhoenixSolutionsGroup/omnibase/issues/237)) ([ef6fad4](https://github.com/PhoenixSolutionsGroup/omnibase/commit/ef6fad46a4a98f816659e7c0f6e1c94265cf014c))
+- all kratos config available in omnibase.toml ([#236](https://github.com/PhoenixSolutionsGroup/omnibase/issues/236)) ([c978fb6](https://github.com/PhoenixSolutionsGroup/omnibase/commit/c978fb6ebb5380e886037de44c845bd40b1de6dd))
+- api owned platform versions req ([#249](https://github.com/PhoenixSolutionsGroup/omnibase/issues/249)) ([8e44fbb](https://github.com/PhoenixSolutionsGroup/omnibase/commit/8e44fbb7ce55c776a5594ec6f7fd0cc13f5d0669))
+- deprecate omnibase-auth for vanilla kratos ([#239](https://github.com/PhoenixSolutionsGroup/omnibase/issues/239)) ([2ac3652](https://github.com/PhoenixSolutionsGroup/omnibase/commit/2ac36523c18e6357511b9216ea46e4ce8846ee6c))
+- deprecate omnibase-permissions ([#238](https://github.com/PhoenixSolutionsGroup/omnibase/issues/238)) ([fe9d1ba](https://github.com/PhoenixSolutionsGroup/omnibase/commit/fe9d1ba6b57a5bfa8cfccadf725473f6ea57c3e5))
+- use Atlas for database migrations ([#234](https://github.com/PhoenixSolutionsGroup/omnibase/issues/234)) ([9653a71](https://github.com/PhoenixSolutionsGroup/omnibase/commit/9653a716fdd09970e26da8567e3dcbedbbeb8a50))
 
 # [0.13.0](https://github.com/PhoenixSolutionsGroup/omnibase/compare/cli-v0.12.0...cli-v0.13.0) (2026-11-27)
 

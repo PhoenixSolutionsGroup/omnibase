@@ -22,37 +22,35 @@ exports.WebhookChangeToJSONTyped = WebhookChangeToJSONTyped;
  * Check if a given object implements the WebhookChange interface.
  */
 function instanceOfWebhookChange(value) {
-    if (!("action" in value) || value["action"] === undefined)
-        return false;
-    if (!("url" in value) || value["url"] === undefined)
-        return false;
-    return true;
+	if (!("action" in value) || value["action"] === undefined) return false;
+	if (!("url" in value) || value["url"] === undefined) return false;
+	return true;
 }
 function WebhookChangeFromJSON(json) {
-    return WebhookChangeFromJSONTyped(json, false);
+	return WebhookChangeFromJSONTyped(json, false);
 }
 function WebhookChangeFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        action: json["action"],
-        stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
-        url: json["url"],
-        webhookId: json["webhook_id"] == null ? undefined : json["webhook_id"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		action: json["action"],
+		stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
+		url: json["url"],
+		webhookId: json["webhook_id"] == null ? undefined : json["webhook_id"],
+	};
 }
 function WebhookChangeToJSON(json) {
-    return WebhookChangeToJSONTyped(json, false);
+	return WebhookChangeToJSONTyped(json, false);
 }
 function WebhookChangeToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        action: value["action"],
-        stripe_id: value["stripeId"],
-        url: value["url"],
-        webhook_id: value["webhookId"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		action: value["action"],
+		stripe_id: value["stripeId"],
+		url: value["url"],
+		webhook_id: value["webhookId"],
+	};
 }

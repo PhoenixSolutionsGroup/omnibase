@@ -22,49 +22,44 @@ exports.RelationMetadataToJSONTyped = RelationMetadataToJSONTyped;
  * Check if a given object implements the RelationMetadata interface.
  */
 function instanceOfRelationMetadata(value) {
-    if (!("displayName" in value) || value["displayName"] === undefined)
-        return false;
-    if (!("group" in value) || value["group"] === undefined)
-        return false;
-    if (!("name" in value) || value["name"] === undefined)
-        return false;
-    if (!("roles" in value) || value["roles"] === undefined)
-        return false;
-    if (!("subGroup" in value) || value["subGroup"] === undefined)
-        return false;
-    if (!("subjects" in value) || value["subjects"] === undefined)
-        return false;
-    return true;
+	if (!("displayName" in value) || value["displayName"] === undefined)
+		return false;
+	if (!("group" in value) || value["group"] === undefined) return false;
+	if (!("name" in value) || value["name"] === undefined) return false;
+	if (!("roles" in value) || value["roles"] === undefined) return false;
+	if (!("subGroup" in value) || value["subGroup"] === undefined) return false;
+	if (!("subjects" in value) || value["subjects"] === undefined) return false;
+	return true;
 }
 function RelationMetadataFromJSON(json) {
-    return RelationMetadataFromJSONTyped(json, false);
+	return RelationMetadataFromJSONTyped(json, false);
 }
 function RelationMetadataFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        displayName: json["display_name"],
-        group: json["group"],
-        name: json["name"],
-        roles: json["roles"] == null ? null : json["roles"],
-        subGroup: json["sub_group"],
-        subjects: json["subjects"] == null ? null : json["subjects"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		displayName: json["display_name"],
+		group: json["group"],
+		name: json["name"],
+		roles: json["roles"] == null ? null : json["roles"],
+		subGroup: json["sub_group"],
+		subjects: json["subjects"] == null ? null : json["subjects"],
+	};
 }
 function RelationMetadataToJSON(json) {
-    return RelationMetadataToJSONTyped(json, false);
+	return RelationMetadataToJSONTyped(json, false);
 }
 function RelationMetadataToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        display_name: value["displayName"],
-        group: value["group"],
-        name: value["name"],
-        roles: value["roles"],
-        sub_group: value["subGroup"],
-        subjects: value["subjects"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		display_name: value["displayName"],
+		group: value["group"],
+		name: value["name"],
+		roles: value["roles"],
+		sub_group: value["subGroup"],
+		subjects: value["subjects"],
+	};
 }

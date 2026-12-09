@@ -18,30 +18,38 @@ import type { Session } from "./Session";
  * @interface SessionResponse
  */
 export interface SessionResponse {
-    /**
-     *
-     * @type {Identity}
-     * @memberof SessionResponse
-     */
-    identity: Identity;
-    /**
-     *
-     * @type {Session}
-     * @memberof SessionResponse
-     */
-    session: Session;
-    /**
-     *
-     * @type {AuthTenant}
-     * @memberof SessionResponse
-     */
-    tenant?: AuthTenant;
+	/**
+	 *
+	 * @type {Identity}
+	 * @memberof SessionResponse
+	 */
+	identity: Identity;
+	/**
+	 *
+	 * @type {Session}
+	 * @memberof SessionResponse
+	 */
+	session: Session;
+	/**
+	 *
+	 * @type {AuthTenant}
+	 * @memberof SessionResponse
+	 */
+	tenant?: AuthTenant;
 }
 /**
  * Check if a given object implements the SessionResponse interface.
  */
-export declare function instanceOfSessionResponse(value: object): value is SessionResponse;
+export declare function instanceOfSessionResponse(
+	value: object,
+): value is SessionResponse;
 export declare function SessionResponseFromJSON(json: any): SessionResponse;
-export declare function SessionResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): SessionResponse;
+export declare function SessionResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): SessionResponse;
 export declare function SessionResponseToJSON(json: any): SessionResponse;
-export declare function SessionResponseToJSONTyped(value?: SessionResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function SessionResponseToJSONTyped(
+	value?: SessionResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

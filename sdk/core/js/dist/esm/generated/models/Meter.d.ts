@@ -18,54 +18,60 @@ import type { MeterDefaultAggregation } from "./MeterDefaultAggregation";
  * @interface Meter
  */
 export interface Meter {
-    /**
-     *
-     * @type {MeterCustomerMapping}
-     * @memberof Meter
-     */
-    customerMapping?: MeterCustomerMapping;
-    /**
-     *
-     * @type {MeterDefaultAggregation}
-     * @memberof Meter
-     */
-    defaultAggregation: MeterDefaultAggregation;
-    /**
-     *
-     * @type {string}
-     * @memberof Meter
-     */
-    displayName: string;
-    /**
-     *
-     * @type {string}
-     * @memberof Meter
-     */
-    eventName: string;
-    /**
-     *
-     * @type {string}
-     * @memberof Meter
-     */
-    id: string;
-    /**
-     *
-     * @type {string}
-     * @memberof Meter
-     */
-    stripeId?: string;
-    /**
-     *
-     * @type {MeterValueSettings}
-     * @memberof Meter
-     */
-    valueSettings?: MeterValueSettings;
+	/**
+	 *
+	 * @type {MeterCustomerMapping}
+	 * @memberof Meter
+	 */
+	customerMapping?: MeterCustomerMapping;
+	/**
+	 *
+	 * @type {MeterDefaultAggregation}
+	 * @memberof Meter
+	 */
+	defaultAggregation: MeterDefaultAggregation;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Meter
+	 */
+	displayName: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Meter
+	 */
+	eventName: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Meter
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Meter
+	 */
+	stripeId?: string;
+	/**
+	 *
+	 * @type {MeterValueSettings}
+	 * @memberof Meter
+	 */
+	valueSettings?: MeterValueSettings;
 }
 /**
  * Check if a given object implements the Meter interface.
  */
 export declare function instanceOfMeter(value: object): value is Meter;
 export declare function MeterFromJSON(json: any): Meter;
-export declare function MeterFromJSONTyped(json: any, ignoreDiscriminator: boolean): Meter;
+export declare function MeterFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): Meter;
 export declare function MeterToJSON(json: any): Meter;
-export declare function MeterToJSONTyped(value?: Meter | null, ignoreDiscriminator?: boolean): any;
+export declare function MeterToJSONTyped(
+	value?: Meter | null,
+	ignoreDiscriminator?: boolean,
+): any;

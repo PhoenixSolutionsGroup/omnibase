@@ -15,36 +15,44 @@
  * @interface CouponChange
  */
 export interface CouponChange {
-    /**
-     *
-     * @type {string}
-     * @memberof CouponChange
-     */
-    action: string;
-    /**
-     *
-     * @type {string}
-     * @memberof CouponChange
-     */
-    couponId: string;
-    /**
-     *
-     * @type {string}
-     * @memberof CouponChange
-     */
-    name: string;
-    /**
-     *
-     * @type {string}
-     * @memberof CouponChange
-     */
-    stripeId?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CouponChange
+	 */
+	action: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CouponChange
+	 */
+	couponId: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CouponChange
+	 */
+	name: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CouponChange
+	 */
+	stripeId?: string;
 }
 /**
  * Check if a given object implements the CouponChange interface.
  */
-export declare function instanceOfCouponChange(value: object): value is CouponChange;
+export declare function instanceOfCouponChange(
+	value: object,
+): value is CouponChange;
 export declare function CouponChangeFromJSON(json: any): CouponChange;
-export declare function CouponChangeFromJSONTyped(json: any, ignoreDiscriminator: boolean): CouponChange;
+export declare function CouponChangeFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): CouponChange;
 export declare function CouponChangeToJSON(json: any): CouponChange;
-export declare function CouponChangeToJSONTyped(value?: CouponChange | null, ignoreDiscriminator?: boolean): any;
+export declare function CouponChangeToJSONTyped(
+	value?: CouponChange | null,
+	ignoreDiscriminator?: boolean,
+): any;

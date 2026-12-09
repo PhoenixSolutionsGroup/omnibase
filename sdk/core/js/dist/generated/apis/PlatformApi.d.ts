@@ -15,12 +15,16 @@ import type { PlatformRequirements } from "../models/index";
  *
  */
 export declare class PlatformApi extends runtime.BaseAPI {
-    /**
-     * Get platform service requirements
-     */
-    getPlatformRequirementsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PlatformRequirements>>;
-    /**
-     * Get platform service requirements
-     */
-    getPlatformRequirements(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PlatformRequirements>;
+	/**
+	 * Get platform service requirements
+	 */
+	getPlatformRequirementsRaw(
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<PlatformRequirements>>;
+	/**
+	 * Get platform service requirements
+	 */
+	getPlatformRequirements(
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<PlatformRequirements>;
 }

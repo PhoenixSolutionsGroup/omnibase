@@ -19,42 +19,54 @@ import type { PromotionCodeWithStripeID } from "./PromotionCodeWithStripeID";
  * @interface StripeConfigurationWithIDs
  */
 export interface StripeConfigurationWithIDs {
-    /**
-     *
-     * @type {Array<CouponWithStripeID>}
-     * @memberof StripeConfigurationWithIDs
-     */
-    coupons?: Array<CouponWithStripeID> | null;
-    /**
-     *
-     * @type {Array<MeterWithStripeID>}
-     * @memberof StripeConfigurationWithIDs
-     */
-    meters?: Array<MeterWithStripeID> | null;
-    /**
-     *
-     * @type {Array<ProductWithStripeIDs>}
-     * @memberof StripeConfigurationWithIDs
-     */
-    products: Array<ProductWithStripeIDs> | null;
-    /**
-     *
-     * @type {Array<PromotionCodeWithStripeID>}
-     * @memberof StripeConfigurationWithIDs
-     */
-    promotionCodes?: Array<PromotionCodeWithStripeID> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof StripeConfigurationWithIDs
-     */
-    version: string;
+	/**
+	 *
+	 * @type {Array<CouponWithStripeID>}
+	 * @memberof StripeConfigurationWithIDs
+	 */
+	coupons?: Array<CouponWithStripeID> | null;
+	/**
+	 *
+	 * @type {Array<MeterWithStripeID>}
+	 * @memberof StripeConfigurationWithIDs
+	 */
+	meters?: Array<MeterWithStripeID> | null;
+	/**
+	 *
+	 * @type {Array<ProductWithStripeIDs>}
+	 * @memberof StripeConfigurationWithIDs
+	 */
+	products: Array<ProductWithStripeIDs> | null;
+	/**
+	 *
+	 * @type {Array<PromotionCodeWithStripeID>}
+	 * @memberof StripeConfigurationWithIDs
+	 */
+	promotionCodes?: Array<PromotionCodeWithStripeID> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof StripeConfigurationWithIDs
+	 */
+	version: string;
 }
 /**
  * Check if a given object implements the StripeConfigurationWithIDs interface.
  */
-export declare function instanceOfStripeConfigurationWithIDs(value: object): value is StripeConfigurationWithIDs;
-export declare function StripeConfigurationWithIDsFromJSON(json: any): StripeConfigurationWithIDs;
-export declare function StripeConfigurationWithIDsFromJSONTyped(json: any, ignoreDiscriminator: boolean): StripeConfigurationWithIDs;
-export declare function StripeConfigurationWithIDsToJSON(json: any): StripeConfigurationWithIDs;
-export declare function StripeConfigurationWithIDsToJSONTyped(value?: StripeConfigurationWithIDs | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfStripeConfigurationWithIDs(
+	value: object,
+): value is StripeConfigurationWithIDs;
+export declare function StripeConfigurationWithIDsFromJSON(
+	json: any,
+): StripeConfigurationWithIDs;
+export declare function StripeConfigurationWithIDsFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): StripeConfigurationWithIDs;
+export declare function StripeConfigurationWithIDsToJSON(
+	json: any,
+): StripeConfigurationWithIDs;
+export declare function StripeConfigurationWithIDsToJSONTyped(
+	value?: StripeConfigurationWithIDs | null,
+	ignoreDiscriminator?: boolean,
+): any;

@@ -15,54 +15,60 @@
  * @interface ProductUI
  */
 export interface ProductUI {
-    /**
-     *
-     * @type {string}
-     * @memberof ProductUI
-     */
-    badge?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof ProductUI
-     */
-    ctaText?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof ProductUI
-     */
-    displayName?: string;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof ProductUI
-     */
-    features?: Array<string> | null;
-    /**
-     *
-     * @type {boolean}
-     * @memberof ProductUI
-     */
-    highlighted?: boolean;
-    /**
-     *
-     * @type {number}
-     * @memberof ProductUI
-     */
-    sortOrder?: number;
-    /**
-     *
-     * @type {string}
-     * @memberof ProductUI
-     */
-    tagline?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ProductUI
+	 */
+	badge?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ProductUI
+	 */
+	ctaText?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ProductUI
+	 */
+	displayName?: string;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof ProductUI
+	 */
+	features?: Array<string> | null;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof ProductUI
+	 */
+	highlighted?: boolean;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof ProductUI
+	 */
+	sortOrder?: number;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ProductUI
+	 */
+	tagline?: string;
 }
 /**
  * Check if a given object implements the ProductUI interface.
  */
 export declare function instanceOfProductUI(value: object): value is ProductUI;
 export declare function ProductUIFromJSON(json: any): ProductUI;
-export declare function ProductUIFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProductUI;
+export declare function ProductUIFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ProductUI;
 export declare function ProductUIToJSON(json: any): ProductUI;
-export declare function ProductUIToJSONTyped(value?: ProductUI | null, ignoreDiscriminator?: boolean): any;
+export declare function ProductUIToJSONTyped(
+	value?: ProductUI | null,
+	ignoreDiscriminator?: boolean,
+): any;

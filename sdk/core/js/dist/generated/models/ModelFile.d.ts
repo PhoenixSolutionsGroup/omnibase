@@ -15,24 +15,30 @@
  * @interface ModelFile
  */
 export interface ModelFile {
-    /**
-     *
-     * @type {string}
-     * @memberof ModelFile
-     */
-    contents: string;
-    /**
-     *
-     * @type {string}
-     * @memberof ModelFile
-     */
-    name: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ModelFile
+	 */
+	contents: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ModelFile
+	 */
+	name: string;
 }
 /**
  * Check if a given object implements the ModelFile interface.
  */
 export declare function instanceOfModelFile(value: object): value is ModelFile;
 export declare function ModelFileFromJSON(json: any): ModelFile;
-export declare function ModelFileFromJSONTyped(json: any, ignoreDiscriminator: boolean): ModelFile;
+export declare function ModelFileFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ModelFile;
 export declare function ModelFileToJSON(json: any): ModelFile;
-export declare function ModelFileToJSONTyped(value?: ModelFile | null, ignoreDiscriminator?: boolean): any;
+export declare function ModelFileToJSONTyped(
+	value?: ModelFile | null,
+	ignoreDiscriminator?: boolean,
+): any;

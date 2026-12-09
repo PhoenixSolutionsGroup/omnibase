@@ -22,39 +22,36 @@ exports.WebhookEndpointConfigToJSONTyped = WebhookEndpointConfigToJSONTyped;
  * Check if a given object implements the WebhookEndpointConfig interface.
  */
 function instanceOfWebhookEndpointConfig(value) {
-    if (!("events" in value) || value["events"] === undefined)
-        return false;
-    if (!("id" in value) || value["id"] === undefined)
-        return false;
-    if (!("url" in value) || value["url"] === undefined)
-        return false;
-    return true;
+	if (!("events" in value) || value["events"] === undefined) return false;
+	if (!("id" in value) || value["id"] === undefined) return false;
+	if (!("url" in value) || value["url"] === undefined) return false;
+	return true;
 }
 function WebhookEndpointConfigFromJSON(json) {
-    return WebhookEndpointConfigFromJSONTyped(json, false);
+	return WebhookEndpointConfigFromJSONTyped(json, false);
 }
 function WebhookEndpointConfigFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        connect: json["connect"] == null ? undefined : json["connect"],
-        events: json["events"] == null ? null : json["events"],
-        id: json["id"],
-        url: json["url"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		connect: json["connect"] == null ? undefined : json["connect"],
+		events: json["events"] == null ? null : json["events"],
+		id: json["id"],
+		url: json["url"],
+	};
 }
 function WebhookEndpointConfigToJSON(json) {
-    return WebhookEndpointConfigToJSONTyped(json, false);
+	return WebhookEndpointConfigToJSONTyped(json, false);
 }
 function WebhookEndpointConfigToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        connect: value["connect"],
-        events: value["events"],
-        id: value["id"],
-        url: value["url"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		connect: value["connect"],
+		events: value["events"],
+		id: value["id"],
+		url: value["url"],
+	};
 }

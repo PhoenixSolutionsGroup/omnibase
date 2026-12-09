@@ -18,54 +18,62 @@ import type { MeterDefaultAggregation } from "./MeterDefaultAggregation";
  * @interface MeterWithStripeID
  */
 export interface MeterWithStripeID {
-    /**
-     *
-     * @type {MeterCustomerMapping}
-     * @memberof MeterWithStripeID
-     */
-    customerMapping?: MeterCustomerMapping;
-    /**
-     *
-     * @type {MeterDefaultAggregation}
-     * @memberof MeterWithStripeID
-     */
-    defaultAggregation: MeterDefaultAggregation;
-    /**
-     *
-     * @type {string}
-     * @memberof MeterWithStripeID
-     */
-    displayName: string;
-    /**
-     *
-     * @type {string}
-     * @memberof MeterWithStripeID
-     */
-    eventName: string;
-    /**
-     *
-     * @type {string}
-     * @memberof MeterWithStripeID
-     */
-    id: string;
-    /**
-     *
-     * @type {string}
-     * @memberof MeterWithStripeID
-     */
-    stripeId?: string;
-    /**
-     *
-     * @type {MeterValueSettings}
-     * @memberof MeterWithStripeID
-     */
-    valueSettings?: MeterValueSettings;
+	/**
+	 *
+	 * @type {MeterCustomerMapping}
+	 * @memberof MeterWithStripeID
+	 */
+	customerMapping?: MeterCustomerMapping;
+	/**
+	 *
+	 * @type {MeterDefaultAggregation}
+	 * @memberof MeterWithStripeID
+	 */
+	defaultAggregation: MeterDefaultAggregation;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof MeterWithStripeID
+	 */
+	displayName: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof MeterWithStripeID
+	 */
+	eventName: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof MeterWithStripeID
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof MeterWithStripeID
+	 */
+	stripeId?: string;
+	/**
+	 *
+	 * @type {MeterValueSettings}
+	 * @memberof MeterWithStripeID
+	 */
+	valueSettings?: MeterValueSettings;
 }
 /**
  * Check if a given object implements the MeterWithStripeID interface.
  */
-export declare function instanceOfMeterWithStripeID(value: object): value is MeterWithStripeID;
+export declare function instanceOfMeterWithStripeID(
+	value: object,
+): value is MeterWithStripeID;
 export declare function MeterWithStripeIDFromJSON(json: any): MeterWithStripeID;
-export declare function MeterWithStripeIDFromJSONTyped(json: any, ignoreDiscriminator: boolean): MeterWithStripeID;
+export declare function MeterWithStripeIDFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): MeterWithStripeID;
 export declare function MeterWithStripeIDToJSON(json: any): MeterWithStripeID;
-export declare function MeterWithStripeIDToJSONTyped(value?: MeterWithStripeID | null, ignoreDiscriminator?: boolean): any;
+export declare function MeterWithStripeIDToJSONTyped(
+	value?: MeterWithStripeID | null,
+	ignoreDiscriminator?: boolean,
+): any;

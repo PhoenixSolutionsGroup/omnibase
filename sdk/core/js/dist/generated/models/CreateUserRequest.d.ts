@@ -16,30 +16,38 @@ import type { IdentityName } from "./IdentityName";
  * @interface CreateUserRequest
  */
 export interface CreateUserRequest {
-    /**
-     *
-     * @type {string}
-     * @memberof CreateUserRequest
-     */
-    email: string;
-    /**
-     *
-     * @type {IdentityName}
-     * @memberof CreateUserRequest
-     */
-    name: IdentityName;
-    /**
-     *
-     * @type {string}
-     * @memberof CreateUserRequest
-     */
-    password: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CreateUserRequest
+	 */
+	email: string;
+	/**
+	 *
+	 * @type {IdentityName}
+	 * @memberof CreateUserRequest
+	 */
+	name: IdentityName;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CreateUserRequest
+	 */
+	password: string;
 }
 /**
  * Check if a given object implements the CreateUserRequest interface.
  */
-export declare function instanceOfCreateUserRequest(value: object): value is CreateUserRequest;
+export declare function instanceOfCreateUserRequest(
+	value: object,
+): value is CreateUserRequest;
 export declare function CreateUserRequestFromJSON(json: any): CreateUserRequest;
-export declare function CreateUserRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateUserRequest;
+export declare function CreateUserRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): CreateUserRequest;
 export declare function CreateUserRequestToJSON(json: any): CreateUserRequest;
-export declare function CreateUserRequestToJSONTyped(value?: CreateUserRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function CreateUserRequestToJSONTyped(
+	value?: CreateUserRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

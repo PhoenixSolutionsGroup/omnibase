@@ -22,39 +22,36 @@ exports.PromotionCodeChangeToJSONTyped = PromotionCodeChangeToJSONTyped;
  * Check if a given object implements the PromotionCodeChange interface.
  */
 function instanceOfPromotionCodeChange(value) {
-    if (!("action" in value) || value["action"] === undefined)
-        return false;
-    if (!("code" in value) || value["code"] === undefined)
-        return false;
-    if (!("promoId" in value) || value["promoId"] === undefined)
-        return false;
-    return true;
+	if (!("action" in value) || value["action"] === undefined) return false;
+	if (!("code" in value) || value["code"] === undefined) return false;
+	if (!("promoId" in value) || value["promoId"] === undefined) return false;
+	return true;
 }
 function PromotionCodeChangeFromJSON(json) {
-    return PromotionCodeChangeFromJSONTyped(json, false);
+	return PromotionCodeChangeFromJSONTyped(json, false);
 }
 function PromotionCodeChangeFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        action: json["action"],
-        code: json["code"],
-        promoId: json["promo_id"],
-        stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		action: json["action"],
+		code: json["code"],
+		promoId: json["promo_id"],
+		stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
+	};
 }
 function PromotionCodeChangeToJSON(json) {
-    return PromotionCodeChangeToJSONTyped(json, false);
+	return PromotionCodeChangeToJSONTyped(json, false);
 }
 function PromotionCodeChangeToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        action: value["action"],
-        code: value["code"],
-        promo_id: value["promoId"],
-        stripe_id: value["stripeId"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		action: value["action"],
+		code: value["code"],
+		promo_id: value["promoId"],
+		stripe_id: value["stripeId"],
+	};
 }

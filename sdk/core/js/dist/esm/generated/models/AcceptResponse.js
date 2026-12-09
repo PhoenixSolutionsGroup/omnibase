@@ -22,33 +22,31 @@ exports.AcceptResponseToJSONTyped = AcceptResponseToJSONTyped;
  * Check if a given object implements the AcceptResponse interface.
  */
 function instanceOfAcceptResponse(value) {
-    if (!("message" in value) || value["message"] === undefined)
-        return false;
-    if (!("tenantId" in value) || value["tenantId"] === undefined)
-        return false;
-    return true;
+	if (!("message" in value) || value["message"] === undefined) return false;
+	if (!("tenantId" in value) || value["tenantId"] === undefined) return false;
+	return true;
 }
 function AcceptResponseFromJSON(json) {
-    return AcceptResponseFromJSONTyped(json, false);
+	return AcceptResponseFromJSONTyped(json, false);
 }
 function AcceptResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        message: json["message"],
-        tenantId: json["tenant_id"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		message: json["message"],
+		tenantId: json["tenant_id"],
+	};
 }
 function AcceptResponseToJSON(json) {
-    return AcceptResponseToJSONTyped(json, false);
+	return AcceptResponseToJSONTyped(json, false);
 }
 function AcceptResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        message: value["message"],
-        tenant_id: value["tenantId"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		message: value["message"],
+		tenant_id: value["tenantId"],
+	};
 }

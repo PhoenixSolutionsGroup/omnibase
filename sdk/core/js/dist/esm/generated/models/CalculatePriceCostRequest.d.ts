@@ -15,18 +15,30 @@
  * @interface CalculatePriceCostRequest
  */
 export interface CalculatePriceCostRequest {
-    /**
-     *
-     * @type {number}
-     * @memberof CalculatePriceCostRequest
-     */
-    quantity: number;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof CalculatePriceCostRequest
+	 */
+	quantity: number;
 }
 /**
  * Check if a given object implements the CalculatePriceCostRequest interface.
  */
-export declare function instanceOfCalculatePriceCostRequest(value: object): value is CalculatePriceCostRequest;
-export declare function CalculatePriceCostRequestFromJSON(json: any): CalculatePriceCostRequest;
-export declare function CalculatePriceCostRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CalculatePriceCostRequest;
-export declare function CalculatePriceCostRequestToJSON(json: any): CalculatePriceCostRequest;
-export declare function CalculatePriceCostRequestToJSONTyped(value?: CalculatePriceCostRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfCalculatePriceCostRequest(
+	value: object,
+): value is CalculatePriceCostRequest;
+export declare function CalculatePriceCostRequestFromJSON(
+	json: any,
+): CalculatePriceCostRequest;
+export declare function CalculatePriceCostRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): CalculatePriceCostRequest;
+export declare function CalculatePriceCostRequestToJSON(
+	json: any,
+): CalculatePriceCostRequest;
+export declare function CalculatePriceCostRequestToJSONTyped(
+	value?: CalculatePriceCostRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

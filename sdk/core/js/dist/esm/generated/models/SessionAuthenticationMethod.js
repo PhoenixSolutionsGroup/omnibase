@@ -13,50 +13,61 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.instanceOfSessionAuthenticationMethod = instanceOfSessionAuthenticationMethod;
-exports.SessionAuthenticationMethodFromJSON = SessionAuthenticationMethodFromJSON;
-exports.SessionAuthenticationMethodFromJSONTyped = SessionAuthenticationMethodFromJSONTyped;
+exports.instanceOfSessionAuthenticationMethod =
+	instanceOfSessionAuthenticationMethod;
+exports.SessionAuthenticationMethodFromJSON =
+	SessionAuthenticationMethodFromJSON;
+exports.SessionAuthenticationMethodFromJSONTyped =
+	SessionAuthenticationMethodFromJSONTyped;
 exports.SessionAuthenticationMethodToJSON = SessionAuthenticationMethodToJSON;
-exports.SessionAuthenticationMethodToJSONTyped = SessionAuthenticationMethodToJSONTyped;
+exports.SessionAuthenticationMethodToJSONTyped =
+	SessionAuthenticationMethodToJSONTyped;
 /**
  * Check if a given object implements the SessionAuthenticationMethod interface.
  */
 function instanceOfSessionAuthenticationMethod(value) {
-    return true;
+	return true;
 }
 function SessionAuthenticationMethodFromJSON(json) {
-    return SessionAuthenticationMethodFromJSONTyped(json, false);
+	return SessionAuthenticationMethodFromJSONTyped(json, false);
 }
 function SessionAuthenticationMethodFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        additionalProperties: json["AdditionalProperties"] == null
-            ? undefined
-            : json["AdditionalProperties"],
-        aal: json["aal"] == null ? undefined : json["aal"],
-        completedAt: json["completed_at"] == null ? undefined : new Date(json["completed_at"]),
-        method: json["method"] == null ? undefined : json["method"],
-        organization: json["organization"] == null ? undefined : json["organization"],
-        provider: json["provider"] == null ? undefined : json["provider"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		additionalProperties:
+			json["AdditionalProperties"] == null
+				? undefined
+				: json["AdditionalProperties"],
+		aal: json["aal"] == null ? undefined : json["aal"],
+		completedAt:
+			json["completed_at"] == null ? undefined : new Date(json["completed_at"]),
+		method: json["method"] == null ? undefined : json["method"],
+		organization:
+			json["organization"] == null ? undefined : json["organization"],
+		provider: json["provider"] == null ? undefined : json["provider"],
+	};
 }
 function SessionAuthenticationMethodToJSON(json) {
-    return SessionAuthenticationMethodToJSONTyped(json, false);
+	return SessionAuthenticationMethodToJSONTyped(json, false);
 }
-function SessionAuthenticationMethodToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        AdditionalProperties: value["additionalProperties"],
-        aal: value["aal"],
-        completed_at: value["completedAt"] == null
-            ? value["completedAt"]
-            : value["completedAt"].toISOString(),
-        method: value["method"],
-        organization: value["organization"],
-        provider: value["provider"],
-    };
+function SessionAuthenticationMethodToJSONTyped(
+	value,
+	ignoreDiscriminator = false,
+) {
+	if (value == null) {
+		return value;
+	}
+	return {
+		AdditionalProperties: value["additionalProperties"],
+		aal: value["aal"],
+		completed_at:
+			value["completedAt"] == null
+				? value["completedAt"]
+				: value["completedAt"].toISOString(),
+		method: value["method"],
+		organization: value["organization"],
+		provider: value["provider"],
+	};
 }

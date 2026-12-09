@@ -15,30 +15,42 @@
  * @interface UpsertTemplateRequest
  */
 export interface UpsertTemplateRequest {
-    /**
-     *
-     * @type {string}
-     * @memberof UpsertTemplateRequest
-     */
-    htmlBody: string;
-    /**
-     *
-     * @type {string}
-     * @memberof UpsertTemplateRequest
-     */
-    subject: string;
-    /**
-     *
-     * @type {string}
-     * @memberof UpsertTemplateRequest
-     */
-    type: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UpsertTemplateRequest
+	 */
+	htmlBody: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UpsertTemplateRequest
+	 */
+	subject: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UpsertTemplateRequest
+	 */
+	type: string;
 }
 /**
  * Check if a given object implements the UpsertTemplateRequest interface.
  */
-export declare function instanceOfUpsertTemplateRequest(value: object): value is UpsertTemplateRequest;
-export declare function UpsertTemplateRequestFromJSON(json: any): UpsertTemplateRequest;
-export declare function UpsertTemplateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpsertTemplateRequest;
-export declare function UpsertTemplateRequestToJSON(json: any): UpsertTemplateRequest;
-export declare function UpsertTemplateRequestToJSONTyped(value?: UpsertTemplateRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfUpsertTemplateRequest(
+	value: object,
+): value is UpsertTemplateRequest;
+export declare function UpsertTemplateRequestFromJSON(
+	json: any,
+): UpsertTemplateRequest;
+export declare function UpsertTemplateRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): UpsertTemplateRequest;
+export declare function UpsertTemplateRequestToJSON(
+	json: any,
+): UpsertTemplateRequest;
+export declare function UpsertTemplateRequestToJSONTyped(
+	value?: UpsertTemplateRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

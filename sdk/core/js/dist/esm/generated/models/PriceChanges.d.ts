@@ -16,30 +16,38 @@ import type { PriceChange } from "./PriceChange";
  * @interface PriceChanges
  */
 export interface PriceChanges {
-    /**
-     *
-     * @type {Array<PriceChange>}
-     * @memberof PriceChanges
-     */
-    archived?: Array<PriceChange> | null;
-    /**
-     *
-     * @type {Array<PriceChange>}
-     * @memberof PriceChanges
-     */
-    created?: Array<PriceChange> | null;
-    /**
-     *
-     * @type {Array<PriceChange>}
-     * @memberof PriceChanges
-     */
-    updated?: Array<PriceChange> | null;
+	/**
+	 *
+	 * @type {Array<PriceChange>}
+	 * @memberof PriceChanges
+	 */
+	archived?: Array<PriceChange> | null;
+	/**
+	 *
+	 * @type {Array<PriceChange>}
+	 * @memberof PriceChanges
+	 */
+	created?: Array<PriceChange> | null;
+	/**
+	 *
+	 * @type {Array<PriceChange>}
+	 * @memberof PriceChanges
+	 */
+	updated?: Array<PriceChange> | null;
 }
 /**
  * Check if a given object implements the PriceChanges interface.
  */
-export declare function instanceOfPriceChanges(value: object): value is PriceChanges;
+export declare function instanceOfPriceChanges(
+	value: object,
+): value is PriceChanges;
 export declare function PriceChangesFromJSON(json: any): PriceChanges;
-export declare function PriceChangesFromJSONTyped(json: any, ignoreDiscriminator: boolean): PriceChanges;
+export declare function PriceChangesFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): PriceChanges;
 export declare function PriceChangesToJSON(json: any): PriceChanges;
-export declare function PriceChangesToJSONTyped(value?: PriceChanges | null, ignoreDiscriminator?: boolean): any;
+export declare function PriceChangesToJSONTyped(
+	value?: PriceChanges | null,
+	ignoreDiscriminator?: boolean,
+): any;

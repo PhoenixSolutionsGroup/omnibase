@@ -16,36 +16,48 @@ import type { SubjectSetRequest } from "./SubjectSetRequest";
  * @interface DeleteRelationshipRequest
  */
 export interface DeleteRelationshipRequest {
-    /**
-     *
-     * @type {string}
-     * @memberof DeleteRelationshipRequest
-     */
-    namespace: string;
-    /**
-     *
-     * @type {string}
-     * @memberof DeleteRelationshipRequest
-     */
-    object: string;
-    /**
-     *
-     * @type {string}
-     * @memberof DeleteRelationshipRequest
-     */
-    relation: string;
-    /**
-     *
-     * @type {SubjectSetRequest}
-     * @memberof DeleteRelationshipRequest
-     */
-    subjectSet: SubjectSetRequest;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof DeleteRelationshipRequest
+	 */
+	namespace: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof DeleteRelationshipRequest
+	 */
+	object: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof DeleteRelationshipRequest
+	 */
+	relation: string;
+	/**
+	 *
+	 * @type {SubjectSetRequest}
+	 * @memberof DeleteRelationshipRequest
+	 */
+	subjectSet: SubjectSetRequest;
 }
 /**
  * Check if a given object implements the DeleteRelationshipRequest interface.
  */
-export declare function instanceOfDeleteRelationshipRequest(value: object): value is DeleteRelationshipRequest;
-export declare function DeleteRelationshipRequestFromJSON(json: any): DeleteRelationshipRequest;
-export declare function DeleteRelationshipRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): DeleteRelationshipRequest;
-export declare function DeleteRelationshipRequestToJSON(json: any): DeleteRelationshipRequest;
-export declare function DeleteRelationshipRequestToJSONTyped(value?: DeleteRelationshipRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfDeleteRelationshipRequest(
+	value: object,
+): value is DeleteRelationshipRequest;
+export declare function DeleteRelationshipRequestFromJSON(
+	json: any,
+): DeleteRelationshipRequest;
+export declare function DeleteRelationshipRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): DeleteRelationshipRequest;
+export declare function DeleteRelationshipRequestToJSON(
+	json: any,
+): DeleteRelationshipRequest;
+export declare function DeleteRelationshipRequestToJSONTyped(
+	value?: DeleteRelationshipRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

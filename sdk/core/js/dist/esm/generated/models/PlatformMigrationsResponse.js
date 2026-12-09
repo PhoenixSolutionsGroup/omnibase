@@ -13,43 +13,54 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.instanceOfPlatformMigrationsResponse = instanceOfPlatformMigrationsResponse;
+exports.instanceOfPlatformMigrationsResponse =
+	instanceOfPlatformMigrationsResponse;
 exports.PlatformMigrationsResponseFromJSON = PlatformMigrationsResponseFromJSON;
-exports.PlatformMigrationsResponseFromJSONTyped = PlatformMigrationsResponseFromJSONTyped;
+exports.PlatformMigrationsResponseFromJSONTyped =
+	PlatformMigrationsResponseFromJSONTyped;
 exports.PlatformMigrationsResponseToJSON = PlatformMigrationsResponseToJSON;
-exports.PlatformMigrationsResponseToJSONTyped = PlatformMigrationsResponseToJSONTyped;
+exports.PlatformMigrationsResponseToJSONTyped =
+	PlatformMigrationsResponseToJSONTyped;
 const PlatformMigrationFile_1 = require("./PlatformMigrationFile");
 /**
  * Check if a given object implements the PlatformMigrationsResponse interface.
  */
 function instanceOfPlatformMigrationsResponse(value) {
-    if (!("files" in value) || value["files"] === undefined)
-        return false;
-    return true;
+	if (!("files" in value) || value["files"] === undefined) return false;
+	return true;
 }
 function PlatformMigrationsResponseFromJSON(json) {
-    return PlatformMigrationsResponseFromJSONTyped(json, false);
+	return PlatformMigrationsResponseFromJSONTyped(json, false);
 }
 function PlatformMigrationsResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        files: json["files"] == null
-            ? null
-            : json["files"].map(PlatformMigrationFile_1.PlatformMigrationFileFromJSON),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		files:
+			json["files"] == null
+				? null
+				: json["files"].map(
+						PlatformMigrationFile_1.PlatformMigrationFileFromJSON,
+					),
+	};
 }
 function PlatformMigrationsResponseToJSON(json) {
-    return PlatformMigrationsResponseToJSONTyped(json, false);
+	return PlatformMigrationsResponseToJSONTyped(json, false);
 }
-function PlatformMigrationsResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        files: value["files"] == null
-            ? null
-            : value["files"].map(PlatformMigrationFile_1.PlatformMigrationFileToJSON),
-    };
+function PlatformMigrationsResponseToJSONTyped(
+	value,
+	ignoreDiscriminator = false,
+) {
+	if (value == null) {
+		return value;
+	}
+	return {
+		files:
+			value["files"] == null
+				? null
+				: value["files"].map(
+						PlatformMigrationFile_1.PlatformMigrationFileToJSON,
+					),
+	};
 }

@@ -10,61 +10,96 @@
  * Do not edit the class manually.
  */
 import * as runtime from "../runtime";
-import type { AuthTenant, CreateTenantRequest, CreateTenantResponse, DeleteTenantResponse, SwitchActiveRequest, SwitchActiveResponse } from "../models/index";
+import type {
+	AuthTenant,
+	CreateTenantRequest,
+	CreateTenantResponse,
+	DeleteTenantResponse,
+	SwitchActiveRequest,
+	SwitchActiveResponse,
+} from "../models/index";
 export interface CreateTenantOperationRequest {
-    createTenantRequest: CreateTenantRequest;
+	createTenantRequest: CreateTenantRequest;
 }
 export interface GetTenantByIDRequest {
-    tenantId: string;
+	tenantId: string;
 }
 export interface GetTenantByStripeCustomerIDRequest {
-    stripeCustomerId: string;
+	stripeCustomerId: string;
 }
 export interface SwitchActiveTenantRequest {
-    switchActiveRequest: SwitchActiveRequest;
+	switchActiveRequest: SwitchActiveRequest;
 }
 /**
  *
  */
 export declare class TenantsApi extends runtime.BaseAPI {
-    /**
-     * Create a tenant
-     */
-    createTenantRaw(requestParameters: CreateTenantOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTenantResponse>>;
-    /**
-     * Create a tenant
-     */
-    createTenant(requestParameters: CreateTenantOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTenantResponse>;
-    /**
-     * Delete the current tenant
-     */
-    deleteTenantRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteTenantResponse>>;
-    /**
-     * Delete the current tenant
-     */
-    deleteTenant(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteTenantResponse>;
-    /**
-     * Get tenant by ID
-     */
-    getTenantByIDRaw(requestParameters: GetTenantByIDRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AuthTenant>>;
-    /**
-     * Get tenant by ID
-     */
-    getTenantByID(requestParameters: GetTenantByIDRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AuthTenant>;
-    /**
-     * Get tenant by Stripe customer ID
-     */
-    getTenantByStripeCustomerIDRaw(requestParameters: GetTenantByStripeCustomerIDRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AuthTenant>>;
-    /**
-     * Get tenant by Stripe customer ID
-     */
-    getTenantByStripeCustomerID(requestParameters: GetTenantByStripeCustomerIDRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AuthTenant>;
-    /**
-     * Switch the active tenant
-     */
-    switchActiveTenantRaw(requestParameters: SwitchActiveTenantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SwitchActiveResponse>>;
-    /**
-     * Switch the active tenant
-     */
-    switchActiveTenant(requestParameters: SwitchActiveTenantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SwitchActiveResponse>;
+	/**
+	 * Create a tenant
+	 */
+	createTenantRaw(
+		requestParameters: CreateTenantOperationRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<CreateTenantResponse>>;
+	/**
+	 * Create a tenant
+	 */
+	createTenant(
+		requestParameters: CreateTenantOperationRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<CreateTenantResponse>;
+	/**
+	 * Delete the current tenant
+	 */
+	deleteTenantRaw(
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<DeleteTenantResponse>>;
+	/**
+	 * Delete the current tenant
+	 */
+	deleteTenant(
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<DeleteTenantResponse>;
+	/**
+	 * Get tenant by ID
+	 */
+	getTenantByIDRaw(
+		requestParameters: GetTenantByIDRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<AuthTenant>>;
+	/**
+	 * Get tenant by ID
+	 */
+	getTenantByID(
+		requestParameters: GetTenantByIDRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<AuthTenant>;
+	/**
+	 * Get tenant by Stripe customer ID
+	 */
+	getTenantByStripeCustomerIDRaw(
+		requestParameters: GetTenantByStripeCustomerIDRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<AuthTenant>>;
+	/**
+	 * Get tenant by Stripe customer ID
+	 */
+	getTenantByStripeCustomerID(
+		requestParameters: GetTenantByStripeCustomerIDRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<AuthTenant>;
+	/**
+	 * Switch the active tenant
+	 */
+	switchActiveTenantRaw(
+		requestParameters: SwitchActiveTenantRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<SwitchActiveResponse>>;
+	/**
+	 * Switch the active tenant
+	 */
+	switchActiveTenant(
+		requestParameters: SwitchActiveTenantRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<SwitchActiveResponse>;
 }

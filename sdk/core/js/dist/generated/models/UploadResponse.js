@@ -22,37 +22,34 @@ exports.UploadResponseToJSONTyped = UploadResponseToJSONTyped;
  * Check if a given object implements the UploadResponse interface.
  */
 function instanceOfUploadResponse(value) {
-    if (!("id" in value) || value["id"] === undefined)
-        return false;
-    if (!("path" in value) || value["path"] === undefined)
-        return false;
-    if (!("uploadUrl" in value) || value["uploadUrl"] === undefined)
-        return false;
-    return true;
+	if (!("id" in value) || value["id"] === undefined) return false;
+	if (!("path" in value) || value["path"] === undefined) return false;
+	if (!("uploadUrl" in value) || value["uploadUrl"] === undefined) return false;
+	return true;
 }
 function UploadResponseFromJSON(json) {
-    return UploadResponseFromJSONTyped(json, false);
+	return UploadResponseFromJSONTyped(json, false);
 }
 function UploadResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        id: json["id"],
-        path: json["path"],
-        uploadUrl: json["upload_url"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		id: json["id"],
+		path: json["path"],
+		uploadUrl: json["upload_url"],
+	};
 }
 function UploadResponseToJSON(json) {
-    return UploadResponseToJSONTyped(json, false);
+	return UploadResponseToJSONTyped(json, false);
 }
 function UploadResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        id: value["id"],
-        path: value["path"],
-        upload_url: value["uploadUrl"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		id: value["id"],
+		path: value["path"],
+		upload_url: value["uploadUrl"],
+	};
 }

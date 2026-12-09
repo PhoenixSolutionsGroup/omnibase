@@ -15,54 +15,66 @@
  * @interface EmailSystemTemplate
  */
 export interface EmailSystemTemplate {
-    /**
-     *
-     * @type {Date}
-     * @memberof EmailSystemTemplate
-     */
-    createdAt: Date;
-    /**
-     *
-     * @type {string}
-     * @memberof EmailSystemTemplate
-     */
-    htmlBody: string;
-    /**
-     *
-     * @type {string}
-     * @memberof EmailSystemTemplate
-     */
-    id: string;
-    /**
-     *
-     * @type {string}
-     * @memberof EmailSystemTemplate
-     */
-    name: string;
-    /**
-     *
-     * @type {string}
-     * @memberof EmailSystemTemplate
-     */
-    plaintextBody: string;
-    /**
-     *
-     * @type {string}
-     * @memberof EmailSystemTemplate
-     */
-    subject: string;
-    /**
-     *
-     * @type {Date}
-     * @memberof EmailSystemTemplate
-     */
-    updatedAt: Date;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof EmailSystemTemplate
+	 */
+	createdAt: Date;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof EmailSystemTemplate
+	 */
+	htmlBody: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof EmailSystemTemplate
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof EmailSystemTemplate
+	 */
+	name: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof EmailSystemTemplate
+	 */
+	plaintextBody: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof EmailSystemTemplate
+	 */
+	subject: string;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof EmailSystemTemplate
+	 */
+	updatedAt: Date;
 }
 /**
  * Check if a given object implements the EmailSystemTemplate interface.
  */
-export declare function instanceOfEmailSystemTemplate(value: object): value is EmailSystemTemplate;
-export declare function EmailSystemTemplateFromJSON(json: any): EmailSystemTemplate;
-export declare function EmailSystemTemplateFromJSONTyped(json: any, ignoreDiscriminator: boolean): EmailSystemTemplate;
-export declare function EmailSystemTemplateToJSON(json: any): EmailSystemTemplate;
-export declare function EmailSystemTemplateToJSONTyped(value?: EmailSystemTemplate | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfEmailSystemTemplate(
+	value: object,
+): value is EmailSystemTemplate;
+export declare function EmailSystemTemplateFromJSON(
+	json: any,
+): EmailSystemTemplate;
+export declare function EmailSystemTemplateFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): EmailSystemTemplate;
+export declare function EmailSystemTemplateToJSON(
+	json: any,
+): EmailSystemTemplate;
+export declare function EmailSystemTemplateToJSONTyped(
+	value?: EmailSystemTemplate | null,
+	ignoreDiscriminator?: boolean,
+): any;

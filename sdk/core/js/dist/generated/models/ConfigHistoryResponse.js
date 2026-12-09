@@ -24,37 +24,42 @@ const ConfigHistoryPagination_1 = require("./ConfigHistoryPagination");
  * Check if a given object implements the ConfigHistoryResponse interface.
  */
 function instanceOfConfigHistoryResponse(value) {
-    if (!("configs" in value) || value["configs"] === undefined)
-        return false;
-    if (!("pagination" in value) || value["pagination"] === undefined)
-        return false;
-    return true;
+	if (!("configs" in value) || value["configs"] === undefined) return false;
+	if (!("pagination" in value) || value["pagination"] === undefined)
+		return false;
+	return true;
 }
 function ConfigHistoryResponseFromJSON(json) {
-    return ConfigHistoryResponseFromJSONTyped(json, false);
+	return ConfigHistoryResponseFromJSONTyped(json, false);
 }
 function ConfigHistoryResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        configs: json["configs"] == null
-            ? null
-            : json["configs"].map(ConfigHistoryItem_1.ConfigHistoryItemFromJSON),
-        pagination: (0, ConfigHistoryPagination_1.ConfigHistoryPaginationFromJSON)(json["pagination"]),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		configs:
+			json["configs"] == null
+				? null
+				: json["configs"].map(ConfigHistoryItem_1.ConfigHistoryItemFromJSON),
+		pagination: (0, ConfigHistoryPagination_1.ConfigHistoryPaginationFromJSON)(
+			json["pagination"],
+		),
+	};
 }
 function ConfigHistoryResponseToJSON(json) {
-    return ConfigHistoryResponseToJSONTyped(json, false);
+	return ConfigHistoryResponseToJSONTyped(json, false);
 }
 function ConfigHistoryResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        configs: value["configs"] == null
-            ? null
-            : value["configs"].map(ConfigHistoryItem_1.ConfigHistoryItemToJSON),
-        pagination: (0, ConfigHistoryPagination_1.ConfigHistoryPaginationToJSON)(value["pagination"]),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		configs:
+			value["configs"] == null
+				? null
+				: value["configs"].map(ConfigHistoryItem_1.ConfigHistoryItemToJSON),
+		pagination: (0, ConfigHistoryPagination_1.ConfigHistoryPaginationToJSON)(
+			value["pagination"],
+		),
+	};
 }

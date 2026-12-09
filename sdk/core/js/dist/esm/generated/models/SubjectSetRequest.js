@@ -22,35 +22,33 @@ exports.SubjectSetRequestToJSONTyped = SubjectSetRequestToJSONTyped;
  * Check if a given object implements the SubjectSetRequest interface.
  */
 function instanceOfSubjectSetRequest(value) {
-    if (!("namespace" in value) || value["namespace"] === undefined)
-        return false;
-    if (!("object" in value) || value["object"] === undefined)
-        return false;
-    return true;
+	if (!("namespace" in value) || value["namespace"] === undefined) return false;
+	if (!("object" in value) || value["object"] === undefined) return false;
+	return true;
 }
 function SubjectSetRequestFromJSON(json) {
-    return SubjectSetRequestFromJSONTyped(json, false);
+	return SubjectSetRequestFromJSONTyped(json, false);
 }
 function SubjectSetRequestFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        namespace: json["namespace"],
-        object: json["object"],
-        relation: json["relation"] == null ? undefined : json["relation"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		namespace: json["namespace"],
+		object: json["object"],
+		relation: json["relation"] == null ? undefined : json["relation"],
+	};
 }
 function SubjectSetRequestToJSON(json) {
-    return SubjectSetRequestToJSONTyped(json, false);
+	return SubjectSetRequestToJSONTyped(json, false);
 }
 function SubjectSetRequestToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        namespace: value["namespace"],
-        object: value["object"],
-        relation: value["relation"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		namespace: value["namespace"],
+		object: value["object"],
+		relation: value["relation"],
+	};
 }

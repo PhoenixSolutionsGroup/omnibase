@@ -15,18 +15,26 @@
  * @interface MakePublicRequest
  */
 export interface MakePublicRequest {
-    /**
-     * Bucket-wide object path. Prefix with the tenant ID or another unique namespace.
-     * @type {string}
-     * @memberof MakePublicRequest
-     */
-    path: string;
+	/**
+	 * Bucket-wide object path. Prefix with the tenant ID or another unique namespace.
+	 * @type {string}
+	 * @memberof MakePublicRequest
+	 */
+	path: string;
 }
 /**
  * Check if a given object implements the MakePublicRequest interface.
  */
-export declare function instanceOfMakePublicRequest(value: object): value is MakePublicRequest;
+export declare function instanceOfMakePublicRequest(
+	value: object,
+): value is MakePublicRequest;
 export declare function MakePublicRequestFromJSON(json: any): MakePublicRequest;
-export declare function MakePublicRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MakePublicRequest;
+export declare function MakePublicRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): MakePublicRequest;
 export declare function MakePublicRequestToJSON(json: any): MakePublicRequest;
-export declare function MakePublicRequestToJSONTyped(value?: MakePublicRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function MakePublicRequestToJSONTyped(
+	value?: MakePublicRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

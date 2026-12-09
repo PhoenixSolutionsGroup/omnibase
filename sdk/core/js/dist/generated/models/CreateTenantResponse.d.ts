@@ -16,24 +16,36 @@ import type { TenantPayload } from "./TenantPayload";
  * @interface CreateTenantResponse
  */
 export interface CreateTenantResponse {
-    /**
-     *
-     * @type {string}
-     * @memberof CreateTenantResponse
-     */
-    message: string;
-    /**
-     *
-     * @type {TenantPayload}
-     * @memberof CreateTenantResponse
-     */
-    tenant: TenantPayload;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CreateTenantResponse
+	 */
+	message: string;
+	/**
+	 *
+	 * @type {TenantPayload}
+	 * @memberof CreateTenantResponse
+	 */
+	tenant: TenantPayload;
 }
 /**
  * Check if a given object implements the CreateTenantResponse interface.
  */
-export declare function instanceOfCreateTenantResponse(value: object): value is CreateTenantResponse;
-export declare function CreateTenantResponseFromJSON(json: any): CreateTenantResponse;
-export declare function CreateTenantResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTenantResponse;
-export declare function CreateTenantResponseToJSON(json: any): CreateTenantResponse;
-export declare function CreateTenantResponseToJSONTyped(value?: CreateTenantResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfCreateTenantResponse(
+	value: object,
+): value is CreateTenantResponse;
+export declare function CreateTenantResponseFromJSON(
+	json: any,
+): CreateTenantResponse;
+export declare function CreateTenantResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): CreateTenantResponse;
+export declare function CreateTenantResponseToJSON(
+	json: any,
+): CreateTenantResponse;
+export declare function CreateTenantResponseToJSONTyped(
+	value?: CreateTenantResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

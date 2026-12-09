@@ -1,38 +1,33 @@
 ## [0.25.2](https://github.com/PhoenixSolutionsGroup/omnibase/compare/api-v0.25.1...api-v0.25.2) (2026-12-04)
 
-
 ### Bug Fixes
 
-* fix atlas permissions ([6bf7321](https://github.com/PhoenixSolutionsGroup/omnibase/commit/6bf732143d985e3cbce6ffaa1949a0de80fb52a5))
+- fix atlas permissions ([6bf7321](https://github.com/PhoenixSolutionsGroup/omnibase/commit/6bf732143d985e3cbce6ffaa1949a0de80fb52a5))
 
 ## [0.25.1](https://github.com/PhoenixSolutionsGroup/omnibase/compare/api-v0.25.0...api-v0.25.1) (2026-12-03)
 
-
 ### Bug Fixes
 
-* fetch permissions from s3 ([e3fe7f4](https://github.com/PhoenixSolutionsGroup/omnibase/commit/e3fe7f4f13b45381f5ebe5c714b7b5c7aa72a3a7))
+- fetch permissions from s3 ([e3fe7f4](https://github.com/PhoenixSolutionsGroup/omnibase/commit/e3fe7f4f13b45381f5ebe5c714b7b5c7aa72a3a7))
 
 # [0.25.0](https://github.com/PhoenixSolutionsGroup/omnibase/compare/api-v0.24.0...api-v0.25.0) (2026-12-02)
 
-
 ### Bug Fixes
 
-* **permissions:** role sync for non tenant namespaces ([#244](https://github.com/PhoenixSolutionsGroup/omnibase/issues/244)) ([2ea8e25](https://github.com/PhoenixSolutionsGroup/omnibase/commit/2ea8e25db6cb86c5fc361edd38cd7cfe44ae778a))
-
+- **permissions:** role sync for non tenant namespaces ([#244](https://github.com/PhoenixSolutionsGroup/omnibase/issues/244)) ([2ea8e25](https://github.com/PhoenixSolutionsGroup/omnibase/commit/2ea8e25db6cb86c5fc361edd38cd7cfe44ae778a))
 
 ### Features
 
-* api owned platform versions req ([#249](https://github.com/PhoenixSolutionsGroup/omnibase/issues/249)) ([8e44fbb](https://github.com/PhoenixSolutionsGroup/omnibase/commit/8e44fbb7ce55c776a5594ec6f7fd0cc13f5d0669))
-* multi platform docker builds and releases ([#247](https://github.com/PhoenixSolutionsGroup/omnibase/issues/247)) ([d316267](https://github.com/PhoenixSolutionsGroup/omnibase/commit/d31626726627886cc89ebf67b418372f39952d2e))
+- api owned platform versions req ([#249](https://github.com/PhoenixSolutionsGroup/omnibase/issues/249)) ([8e44fbb](https://github.com/PhoenixSolutionsGroup/omnibase/commit/8e44fbb7ce55c776a5594ec6f7fd0cc13f5d0669))
+- multi platform docker builds and releases ([#247](https://github.com/PhoenixSolutionsGroup/omnibase/issues/247)) ([d316267](https://github.com/PhoenixSolutionsGroup/omnibase/commit/d31626726627886cc89ebf67b418372f39952d2e))
 
 # [0.24.0](https://github.com/PhoenixSolutionsGroup/omnibase/compare/api-v0.23.0...api-v0.24.0) (2026-12-01)
 
-
 ### Features
 
-* deprecate omnibase-permissions ([#238](https://github.com/PhoenixSolutionsGroup/omnibase/issues/238)) ([fe9d1ba](https://github.com/PhoenixSolutionsGroup/omnibase/commit/fe9d1ba6b57a5bfa8cfccadf725473f6ea57c3e5))
-* **stripe:** use webhook id for identification instead of url ([4bb58a9](https://github.com/PhoenixSolutionsGroup/omnibase/commit/4bb58a9ad9a1ad1e1e5abecfccc06a9a93cf90ab))
-* use Atlas for database migrations ([#234](https://github.com/PhoenixSolutionsGroup/omnibase/issues/234)) ([9653a71](https://github.com/PhoenixSolutionsGroup/omnibase/commit/9653a716fdd09970e26da8567e3dcbedbbeb8a50))
+- deprecate omnibase-permissions ([#238](https://github.com/PhoenixSolutionsGroup/omnibase/issues/238)) ([fe9d1ba](https://github.com/PhoenixSolutionsGroup/omnibase/commit/fe9d1ba6b57a5bfa8cfccadf725473f6ea57c3e5))
+- **stripe:** use webhook id for identification instead of url ([4bb58a9](https://github.com/PhoenixSolutionsGroup/omnibase/commit/4bb58a9ad9a1ad1e1e5abecfccc06a9a93cf90ab))
+- use Atlas for database migrations ([#234](https://github.com/PhoenixSolutionsGroup/omnibase/issues/234)) ([9653a71](https://github.com/PhoenixSolutionsGroup/omnibase/commit/9653a716fdd09970e26da8567e3dcbedbbeb8a50))
 
 # [0.23.0](https://github.com/PhoenixSolutionsGroup/omnibase/compare/api-v0.22.2...api-v0.23.0) (2026-11-27)
 

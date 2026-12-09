@@ -24,41 +24,48 @@ const PriceDisplay_1 = require("./PriceDisplay");
  * Check if a given object implements the PriceUI interface.
  */
 function instanceOfPriceUI(value) {
-    return true;
+	return true;
 }
 function PriceUIFromJSON(json) {
-    return PriceUIFromJSONTyped(json, false);
+	return PriceUIFromJSONTyped(json, false);
 }
 function PriceUIFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        billingPeriod: json["billing_period"] == null ? undefined : json["billing_period"],
-        displayName: json["display_name"] == null ? undefined : json["display_name"],
-        features: json["features"] == null ? undefined : json["features"],
-        limits: json["limits"] == null
-            ? undefined
-            : json["limits"].map(PriceLimit_1.PriceLimitFromJSON),
-        priceDisplay: json["price_display"] == null
-            ? undefined
-            : (0, PriceDisplay_1.PriceDisplayFromJSON)(json["price_display"]),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		billingPeriod:
+			json["billing_period"] == null ? undefined : json["billing_period"],
+		displayName:
+			json["display_name"] == null ? undefined : json["display_name"],
+		features: json["features"] == null ? undefined : json["features"],
+		limits:
+			json["limits"] == null
+				? undefined
+				: json["limits"].map(PriceLimit_1.PriceLimitFromJSON),
+		priceDisplay:
+			json["price_display"] == null
+				? undefined
+				: (0, PriceDisplay_1.PriceDisplayFromJSON)(json["price_display"]),
+	};
 }
 function PriceUIToJSON(json) {
-    return PriceUIToJSONTyped(json, false);
+	return PriceUIToJSONTyped(json, false);
 }
 function PriceUIToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        billing_period: value["billingPeriod"],
-        display_name: value["displayName"],
-        features: value["features"],
-        limits: value["limits"] == null
-            ? undefined
-            : value["limits"].map(PriceLimit_1.PriceLimitToJSON),
-        price_display: (0, PriceDisplay_1.PriceDisplayToJSON)(value["priceDisplay"]),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		billing_period: value["billingPeriod"],
+		display_name: value["displayName"],
+		features: value["features"],
+		limits:
+			value["limits"] == null
+				? undefined
+				: value["limits"].map(PriceLimit_1.PriceLimitToJSON),
+		price_display: (0, PriceDisplay_1.PriceDisplayToJSON)(
+			value["priceDisplay"],
+		),
+	};
 }

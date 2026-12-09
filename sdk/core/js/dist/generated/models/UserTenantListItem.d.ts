@@ -16,24 +16,34 @@ import type { AuthTenant } from "./AuthTenant";
  * @interface UserTenantListItem
  */
 export interface UserTenantListItem {
-    /**
-     *
-     * @type {boolean}
-     * @memberof UserTenantListItem
-     */
-    isActive: boolean;
-    /**
-     *
-     * @type {AuthTenant}
-     * @memberof UserTenantListItem
-     */
-    tenant: AuthTenant;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof UserTenantListItem
+	 */
+	isActive: boolean;
+	/**
+	 *
+	 * @type {AuthTenant}
+	 * @memberof UserTenantListItem
+	 */
+	tenant: AuthTenant;
 }
 /**
  * Check if a given object implements the UserTenantListItem interface.
  */
-export declare function instanceOfUserTenantListItem(value: object): value is UserTenantListItem;
-export declare function UserTenantListItemFromJSON(json: any): UserTenantListItem;
-export declare function UserTenantListItemFromJSONTyped(json: any, ignoreDiscriminator: boolean): UserTenantListItem;
+export declare function instanceOfUserTenantListItem(
+	value: object,
+): value is UserTenantListItem;
+export declare function UserTenantListItemFromJSON(
+	json: any,
+): UserTenantListItem;
+export declare function UserTenantListItemFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): UserTenantListItem;
 export declare function UserTenantListItemToJSON(json: any): UserTenantListItem;
-export declare function UserTenantListItemToJSONTyped(value?: UserTenantListItem | null, ignoreDiscriminator?: boolean): any;
+export declare function UserTenantListItemToJSONTyped(
+	value?: UserTenantListItem | null,
+	ignoreDiscriminator?: boolean,
+): any;

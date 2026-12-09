@@ -15,48 +15,60 @@
  * @interface SessionAuthenticationMethod
  */
 export interface SessionAuthenticationMethod {
-    /**
-     *
-     * @type {object}
-     * @memberof SessionAuthenticationMethod
-     */
-    additionalProperties?: object;
-    /**
-     *
-     * @type {string}
-     * @memberof SessionAuthenticationMethod
-     */
-    aal?: string;
-    /**
-     *
-     * @type {Date}
-     * @memberof SessionAuthenticationMethod
-     */
-    completedAt?: Date;
-    /**
-     *
-     * @type {string}
-     * @memberof SessionAuthenticationMethod
-     */
-    method?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof SessionAuthenticationMethod
-     */
-    organization?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof SessionAuthenticationMethod
-     */
-    provider?: string;
+	/**
+	 *
+	 * @type {object}
+	 * @memberof SessionAuthenticationMethod
+	 */
+	additionalProperties?: object;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SessionAuthenticationMethod
+	 */
+	aal?: string;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof SessionAuthenticationMethod
+	 */
+	completedAt?: Date;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SessionAuthenticationMethod
+	 */
+	method?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SessionAuthenticationMethod
+	 */
+	organization?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SessionAuthenticationMethod
+	 */
+	provider?: string;
 }
 /**
  * Check if a given object implements the SessionAuthenticationMethod interface.
  */
-export declare function instanceOfSessionAuthenticationMethod(value: object): value is SessionAuthenticationMethod;
-export declare function SessionAuthenticationMethodFromJSON(json: any): SessionAuthenticationMethod;
-export declare function SessionAuthenticationMethodFromJSONTyped(json: any, ignoreDiscriminator: boolean): SessionAuthenticationMethod;
-export declare function SessionAuthenticationMethodToJSON(json: any): SessionAuthenticationMethod;
-export declare function SessionAuthenticationMethodToJSONTyped(value?: SessionAuthenticationMethod | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfSessionAuthenticationMethod(
+	value: object,
+): value is SessionAuthenticationMethod;
+export declare function SessionAuthenticationMethodFromJSON(
+	json: any,
+): SessionAuthenticationMethod;
+export declare function SessionAuthenticationMethodFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): SessionAuthenticationMethod;
+export declare function SessionAuthenticationMethodToJSON(
+	json: any,
+): SessionAuthenticationMethod;
+export declare function SessionAuthenticationMethodToJSONTyped(
+	value?: SessionAuthenticationMethod | null,
+	ignoreDiscriminator?: boolean,
+): any;

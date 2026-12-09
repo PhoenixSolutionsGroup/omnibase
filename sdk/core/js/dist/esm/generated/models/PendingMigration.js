@@ -22,33 +22,32 @@ exports.PendingMigrationToJSONTyped = PendingMigrationToJSONTyped;
  * Check if a given object implements the PendingMigration interface.
  */
 function instanceOfPendingMigration(value) {
-    if (!("description" in value) || value["description"] === undefined)
-        return false;
-    if (!("version" in value) || value["version"] === undefined)
-        return false;
-    return true;
+	if (!("description" in value) || value["description"] === undefined)
+		return false;
+	if (!("version" in value) || value["version"] === undefined) return false;
+	return true;
 }
 function PendingMigrationFromJSON(json) {
-    return PendingMigrationFromJSONTyped(json, false);
+	return PendingMigrationFromJSONTyped(json, false);
 }
 function PendingMigrationFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        description: json["description"],
-        version: json["version"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		description: json["description"],
+		version: json["version"],
+	};
 }
 function PendingMigrationToJSON(json) {
-    return PendingMigrationToJSONTyped(json, false);
+	return PendingMigrationToJSONTyped(json, false);
 }
 function PendingMigrationToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        description: value["description"],
-        version: value["version"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		description: value["description"],
+		version: value["version"],
+	};
 }

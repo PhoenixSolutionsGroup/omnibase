@@ -15,18 +15,30 @@
  * @interface DeleteTenantResponse
  */
 export interface DeleteTenantResponse {
-    /**
-     *
-     * @type {string}
-     * @memberof DeleteTenantResponse
-     */
-    message: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof DeleteTenantResponse
+	 */
+	message: string;
 }
 /**
  * Check if a given object implements the DeleteTenantResponse interface.
  */
-export declare function instanceOfDeleteTenantResponse(value: object): value is DeleteTenantResponse;
-export declare function DeleteTenantResponseFromJSON(json: any): DeleteTenantResponse;
-export declare function DeleteTenantResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): DeleteTenantResponse;
-export declare function DeleteTenantResponseToJSON(json: any): DeleteTenantResponse;
-export declare function DeleteTenantResponseToJSONTyped(value?: DeleteTenantResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfDeleteTenantResponse(
+	value: object,
+): value is DeleteTenantResponse;
+export declare function DeleteTenantResponseFromJSON(
+	json: any,
+): DeleteTenantResponse;
+export declare function DeleteTenantResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): DeleteTenantResponse;
+export declare function DeleteTenantResponseToJSON(
+	json: any,
+): DeleteTenantResponse;
+export declare function DeleteTenantResponseToJSONTyped(
+	value?: DeleteTenantResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

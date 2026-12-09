@@ -23,33 +23,34 @@ const UserTenantListItem_1 = require("./UserTenantListItem");
  * Check if a given object implements the ListTenantsResponse interface.
  */
 function instanceOfListTenantsResponse(value) {
-    if (!("tenants" in value) || value["tenants"] === undefined)
-        return false;
-    return true;
+	if (!("tenants" in value) || value["tenants"] === undefined) return false;
+	return true;
 }
 function ListTenantsResponseFromJSON(json) {
-    return ListTenantsResponseFromJSONTyped(json, false);
+	return ListTenantsResponseFromJSONTyped(json, false);
 }
 function ListTenantsResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        tenants: json["tenants"] == null
-            ? null
-            : json["tenants"].map(UserTenantListItem_1.UserTenantListItemFromJSON),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		tenants:
+			json["tenants"] == null
+				? null
+				: json["tenants"].map(UserTenantListItem_1.UserTenantListItemFromJSON),
+	};
 }
 function ListTenantsResponseToJSON(json) {
-    return ListTenantsResponseToJSONTyped(json, false);
+	return ListTenantsResponseToJSONTyped(json, false);
 }
 function ListTenantsResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        tenants: value["tenants"] == null
-            ? null
-            : value["tenants"].map(UserTenantListItem_1.UserTenantListItemToJSON),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		tenants:
+			value["tenants"] == null
+				? null
+				: value["tenants"].map(UserTenantListItem_1.UserTenantListItemToJSON),
+	};
 }

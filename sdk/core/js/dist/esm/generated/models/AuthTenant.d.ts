@@ -15,48 +15,56 @@
  * @interface AuthTenant
  */
 export interface AuthTenant {
-    /**
-     *
-     * @type {Date}
-     * @memberof AuthTenant
-     */
-    createdAt: Date;
-    /**
-     *
-     * @type {string}
-     * @memberof AuthTenant
-     */
-    id: string;
-    /**
-     *
-     * @type {string}
-     * @memberof AuthTenant
-     */
-    name: string;
-    /**
-     *
-     * @type {string}
-     * @memberof AuthTenant
-     */
-    stripeCustomerId: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof AuthTenant
-     */
-    type: string;
-    /**
-     *
-     * @type {Date}
-     * @memberof AuthTenant
-     */
-    updatedAt: Date;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof AuthTenant
+	 */
+	createdAt: Date;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AuthTenant
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AuthTenant
+	 */
+	name: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AuthTenant
+	 */
+	stripeCustomerId: string | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AuthTenant
+	 */
+	type: string;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof AuthTenant
+	 */
+	updatedAt: Date;
 }
 /**
  * Check if a given object implements the AuthTenant interface.
  */
-export declare function instanceOfAuthTenant(value: object): value is AuthTenant;
+export declare function instanceOfAuthTenant(
+	value: object,
+): value is AuthTenant;
 export declare function AuthTenantFromJSON(json: any): AuthTenant;
-export declare function AuthTenantFromJSONTyped(json: any, ignoreDiscriminator: boolean): AuthTenant;
+export declare function AuthTenantFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): AuthTenant;
 export declare function AuthTenantToJSON(json: any): AuthTenant;
-export declare function AuthTenantToJSONTyped(value?: AuthTenant | null, ignoreDiscriminator?: boolean): any;
+export declare function AuthTenantToJSONTyped(
+	value?: AuthTenant | null,
+	ignoreDiscriminator?: boolean,
+): any;

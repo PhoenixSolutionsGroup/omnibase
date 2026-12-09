@@ -13,11 +13,14 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.instanceOfStripeConfigurationWithIDs = instanceOfStripeConfigurationWithIDs;
+exports.instanceOfStripeConfigurationWithIDs =
+	instanceOfStripeConfigurationWithIDs;
 exports.StripeConfigurationWithIDsFromJSON = StripeConfigurationWithIDsFromJSON;
-exports.StripeConfigurationWithIDsFromJSONTyped = StripeConfigurationWithIDsFromJSONTyped;
+exports.StripeConfigurationWithIDsFromJSONTyped =
+	StripeConfigurationWithIDsFromJSONTyped;
 exports.StripeConfigurationWithIDsToJSON = StripeConfigurationWithIDsToJSON;
-exports.StripeConfigurationWithIDsToJSONTyped = StripeConfigurationWithIDsToJSONTyped;
+exports.StripeConfigurationWithIDsToJSONTyped =
+	StripeConfigurationWithIDsToJSONTyped;
 const MeterWithStripeID_1 = require("./MeterWithStripeID");
 const ProductWithStripeIDs_1 = require("./ProductWithStripeIDs");
 const CouponWithStripeID_1 = require("./CouponWithStripeID");
@@ -26,55 +29,72 @@ const PromotionCodeWithStripeID_1 = require("./PromotionCodeWithStripeID");
  * Check if a given object implements the StripeConfigurationWithIDs interface.
  */
 function instanceOfStripeConfigurationWithIDs(value) {
-    if (!("products" in value) || value["products"] === undefined)
-        return false;
-    if (!("version" in value) || value["version"] === undefined)
-        return false;
-    return true;
+	if (!("products" in value) || value["products"] === undefined) return false;
+	if (!("version" in value) || value["version"] === undefined) return false;
+	return true;
 }
 function StripeConfigurationWithIDsFromJSON(json) {
-    return StripeConfigurationWithIDsFromJSONTyped(json, false);
+	return StripeConfigurationWithIDsFromJSONTyped(json, false);
 }
 function StripeConfigurationWithIDsFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        coupons: json["coupons"] == null
-            ? undefined
-            : json["coupons"].map(CouponWithStripeID_1.CouponWithStripeIDFromJSON),
-        meters: json["meters"] == null
-            ? undefined
-            : json["meters"].map(MeterWithStripeID_1.MeterWithStripeIDFromJSON),
-        products: json["products"] == null
-            ? null
-            : json["products"].map(ProductWithStripeIDs_1.ProductWithStripeIDsFromJSON),
-        promotionCodes: json["promotion_codes"] == null
-            ? undefined
-            : json["promotion_codes"].map(PromotionCodeWithStripeID_1.PromotionCodeWithStripeIDFromJSON),
-        version: json["version"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		coupons:
+			json["coupons"] == null
+				? undefined
+				: json["coupons"].map(CouponWithStripeID_1.CouponWithStripeIDFromJSON),
+		meters:
+			json["meters"] == null
+				? undefined
+				: json["meters"].map(MeterWithStripeID_1.MeterWithStripeIDFromJSON),
+		products:
+			json["products"] == null
+				? null
+				: json["products"].map(
+						ProductWithStripeIDs_1.ProductWithStripeIDsFromJSON,
+					),
+		promotionCodes:
+			json["promotion_codes"] == null
+				? undefined
+				: json["promotion_codes"].map(
+						PromotionCodeWithStripeID_1.PromotionCodeWithStripeIDFromJSON,
+					),
+		version: json["version"],
+	};
 }
 function StripeConfigurationWithIDsToJSON(json) {
-    return StripeConfigurationWithIDsToJSONTyped(json, false);
+	return StripeConfigurationWithIDsToJSONTyped(json, false);
 }
-function StripeConfigurationWithIDsToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        coupons: value["coupons"] == null
-            ? undefined
-            : value["coupons"].map(CouponWithStripeID_1.CouponWithStripeIDToJSON),
-        meters: value["meters"] == null
-            ? undefined
-            : value["meters"].map(MeterWithStripeID_1.MeterWithStripeIDToJSON),
-        products: value["products"] == null
-            ? null
-            : value["products"].map(ProductWithStripeIDs_1.ProductWithStripeIDsToJSON),
-        promotion_codes: value["promotionCodes"] == null
-            ? undefined
-            : value["promotionCodes"].map(PromotionCodeWithStripeID_1.PromotionCodeWithStripeIDToJSON),
-        version: value["version"],
-    };
+function StripeConfigurationWithIDsToJSONTyped(
+	value,
+	ignoreDiscriminator = false,
+) {
+	if (value == null) {
+		return value;
+	}
+	return {
+		coupons:
+			value["coupons"] == null
+				? undefined
+				: value["coupons"].map(CouponWithStripeID_1.CouponWithStripeIDToJSON),
+		meters:
+			value["meters"] == null
+				? undefined
+				: value["meters"].map(MeterWithStripeID_1.MeterWithStripeIDToJSON),
+		products:
+			value["products"] == null
+				? null
+				: value["products"].map(
+						ProductWithStripeIDs_1.ProductWithStripeIDsToJSON,
+					),
+		promotion_codes:
+			value["promotionCodes"] == null
+				? undefined
+				: value["promotionCodes"].map(
+						PromotionCodeWithStripeID_1.PromotionCodeWithStripeIDToJSON,
+					),
+		version: value["version"],
+	};
 }

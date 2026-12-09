@@ -13,38 +13,43 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.instanceOfDeleteRelationshipResponse = instanceOfDeleteRelationshipResponse;
+exports.instanceOfDeleteRelationshipResponse =
+	instanceOfDeleteRelationshipResponse;
 exports.DeleteRelationshipResponseFromJSON = DeleteRelationshipResponseFromJSON;
-exports.DeleteRelationshipResponseFromJSONTyped = DeleteRelationshipResponseFromJSONTyped;
+exports.DeleteRelationshipResponseFromJSONTyped =
+	DeleteRelationshipResponseFromJSONTyped;
 exports.DeleteRelationshipResponseToJSON = DeleteRelationshipResponseToJSON;
-exports.DeleteRelationshipResponseToJSONTyped = DeleteRelationshipResponseToJSONTyped;
+exports.DeleteRelationshipResponseToJSONTyped =
+	DeleteRelationshipResponseToJSONTyped;
 /**
  * Check if a given object implements the DeleteRelationshipResponse interface.
  */
 function instanceOfDeleteRelationshipResponse(value) {
-    if (!("message" in value) || value["message"] === undefined)
-        return false;
-    return true;
+	if (!("message" in value) || value["message"] === undefined) return false;
+	return true;
 }
 function DeleteRelationshipResponseFromJSON(json) {
-    return DeleteRelationshipResponseFromJSONTyped(json, false);
+	return DeleteRelationshipResponseFromJSONTyped(json, false);
 }
 function DeleteRelationshipResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        message: json["message"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		message: json["message"],
+	};
 }
 function DeleteRelationshipResponseToJSON(json) {
-    return DeleteRelationshipResponseToJSONTyped(json, false);
+	return DeleteRelationshipResponseToJSONTyped(json, false);
 }
-function DeleteRelationshipResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        message: value["message"],
-    };
+function DeleteRelationshipResponseToJSONTyped(
+	value,
+	ignoreDiscriminator = false,
+) {
+	if (value == null) {
+		return value;
+	}
+	return {
+		message: value["message"],
+	};
 }

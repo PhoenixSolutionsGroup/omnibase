@@ -16,48 +16,56 @@ import type { StripeConfigurationWithIDs } from "./StripeConfigurationWithIDs";
  * @interface ConfigHistoryItem
  */
 export interface ConfigHistoryItem {
-    /**
-     *
-     * @type {StripeConfigurationWithIDs}
-     * @memberof ConfigHistoryItem
-     */
-    config: StripeConfigurationWithIDs;
-    /**
-     *
-     * @type {string}
-     * @memberof ConfigHistoryItem
-     */
-    createdAt: string;
-    /**
-     *
-     * @type {string}
-     * @memberof ConfigHistoryItem
-     */
-    id: string;
-    /**
-     *
-     * @type {string}
-     * @memberof ConfigHistoryItem
-     */
-    parseError?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof ConfigHistoryItem
-     */
-    updatedAt: string;
-    /**
-     *
-     * @type {string}
-     * @memberof ConfigHistoryItem
-     */
-    version: string;
+	/**
+	 *
+	 * @type {StripeConfigurationWithIDs}
+	 * @memberof ConfigHistoryItem
+	 */
+	config: StripeConfigurationWithIDs;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ConfigHistoryItem
+	 */
+	createdAt: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ConfigHistoryItem
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ConfigHistoryItem
+	 */
+	parseError?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ConfigHistoryItem
+	 */
+	updatedAt: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ConfigHistoryItem
+	 */
+	version: string;
 }
 /**
  * Check if a given object implements the ConfigHistoryItem interface.
  */
-export declare function instanceOfConfigHistoryItem(value: object): value is ConfigHistoryItem;
+export declare function instanceOfConfigHistoryItem(
+	value: object,
+): value is ConfigHistoryItem;
 export declare function ConfigHistoryItemFromJSON(json: any): ConfigHistoryItem;
-export declare function ConfigHistoryItemFromJSONTyped(json: any, ignoreDiscriminator: boolean): ConfigHistoryItem;
+export declare function ConfigHistoryItemFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ConfigHistoryItem;
 export declare function ConfigHistoryItemToJSON(json: any): ConfigHistoryItem;
-export declare function ConfigHistoryItemToJSONTyped(value?: ConfigHistoryItem | null, ignoreDiscriminator?: boolean): any;
+export declare function ConfigHistoryItemToJSONTyped(
+	value?: ConfigHistoryItem | null,
+	ignoreDiscriminator?: boolean,
+): any;

@@ -16,36 +16,44 @@ import type { WebhookChange } from "./WebhookChange";
  * @interface WebhookChanges
  */
 export interface WebhookChanges {
-    /**
-     *
-     * @type {Array<WebhookChange>}
-     * @memberof WebhookChanges
-     */
-    created?: Array<WebhookChange> | null;
-    /**
-     *
-     * @type {Array<WebhookChange>}
-     * @memberof WebhookChanges
-     */
-    deleted?: Array<WebhookChange> | null;
-    /**
-     *
-     * @type {Array<WebhookChange>}
-     * @memberof WebhookChanges
-     */
-    unchanged?: Array<WebhookChange> | null;
-    /**
-     *
-     * @type {Array<WebhookChange>}
-     * @memberof WebhookChanges
-     */
-    updated?: Array<WebhookChange> | null;
+	/**
+	 *
+	 * @type {Array<WebhookChange>}
+	 * @memberof WebhookChanges
+	 */
+	created?: Array<WebhookChange> | null;
+	/**
+	 *
+	 * @type {Array<WebhookChange>}
+	 * @memberof WebhookChanges
+	 */
+	deleted?: Array<WebhookChange> | null;
+	/**
+	 *
+	 * @type {Array<WebhookChange>}
+	 * @memberof WebhookChanges
+	 */
+	unchanged?: Array<WebhookChange> | null;
+	/**
+	 *
+	 * @type {Array<WebhookChange>}
+	 * @memberof WebhookChanges
+	 */
+	updated?: Array<WebhookChange> | null;
 }
 /**
  * Check if a given object implements the WebhookChanges interface.
  */
-export declare function instanceOfWebhookChanges(value: object): value is WebhookChanges;
+export declare function instanceOfWebhookChanges(
+	value: object,
+): value is WebhookChanges;
 export declare function WebhookChangesFromJSON(json: any): WebhookChanges;
-export declare function WebhookChangesFromJSONTyped(json: any, ignoreDiscriminator: boolean): WebhookChanges;
+export declare function WebhookChangesFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): WebhookChanges;
 export declare function WebhookChangesToJSON(json: any): WebhookChanges;
-export declare function WebhookChangesToJSONTyped(value?: WebhookChanges | null, ignoreDiscriminator?: boolean): any;
+export declare function WebhookChangesToJSONTyped(
+	value?: WebhookChanges | null,
+	ignoreDiscriminator?: boolean,
+): any;

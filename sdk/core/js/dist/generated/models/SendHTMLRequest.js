@@ -22,39 +22,36 @@ exports.SendHTMLRequestToJSONTyped = SendHTMLRequestToJSONTyped;
  * Check if a given object implements the SendHTMLRequest interface.
  */
 function instanceOfSendHTMLRequest(value) {
-    if (!("body" in value) || value["body"] === undefined)
-        return false;
-    if (!("subject" in value) || value["subject"] === undefined)
-        return false;
-    if (!("to" in value) || value["to"] === undefined)
-        return false;
-    return true;
+	if (!("body" in value) || value["body"] === undefined) return false;
+	if (!("subject" in value) || value["subject"] === undefined) return false;
+	if (!("to" in value) || value["to"] === undefined) return false;
+	return true;
 }
 function SendHTMLRequestFromJSON(json) {
-    return SendHTMLRequestFromJSONTyped(json, false);
+	return SendHTMLRequestFromJSONTyped(json, false);
 }
 function SendHTMLRequestFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        body: json["body"],
-        plain: json["plain"] == null ? undefined : json["plain"],
-        subject: json["subject"],
-        to: json["to"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		body: json["body"],
+		plain: json["plain"] == null ? undefined : json["plain"],
+		subject: json["subject"],
+		to: json["to"],
+	};
 }
 function SendHTMLRequestToJSON(json) {
-    return SendHTMLRequestToJSONTyped(json, false);
+	return SendHTMLRequestToJSONTyped(json, false);
 }
 function SendHTMLRequestToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        body: value["body"],
-        plain: value["plain"],
-        subject: value["subject"],
-        to: value["to"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		body: value["body"],
+		plain: value["plain"],
+		subject: value["subject"],
+		to: value["to"],
+	};
 }

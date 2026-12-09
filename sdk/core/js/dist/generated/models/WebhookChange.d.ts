@@ -15,36 +15,44 @@
  * @interface WebhookChange
  */
 export interface WebhookChange {
-    /**
-     *
-     * @type {string}
-     * @memberof WebhookChange
-     */
-    action: string;
-    /**
-     *
-     * @type {string}
-     * @memberof WebhookChange
-     */
-    stripeId?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof WebhookChange
-     */
-    url: string;
-    /**
-     *
-     * @type {string}
-     * @memberof WebhookChange
-     */
-    webhookId?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof WebhookChange
+	 */
+	action: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof WebhookChange
+	 */
+	stripeId?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof WebhookChange
+	 */
+	url: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof WebhookChange
+	 */
+	webhookId?: string;
 }
 /**
  * Check if a given object implements the WebhookChange interface.
  */
-export declare function instanceOfWebhookChange(value: object): value is WebhookChange;
+export declare function instanceOfWebhookChange(
+	value: object,
+): value is WebhookChange;
 export declare function WebhookChangeFromJSON(json: any): WebhookChange;
-export declare function WebhookChangeFromJSONTyped(json: any, ignoreDiscriminator: boolean): WebhookChange;
+export declare function WebhookChangeFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): WebhookChange;
 export declare function WebhookChangeToJSON(json: any): WebhookChange;
-export declare function WebhookChangeToJSONTyped(value?: WebhookChange | null, ignoreDiscriminator?: boolean): any;
+export declare function WebhookChangeToJSONTyped(
+	value?: WebhookChange | null,
+	ignoreDiscriminator?: boolean,
+): any;

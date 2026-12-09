@@ -18,104 +18,110 @@ import type { IdentityCredentials } from "./IdentityCredentials";
  * @interface Identity
  */
 export interface Identity {
-    /**
-     *
-     * @type {object}
-     * @memberof Identity
-     */
-    additionalProperties?: object;
-    /**
-     *
-     * @type {Date}
-     * @memberof Identity
-     */
-    createdAt?: Date;
-    /**
-     *
-     * @type {{ [key: string]: IdentityCredentials; }}
-     * @memberof Identity
-     */
-    credentials?: {
-        [key: string]: IdentityCredentials;
-    };
-    /**
-     *
-     * @type {string}
-     * @memberof Identity
-     */
-    id: string;
-    /**
-     *
-     * @type {any}
-     * @memberof Identity
-     */
-    metadataAdmin?: any | null;
-    /**
-     *
-     * @type {any}
-     * @memberof Identity
-     */
-    metadataPublic?: any | null;
-    /**
-     *
-     * @type {object}
-     * @memberof Identity
-     */
-    organizationId?: object;
-    /**
-     *
-     * @type {Array<RecoveryIdentityAddress>}
-     * @memberof Identity
-     */
-    recoveryAddresses?: Array<RecoveryIdentityAddress> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof Identity
-     */
-    schemaId: string;
-    /**
-     *
-     * @type {string}
-     * @memberof Identity
-     */
-    schemaUrl: string;
-    /**
-     *
-     * @type {string}
-     * @memberof Identity
-     */
-    state?: string;
-    /**
-     *
-     * @type {Date}
-     * @memberof Identity
-     */
-    stateChangedAt?: Date;
-    /**
-     *
-     * @type {any}
-     * @memberof Identity
-     */
-    traits: any | null;
-    /**
-     *
-     * @type {Date}
-     * @memberof Identity
-     */
-    updatedAt?: Date;
-    /**
-     *
-     * @type {Array<VerifiableIdentityAddress>}
-     * @memberof Identity
-     */
-    verifiableAddresses?: Array<VerifiableIdentityAddress> | null;
+	/**
+	 *
+	 * @type {object}
+	 * @memberof Identity
+	 */
+	additionalProperties?: object;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof Identity
+	 */
+	createdAt?: Date;
+	/**
+	 *
+	 * @type {{ [key: string]: IdentityCredentials; }}
+	 * @memberof Identity
+	 */
+	credentials?: {
+		[key: string]: IdentityCredentials;
+	};
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Identity
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {any}
+	 * @memberof Identity
+	 */
+	metadataAdmin?: any | null;
+	/**
+	 *
+	 * @type {any}
+	 * @memberof Identity
+	 */
+	metadataPublic?: any | null;
+	/**
+	 *
+	 * @type {object}
+	 * @memberof Identity
+	 */
+	organizationId?: object;
+	/**
+	 *
+	 * @type {Array<RecoveryIdentityAddress>}
+	 * @memberof Identity
+	 */
+	recoveryAddresses?: Array<RecoveryIdentityAddress> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Identity
+	 */
+	schemaId: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Identity
+	 */
+	schemaUrl: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Identity
+	 */
+	state?: string;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof Identity
+	 */
+	stateChangedAt?: Date;
+	/**
+	 *
+	 * @type {any}
+	 * @memberof Identity
+	 */
+	traits: any | null;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof Identity
+	 */
+	updatedAt?: Date;
+	/**
+	 *
+	 * @type {Array<VerifiableIdentityAddress>}
+	 * @memberof Identity
+	 */
+	verifiableAddresses?: Array<VerifiableIdentityAddress> | null;
 }
 /**
  * Check if a given object implements the Identity interface.
  */
 export declare function instanceOfIdentity(value: object): value is Identity;
 export declare function IdentityFromJSON(json: any): Identity;
-export declare function IdentityFromJSONTyped(json: any, ignoreDiscriminator: boolean): Identity;
+export declare function IdentityFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): Identity;
 export declare function IdentityToJSON(json: any): Identity;
-export declare function IdentityToJSONTyped(value?: Identity | null, ignoreDiscriminator?: boolean): any;
+export declare function IdentityToJSONTyped(
+	value?: Identity | null,
+	ignoreDiscriminator?: boolean,
+): any;

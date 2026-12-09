@@ -15,36 +15,44 @@
  * @interface MeterChange
  */
 export interface MeterChange {
-    /**
-     *
-     * @type {string}
-     * @memberof MeterChange
-     */
-    action: string;
-    /**
-     *
-     * @type {string}
-     * @memberof MeterChange
-     */
-    displayName: string;
-    /**
-     *
-     * @type {string}
-     * @memberof MeterChange
-     */
-    meterId: string;
-    /**
-     *
-     * @type {string}
-     * @memberof MeterChange
-     */
-    stripeId?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof MeterChange
+	 */
+	action: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof MeterChange
+	 */
+	displayName: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof MeterChange
+	 */
+	meterId: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof MeterChange
+	 */
+	stripeId?: string;
 }
 /**
  * Check if a given object implements the MeterChange interface.
  */
-export declare function instanceOfMeterChange(value: object): value is MeterChange;
+export declare function instanceOfMeterChange(
+	value: object,
+): value is MeterChange;
 export declare function MeterChangeFromJSON(json: any): MeterChange;
-export declare function MeterChangeFromJSONTyped(json: any, ignoreDiscriminator: boolean): MeterChange;
+export declare function MeterChangeFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): MeterChange;
 export declare function MeterChangeToJSON(json: any): MeterChange;
-export declare function MeterChangeToJSONTyped(value?: MeterChange | null, ignoreDiscriminator?: boolean): any;
+export declare function MeterChangeToJSONTyped(
+	value?: MeterChange | null,
+	ignoreDiscriminator?: boolean,
+): any;

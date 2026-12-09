@@ -15,18 +15,30 @@
  * @interface DeleteRelationshipResponse
  */
 export interface DeleteRelationshipResponse {
-    /**
-     *
-     * @type {string}
-     * @memberof DeleteRelationshipResponse
-     */
-    message: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof DeleteRelationshipResponse
+	 */
+	message: string;
 }
 /**
  * Check if a given object implements the DeleteRelationshipResponse interface.
  */
-export declare function instanceOfDeleteRelationshipResponse(value: object): value is DeleteRelationshipResponse;
-export declare function DeleteRelationshipResponseFromJSON(json: any): DeleteRelationshipResponse;
-export declare function DeleteRelationshipResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): DeleteRelationshipResponse;
-export declare function DeleteRelationshipResponseToJSON(json: any): DeleteRelationshipResponse;
-export declare function DeleteRelationshipResponseToJSONTyped(value?: DeleteRelationshipResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfDeleteRelationshipResponse(
+	value: object,
+): value is DeleteRelationshipResponse;
+export declare function DeleteRelationshipResponseFromJSON(
+	json: any,
+): DeleteRelationshipResponse;
+export declare function DeleteRelationshipResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): DeleteRelationshipResponse;
+export declare function DeleteRelationshipResponseToJSON(
+	json: any,
+): DeleteRelationshipResponse;
+export declare function DeleteRelationshipResponseToJSONTyped(
+	value?: DeleteRelationshipResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

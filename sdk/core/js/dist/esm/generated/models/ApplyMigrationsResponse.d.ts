@@ -15,24 +15,36 @@
  * @interface ApplyMigrationsResponse
  */
 export interface ApplyMigrationsResponse {
-    /**
-     *
-     * @type {string}
-     * @memberof ApplyMigrationsResponse
-     */
-    message: string;
-    /**
-     *
-     * @type {number}
-     * @memberof ApplyMigrationsResponse
-     */
-    status: number;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ApplyMigrationsResponse
+	 */
+	message: string;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof ApplyMigrationsResponse
+	 */
+	status: number;
 }
 /**
  * Check if a given object implements the ApplyMigrationsResponse interface.
  */
-export declare function instanceOfApplyMigrationsResponse(value: object): value is ApplyMigrationsResponse;
-export declare function ApplyMigrationsResponseFromJSON(json: any): ApplyMigrationsResponse;
-export declare function ApplyMigrationsResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): ApplyMigrationsResponse;
-export declare function ApplyMigrationsResponseToJSON(json: any): ApplyMigrationsResponse;
-export declare function ApplyMigrationsResponseToJSONTyped(value?: ApplyMigrationsResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfApplyMigrationsResponse(
+	value: object,
+): value is ApplyMigrationsResponse;
+export declare function ApplyMigrationsResponseFromJSON(
+	json: any,
+): ApplyMigrationsResponse;
+export declare function ApplyMigrationsResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ApplyMigrationsResponse;
+export declare function ApplyMigrationsResponseToJSON(
+	json: any,
+): ApplyMigrationsResponse;
+export declare function ApplyMigrationsResponseToJSONTyped(
+	value?: ApplyMigrationsResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

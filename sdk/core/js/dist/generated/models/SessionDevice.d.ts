@@ -15,42 +15,50 @@
  * @interface SessionDevice
  */
 export interface SessionDevice {
-    /**
-     *
-     * @type {object}
-     * @memberof SessionDevice
-     */
-    additionalProperties?: object;
-    /**
-     *
-     * @type {string}
-     * @memberof SessionDevice
-     */
-    id: string;
-    /**
-     *
-     * @type {string}
-     * @memberof SessionDevice
-     */
-    ipAddress?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof SessionDevice
-     */
-    location?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof SessionDevice
-     */
-    userAgent?: string;
+	/**
+	 *
+	 * @type {object}
+	 * @memberof SessionDevice
+	 */
+	additionalProperties?: object;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SessionDevice
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SessionDevice
+	 */
+	ipAddress?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SessionDevice
+	 */
+	location?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SessionDevice
+	 */
+	userAgent?: string;
 }
 /**
  * Check if a given object implements the SessionDevice interface.
  */
-export declare function instanceOfSessionDevice(value: object): value is SessionDevice;
+export declare function instanceOfSessionDevice(
+	value: object,
+): value is SessionDevice;
 export declare function SessionDeviceFromJSON(json: any): SessionDevice;
-export declare function SessionDeviceFromJSONTyped(json: any, ignoreDiscriminator: boolean): SessionDevice;
+export declare function SessionDeviceFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): SessionDevice;
 export declare function SessionDeviceToJSON(json: any): SessionDevice;
-export declare function SessionDeviceToJSONTyped(value?: SessionDevice | null, ignoreDiscriminator?: boolean): any;
+export declare function SessionDeviceToJSONTyped(
+	value?: SessionDevice | null,
+	ignoreDiscriminator?: boolean,
+): any;

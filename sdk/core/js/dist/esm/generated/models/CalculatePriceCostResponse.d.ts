@@ -15,54 +15,66 @@
  * @interface CalculatePriceCostResponse
  */
 export interface CalculatePriceCostResponse {
-    /**
-     *
-     * @type {string}
-     * @memberof CalculatePriceCostResponse
-     */
-    billingScheme: string;
-    /**
-     *
-     * @type {number}
-     * @memberof CalculatePriceCostResponse
-     */
-    costCents: number;
-    /**
-     *
-     * @type {string}
-     * @memberof CalculatePriceCostResponse
-     */
-    currency: string;
-    /**
-     *
-     * @type {number}
-     * @memberof CalculatePriceCostResponse
-     */
-    effectiveUnitCostCents: number;
-    /**
-     *
-     * @type {string}
-     * @memberof CalculatePriceCostResponse
-     */
-    priceId: string;
-    /**
-     *
-     * @type {number}
-     * @memberof CalculatePriceCostResponse
-     */
-    quantity: number;
-    /**
-     *
-     * @type {string}
-     * @memberof CalculatePriceCostResponse
-     */
-    tiersMode?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CalculatePriceCostResponse
+	 */
+	billingScheme: string;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof CalculatePriceCostResponse
+	 */
+	costCents: number;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CalculatePriceCostResponse
+	 */
+	currency: string;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof CalculatePriceCostResponse
+	 */
+	effectiveUnitCostCents: number;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CalculatePriceCostResponse
+	 */
+	priceId: string;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof CalculatePriceCostResponse
+	 */
+	quantity: number;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CalculatePriceCostResponse
+	 */
+	tiersMode?: string;
 }
 /**
  * Check if a given object implements the CalculatePriceCostResponse interface.
  */
-export declare function instanceOfCalculatePriceCostResponse(value: object): value is CalculatePriceCostResponse;
-export declare function CalculatePriceCostResponseFromJSON(json: any): CalculatePriceCostResponse;
-export declare function CalculatePriceCostResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CalculatePriceCostResponse;
-export declare function CalculatePriceCostResponseToJSON(json: any): CalculatePriceCostResponse;
-export declare function CalculatePriceCostResponseToJSONTyped(value?: CalculatePriceCostResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfCalculatePriceCostResponse(
+	value: object,
+): value is CalculatePriceCostResponse;
+export declare function CalculatePriceCostResponseFromJSON(
+	json: any,
+): CalculatePriceCostResponse;
+export declare function CalculatePriceCostResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): CalculatePriceCostResponse;
+export declare function CalculatePriceCostResponseToJSON(
+	json: any,
+): CalculatePriceCostResponse;
+export declare function CalculatePriceCostResponseToJSONTyped(
+	value?: CalculatePriceCostResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

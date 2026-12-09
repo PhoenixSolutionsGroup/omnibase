@@ -17,24 +17,36 @@ import type { ConfigHistoryPagination } from "./ConfigHistoryPagination";
  * @interface ConfigHistoryResponse
  */
 export interface ConfigHistoryResponse {
-    /**
-     *
-     * @type {Array<ConfigHistoryItem>}
-     * @memberof ConfigHistoryResponse
-     */
-    configs: Array<ConfigHistoryItem> | null;
-    /**
-     *
-     * @type {ConfigHistoryPagination}
-     * @memberof ConfigHistoryResponse
-     */
-    pagination: ConfigHistoryPagination;
+	/**
+	 *
+	 * @type {Array<ConfigHistoryItem>}
+	 * @memberof ConfigHistoryResponse
+	 */
+	configs: Array<ConfigHistoryItem> | null;
+	/**
+	 *
+	 * @type {ConfigHistoryPagination}
+	 * @memberof ConfigHistoryResponse
+	 */
+	pagination: ConfigHistoryPagination;
 }
 /**
  * Check if a given object implements the ConfigHistoryResponse interface.
  */
-export declare function instanceOfConfigHistoryResponse(value: object): value is ConfigHistoryResponse;
-export declare function ConfigHistoryResponseFromJSON(json: any): ConfigHistoryResponse;
-export declare function ConfigHistoryResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): ConfigHistoryResponse;
-export declare function ConfigHistoryResponseToJSON(json: any): ConfigHistoryResponse;
-export declare function ConfigHistoryResponseToJSONTyped(value?: ConfigHistoryResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfConfigHistoryResponse(
+	value: object,
+): value is ConfigHistoryResponse;
+export declare function ConfigHistoryResponseFromJSON(
+	json: any,
+): ConfigHistoryResponse;
+export declare function ConfigHistoryResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ConfigHistoryResponse;
+export declare function ConfigHistoryResponseToJSON(
+	json: any,
+): ConfigHistoryResponse;
+export declare function ConfigHistoryResponseToJSONTyped(
+	value?: ConfigHistoryResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

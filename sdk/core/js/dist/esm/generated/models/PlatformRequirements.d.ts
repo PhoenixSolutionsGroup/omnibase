@@ -17,24 +17,36 @@ import type { Requirements } from "./Requirements";
  * @interface PlatformRequirements
  */
 export interface PlatformRequirements {
-    /**
-     *
-     * @type {Requirements}
-     * @memberof PlatformRequirements
-     */
-    permissions: Requirements;
-    /**
-     *
-     * @type {Platform}
-     * @memberof PlatformRequirements
-     */
-    platform: Platform;
+	/**
+	 *
+	 * @type {Requirements}
+	 * @memberof PlatformRequirements
+	 */
+	permissions: Requirements;
+	/**
+	 *
+	 * @type {Platform}
+	 * @memberof PlatformRequirements
+	 */
+	platform: Platform;
 }
 /**
  * Check if a given object implements the PlatformRequirements interface.
  */
-export declare function instanceOfPlatformRequirements(value: object): value is PlatformRequirements;
-export declare function PlatformRequirementsFromJSON(json: any): PlatformRequirements;
-export declare function PlatformRequirementsFromJSONTyped(json: any, ignoreDiscriminator: boolean): PlatformRequirements;
-export declare function PlatformRequirementsToJSON(json: any): PlatformRequirements;
-export declare function PlatformRequirementsToJSONTyped(value?: PlatformRequirements | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfPlatformRequirements(
+	value: object,
+): value is PlatformRequirements;
+export declare function PlatformRequirementsFromJSON(
+	json: any,
+): PlatformRequirements;
+export declare function PlatformRequirementsFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): PlatformRequirements;
+export declare function PlatformRequirementsToJSON(
+	json: any,
+): PlatformRequirements;
+export declare function PlatformRequirementsToJSONTyped(
+	value?: PlatformRequirements | null,
+	ignoreDiscriminator?: boolean,
+): any;

@@ -22,33 +22,32 @@ exports.MeterCustomerMappingToJSONTyped = MeterCustomerMappingToJSONTyped;
  * Check if a given object implements the MeterCustomerMapping interface.
  */
 function instanceOfMeterCustomerMapping(value) {
-    if (!("eventPayloadKey" in value) || value["eventPayloadKey"] === undefined)
-        return false;
-    if (!("type" in value) || value["type"] === undefined)
-        return false;
-    return true;
+	if (!("eventPayloadKey" in value) || value["eventPayloadKey"] === undefined)
+		return false;
+	if (!("type" in value) || value["type"] === undefined) return false;
+	return true;
 }
 function MeterCustomerMappingFromJSON(json) {
-    return MeterCustomerMappingFromJSONTyped(json, false);
+	return MeterCustomerMappingFromJSONTyped(json, false);
 }
 function MeterCustomerMappingFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        eventPayloadKey: json["event_payload_key"],
-        type: json["type"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		eventPayloadKey: json["event_payload_key"],
+		type: json["type"],
+	};
 }
 function MeterCustomerMappingToJSON(json) {
-    return MeterCustomerMappingToJSONTyped(json, false);
+	return MeterCustomerMappingToJSONTyped(json, false);
 }
 function MeterCustomerMappingToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        event_payload_key: value["eventPayloadKey"],
-        type: value["type"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		event_payload_key: value["eventPayloadKey"],
+		type: value["type"],
+	};
 }

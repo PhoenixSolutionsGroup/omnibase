@@ -22,29 +22,29 @@ exports.MeterValueSettingsToJSONTyped = MeterValueSettingsToJSONTyped;
  * Check if a given object implements the MeterValueSettings interface.
  */
 function instanceOfMeterValueSettings(value) {
-    if (!("eventPayloadKey" in value) || value["eventPayloadKey"] === undefined)
-        return false;
-    return true;
+	if (!("eventPayloadKey" in value) || value["eventPayloadKey"] === undefined)
+		return false;
+	return true;
 }
 function MeterValueSettingsFromJSON(json) {
-    return MeterValueSettingsFromJSONTyped(json, false);
+	return MeterValueSettingsFromJSONTyped(json, false);
 }
 function MeterValueSettingsFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        eventPayloadKey: json["event_payload_key"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		eventPayloadKey: json["event_payload_key"],
+	};
 }
 function MeterValueSettingsToJSON(json) {
-    return MeterValueSettingsToJSONTyped(json, false);
+	return MeterValueSettingsToJSONTyped(json, false);
 }
 function MeterValueSettingsToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        event_payload_key: value["eventPayloadKey"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		event_payload_key: value["eventPayloadKey"],
+	};
 }

@@ -15,18 +15,30 @@
  * @interface MigrationsDownResponse
  */
 export interface MigrationsDownResponse {
-    /**
-     *
-     * @type {string}
-     * @memberof MigrationsDownResponse
-     */
-    message: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof MigrationsDownResponse
+	 */
+	message: string;
 }
 /**
  * Check if a given object implements the MigrationsDownResponse interface.
  */
-export declare function instanceOfMigrationsDownResponse(value: object): value is MigrationsDownResponse;
-export declare function MigrationsDownResponseFromJSON(json: any): MigrationsDownResponse;
-export declare function MigrationsDownResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): MigrationsDownResponse;
-export declare function MigrationsDownResponseToJSON(json: any): MigrationsDownResponse;
-export declare function MigrationsDownResponseToJSONTyped(value?: MigrationsDownResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfMigrationsDownResponse(
+	value: object,
+): value is MigrationsDownResponse;
+export declare function MigrationsDownResponseFromJSON(
+	json: any,
+): MigrationsDownResponse;
+export declare function MigrationsDownResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): MigrationsDownResponse;
+export declare function MigrationsDownResponseToJSON(
+	json: any,
+): MigrationsDownResponse;
+export declare function MigrationsDownResponseToJSONTyped(
+	value?: MigrationsDownResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

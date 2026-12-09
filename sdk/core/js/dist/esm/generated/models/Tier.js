@@ -22,33 +22,32 @@ exports.TierToJSONTyped = TierToJSONTyped;
  * Check if a given object implements the Tier interface.
  */
 function instanceOfTier(value) {
-    if (!("upTo" in value) || value["upTo"] === undefined)
-        return false;
-    return true;
+	if (!("upTo" in value) || value["upTo"] === undefined) return false;
+	return true;
 }
 function TierFromJSON(json) {
-    return TierFromJSONTyped(json, false);
+	return TierFromJSONTyped(json, false);
 }
 function TierFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        flatAmount: json["flat_amount"] == null ? undefined : json["flat_amount"],
-        unitAmount: json["unit_amount"] == null ? undefined : json["unit_amount"],
-        upTo: json["up_to"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		flatAmount: json["flat_amount"] == null ? undefined : json["flat_amount"],
+		unitAmount: json["unit_amount"] == null ? undefined : json["unit_amount"],
+		upTo: json["up_to"],
+	};
 }
 function TierToJSON(json) {
-    return TierToJSONTyped(json, false);
+	return TierToJSONTyped(json, false);
 }
 function TierToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        flat_amount: value["flatAmount"],
-        unit_amount: value["unitAmount"],
-        up_to: value["upTo"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		flat_amount: value["flatAmount"],
+		unit_amount: value["unitAmount"],
+		up_to: value["upTo"],
+	};
 }

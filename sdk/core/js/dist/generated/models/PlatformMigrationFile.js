@@ -22,33 +22,31 @@ exports.PlatformMigrationFileToJSONTyped = PlatformMigrationFileToJSONTyped;
  * Check if a given object implements the PlatformMigrationFile interface.
  */
 function instanceOfPlatformMigrationFile(value) {
-    if (!("content" in value) || value["content"] === undefined)
-        return false;
-    if (!("name" in value) || value["name"] === undefined)
-        return false;
-    return true;
+	if (!("content" in value) || value["content"] === undefined) return false;
+	if (!("name" in value) || value["name"] === undefined) return false;
+	return true;
 }
 function PlatformMigrationFileFromJSON(json) {
-    return PlatformMigrationFileFromJSONTyped(json, false);
+	return PlatformMigrationFileFromJSONTyped(json, false);
 }
 function PlatformMigrationFileFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        content: json["content"],
-        name: json["name"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		content: json["content"],
+		name: json["name"],
+	};
 }
 function PlatformMigrationFileToJSON(json) {
-    return PlatformMigrationFileToJSONTyped(json, false);
+	return PlatformMigrationFileToJSONTyped(json, false);
 }
 function PlatformMigrationFileToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        content: value["content"],
-        name: value["name"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		content: value["content"],
+		name: value["name"],
+	};
 }

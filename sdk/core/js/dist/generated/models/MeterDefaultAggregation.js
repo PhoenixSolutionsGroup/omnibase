@@ -15,36 +15,39 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.instanceOfMeterDefaultAggregation = instanceOfMeterDefaultAggregation;
 exports.MeterDefaultAggregationFromJSON = MeterDefaultAggregationFromJSON;
-exports.MeterDefaultAggregationFromJSONTyped = MeterDefaultAggregationFromJSONTyped;
+exports.MeterDefaultAggregationFromJSONTyped =
+	MeterDefaultAggregationFromJSONTyped;
 exports.MeterDefaultAggregationToJSON = MeterDefaultAggregationToJSON;
 exports.MeterDefaultAggregationToJSONTyped = MeterDefaultAggregationToJSONTyped;
 /**
  * Check if a given object implements the MeterDefaultAggregation interface.
  */
 function instanceOfMeterDefaultAggregation(value) {
-    if (!("formula" in value) || value["formula"] === undefined)
-        return false;
-    return true;
+	if (!("formula" in value) || value["formula"] === undefined) return false;
+	return true;
 }
 function MeterDefaultAggregationFromJSON(json) {
-    return MeterDefaultAggregationFromJSONTyped(json, false);
+	return MeterDefaultAggregationFromJSONTyped(json, false);
 }
 function MeterDefaultAggregationFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        formula: json["formula"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		formula: json["formula"],
+	};
 }
 function MeterDefaultAggregationToJSON(json) {
-    return MeterDefaultAggregationToJSONTyped(json, false);
+	return MeterDefaultAggregationToJSONTyped(json, false);
 }
-function MeterDefaultAggregationToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        formula: value["formula"],
-    };
+function MeterDefaultAggregationToJSONTyped(
+	value,
+	ignoreDiscriminator = false,
+) {
+	if (value == null) {
+		return value;
+	}
+	return {
+		formula: value["formula"],
+	};
 }

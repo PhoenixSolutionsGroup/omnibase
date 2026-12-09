@@ -15,60 +15,72 @@
  * @interface ListRolesByTenantRow
  */
 export interface ListRolesByTenantRow {
-    /**
-     *
-     * @type {Date}
-     * @memberof ListRolesByTenantRow
-     */
-    createdAt: Date;
-    /**
-     *
-     * @type {string}
-     * @memberof ListRolesByTenantRow
-     */
-    id: string;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof ListRolesByTenantRow
-     */
-    permissions: Array<string> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof ListRolesByTenantRow
-     */
-    roleName: string;
-    /**
-     *
-     * @type {string}
-     * @memberof ListRolesByTenantRow
-     */
-    templateId: string;
-    /**
-     *
-     * @type {string}
-     * @memberof ListRolesByTenantRow
-     */
-    tenantId: string;
-    /**
-     *
-     * @type {Date}
-     * @memberof ListRolesByTenantRow
-     */
-    updatedAt: Date;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof ListRolesByTenantRow
-     */
-    userIds: Array<string> | null;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof ListRolesByTenantRow
+	 */
+	createdAt: Date;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ListRolesByTenantRow
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof ListRolesByTenantRow
+	 */
+	permissions: Array<string> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ListRolesByTenantRow
+	 */
+	roleName: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ListRolesByTenantRow
+	 */
+	templateId: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ListRolesByTenantRow
+	 */
+	tenantId: string;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof ListRolesByTenantRow
+	 */
+	updatedAt: Date;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof ListRolesByTenantRow
+	 */
+	userIds: Array<string> | null;
 }
 /**
  * Check if a given object implements the ListRolesByTenantRow interface.
  */
-export declare function instanceOfListRolesByTenantRow(value: object): value is ListRolesByTenantRow;
-export declare function ListRolesByTenantRowFromJSON(json: any): ListRolesByTenantRow;
-export declare function ListRolesByTenantRowFromJSONTyped(json: any, ignoreDiscriminator: boolean): ListRolesByTenantRow;
-export declare function ListRolesByTenantRowToJSON(json: any): ListRolesByTenantRow;
-export declare function ListRolesByTenantRowToJSONTyped(value?: ListRolesByTenantRow | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfListRolesByTenantRow(
+	value: object,
+): value is ListRolesByTenantRow;
+export declare function ListRolesByTenantRowFromJSON(
+	json: any,
+): ListRolesByTenantRow;
+export declare function ListRolesByTenantRowFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ListRolesByTenantRow;
+export declare function ListRolesByTenantRowToJSON(
+	json: any,
+): ListRolesByTenantRow;
+export declare function ListRolesByTenantRowToJSONTyped(
+	value?: ListRolesByTenantRow | null,
+	ignoreDiscriminator?: boolean,
+): any;

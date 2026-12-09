@@ -15,18 +15,30 @@
  * @interface DeleteObjectRequest
  */
 export interface DeleteObjectRequest {
-    /**
-     * Bucket-wide object path. Prefix with the tenant ID or another unique namespace.
-     * @type {string}
-     * @memberof DeleteObjectRequest
-     */
-    path: string;
+	/**
+	 * Bucket-wide object path. Prefix with the tenant ID or another unique namespace.
+	 * @type {string}
+	 * @memberof DeleteObjectRequest
+	 */
+	path: string;
 }
 /**
  * Check if a given object implements the DeleteObjectRequest interface.
  */
-export declare function instanceOfDeleteObjectRequest(value: object): value is DeleteObjectRequest;
-export declare function DeleteObjectRequestFromJSON(json: any): DeleteObjectRequest;
-export declare function DeleteObjectRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): DeleteObjectRequest;
-export declare function DeleteObjectRequestToJSON(json: any): DeleteObjectRequest;
-export declare function DeleteObjectRequestToJSONTyped(value?: DeleteObjectRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfDeleteObjectRequest(
+	value: object,
+): value is DeleteObjectRequest;
+export declare function DeleteObjectRequestFromJSON(
+	json: any,
+): DeleteObjectRequest;
+export declare function DeleteObjectRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): DeleteObjectRequest;
+export declare function DeleteObjectRequestToJSON(
+	json: any,
+): DeleteObjectRequest;
+export declare function DeleteObjectRequestToJSONTyped(
+	value?: DeleteObjectRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

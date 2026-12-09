@@ -1,15 +1,15 @@
 {
-  "title": "0.22",
-  "root": "api",
-  "pages": [
-    "index",
-    "auth",
-    "configuration",
-    "database",
-    "payments",
-    "permissions",
-    "storage",
-    "stripe",
-    "tenants"
-  ]
+	"title": "0.22",
+	"root": "api",
+	"pages": [
+		"index",
+		"auth",
+		"configuration",
+		"database",
+		"payments",
+		"permissions",
+		"storage",
+		"stripe",
+		"tenants"
+	]
 }

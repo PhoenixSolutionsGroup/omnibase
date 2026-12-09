@@ -21,48 +21,56 @@ import type { WebhookChanges } from "./WebhookChanges";
  * @interface ConfigChanges
  */
 export interface ConfigChanges {
-    /**
-     *
-     * @type {CouponChanges}
-     * @memberof ConfigChanges
-     */
-    coupons?: CouponChanges;
-    /**
-     *
-     * @type {MeterChanges}
-     * @memberof ConfigChanges
-     */
-    meters?: MeterChanges;
-    /**
-     *
-     * @type {PriceChanges}
-     * @memberof ConfigChanges
-     */
-    prices?: PriceChanges;
-    /**
-     *
-     * @type {ProductChanges}
-     * @memberof ConfigChanges
-     */
-    products?: ProductChanges;
-    /**
-     *
-     * @type {PromotionCodeChanges}
-     * @memberof ConfigChanges
-     */
-    promotionCodes?: PromotionCodeChanges;
-    /**
-     *
-     * @type {WebhookChanges}
-     * @memberof ConfigChanges
-     */
-    webhooks?: WebhookChanges;
+	/**
+	 *
+	 * @type {CouponChanges}
+	 * @memberof ConfigChanges
+	 */
+	coupons?: CouponChanges;
+	/**
+	 *
+	 * @type {MeterChanges}
+	 * @memberof ConfigChanges
+	 */
+	meters?: MeterChanges;
+	/**
+	 *
+	 * @type {PriceChanges}
+	 * @memberof ConfigChanges
+	 */
+	prices?: PriceChanges;
+	/**
+	 *
+	 * @type {ProductChanges}
+	 * @memberof ConfigChanges
+	 */
+	products?: ProductChanges;
+	/**
+	 *
+	 * @type {PromotionCodeChanges}
+	 * @memberof ConfigChanges
+	 */
+	promotionCodes?: PromotionCodeChanges;
+	/**
+	 *
+	 * @type {WebhookChanges}
+	 * @memberof ConfigChanges
+	 */
+	webhooks?: WebhookChanges;
 }
 /**
  * Check if a given object implements the ConfigChanges interface.
  */
-export declare function instanceOfConfigChanges(value: object): value is ConfigChanges;
+export declare function instanceOfConfigChanges(
+	value: object,
+): value is ConfigChanges;
 export declare function ConfigChangesFromJSON(json: any): ConfigChanges;
-export declare function ConfigChangesFromJSONTyped(json: any, ignoreDiscriminator: boolean): ConfigChanges;
+export declare function ConfigChangesFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ConfigChanges;
 export declare function ConfigChangesToJSON(json: any): ConfigChanges;
-export declare function ConfigChangesToJSONTyped(value?: ConfigChanges | null, ignoreDiscriminator?: boolean): any;
+export declare function ConfigChangesToJSONTyped(
+	value?: ConfigChanges | null,
+	ignoreDiscriminator?: boolean,
+): any;

@@ -15,30 +15,42 @@
  * @interface SendTemplateRequest
  */
 export interface SendTemplateRequest {
-    /**
-     *
-     * @type {object}
-     * @memberof SendTemplateRequest
-     */
-    data?: object;
-    /**
-     *
-     * @type {string}
-     * @memberof SendTemplateRequest
-     */
-    templateType: string;
-    /**
-     *
-     * @type {string}
-     * @memberof SendTemplateRequest
-     */
-    to: string;
+	/**
+	 *
+	 * @type {object}
+	 * @memberof SendTemplateRequest
+	 */
+	data?: object;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SendTemplateRequest
+	 */
+	templateType: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SendTemplateRequest
+	 */
+	to: string;
 }
 /**
  * Check if a given object implements the SendTemplateRequest interface.
  */
-export declare function instanceOfSendTemplateRequest(value: object): value is SendTemplateRequest;
-export declare function SendTemplateRequestFromJSON(json: any): SendTemplateRequest;
-export declare function SendTemplateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SendTemplateRequest;
-export declare function SendTemplateRequestToJSON(json: any): SendTemplateRequest;
-export declare function SendTemplateRequestToJSONTyped(value?: SendTemplateRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfSendTemplateRequest(
+	value: object,
+): value is SendTemplateRequest;
+export declare function SendTemplateRequestFromJSON(
+	json: any,
+): SendTemplateRequest;
+export declare function SendTemplateRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): SendTemplateRequest;
+export declare function SendTemplateRequestToJSON(
+	json: any,
+): SendTemplateRequest;
+export declare function SendTemplateRequestToJSONTyped(
+	value?: SendTemplateRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

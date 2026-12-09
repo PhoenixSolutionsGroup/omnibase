@@ -15,24 +15,32 @@
  * @interface CreateRoleRequest
  */
 export interface CreateRoleRequest {
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof CreateRoleRequest
-     */
-    permissions: Array<string> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof CreateRoleRequest
-     */
-    roleName: string;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof CreateRoleRequest
+	 */
+	permissions: Array<string> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CreateRoleRequest
+	 */
+	roleName: string;
 }
 /**
  * Check if a given object implements the CreateRoleRequest interface.
  */
-export declare function instanceOfCreateRoleRequest(value: object): value is CreateRoleRequest;
+export declare function instanceOfCreateRoleRequest(
+	value: object,
+): value is CreateRoleRequest;
 export declare function CreateRoleRequestFromJSON(json: any): CreateRoleRequest;
-export declare function CreateRoleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRoleRequest;
+export declare function CreateRoleRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): CreateRoleRequest;
 export declare function CreateRoleRequestToJSON(json: any): CreateRoleRequest;
-export declare function CreateRoleRequestToJSONTyped(value?: CreateRoleRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function CreateRoleRequestToJSONTyped(
+	value?: CreateRoleRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

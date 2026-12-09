@@ -15,24 +15,36 @@
  * @interface PlatformMigrationFile
  */
 export interface PlatformMigrationFile {
-    /**
-     *
-     * @type {string}
-     * @memberof PlatformMigrationFile
-     */
-    content: string;
-    /**
-     *
-     * @type {string}
-     * @memberof PlatformMigrationFile
-     */
-    name: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PlatformMigrationFile
+	 */
+	content: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PlatformMigrationFile
+	 */
+	name: string;
 }
 /**
  * Check if a given object implements the PlatformMigrationFile interface.
  */
-export declare function instanceOfPlatformMigrationFile(value: object): value is PlatformMigrationFile;
-export declare function PlatformMigrationFileFromJSON(json: any): PlatformMigrationFile;
-export declare function PlatformMigrationFileFromJSONTyped(json: any, ignoreDiscriminator: boolean): PlatformMigrationFile;
-export declare function PlatformMigrationFileToJSON(json: any): PlatformMigrationFile;
-export declare function PlatformMigrationFileToJSONTyped(value?: PlatformMigrationFile | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfPlatformMigrationFile(
+	value: object,
+): value is PlatformMigrationFile;
+export declare function PlatformMigrationFileFromJSON(
+	json: any,
+): PlatformMigrationFile;
+export declare function PlatformMigrationFileFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): PlatformMigrationFile;
+export declare function PlatformMigrationFileToJSON(
+	json: any,
+): PlatformMigrationFile;
+export declare function PlatformMigrationFileToJSONTyped(
+	value?: PlatformMigrationFile | null,
+	ignoreDiscriminator?: boolean,
+): any;

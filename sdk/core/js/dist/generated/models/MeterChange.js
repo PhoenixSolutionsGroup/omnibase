@@ -22,39 +22,37 @@ exports.MeterChangeToJSONTyped = MeterChangeToJSONTyped;
  * Check if a given object implements the MeterChange interface.
  */
 function instanceOfMeterChange(value) {
-    if (!("action" in value) || value["action"] === undefined)
-        return false;
-    if (!("displayName" in value) || value["displayName"] === undefined)
-        return false;
-    if (!("meterId" in value) || value["meterId"] === undefined)
-        return false;
-    return true;
+	if (!("action" in value) || value["action"] === undefined) return false;
+	if (!("displayName" in value) || value["displayName"] === undefined)
+		return false;
+	if (!("meterId" in value) || value["meterId"] === undefined) return false;
+	return true;
 }
 function MeterChangeFromJSON(json) {
-    return MeterChangeFromJSONTyped(json, false);
+	return MeterChangeFromJSONTyped(json, false);
 }
 function MeterChangeFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        action: json["action"],
-        displayName: json["display_name"],
-        meterId: json["meter_id"],
-        stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		action: json["action"],
+		displayName: json["display_name"],
+		meterId: json["meter_id"],
+		stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
+	};
 }
 function MeterChangeToJSON(json) {
-    return MeterChangeToJSONTyped(json, false);
+	return MeterChangeToJSONTyped(json, false);
 }
 function MeterChangeToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        action: value["action"],
-        display_name: value["displayName"],
-        meter_id: value["meterId"],
-        stripe_id: value["stripeId"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		action: value["action"],
+		display_name: value["displayName"],
+		meter_id: value["meterId"],
+		stripe_id: value["stripeId"],
+	};
 }

@@ -15,60 +15,68 @@
  * @interface CreateRoleRow
  */
 export interface CreateRoleRow {
-    /**
-     *
-     * @type {Date}
-     * @memberof CreateRoleRow
-     */
-    createdAt: Date;
-    /**
-     *
-     * @type {string}
-     * @memberof CreateRoleRow
-     */
-    id: string;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof CreateRoleRow
-     */
-    permissions: Array<string> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof CreateRoleRow
-     */
-    roleName: string;
-    /**
-     *
-     * @type {string}
-     * @memberof CreateRoleRow
-     */
-    templateId: string;
-    /**
-     *
-     * @type {string}
-     * @memberof CreateRoleRow
-     */
-    tenantId: string;
-    /**
-     *
-     * @type {Date}
-     * @memberof CreateRoleRow
-     */
-    updatedAt: Date;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof CreateRoleRow
-     */
-    userIds: Array<string> | null;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof CreateRoleRow
+	 */
+	createdAt: Date;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CreateRoleRow
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof CreateRoleRow
+	 */
+	permissions: Array<string> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CreateRoleRow
+	 */
+	roleName: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CreateRoleRow
+	 */
+	templateId: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CreateRoleRow
+	 */
+	tenantId: string;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof CreateRoleRow
+	 */
+	updatedAt: Date;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof CreateRoleRow
+	 */
+	userIds: Array<string> | null;
 }
 /**
  * Check if a given object implements the CreateRoleRow interface.
  */
-export declare function instanceOfCreateRoleRow(value: object): value is CreateRoleRow;
+export declare function instanceOfCreateRoleRow(
+	value: object,
+): value is CreateRoleRow;
 export declare function CreateRoleRowFromJSON(json: any): CreateRoleRow;
-export declare function CreateRoleRowFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRoleRow;
+export declare function CreateRoleRowFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): CreateRoleRow;
 export declare function CreateRoleRowToJSON(json: any): CreateRoleRow;
-export declare function CreateRoleRowToJSONTyped(value?: CreateRoleRow | null, ignoreDiscriminator?: boolean): any;
+export declare function CreateRoleRowToJSONTyped(
+	value?: CreateRoleRow | null,
+	ignoreDiscriminator?: boolean,
+): any;

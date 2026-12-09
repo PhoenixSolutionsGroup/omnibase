@@ -22,49 +22,44 @@ exports.AuthTenantToJSONTyped = AuthTenantToJSONTyped;
  * Check if a given object implements the AuthTenant interface.
  */
 function instanceOfAuthTenant(value) {
-    if (!("createdAt" in value) || value["createdAt"] === undefined)
-        return false;
-    if (!("id" in value) || value["id"] === undefined)
-        return false;
-    if (!("name" in value) || value["name"] === undefined)
-        return false;
-    if (!("stripeCustomerId" in value) || value["stripeCustomerId"] === undefined)
-        return false;
-    if (!("type" in value) || value["type"] === undefined)
-        return false;
-    if (!("updatedAt" in value) || value["updatedAt"] === undefined)
-        return false;
-    return true;
+	if (!("createdAt" in value) || value["createdAt"] === undefined) return false;
+	if (!("id" in value) || value["id"] === undefined) return false;
+	if (!("name" in value) || value["name"] === undefined) return false;
+	if (!("stripeCustomerId" in value) || value["stripeCustomerId"] === undefined)
+		return false;
+	if (!("type" in value) || value["type"] === undefined) return false;
+	if (!("updatedAt" in value) || value["updatedAt"] === undefined) return false;
+	return true;
 }
 function AuthTenantFromJSON(json) {
-    return AuthTenantFromJSONTyped(json, false);
+	return AuthTenantFromJSONTyped(json, false);
 }
 function AuthTenantFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        createdAt: new Date(json["created_at"]),
-        id: json["id"],
-        name: json["name"],
-        stripeCustomerId: json["stripe_customer_id"],
-        type: json["type"],
-        updatedAt: new Date(json["updated_at"]),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		createdAt: new Date(json["created_at"]),
+		id: json["id"],
+		name: json["name"],
+		stripeCustomerId: json["stripe_customer_id"],
+		type: json["type"],
+		updatedAt: new Date(json["updated_at"]),
+	};
 }
 function AuthTenantToJSON(json) {
-    return AuthTenantToJSONTyped(json, false);
+	return AuthTenantToJSONTyped(json, false);
 }
 function AuthTenantToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        created_at: value["createdAt"].toISOString(),
-        id: value["id"],
-        name: value["name"],
-        stripe_customer_id: value["stripeCustomerId"],
-        type: value["type"],
-        updated_at: value["updatedAt"].toISOString(),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		created_at: value["createdAt"].toISOString(),
+		id: value["id"],
+		name: value["name"],
+		stripe_customer_id: value["stripeCustomerId"],
+		type: value["type"],
+		updated_at: value["updatedAt"].toISOString(),
+	};
 }

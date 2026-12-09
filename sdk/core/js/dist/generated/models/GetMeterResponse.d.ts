@@ -16,18 +16,26 @@ import type { MeterWithStripeID } from "./MeterWithStripeID";
  * @interface GetMeterResponse
  */
 export interface GetMeterResponse {
-    /**
-     *
-     * @type {MeterWithStripeID}
-     * @memberof GetMeterResponse
-     */
-    meter: MeterWithStripeID;
+	/**
+	 *
+	 * @type {MeterWithStripeID}
+	 * @memberof GetMeterResponse
+	 */
+	meter: MeterWithStripeID;
 }
 /**
  * Check if a given object implements the GetMeterResponse interface.
  */
-export declare function instanceOfGetMeterResponse(value: object): value is GetMeterResponse;
+export declare function instanceOfGetMeterResponse(
+	value: object,
+): value is GetMeterResponse;
 export declare function GetMeterResponseFromJSON(json: any): GetMeterResponse;
-export declare function GetMeterResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetMeterResponse;
+export declare function GetMeterResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): GetMeterResponse;
 export declare function GetMeterResponseToJSON(json: any): GetMeterResponse;
-export declare function GetMeterResponseToJSONTyped(value?: GetMeterResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function GetMeterResponseToJSONTyped(
+	value?: GetMeterResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

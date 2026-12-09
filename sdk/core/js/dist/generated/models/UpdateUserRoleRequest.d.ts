@@ -15,24 +15,36 @@
  * @interface UpdateUserRoleRequest
  */
 export interface UpdateUserRoleRequest {
-    /**
-     *
-     * @type {string}
-     * @memberof UpdateUserRoleRequest
-     */
-    role: string;
-    /**
-     *
-     * @type {string}
-     * @memberof UpdateUserRoleRequest
-     */
-    userId: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UpdateUserRoleRequest
+	 */
+	role: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UpdateUserRoleRequest
+	 */
+	userId: string;
 }
 /**
  * Check if a given object implements the UpdateUserRoleRequest interface.
  */
-export declare function instanceOfUpdateUserRoleRequest(value: object): value is UpdateUserRoleRequest;
-export declare function UpdateUserRoleRequestFromJSON(json: any): UpdateUserRoleRequest;
-export declare function UpdateUserRoleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateUserRoleRequest;
-export declare function UpdateUserRoleRequestToJSON(json: any): UpdateUserRoleRequest;
-export declare function UpdateUserRoleRequestToJSONTyped(value?: UpdateUserRoleRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfUpdateUserRoleRequest(
+	value: object,
+): value is UpdateUserRoleRequest;
+export declare function UpdateUserRoleRequestFromJSON(
+	json: any,
+): UpdateUserRoleRequest;
+export declare function UpdateUserRoleRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): UpdateUserRoleRequest;
+export declare function UpdateUserRoleRequestToJSON(
+	json: any,
+): UpdateUserRoleRequest;
+export declare function UpdateUserRoleRequestToJSONTyped(
+	value?: UpdateUserRoleRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

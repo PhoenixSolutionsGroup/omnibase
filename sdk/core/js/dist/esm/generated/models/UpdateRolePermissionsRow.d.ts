@@ -15,60 +15,72 @@
  * @interface UpdateRolePermissionsRow
  */
 export interface UpdateRolePermissionsRow {
-    /**
-     *
-     * @type {Date}
-     * @memberof UpdateRolePermissionsRow
-     */
-    createdAt: Date;
-    /**
-     *
-     * @type {string}
-     * @memberof UpdateRolePermissionsRow
-     */
-    id: string;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof UpdateRolePermissionsRow
-     */
-    permissions: Array<string> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof UpdateRolePermissionsRow
-     */
-    roleName: string;
-    /**
-     *
-     * @type {string}
-     * @memberof UpdateRolePermissionsRow
-     */
-    templateId: string;
-    /**
-     *
-     * @type {string}
-     * @memberof UpdateRolePermissionsRow
-     */
-    tenantId: string;
-    /**
-     *
-     * @type {Date}
-     * @memberof UpdateRolePermissionsRow
-     */
-    updatedAt: Date;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof UpdateRolePermissionsRow
-     */
-    userIds: Array<string> | null;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof UpdateRolePermissionsRow
+	 */
+	createdAt: Date;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UpdateRolePermissionsRow
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof UpdateRolePermissionsRow
+	 */
+	permissions: Array<string> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UpdateRolePermissionsRow
+	 */
+	roleName: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UpdateRolePermissionsRow
+	 */
+	templateId: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UpdateRolePermissionsRow
+	 */
+	tenantId: string;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof UpdateRolePermissionsRow
+	 */
+	updatedAt: Date;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof UpdateRolePermissionsRow
+	 */
+	userIds: Array<string> | null;
 }
 /**
  * Check if a given object implements the UpdateRolePermissionsRow interface.
  */
-export declare function instanceOfUpdateRolePermissionsRow(value: object): value is UpdateRolePermissionsRow;
-export declare function UpdateRolePermissionsRowFromJSON(json: any): UpdateRolePermissionsRow;
-export declare function UpdateRolePermissionsRowFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateRolePermissionsRow;
-export declare function UpdateRolePermissionsRowToJSON(json: any): UpdateRolePermissionsRow;
-export declare function UpdateRolePermissionsRowToJSONTyped(value?: UpdateRolePermissionsRow | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfUpdateRolePermissionsRow(
+	value: object,
+): value is UpdateRolePermissionsRow;
+export declare function UpdateRolePermissionsRowFromJSON(
+	json: any,
+): UpdateRolePermissionsRow;
+export declare function UpdateRolePermissionsRowFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): UpdateRolePermissionsRow;
+export declare function UpdateRolePermissionsRowToJSON(
+	json: any,
+): UpdateRolePermissionsRow;
+export declare function UpdateRolePermissionsRowToJSONTyped(
+	value?: UpdateRolePermissionsRow | null,
+	ignoreDiscriminator?: boolean,
+): any;

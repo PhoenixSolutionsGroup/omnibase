@@ -16,30 +16,38 @@ import type { MeterChange } from "./MeterChange";
  * @interface MeterChanges
  */
 export interface MeterChanges {
-    /**
-     *
-     * @type {Array<MeterChange>}
-     * @memberof MeterChanges
-     */
-    archived?: Array<MeterChange> | null;
-    /**
-     *
-     * @type {Array<MeterChange>}
-     * @memberof MeterChanges
-     */
-    created?: Array<MeterChange> | null;
-    /**
-     *
-     * @type {Array<MeterChange>}
-     * @memberof MeterChanges
-     */
-    updated?: Array<MeterChange> | null;
+	/**
+	 *
+	 * @type {Array<MeterChange>}
+	 * @memberof MeterChanges
+	 */
+	archived?: Array<MeterChange> | null;
+	/**
+	 *
+	 * @type {Array<MeterChange>}
+	 * @memberof MeterChanges
+	 */
+	created?: Array<MeterChange> | null;
+	/**
+	 *
+	 * @type {Array<MeterChange>}
+	 * @memberof MeterChanges
+	 */
+	updated?: Array<MeterChange> | null;
 }
 /**
  * Check if a given object implements the MeterChanges interface.
  */
-export declare function instanceOfMeterChanges(value: object): value is MeterChanges;
+export declare function instanceOfMeterChanges(
+	value: object,
+): value is MeterChanges;
 export declare function MeterChangesFromJSON(json: any): MeterChanges;
-export declare function MeterChangesFromJSONTyped(json: any, ignoreDiscriminator: boolean): MeterChanges;
+export declare function MeterChangesFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): MeterChanges;
 export declare function MeterChangesToJSON(json: any): MeterChanges;
-export declare function MeterChangesToJSONTyped(value?: MeterChanges | null, ignoreDiscriminator?: boolean): any;
+export declare function MeterChangesToJSONTyped(
+	value?: MeterChanges | null,
+	ignoreDiscriminator?: boolean,
+): any;

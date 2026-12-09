@@ -16,36 +16,48 @@ import type { SubjectSetRequest } from "./SubjectSetRequest";
  * @interface CreateRelationshipRequest
  */
 export interface CreateRelationshipRequest {
-    /**
-     *
-     * @type {string}
-     * @memberof CreateRelationshipRequest
-     */
-    namespace: string;
-    /**
-     *
-     * @type {string}
-     * @memberof CreateRelationshipRequest
-     */
-    object: string;
-    /**
-     *
-     * @type {string}
-     * @memberof CreateRelationshipRequest
-     */
-    relation: string;
-    /**
-     *
-     * @type {SubjectSetRequest}
-     * @memberof CreateRelationshipRequest
-     */
-    subjectSet: SubjectSetRequest;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CreateRelationshipRequest
+	 */
+	namespace: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CreateRelationshipRequest
+	 */
+	object: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CreateRelationshipRequest
+	 */
+	relation: string;
+	/**
+	 *
+	 * @type {SubjectSetRequest}
+	 * @memberof CreateRelationshipRequest
+	 */
+	subjectSet: SubjectSetRequest;
 }
 /**
  * Check if a given object implements the CreateRelationshipRequest interface.
  */
-export declare function instanceOfCreateRelationshipRequest(value: object): value is CreateRelationshipRequest;
-export declare function CreateRelationshipRequestFromJSON(json: any): CreateRelationshipRequest;
-export declare function CreateRelationshipRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRelationshipRequest;
-export declare function CreateRelationshipRequestToJSON(json: any): CreateRelationshipRequest;
-export declare function CreateRelationshipRequestToJSONTyped(value?: CreateRelationshipRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfCreateRelationshipRequest(
+	value: object,
+): value is CreateRelationshipRequest;
+export declare function CreateRelationshipRequestFromJSON(
+	json: any,
+): CreateRelationshipRequest;
+export declare function CreateRelationshipRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): CreateRelationshipRequest;
+export declare function CreateRelationshipRequestToJSON(
+	json: any,
+): CreateRelationshipRequest;
+export declare function CreateRelationshipRequestToJSONTyped(
+	value?: CreateRelationshipRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

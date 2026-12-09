@@ -15,36 +15,48 @@
  * @interface UpsertSystemTemplateRequest
  */
 export interface UpsertSystemTemplateRequest {
-    /**
-     *
-     * @type {string}
-     * @memberof UpsertSystemTemplateRequest
-     */
-    htmlBody: string;
-    /**
-     *
-     * @type {string}
-     * @memberof UpsertSystemTemplateRequest
-     */
-    name: string;
-    /**
-     *
-     * @type {string}
-     * @memberof UpsertSystemTemplateRequest
-     */
-    plaintextBody?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof UpsertSystemTemplateRequest
-     */
-    subject: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UpsertSystemTemplateRequest
+	 */
+	htmlBody: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UpsertSystemTemplateRequest
+	 */
+	name: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UpsertSystemTemplateRequest
+	 */
+	plaintextBody?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UpsertSystemTemplateRequest
+	 */
+	subject: string;
 }
 /**
  * Check if a given object implements the UpsertSystemTemplateRequest interface.
  */
-export declare function instanceOfUpsertSystemTemplateRequest(value: object): value is UpsertSystemTemplateRequest;
-export declare function UpsertSystemTemplateRequestFromJSON(json: any): UpsertSystemTemplateRequest;
-export declare function UpsertSystemTemplateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpsertSystemTemplateRequest;
-export declare function UpsertSystemTemplateRequestToJSON(json: any): UpsertSystemTemplateRequest;
-export declare function UpsertSystemTemplateRequestToJSONTyped(value?: UpsertSystemTemplateRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfUpsertSystemTemplateRequest(
+	value: object,
+): value is UpsertSystemTemplateRequest;
+export declare function UpsertSystemTemplateRequestFromJSON(
+	json: any,
+): UpsertSystemTemplateRequest;
+export declare function UpsertSystemTemplateRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): UpsertSystemTemplateRequest;
+export declare function UpsertSystemTemplateRequestToJSON(
+	json: any,
+): UpsertSystemTemplateRequest;
+export declare function UpsertSystemTemplateRequestToJSONTyped(
+	value?: UpsertSystemTemplateRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

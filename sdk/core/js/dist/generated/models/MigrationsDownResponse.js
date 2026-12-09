@@ -15,36 +15,36 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.instanceOfMigrationsDownResponse = instanceOfMigrationsDownResponse;
 exports.MigrationsDownResponseFromJSON = MigrationsDownResponseFromJSON;
-exports.MigrationsDownResponseFromJSONTyped = MigrationsDownResponseFromJSONTyped;
+exports.MigrationsDownResponseFromJSONTyped =
+	MigrationsDownResponseFromJSONTyped;
 exports.MigrationsDownResponseToJSON = MigrationsDownResponseToJSON;
 exports.MigrationsDownResponseToJSONTyped = MigrationsDownResponseToJSONTyped;
 /**
  * Check if a given object implements the MigrationsDownResponse interface.
  */
 function instanceOfMigrationsDownResponse(value) {
-    if (!("message" in value) || value["message"] === undefined)
-        return false;
-    return true;
+	if (!("message" in value) || value["message"] === undefined) return false;
+	return true;
 }
 function MigrationsDownResponseFromJSON(json) {
-    return MigrationsDownResponseFromJSONTyped(json, false);
+	return MigrationsDownResponseFromJSONTyped(json, false);
 }
 function MigrationsDownResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        message: json["message"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		message: json["message"],
+	};
 }
 function MigrationsDownResponseToJSON(json) {
-    return MigrationsDownResponseToJSONTyped(json, false);
+	return MigrationsDownResponseToJSONTyped(json, false);
 }
 function MigrationsDownResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        message: value["message"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		message: value["message"],
+	};
 }

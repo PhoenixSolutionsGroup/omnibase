@@ -16,24 +16,36 @@ import type { EmailTemplate } from "./EmailTemplate";
  * @interface ListTemplatesResponse
  */
 export interface ListTemplatesResponse {
-    /**
-     *
-     * @type {number}
-     * @memberof ListTemplatesResponse
-     */
-    count: number;
-    /**
-     *
-     * @type {Array<EmailTemplate>}
-     * @memberof ListTemplatesResponse
-     */
-    templates: Array<EmailTemplate> | null;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof ListTemplatesResponse
+	 */
+	count: number;
+	/**
+	 *
+	 * @type {Array<EmailTemplate>}
+	 * @memberof ListTemplatesResponse
+	 */
+	templates: Array<EmailTemplate> | null;
 }
 /**
  * Check if a given object implements the ListTemplatesResponse interface.
  */
-export declare function instanceOfListTemplatesResponse(value: object): value is ListTemplatesResponse;
-export declare function ListTemplatesResponseFromJSON(json: any): ListTemplatesResponse;
-export declare function ListTemplatesResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): ListTemplatesResponse;
-export declare function ListTemplatesResponseToJSON(json: any): ListTemplatesResponse;
-export declare function ListTemplatesResponseToJSONTyped(value?: ListTemplatesResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfListTemplatesResponse(
+	value: object,
+): value is ListTemplatesResponse;
+export declare function ListTemplatesResponseFromJSON(
+	json: any,
+): ListTemplatesResponse;
+export declare function ListTemplatesResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ListTemplatesResponse;
+export declare function ListTemplatesResponseToJSON(
+	json: any,
+): ListTemplatesResponse;
+export declare function ListTemplatesResponseToJSONTyped(
+	value?: ListTemplatesResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

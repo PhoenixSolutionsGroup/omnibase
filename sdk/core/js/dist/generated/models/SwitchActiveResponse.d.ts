@@ -15,18 +15,30 @@
  * @interface SwitchActiveResponse
  */
 export interface SwitchActiveResponse {
-    /**
-     *
-     * @type {string}
-     * @memberof SwitchActiveResponse
-     */
-    message: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SwitchActiveResponse
+	 */
+	message: string;
 }
 /**
  * Check if a given object implements the SwitchActiveResponse interface.
  */
-export declare function instanceOfSwitchActiveResponse(value: object): value is SwitchActiveResponse;
-export declare function SwitchActiveResponseFromJSON(json: any): SwitchActiveResponse;
-export declare function SwitchActiveResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): SwitchActiveResponse;
-export declare function SwitchActiveResponseToJSON(json: any): SwitchActiveResponse;
-export declare function SwitchActiveResponseToJSONTyped(value?: SwitchActiveResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfSwitchActiveResponse(
+	value: object,
+): value is SwitchActiveResponse;
+export declare function SwitchActiveResponseFromJSON(
+	json: any,
+): SwitchActiveResponse;
+export declare function SwitchActiveResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): SwitchActiveResponse;
+export declare function SwitchActiveResponseToJSON(
+	json: any,
+): SwitchActiveResponse;
+export declare function SwitchActiveResponseToJSONTyped(
+	value?: SwitchActiveResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

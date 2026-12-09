@@ -15,30 +15,42 @@
  * @interface ConfigStatusSummary
  */
 export interface ConfigStatusSummary {
-    /**
-     *
-     * @type {number}
-     * @memberof ConfigStatusSummary
-     */
-    drift: number;
-    /**
-     *
-     * @type {number}
-     * @memberof ConfigStatusSummary
-     */
-    pending: number;
-    /**
-     *
-     * @type {number}
-     * @memberof ConfigStatusSummary
-     */
-    untracked: number;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof ConfigStatusSummary
+	 */
+	drift: number;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof ConfigStatusSummary
+	 */
+	pending: number;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof ConfigStatusSummary
+	 */
+	untracked: number;
 }
 /**
  * Check if a given object implements the ConfigStatusSummary interface.
  */
-export declare function instanceOfConfigStatusSummary(value: object): value is ConfigStatusSummary;
-export declare function ConfigStatusSummaryFromJSON(json: any): ConfigStatusSummary;
-export declare function ConfigStatusSummaryFromJSONTyped(json: any, ignoreDiscriminator: boolean): ConfigStatusSummary;
-export declare function ConfigStatusSummaryToJSON(json: any): ConfigStatusSummary;
-export declare function ConfigStatusSummaryToJSONTyped(value?: ConfigStatusSummary | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfConfigStatusSummary(
+	value: object,
+): value is ConfigStatusSummary;
+export declare function ConfigStatusSummaryFromJSON(
+	json: any,
+): ConfigStatusSummary;
+export declare function ConfigStatusSummaryFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ConfigStatusSummary;
+export declare function ConfigStatusSummaryToJSON(
+	json: any,
+): ConfigStatusSummary;
+export declare function ConfigStatusSummaryToJSONTyped(
+	value?: ConfigStatusSummary | null,
+	ignoreDiscriminator?: boolean,
+): any;

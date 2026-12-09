@@ -15,54 +15,66 @@
  * @interface IdentityCredentials
  */
 export interface IdentityCredentials {
-    /**
-     *
-     * @type {object}
-     * @memberof IdentityCredentials
-     */
-    additionalProperties?: object;
-    /**
-     *
-     * @type {object}
-     * @memberof IdentityCredentials
-     */
-    config?: object;
-    /**
-     *
-     * @type {Date}
-     * @memberof IdentityCredentials
-     */
-    createdAt?: Date;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof IdentityCredentials
-     */
-    identifiers?: Array<string> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof IdentityCredentials
-     */
-    type?: string;
-    /**
-     *
-     * @type {Date}
-     * @memberof IdentityCredentials
-     */
-    updatedAt?: Date;
-    /**
-     *
-     * @type {number}
-     * @memberof IdentityCredentials
-     */
-    version?: number;
+	/**
+	 *
+	 * @type {object}
+	 * @memberof IdentityCredentials
+	 */
+	additionalProperties?: object;
+	/**
+	 *
+	 * @type {object}
+	 * @memberof IdentityCredentials
+	 */
+	config?: object;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof IdentityCredentials
+	 */
+	createdAt?: Date;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof IdentityCredentials
+	 */
+	identifiers?: Array<string> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof IdentityCredentials
+	 */
+	type?: string;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof IdentityCredentials
+	 */
+	updatedAt?: Date;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof IdentityCredentials
+	 */
+	version?: number;
 }
 /**
  * Check if a given object implements the IdentityCredentials interface.
  */
-export declare function instanceOfIdentityCredentials(value: object): value is IdentityCredentials;
-export declare function IdentityCredentialsFromJSON(json: any): IdentityCredentials;
-export declare function IdentityCredentialsFromJSONTyped(json: any, ignoreDiscriminator: boolean): IdentityCredentials;
-export declare function IdentityCredentialsToJSON(json: any): IdentityCredentials;
-export declare function IdentityCredentialsToJSONTyped(value?: IdentityCredentials | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfIdentityCredentials(
+	value: object,
+): value is IdentityCredentials;
+export declare function IdentityCredentialsFromJSON(
+	json: any,
+): IdentityCredentials;
+export declare function IdentityCredentialsFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): IdentityCredentials;
+export declare function IdentityCredentialsToJSON(
+	json: any,
+): IdentityCredentials;
+export declare function IdentityCredentialsToJSONTyped(
+	value?: IdentityCredentials | null,
+	ignoreDiscriminator?: boolean,
+): any;

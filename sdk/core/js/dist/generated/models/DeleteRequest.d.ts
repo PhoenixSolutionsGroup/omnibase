@@ -15,18 +15,26 @@
  * @interface DeleteRequest
  */
 export interface DeleteRequest {
-    /**
-     *
-     * @type {string}
-     * @memberof DeleteRequest
-     */
-    userId: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof DeleteRequest
+	 */
+	userId: string;
 }
 /**
  * Check if a given object implements the DeleteRequest interface.
  */
-export declare function instanceOfDeleteRequest(value: object): value is DeleteRequest;
+export declare function instanceOfDeleteRequest(
+	value: object,
+): value is DeleteRequest;
 export declare function DeleteRequestFromJSON(json: any): DeleteRequest;
-export declare function DeleteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): DeleteRequest;
+export declare function DeleteRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): DeleteRequest;
 export declare function DeleteRequestToJSON(json: any): DeleteRequest;
-export declare function DeleteRequestToJSONTyped(value?: DeleteRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function DeleteRequestToJSONTyped(
+	value?: DeleteRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

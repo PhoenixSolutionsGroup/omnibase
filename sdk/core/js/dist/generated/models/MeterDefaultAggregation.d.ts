@@ -15,18 +15,30 @@
  * @interface MeterDefaultAggregation
  */
 export interface MeterDefaultAggregation {
-    /**
-     *
-     * @type {string}
-     * @memberof MeterDefaultAggregation
-     */
-    formula: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof MeterDefaultAggregation
+	 */
+	formula: string;
 }
 /**
  * Check if a given object implements the MeterDefaultAggregation interface.
  */
-export declare function instanceOfMeterDefaultAggregation(value: object): value is MeterDefaultAggregation;
-export declare function MeterDefaultAggregationFromJSON(json: any): MeterDefaultAggregation;
-export declare function MeterDefaultAggregationFromJSONTyped(json: any, ignoreDiscriminator: boolean): MeterDefaultAggregation;
-export declare function MeterDefaultAggregationToJSON(json: any): MeterDefaultAggregation;
-export declare function MeterDefaultAggregationToJSONTyped(value?: MeterDefaultAggregation | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfMeterDefaultAggregation(
+	value: object,
+): value is MeterDefaultAggregation;
+export declare function MeterDefaultAggregationFromJSON(
+	json: any,
+): MeterDefaultAggregation;
+export declare function MeterDefaultAggregationFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): MeterDefaultAggregation;
+export declare function MeterDefaultAggregationToJSON(
+	json: any,
+): MeterDefaultAggregation;
+export declare function MeterDefaultAggregationToJSONTyped(
+	value?: MeterDefaultAggregation | null,
+	ignoreDiscriminator?: boolean,
+): any;

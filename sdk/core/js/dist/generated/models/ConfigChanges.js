@@ -28,45 +28,59 @@ const WebhookChanges_1 = require("./WebhookChanges");
  * Check if a given object implements the ConfigChanges interface.
  */
 function instanceOfConfigChanges(value) {
-    return true;
+	return true;
 }
 function ConfigChangesFromJSON(json) {
-    return ConfigChangesFromJSONTyped(json, false);
+	return ConfigChangesFromJSONTyped(json, false);
 }
 function ConfigChangesFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        coupons: json["coupons"] == null
-            ? undefined
-            : (0, CouponChanges_1.CouponChangesFromJSON)(json["coupons"]),
-        meters: json["meters"] == null ? undefined : (0, MeterChanges_1.MeterChangesFromJSON)(json["meters"]),
-        prices: json["prices"] == null ? undefined : (0, PriceChanges_1.PriceChangesFromJSON)(json["prices"]),
-        products: json["products"] == null
-            ? undefined
-            : (0, ProductChanges_1.ProductChangesFromJSON)(json["products"]),
-        promotionCodes: json["promotion_codes"] == null
-            ? undefined
-            : (0, PromotionCodeChanges_1.PromotionCodeChangesFromJSON)(json["promotion_codes"]),
-        webhooks: json["webhooks"] == null
-            ? undefined
-            : (0, WebhookChanges_1.WebhookChangesFromJSON)(json["webhooks"]),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		coupons:
+			json["coupons"] == null
+				? undefined
+				: (0, CouponChanges_1.CouponChangesFromJSON)(json["coupons"]),
+		meters:
+			json["meters"] == null
+				? undefined
+				: (0, MeterChanges_1.MeterChangesFromJSON)(json["meters"]),
+		prices:
+			json["prices"] == null
+				? undefined
+				: (0, PriceChanges_1.PriceChangesFromJSON)(json["prices"]),
+		products:
+			json["products"] == null
+				? undefined
+				: (0, ProductChanges_1.ProductChangesFromJSON)(json["products"]),
+		promotionCodes:
+			json["promotion_codes"] == null
+				? undefined
+				: (0, PromotionCodeChanges_1.PromotionCodeChangesFromJSON)(
+						json["promotion_codes"],
+					),
+		webhooks:
+			json["webhooks"] == null
+				? undefined
+				: (0, WebhookChanges_1.WebhookChangesFromJSON)(json["webhooks"]),
+	};
 }
 function ConfigChangesToJSON(json) {
-    return ConfigChangesToJSONTyped(json, false);
+	return ConfigChangesToJSONTyped(json, false);
 }
 function ConfigChangesToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        coupons: (0, CouponChanges_1.CouponChangesToJSON)(value["coupons"]),
-        meters: (0, MeterChanges_1.MeterChangesToJSON)(value["meters"]),
-        prices: (0, PriceChanges_1.PriceChangesToJSON)(value["prices"]),
-        products: (0, ProductChanges_1.ProductChangesToJSON)(value["products"]),
-        promotion_codes: (0, PromotionCodeChanges_1.PromotionCodeChangesToJSON)(value["promotionCodes"]),
-        webhooks: (0, WebhookChanges_1.WebhookChangesToJSON)(value["webhooks"]),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		coupons: (0, CouponChanges_1.CouponChangesToJSON)(value["coupons"]),
+		meters: (0, MeterChanges_1.MeterChangesToJSON)(value["meters"]),
+		prices: (0, PriceChanges_1.PriceChangesToJSON)(value["prices"]),
+		products: (0, ProductChanges_1.ProductChangesToJSON)(value["products"]),
+		promotion_codes: (0, PromotionCodeChanges_1.PromotionCodeChangesToJSON)(
+			value["promotionCodes"],
+		),
+		webhooks: (0, WebhookChanges_1.WebhookChangesToJSON)(value["webhooks"]),
+	};
 }

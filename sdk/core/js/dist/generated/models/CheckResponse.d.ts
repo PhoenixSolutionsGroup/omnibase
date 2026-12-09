@@ -15,18 +15,26 @@
  * @interface CheckResponse
  */
 export interface CheckResponse {
-    /**
-     *
-     * @type {boolean}
-     * @memberof CheckResponse
-     */
-    allowed: boolean;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof CheckResponse
+	 */
+	allowed: boolean;
 }
 /**
  * Check if a given object implements the CheckResponse interface.
  */
-export declare function instanceOfCheckResponse(value: object): value is CheckResponse;
+export declare function instanceOfCheckResponse(
+	value: object,
+): value is CheckResponse;
 export declare function CheckResponseFromJSON(json: any): CheckResponse;
-export declare function CheckResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CheckResponse;
+export declare function CheckResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): CheckResponse;
 export declare function CheckResponseToJSON(json: any): CheckResponse;
-export declare function CheckResponseToJSONTyped(value?: CheckResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function CheckResponseToJSONTyped(
+	value?: CheckResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

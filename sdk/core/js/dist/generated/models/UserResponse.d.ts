@@ -15,42 +15,50 @@
  * @interface UserResponse
  */
 export interface UserResponse {
-    /**
-     *
-     * @type {string}
-     * @memberof UserResponse
-     */
-    email: string;
-    /**
-     *
-     * @type {string}
-     * @memberof UserResponse
-     */
-    firstName: string;
-    /**
-     *
-     * @type {string}
-     * @memberof UserResponse
-     */
-    lastName: string;
-    /**
-     *
-     * @type {string}
-     * @memberof UserResponse
-     */
-    role: string;
-    /**
-     *
-     * @type {string}
-     * @memberof UserResponse
-     */
-    userId: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UserResponse
+	 */
+	email: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UserResponse
+	 */
+	firstName: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UserResponse
+	 */
+	lastName: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UserResponse
+	 */
+	role: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UserResponse
+	 */
+	userId: string;
 }
 /**
  * Check if a given object implements the UserResponse interface.
  */
-export declare function instanceOfUserResponse(value: object): value is UserResponse;
+export declare function instanceOfUserResponse(
+	value: object,
+): value is UserResponse;
 export declare function UserResponseFromJSON(json: any): UserResponse;
-export declare function UserResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): UserResponse;
+export declare function UserResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): UserResponse;
 export declare function UserResponseToJSON(json: any): UserResponse;
-export declare function UserResponseToJSONTyped(value?: UserResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function UserResponseToJSONTyped(
+	value?: UserResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

@@ -17,36 +17,44 @@ import type { StripeConfiguration } from "./StripeConfiguration";
  * @interface ConfigResponse
  */
 export interface ConfigResponse {
-    /**
-     *
-     * @type {ConfigChanges}
-     * @memberof ConfigResponse
-     */
-    changes?: ConfigChanges;
-    /**
-     *
-     * @type {StripeConfiguration}
-     * @memberof ConfigResponse
-     */
-    config?: StripeConfiguration;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof ConfigResponse
-     */
-    errors?: Array<string> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof ConfigResponse
-     */
-    message: string;
+	/**
+	 *
+	 * @type {ConfigChanges}
+	 * @memberof ConfigResponse
+	 */
+	changes?: ConfigChanges;
+	/**
+	 *
+	 * @type {StripeConfiguration}
+	 * @memberof ConfigResponse
+	 */
+	config?: StripeConfiguration;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof ConfigResponse
+	 */
+	errors?: Array<string> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ConfigResponse
+	 */
+	message: string;
 }
 /**
  * Check if a given object implements the ConfigResponse interface.
  */
-export declare function instanceOfConfigResponse(value: object): value is ConfigResponse;
+export declare function instanceOfConfigResponse(
+	value: object,
+): value is ConfigResponse;
 export declare function ConfigResponseFromJSON(json: any): ConfigResponse;
-export declare function ConfigResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): ConfigResponse;
+export declare function ConfigResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ConfigResponse;
 export declare function ConfigResponseToJSON(json: any): ConfigResponse;
-export declare function ConfigResponseToJSONTyped(value?: ConfigResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function ConfigResponseToJSONTyped(
+	value?: ConfigResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

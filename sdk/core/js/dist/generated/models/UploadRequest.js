@@ -22,31 +22,30 @@ exports.UploadRequestToJSONTyped = UploadRequestToJSONTyped;
  * Check if a given object implements the UploadRequest interface.
  */
 function instanceOfUploadRequest(value) {
-    if (!("path" in value) || value["path"] === undefined)
-        return false;
-    return true;
+	if (!("path" in value) || value["path"] === undefined) return false;
+	return true;
 }
 function UploadRequestFromJSON(json) {
-    return UploadRequestFromJSONTyped(json, false);
+	return UploadRequestFromJSONTyped(json, false);
 }
 function UploadRequestFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        metadata: json["metadata"] == null ? undefined : json["metadata"],
-        path: json["path"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		metadata: json["metadata"] == null ? undefined : json["metadata"],
+		path: json["path"],
+	};
 }
 function UploadRequestToJSON(json) {
-    return UploadRequestToJSONTyped(json, false);
+	return UploadRequestToJSONTyped(json, false);
 }
 function UploadRequestToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        metadata: value["metadata"],
-        path: value["path"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		metadata: value["metadata"],
+		path: value["path"],
+	};
 }

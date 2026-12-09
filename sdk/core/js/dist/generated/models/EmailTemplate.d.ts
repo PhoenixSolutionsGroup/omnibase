@@ -15,54 +15,62 @@
  * @interface EmailTemplate
  */
 export interface EmailTemplate {
-    /**
-     *
-     * @type {Date}
-     * @memberof EmailTemplate
-     */
-    createdAt: Date;
-    /**
-     *
-     * @type {string}
-     * @memberof EmailTemplate
-     */
-    htmlBody: string;
-    /**
-     *
-     * @type {string}
-     * @memberof EmailTemplate
-     */
-    id: string;
-    /**
-     *
-     * @type {string}
-     * @memberof EmailTemplate
-     */
-    subject: string;
-    /**
-     *
-     * @type {string}
-     * @memberof EmailTemplate
-     */
-    tenantId: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof EmailTemplate
-     */
-    type: string;
-    /**
-     *
-     * @type {Date}
-     * @memberof EmailTemplate
-     */
-    updatedAt: Date;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof EmailTemplate
+	 */
+	createdAt: Date;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof EmailTemplate
+	 */
+	htmlBody: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof EmailTemplate
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof EmailTemplate
+	 */
+	subject: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof EmailTemplate
+	 */
+	tenantId: string | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof EmailTemplate
+	 */
+	type: string;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof EmailTemplate
+	 */
+	updatedAt: Date;
 }
 /**
  * Check if a given object implements the EmailTemplate interface.
  */
-export declare function instanceOfEmailTemplate(value: object): value is EmailTemplate;
+export declare function instanceOfEmailTemplate(
+	value: object,
+): value is EmailTemplate;
 export declare function EmailTemplateFromJSON(json: any): EmailTemplate;
-export declare function EmailTemplateFromJSONTyped(json: any, ignoreDiscriminator: boolean): EmailTemplate;
+export declare function EmailTemplateFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): EmailTemplate;
 export declare function EmailTemplateToJSON(json: any): EmailTemplate;
-export declare function EmailTemplateToJSONTyped(value?: EmailTemplate | null, ignoreDiscriminator?: boolean): any;
+export declare function EmailTemplateToJSONTyped(
+	value?: EmailTemplate | null,
+	ignoreDiscriminator?: boolean,
+): any;

@@ -15,30 +15,38 @@
  * @interface PriceLimit
  */
 export interface PriceLimit {
-    /**
-     *
-     * @type {string}
-     * @memberof PriceLimit
-     */
-    text: string;
-    /**
-     *
-     * @type {string}
-     * @memberof PriceLimit
-     */
-    unit?: string;
-    /**
-     *
-     * @type {number}
-     * @memberof PriceLimit
-     */
-    value?: number;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PriceLimit
+	 */
+	text: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PriceLimit
+	 */
+	unit?: string;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof PriceLimit
+	 */
+	value?: number;
 }
 /**
  * Check if a given object implements the PriceLimit interface.
  */
-export declare function instanceOfPriceLimit(value: object): value is PriceLimit;
+export declare function instanceOfPriceLimit(
+	value: object,
+): value is PriceLimit;
 export declare function PriceLimitFromJSON(json: any): PriceLimit;
-export declare function PriceLimitFromJSONTyped(json: any, ignoreDiscriminator: boolean): PriceLimit;
+export declare function PriceLimitFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): PriceLimit;
 export declare function PriceLimitToJSON(json: any): PriceLimit;
-export declare function PriceLimitToJSONTyped(value?: PriceLimit | null, ignoreDiscriminator?: boolean): any;
+export declare function PriceLimitToJSONTyped(
+	value?: PriceLimit | null,
+	ignoreDiscriminator?: boolean,
+): any;

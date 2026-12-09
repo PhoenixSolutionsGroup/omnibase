@@ -15,36 +15,44 @@
  * @interface PriceChange
  */
 export interface PriceChange {
-    /**
-     *
-     * @type {string}
-     * @memberof PriceChange
-     */
-    action: string;
-    /**
-     *
-     * @type {string}
-     * @memberof PriceChange
-     */
-    priceId: string;
-    /**
-     *
-     * @type {string}
-     * @memberof PriceChange
-     */
-    productId: string;
-    /**
-     *
-     * @type {string}
-     * @memberof PriceChange
-     */
-    stripeId?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PriceChange
+	 */
+	action: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PriceChange
+	 */
+	priceId: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PriceChange
+	 */
+	productId: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PriceChange
+	 */
+	stripeId?: string;
 }
 /**
  * Check if a given object implements the PriceChange interface.
  */
-export declare function instanceOfPriceChange(value: object): value is PriceChange;
+export declare function instanceOfPriceChange(
+	value: object,
+): value is PriceChange;
 export declare function PriceChangeFromJSON(json: any): PriceChange;
-export declare function PriceChangeFromJSONTyped(json: any, ignoreDiscriminator: boolean): PriceChange;
+export declare function PriceChangeFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): PriceChange;
 export declare function PriceChangeToJSON(json: any): PriceChange;
-export declare function PriceChangeToJSONTyped(value?: PriceChange | null, ignoreDiscriminator?: boolean): any;
+export declare function PriceChangeToJSONTyped(
+	value?: PriceChange | null,
+	ignoreDiscriminator?: boolean,
+): any;

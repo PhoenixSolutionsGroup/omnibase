@@ -23,29 +23,32 @@ const ProductWithStripeIDs_1 = require("./ProductWithStripeIDs");
  * Check if a given object implements the GetProductResponse interface.
  */
 function instanceOfGetProductResponse(value) {
-    if (!("product" in value) || value["product"] === undefined)
-        return false;
-    return true;
+	if (!("product" in value) || value["product"] === undefined) return false;
+	return true;
 }
 function GetProductResponseFromJSON(json) {
-    return GetProductResponseFromJSONTyped(json, false);
+	return GetProductResponseFromJSONTyped(json, false);
 }
 function GetProductResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        product: (0, ProductWithStripeIDs_1.ProductWithStripeIDsFromJSON)(json["product"]),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		product: (0, ProductWithStripeIDs_1.ProductWithStripeIDsFromJSON)(
+			json["product"],
+		),
+	};
 }
 function GetProductResponseToJSON(json) {
-    return GetProductResponseToJSONTyped(json, false);
+	return GetProductResponseToJSONTyped(json, false);
 }
 function GetProductResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        product: (0, ProductWithStripeIDs_1.ProductWithStripeIDsToJSON)(value["product"]),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		product: (0, ProductWithStripeIDs_1.ProductWithStripeIDsToJSON)(
+			value["product"],
+		),
+	};
 }

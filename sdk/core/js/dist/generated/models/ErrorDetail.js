@@ -22,31 +22,31 @@ exports.ErrorDetailToJSONTyped = ErrorDetailToJSONTyped;
  * Check if a given object implements the ErrorDetail interface.
  */
 function instanceOfErrorDetail(value) {
-    return true;
+	return true;
 }
 function ErrorDetailFromJSON(json) {
-    return ErrorDetailFromJSONTyped(json, false);
+	return ErrorDetailFromJSONTyped(json, false);
 }
 function ErrorDetailFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        location: json["location"] == null ? undefined : json["location"],
-        message: json["message"] == null ? undefined : json["message"],
-        value: json["value"] == null ? undefined : json["value"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		location: json["location"] == null ? undefined : json["location"],
+		message: json["message"] == null ? undefined : json["message"],
+		value: json["value"] == null ? undefined : json["value"],
+	};
 }
 function ErrorDetailToJSON(json) {
-    return ErrorDetailToJSONTyped(json, false);
+	return ErrorDetailToJSONTyped(json, false);
 }
 function ErrorDetailToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        location: value["location"],
-        message: value["message"],
-        value: value["value"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		location: value["location"],
+		message: value["message"],
+		value: value["value"],
+	};
 }

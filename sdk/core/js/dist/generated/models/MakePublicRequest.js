@@ -22,29 +22,28 @@ exports.MakePublicRequestToJSONTyped = MakePublicRequestToJSONTyped;
  * Check if a given object implements the MakePublicRequest interface.
  */
 function instanceOfMakePublicRequest(value) {
-    if (!("path" in value) || value["path"] === undefined)
-        return false;
-    return true;
+	if (!("path" in value) || value["path"] === undefined) return false;
+	return true;
 }
 function MakePublicRequestFromJSON(json) {
-    return MakePublicRequestFromJSONTyped(json, false);
+	return MakePublicRequestFromJSONTyped(json, false);
 }
 function MakePublicRequestFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        path: json["path"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		path: json["path"],
+	};
 }
 function MakePublicRequestToJSON(json) {
-    return MakePublicRequestToJSONTyped(json, false);
+	return MakePublicRequestToJSONTyped(json, false);
 }
 function MakePublicRequestToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        path: value["path"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		path: value["path"],
+	};
 }

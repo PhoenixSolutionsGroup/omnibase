@@ -17,36 +17,44 @@ import type { ConfigStatusSummary } from "./ConfigStatusSummary";
  * @interface ConfigStatus
  */
 export interface ConfigStatus {
-    /**
-     *
-     * @type {Array<ConfigStatusEntry>}
-     * @memberof ConfigStatus
-     */
-    drift: Array<ConfigStatusEntry> | null;
-    /**
-     *
-     * @type {Array<ConfigStatusEntry>}
-     * @memberof ConfigStatus
-     */
-    pending: Array<ConfigStatusEntry> | null;
-    /**
-     *
-     * @type {ConfigStatusSummary}
-     * @memberof ConfigStatus
-     */
-    summary: ConfigStatusSummary;
-    /**
-     *
-     * @type {Array<ConfigStatusEntry>}
-     * @memberof ConfigStatus
-     */
-    untracked: Array<ConfigStatusEntry> | null;
+	/**
+	 *
+	 * @type {Array<ConfigStatusEntry>}
+	 * @memberof ConfigStatus
+	 */
+	drift: Array<ConfigStatusEntry> | null;
+	/**
+	 *
+	 * @type {Array<ConfigStatusEntry>}
+	 * @memberof ConfigStatus
+	 */
+	pending: Array<ConfigStatusEntry> | null;
+	/**
+	 *
+	 * @type {ConfigStatusSummary}
+	 * @memberof ConfigStatus
+	 */
+	summary: ConfigStatusSummary;
+	/**
+	 *
+	 * @type {Array<ConfigStatusEntry>}
+	 * @memberof ConfigStatus
+	 */
+	untracked: Array<ConfigStatusEntry> | null;
 }
 /**
  * Check if a given object implements the ConfigStatus interface.
  */
-export declare function instanceOfConfigStatus(value: object): value is ConfigStatus;
+export declare function instanceOfConfigStatus(
+	value: object,
+): value is ConfigStatus;
 export declare function ConfigStatusFromJSON(json: any): ConfigStatus;
-export declare function ConfigStatusFromJSONTyped(json: any, ignoreDiscriminator: boolean): ConfigStatus;
+export declare function ConfigStatusFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ConfigStatus;
 export declare function ConfigStatusToJSON(json: any): ConfigStatus;
-export declare function ConfigStatusToJSONTyped(value?: ConfigStatus | null, ignoreDiscriminator?: boolean): any;
+export declare function ConfigStatusToJSONTyped(
+	value?: ConfigStatus | null,
+	ignoreDiscriminator?: boolean,
+): any;

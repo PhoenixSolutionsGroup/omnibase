@@ -15,24 +15,36 @@
  * @interface MeterCustomerMapping
  */
 export interface MeterCustomerMapping {
-    /**
-     *
-     * @type {string}
-     * @memberof MeterCustomerMapping
-     */
-    eventPayloadKey: string;
-    /**
-     *
-     * @type {string}
-     * @memberof MeterCustomerMapping
-     */
-    type: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof MeterCustomerMapping
+	 */
+	eventPayloadKey: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof MeterCustomerMapping
+	 */
+	type: string;
 }
 /**
  * Check if a given object implements the MeterCustomerMapping interface.
  */
-export declare function instanceOfMeterCustomerMapping(value: object): value is MeterCustomerMapping;
-export declare function MeterCustomerMappingFromJSON(json: any): MeterCustomerMapping;
-export declare function MeterCustomerMappingFromJSONTyped(json: any, ignoreDiscriminator: boolean): MeterCustomerMapping;
-export declare function MeterCustomerMappingToJSON(json: any): MeterCustomerMapping;
-export declare function MeterCustomerMappingToJSONTyped(value?: MeterCustomerMapping | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfMeterCustomerMapping(
+	value: object,
+): value is MeterCustomerMapping;
+export declare function MeterCustomerMappingFromJSON(
+	json: any,
+): MeterCustomerMapping;
+export declare function MeterCustomerMappingFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): MeterCustomerMapping;
+export declare function MeterCustomerMappingToJSON(
+	json: any,
+): MeterCustomerMapping;
+export declare function MeterCustomerMappingToJSONTyped(
+	value?: MeterCustomerMapping | null,
+	ignoreDiscriminator?: boolean,
+): any;

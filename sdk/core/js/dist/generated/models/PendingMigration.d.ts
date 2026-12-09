@@ -15,24 +15,32 @@
  * @interface PendingMigration
  */
 export interface PendingMigration {
-    /**
-     *
-     * @type {string}
-     * @memberof PendingMigration
-     */
-    description: string;
-    /**
-     *
-     * @type {string}
-     * @memberof PendingMigration
-     */
-    version: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PendingMigration
+	 */
+	description: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PendingMigration
+	 */
+	version: string;
 }
 /**
  * Check if a given object implements the PendingMigration interface.
  */
-export declare function instanceOfPendingMigration(value: object): value is PendingMigration;
+export declare function instanceOfPendingMigration(
+	value: object,
+): value is PendingMigration;
 export declare function PendingMigrationFromJSON(json: any): PendingMigration;
-export declare function PendingMigrationFromJSONTyped(json: any, ignoreDiscriminator: boolean): PendingMigration;
+export declare function PendingMigrationFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): PendingMigration;
 export declare function PendingMigrationToJSON(json: any): PendingMigration;
-export declare function PendingMigrationToJSONTyped(value?: PendingMigration | null, ignoreDiscriminator?: boolean): any;
+export declare function PendingMigrationToJSONTyped(
+	value?: PendingMigration | null,
+	ignoreDiscriminator?: boolean,
+): any;

@@ -15,30 +15,42 @@
  * @interface CreateTenantRequest
  */
 export interface CreateTenantRequest {
-    /**
-     *
-     * @type {string}
-     * @memberof CreateTenantRequest
-     */
-    billingEmail: string;
-    /**
-     *
-     * @type {string}
-     * @memberof CreateTenantRequest
-     */
-    name: string;
-    /**
-     *
-     * @type {string}
-     * @memberof CreateTenantRequest
-     */
-    type: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CreateTenantRequest
+	 */
+	billingEmail: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CreateTenantRequest
+	 */
+	name: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CreateTenantRequest
+	 */
+	type: string;
 }
 /**
  * Check if a given object implements the CreateTenantRequest interface.
  */
-export declare function instanceOfCreateTenantRequest(value: object): value is CreateTenantRequest;
-export declare function CreateTenantRequestFromJSON(json: any): CreateTenantRequest;
-export declare function CreateTenantRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTenantRequest;
-export declare function CreateTenantRequestToJSON(json: any): CreateTenantRequest;
-export declare function CreateTenantRequestToJSONTyped(value?: CreateTenantRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfCreateTenantRequest(
+	value: object,
+): value is CreateTenantRequest;
+export declare function CreateTenantRequestFromJSON(
+	json: any,
+): CreateTenantRequest;
+export declare function CreateTenantRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): CreateTenantRequest;
+export declare function CreateTenantRequestToJSON(
+	json: any,
+): CreateTenantRequest;
+export declare function CreateTenantRequestToJSONTyped(
+	value?: CreateTenantRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

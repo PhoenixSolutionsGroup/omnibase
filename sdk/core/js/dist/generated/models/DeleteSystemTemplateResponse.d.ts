@@ -15,18 +15,30 @@
  * @interface DeleteSystemTemplateResponse
  */
 export interface DeleteSystemTemplateResponse {
-    /**
-     *
-     * @type {string}
-     * @memberof DeleteSystemTemplateResponse
-     */
-    message: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof DeleteSystemTemplateResponse
+	 */
+	message: string;
 }
 /**
  * Check if a given object implements the DeleteSystemTemplateResponse interface.
  */
-export declare function instanceOfDeleteSystemTemplateResponse(value: object): value is DeleteSystemTemplateResponse;
-export declare function DeleteSystemTemplateResponseFromJSON(json: any): DeleteSystemTemplateResponse;
-export declare function DeleteSystemTemplateResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): DeleteSystemTemplateResponse;
-export declare function DeleteSystemTemplateResponseToJSON(json: any): DeleteSystemTemplateResponse;
-export declare function DeleteSystemTemplateResponseToJSONTyped(value?: DeleteSystemTemplateResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfDeleteSystemTemplateResponse(
+	value: object,
+): value is DeleteSystemTemplateResponse;
+export declare function DeleteSystemTemplateResponseFromJSON(
+	json: any,
+): DeleteSystemTemplateResponse;
+export declare function DeleteSystemTemplateResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): DeleteSystemTemplateResponse;
+export declare function DeleteSystemTemplateResponseToJSON(
+	json: any,
+): DeleteSystemTemplateResponse;
+export declare function DeleteSystemTemplateResponseToJSONTyped(
+	value?: DeleteSystemTemplateResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

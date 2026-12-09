@@ -22,29 +22,28 @@ exports.DeleteRequestToJSONTyped = DeleteRequestToJSONTyped;
  * Check if a given object implements the DeleteRequest interface.
  */
 function instanceOfDeleteRequest(value) {
-    if (!("userId" in value) || value["userId"] === undefined)
-        return false;
-    return true;
+	if (!("userId" in value) || value["userId"] === undefined) return false;
+	return true;
 }
 function DeleteRequestFromJSON(json) {
-    return DeleteRequestFromJSONTyped(json, false);
+	return DeleteRequestFromJSONTyped(json, false);
 }
 function DeleteRequestFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        userId: json["user_id"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		userId: json["user_id"],
+	};
 }
 function DeleteRequestToJSON(json) {
-    return DeleteRequestToJSONTyped(json, false);
+	return DeleteRequestToJSONTyped(json, false);
 }
 function DeleteRequestToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        user_id: value["userId"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		user_id: value["userId"],
+	};
 }

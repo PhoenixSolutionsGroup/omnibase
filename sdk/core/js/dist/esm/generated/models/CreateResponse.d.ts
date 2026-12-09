@@ -16,24 +16,32 @@ import type { AuthTenantInvite } from "./AuthTenantInvite";
  * @interface CreateResponse
  */
 export interface CreateResponse {
-    /**
-     *
-     * @type {AuthTenantInvite}
-     * @memberof CreateResponse
-     */
-    invite: AuthTenantInvite;
-    /**
-     *
-     * @type {string}
-     * @memberof CreateResponse
-     */
-    message: string;
+	/**
+	 *
+	 * @type {AuthTenantInvite}
+	 * @memberof CreateResponse
+	 */
+	invite: AuthTenantInvite;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CreateResponse
+	 */
+	message: string;
 }
 /**
  * Check if a given object implements the CreateResponse interface.
  */
-export declare function instanceOfCreateResponse(value: object): value is CreateResponse;
+export declare function instanceOfCreateResponse(
+	value: object,
+): value is CreateResponse;
 export declare function CreateResponseFromJSON(json: any): CreateResponse;
-export declare function CreateResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateResponse;
+export declare function CreateResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): CreateResponse;
 export declare function CreateResponseToJSON(json: any): CreateResponse;
-export declare function CreateResponseToJSONTyped(value?: CreateResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function CreateResponseToJSONTyped(
+	value?: CreateResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

@@ -16,30 +16,42 @@ import type { PromotionCodeChange } from "./PromotionCodeChange";
  * @interface PromotionCodeChanges
  */
 export interface PromotionCodeChanges {
-    /**
-     *
-     * @type {Array<PromotionCodeChange>}
-     * @memberof PromotionCodeChanges
-     */
-    created?: Array<PromotionCodeChange> | null;
-    /**
-     *
-     * @type {Array<PromotionCodeChange>}
-     * @memberof PromotionCodeChanges
-     */
-    deactivated?: Array<PromotionCodeChange> | null;
-    /**
-     *
-     * @type {Array<PromotionCodeChange>}
-     * @memberof PromotionCodeChanges
-     */
-    updated?: Array<PromotionCodeChange> | null;
+	/**
+	 *
+	 * @type {Array<PromotionCodeChange>}
+	 * @memberof PromotionCodeChanges
+	 */
+	created?: Array<PromotionCodeChange> | null;
+	/**
+	 *
+	 * @type {Array<PromotionCodeChange>}
+	 * @memberof PromotionCodeChanges
+	 */
+	deactivated?: Array<PromotionCodeChange> | null;
+	/**
+	 *
+	 * @type {Array<PromotionCodeChange>}
+	 * @memberof PromotionCodeChanges
+	 */
+	updated?: Array<PromotionCodeChange> | null;
 }
 /**
  * Check if a given object implements the PromotionCodeChanges interface.
  */
-export declare function instanceOfPromotionCodeChanges(value: object): value is PromotionCodeChanges;
-export declare function PromotionCodeChangesFromJSON(json: any): PromotionCodeChanges;
-export declare function PromotionCodeChangesFromJSONTyped(json: any, ignoreDiscriminator: boolean): PromotionCodeChanges;
-export declare function PromotionCodeChangesToJSON(json: any): PromotionCodeChanges;
-export declare function PromotionCodeChangesToJSONTyped(value?: PromotionCodeChanges | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfPromotionCodeChanges(
+	value: object,
+): value is PromotionCodeChanges;
+export declare function PromotionCodeChangesFromJSON(
+	json: any,
+): PromotionCodeChanges;
+export declare function PromotionCodeChangesFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): PromotionCodeChanges;
+export declare function PromotionCodeChangesToJSON(
+	json: any,
+): PromotionCodeChanges;
+export declare function PromotionCodeChangesToJSONTyped(
+	value?: PromotionCodeChanges | null,
+	ignoreDiscriminator?: boolean,
+): any;

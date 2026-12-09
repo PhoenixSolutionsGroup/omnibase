@@ -13,38 +13,43 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.instanceOfCalculatePriceCostRequest = instanceOfCalculatePriceCostRequest;
+exports.instanceOfCalculatePriceCostRequest =
+	instanceOfCalculatePriceCostRequest;
 exports.CalculatePriceCostRequestFromJSON = CalculatePriceCostRequestFromJSON;
-exports.CalculatePriceCostRequestFromJSONTyped = CalculatePriceCostRequestFromJSONTyped;
+exports.CalculatePriceCostRequestFromJSONTyped =
+	CalculatePriceCostRequestFromJSONTyped;
 exports.CalculatePriceCostRequestToJSON = CalculatePriceCostRequestToJSON;
-exports.CalculatePriceCostRequestToJSONTyped = CalculatePriceCostRequestToJSONTyped;
+exports.CalculatePriceCostRequestToJSONTyped =
+	CalculatePriceCostRequestToJSONTyped;
 /**
  * Check if a given object implements the CalculatePriceCostRequest interface.
  */
 function instanceOfCalculatePriceCostRequest(value) {
-    if (!("quantity" in value) || value["quantity"] === undefined)
-        return false;
-    return true;
+	if (!("quantity" in value) || value["quantity"] === undefined) return false;
+	return true;
 }
 function CalculatePriceCostRequestFromJSON(json) {
-    return CalculatePriceCostRequestFromJSONTyped(json, false);
+	return CalculatePriceCostRequestFromJSONTyped(json, false);
 }
 function CalculatePriceCostRequestFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        quantity: json["quantity"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		quantity: json["quantity"],
+	};
 }
 function CalculatePriceCostRequestToJSON(json) {
-    return CalculatePriceCostRequestToJSONTyped(json, false);
+	return CalculatePriceCostRequestToJSONTyped(json, false);
 }
-function CalculatePriceCostRequestToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        quantity: value["quantity"],
-    };
+function CalculatePriceCostRequestToJSONTyped(
+	value,
+	ignoreDiscriminator = false,
+) {
+	if (value == null) {
+		return value;
+	}
+	return {
+		quantity: value["quantity"],
+	};
 }

@@ -10,39 +10,60 @@
  * Do not edit the class manually.
  */
 import * as runtime from "../runtime";
-import type { DeleteRequest, UpdateUserRoleRequest, UpdateUserRoleResponse, UserResponse } from "../models/index";
+import type {
+	DeleteRequest,
+	UpdateUserRoleRequest,
+	UpdateUserRoleResponse,
+	UserResponse,
+} from "../models/index";
 export interface RemoveTenantUserRequest {
-    deleteRequest: DeleteRequest;
+	deleteRequest: DeleteRequest;
 }
 export interface UpdateTenantUserRoleRequest {
-    updateUserRoleRequest: UpdateUserRoleRequest;
+	updateUserRoleRequest: UpdateUserRoleRequest;
 }
 /**
  *
  */
 export declare class MembersApi extends runtime.BaseAPI {
-    /**
-     * List users in the tenant
-     */
-    listTenantUsersRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<UserResponse>>>;
-    /**
-     * List users in the tenant
-     */
-    listTenantUsers(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<UserResponse>>;
-    /**
-     * Remove a user from the tenant
-     */
-    removeTenantUserRaw(requestParameters: RemoveTenantUserRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>>;
-    /**
-     * Remove a user from the tenant
-     */
-    removeTenantUser(requestParameters: RemoveTenantUserRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
-    /**
-     * Update a tenant user\'s role
-     */
-    updateTenantUserRoleRaw(requestParameters: UpdateTenantUserRoleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateUserRoleResponse>>;
-    /**
-     * Update a tenant user\'s role
-     */
-    updateTenantUserRole(requestParameters: UpdateTenantUserRoleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateUserRoleResponse>;
+	/**
+	 * List users in the tenant
+	 */
+	listTenantUsersRaw(
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<Array<UserResponse>>>;
+	/**
+	 * List users in the tenant
+	 */
+	listTenantUsers(
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<Array<UserResponse>>;
+	/**
+	 * Remove a user from the tenant
+	 */
+	removeTenantUserRaw(
+		requestParameters: RemoveTenantUserRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<any>>;
+	/**
+	 * Remove a user from the tenant
+	 */
+	removeTenantUser(
+		requestParameters: RemoveTenantUserRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<any>;
+	/**
+	 * Update a tenant user\'s role
+	 */
+	updateTenantUserRoleRaw(
+		requestParameters: UpdateTenantUserRoleRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<UpdateUserRoleResponse>>;
+	/**
+	 * Update a tenant user\'s role
+	 */
+	updateTenantUserRole(
+		requestParameters: UpdateTenantUserRoleRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<UpdateUserRoleResponse>;
 }

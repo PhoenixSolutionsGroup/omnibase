@@ -16,50 +16,62 @@ import type { RelationMetadata } from "./RelationMetadata";
  * @interface ParsedNamespaceDefinition
  */
 export interface ParsedNamespaceDefinition {
-    /**
-     *
-     * @type {string}
-     * @memberof ParsedNamespaceDefinition
-     */
-    file: string;
-    /**
-     *
-     * @type {string}
-     * @memberof ParsedNamespaceDefinition
-     */
-    namespace: string;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof ParsedNamespaceDefinition
-     */
-    permits: Array<string> | null;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof ParsedNamespaceDefinition
-     */
-    relations: Array<string> | null;
-    /**
-     *
-     * @type {Array<RelationMetadata>}
-     * @memberof ParsedNamespaceDefinition
-     */
-    relationsMetadata?: Array<RelationMetadata> | null;
-    /**
-     *
-     * @type {{ [key: string]: Array<string> | null; }}
-     * @memberof ParsedNamespaceDefinition
-     */
-    subjectRelations: {
-        [key: string]: Array<string> | null;
-    };
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ParsedNamespaceDefinition
+	 */
+	file: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ParsedNamespaceDefinition
+	 */
+	namespace: string;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof ParsedNamespaceDefinition
+	 */
+	permits: Array<string> | null;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof ParsedNamespaceDefinition
+	 */
+	relations: Array<string> | null;
+	/**
+	 *
+	 * @type {Array<RelationMetadata>}
+	 * @memberof ParsedNamespaceDefinition
+	 */
+	relationsMetadata?: Array<RelationMetadata> | null;
+	/**
+	 *
+	 * @type {{ [key: string]: Array<string> | null; }}
+	 * @memberof ParsedNamespaceDefinition
+	 */
+	subjectRelations: {
+		[key: string]: Array<string> | null;
+	};
 }
 /**
  * Check if a given object implements the ParsedNamespaceDefinition interface.
  */
-export declare function instanceOfParsedNamespaceDefinition(value: object): value is ParsedNamespaceDefinition;
-export declare function ParsedNamespaceDefinitionFromJSON(json: any): ParsedNamespaceDefinition;
-export declare function ParsedNamespaceDefinitionFromJSONTyped(json: any, ignoreDiscriminator: boolean): ParsedNamespaceDefinition;
-export declare function ParsedNamespaceDefinitionToJSON(json: any): ParsedNamespaceDefinition;
-export declare function ParsedNamespaceDefinitionToJSONTyped(value?: ParsedNamespaceDefinition | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfParsedNamespaceDefinition(
+	value: object,
+): value is ParsedNamespaceDefinition;
+export declare function ParsedNamespaceDefinitionFromJSON(
+	json: any,
+): ParsedNamespaceDefinition;
+export declare function ParsedNamespaceDefinitionFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ParsedNamespaceDefinition;
+export declare function ParsedNamespaceDefinitionToJSON(
+	json: any,
+): ParsedNamespaceDefinition;
+export declare function ParsedNamespaceDefinitionToJSONTyped(
+	value?: ParsedNamespaceDefinition | null,
+	ignoreDiscriminator?: boolean,
+): any;

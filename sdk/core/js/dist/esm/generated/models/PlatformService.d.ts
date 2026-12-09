@@ -16,68 +16,76 @@ import type { PlatformIdentity } from "./PlatformIdentity";
  * @interface PlatformService
  */
 export interface PlatformService {
-    /**
-     *
-     * @type {string}
-     * @memberof PlatformService
-     */
-    anonRole?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof PlatformService
-     */
-    authenticatedRole?: string;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof PlatformService
-     */
-    extensions?: Array<string> | null;
-    /**
-     *
-     * @type {PlatformIdentity}
-     * @memberof PlatformService
-     */
-    identity?: PlatformIdentity;
-    /**
-     *
-     * @type {string}
-     * @memberof PlatformService
-     */
-    image: string;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof PlatformService
-     */
-    roles?: Array<string> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof PlatformService
-     */
-    serviceRole?: string;
-    /**
-     *
-     * @type {{ [key: string]: string; }}
-     * @memberof PlatformService
-     */
-    settings?: {
-        [key: string]: string;
-    };
-    /**
-     *
-     * @type {string}
-     * @memberof PlatformService
-     */
-    version: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PlatformService
+	 */
+	anonRole?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PlatformService
+	 */
+	authenticatedRole?: string;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof PlatformService
+	 */
+	extensions?: Array<string> | null;
+	/**
+	 *
+	 * @type {PlatformIdentity}
+	 * @memberof PlatformService
+	 */
+	identity?: PlatformIdentity;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PlatformService
+	 */
+	image: string;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof PlatformService
+	 */
+	roles?: Array<string> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PlatformService
+	 */
+	serviceRole?: string;
+	/**
+	 *
+	 * @type {{ [key: string]: string; }}
+	 * @memberof PlatformService
+	 */
+	settings?: {
+		[key: string]: string;
+	};
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PlatformService
+	 */
+	version: string;
 }
 /**
  * Check if a given object implements the PlatformService interface.
  */
-export declare function instanceOfPlatformService(value: object): value is PlatformService;
+export declare function instanceOfPlatformService(
+	value: object,
+): value is PlatformService;
 export declare function PlatformServiceFromJSON(json: any): PlatformService;
-export declare function PlatformServiceFromJSONTyped(json: any, ignoreDiscriminator: boolean): PlatformService;
+export declare function PlatformServiceFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): PlatformService;
 export declare function PlatformServiceToJSON(json: any): PlatformService;
-export declare function PlatformServiceToJSONTyped(value?: PlatformService | null, ignoreDiscriminator?: boolean): any;
+export declare function PlatformServiceToJSONTyped(
+	value?: PlatformService | null,
+	ignoreDiscriminator?: boolean,
+): any;

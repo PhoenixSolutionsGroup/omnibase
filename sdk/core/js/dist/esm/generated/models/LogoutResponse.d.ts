@@ -15,24 +15,32 @@
  * @interface LogoutResponse
  */
 export interface LogoutResponse {
-    /**
-     *
-     * @type {string}
-     * @memberof LogoutResponse
-     */
-    logoutToken: string;
-    /**
-     *
-     * @type {string}
-     * @memberof LogoutResponse
-     */
-    logoutUrl: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof LogoutResponse
+	 */
+	logoutToken: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof LogoutResponse
+	 */
+	logoutUrl: string;
 }
 /**
  * Check if a given object implements the LogoutResponse interface.
  */
-export declare function instanceOfLogoutResponse(value: object): value is LogoutResponse;
+export declare function instanceOfLogoutResponse(
+	value: object,
+): value is LogoutResponse;
 export declare function LogoutResponseFromJSON(json: any): LogoutResponse;
-export declare function LogoutResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): LogoutResponse;
+export declare function LogoutResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): LogoutResponse;
 export declare function LogoutResponseToJSON(json: any): LogoutResponse;
-export declare function LogoutResponseToJSONTyped(value?: LogoutResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function LogoutResponseToJSONTyped(
+	value?: LogoutResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

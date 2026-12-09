@@ -23,37 +23,41 @@ const ListStripeWebhooksRow_1 = require("./ListStripeWebhooksRow");
  * Check if a given object implements the ListWebhooksResponse interface.
  */
 function instanceOfListWebhooksResponse(value) {
-    if (!("count" in value) || value["count"] === undefined)
-        return false;
-    if (!("webhooks" in value) || value["webhooks"] === undefined)
-        return false;
-    return true;
+	if (!("count" in value) || value["count"] === undefined) return false;
+	if (!("webhooks" in value) || value["webhooks"] === undefined) return false;
+	return true;
 }
 function ListWebhooksResponseFromJSON(json) {
-    return ListWebhooksResponseFromJSONTyped(json, false);
+	return ListWebhooksResponseFromJSONTyped(json, false);
 }
 function ListWebhooksResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        count: json["count"],
-        webhooks: json["webhooks"] == null
-            ? null
-            : json["webhooks"].map(ListStripeWebhooksRow_1.ListStripeWebhooksRowFromJSON),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		count: json["count"],
+		webhooks:
+			json["webhooks"] == null
+				? null
+				: json["webhooks"].map(
+						ListStripeWebhooksRow_1.ListStripeWebhooksRowFromJSON,
+					),
+	};
 }
 function ListWebhooksResponseToJSON(json) {
-    return ListWebhooksResponseToJSONTyped(json, false);
+	return ListWebhooksResponseToJSONTyped(json, false);
 }
 function ListWebhooksResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        count: value["count"],
-        webhooks: value["webhooks"] == null
-            ? null
-            : value["webhooks"].map(ListStripeWebhooksRow_1.ListStripeWebhooksRowToJSON),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		count: value["count"],
+		webhooks:
+			value["webhooks"] == null
+				? null
+				: value["webhooks"].map(
+						ListStripeWebhooksRow_1.ListStripeWebhooksRowToJSON,
+					),
+	};
 }

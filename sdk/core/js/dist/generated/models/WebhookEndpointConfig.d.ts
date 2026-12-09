@@ -15,36 +15,48 @@
  * @interface WebhookEndpointConfig
  */
 export interface WebhookEndpointConfig {
-    /**
-     *
-     * @type {boolean}
-     * @memberof WebhookEndpointConfig
-     */
-    connect?: boolean;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof WebhookEndpointConfig
-     */
-    events: Array<string> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof WebhookEndpointConfig
-     */
-    id: string;
-    /**
-     *
-     * @type {string}
-     * @memberof WebhookEndpointConfig
-     */
-    url: string;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof WebhookEndpointConfig
+	 */
+	connect?: boolean;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof WebhookEndpointConfig
+	 */
+	events: Array<string> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof WebhookEndpointConfig
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof WebhookEndpointConfig
+	 */
+	url: string;
 }
 /**
  * Check if a given object implements the WebhookEndpointConfig interface.
  */
-export declare function instanceOfWebhookEndpointConfig(value: object): value is WebhookEndpointConfig;
-export declare function WebhookEndpointConfigFromJSON(json: any): WebhookEndpointConfig;
-export declare function WebhookEndpointConfigFromJSONTyped(json: any, ignoreDiscriminator: boolean): WebhookEndpointConfig;
-export declare function WebhookEndpointConfigToJSON(json: any): WebhookEndpointConfig;
-export declare function WebhookEndpointConfigToJSONTyped(value?: WebhookEndpointConfig | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfWebhookEndpointConfig(
+	value: object,
+): value is WebhookEndpointConfig;
+export declare function WebhookEndpointConfigFromJSON(
+	json: any,
+): WebhookEndpointConfig;
+export declare function WebhookEndpointConfigFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): WebhookEndpointConfig;
+export declare function WebhookEndpointConfigToJSON(
+	json: any,
+): WebhookEndpointConfig;
+export declare function WebhookEndpointConfigToJSONTyped(
+	value?: WebhookEndpointConfig | null,
+	ignoreDiscriminator?: boolean,
+): any;

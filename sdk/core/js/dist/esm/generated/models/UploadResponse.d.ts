@@ -15,30 +15,38 @@
  * @interface UploadResponse
  */
 export interface UploadResponse {
-    /**
-     *
-     * @type {string}
-     * @memberof UploadResponse
-     */
-    id: string;
-    /**
-     *
-     * @type {string}
-     * @memberof UploadResponse
-     */
-    path: string;
-    /**
-     *
-     * @type {string}
-     * @memberof UploadResponse
-     */
-    uploadUrl: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UploadResponse
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UploadResponse
+	 */
+	path: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UploadResponse
+	 */
+	uploadUrl: string;
 }
 /**
  * Check if a given object implements the UploadResponse interface.
  */
-export declare function instanceOfUploadResponse(value: object): value is UploadResponse;
+export declare function instanceOfUploadResponse(
+	value: object,
+): value is UploadResponse;
 export declare function UploadResponseFromJSON(json: any): UploadResponse;
-export declare function UploadResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): UploadResponse;
+export declare function UploadResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): UploadResponse;
 export declare function UploadResponseToJSON(json: any): UploadResponse;
-export declare function UploadResponseToJSONTyped(value?: UploadResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function UploadResponseToJSONTyped(
+	value?: UploadResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

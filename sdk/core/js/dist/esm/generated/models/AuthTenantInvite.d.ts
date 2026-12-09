@@ -15,66 +15,74 @@
  * @interface AuthTenantInvite
  */
 export interface AuthTenantInvite {
-    /**
-     *
-     * @type {Date}
-     * @memberof AuthTenantInvite
-     */
-    createdAt: Date;
-    /**
-     *
-     * @type {string}
-     * @memberof AuthTenantInvite
-     */
-    email: string;
-    /**
-     *
-     * @type {Date}
-     * @memberof AuthTenantInvite
-     */
-    expiresAt: Date;
-    /**
-     *
-     * @type {string}
-     * @memberof AuthTenantInvite
-     */
-    id: string;
-    /**
-     *
-     * @type {string}
-     * @memberof AuthTenantInvite
-     */
-    inviterId: string;
-    /**
-     *
-     * @type {string}
-     * @memberof AuthTenantInvite
-     */
-    role: string;
-    /**
-     *
-     * @type {string}
-     * @memberof AuthTenantInvite
-     */
-    tenantId: string;
-    /**
-     *
-     * @type {string}
-     * @memberof AuthTenantInvite
-     */
-    token: string;
-    /**
-     *
-     * @type {Date}
-     * @memberof AuthTenantInvite
-     */
-    usedAt: Date | null;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof AuthTenantInvite
+	 */
+	createdAt: Date;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AuthTenantInvite
+	 */
+	email: string;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof AuthTenantInvite
+	 */
+	expiresAt: Date;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AuthTenantInvite
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AuthTenantInvite
+	 */
+	inviterId: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AuthTenantInvite
+	 */
+	role: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AuthTenantInvite
+	 */
+	tenantId: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AuthTenantInvite
+	 */
+	token: string;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof AuthTenantInvite
+	 */
+	usedAt: Date | null;
 }
 /**
  * Check if a given object implements the AuthTenantInvite interface.
  */
-export declare function instanceOfAuthTenantInvite(value: object): value is AuthTenantInvite;
+export declare function instanceOfAuthTenantInvite(
+	value: object,
+): value is AuthTenantInvite;
 export declare function AuthTenantInviteFromJSON(json: any): AuthTenantInvite;
-export declare function AuthTenantInviteFromJSONTyped(json: any, ignoreDiscriminator: boolean): AuthTenantInvite;
+export declare function AuthTenantInviteFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): AuthTenantInvite;
 export declare function AuthTenantInviteToJSON(json: any): AuthTenantInvite;
-export declare function AuthTenantInviteToJSONTyped(value?: AuthTenantInvite | null, ignoreDiscriminator?: boolean): any;
+export declare function AuthTenantInviteToJSONTyped(
+	value?: AuthTenantInvite | null,
+	ignoreDiscriminator?: boolean,
+): any;

@@ -17,62 +17,68 @@ import type { Price } from "./Price";
  * @interface Product
  */
 export interface Product {
-    /**
-     *
-     * @type {string}
-     * @memberof Product
-     */
-    description?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof Product
-     */
-    id: string;
-    /**
-     *
-     * @type {{ [key: string]: string; }}
-     * @memberof Product
-     */
-    metadata?: {
-        [key: string]: string;
-    };
-    /**
-     *
-     * @type {string}
-     * @memberof Product
-     */
-    name: string;
-    /**
-     *
-     * @type {Array<Price>}
-     * @memberof Product
-     */
-    prices: Array<Price> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof Product
-     */
-    stripeId?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof Product
-     */
-    type?: string;
-    /**
-     *
-     * @type {ProductUI}
-     * @memberof Product
-     */
-    ui?: ProductUI;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Product
+	 */
+	description?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Product
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {{ [key: string]: string; }}
+	 * @memberof Product
+	 */
+	metadata?: {
+		[key: string]: string;
+	};
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Product
+	 */
+	name: string;
+	/**
+	 *
+	 * @type {Array<Price>}
+	 * @memberof Product
+	 */
+	prices: Array<Price> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Product
+	 */
+	stripeId?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Product
+	 */
+	type?: string;
+	/**
+	 *
+	 * @type {ProductUI}
+	 * @memberof Product
+	 */
+	ui?: ProductUI;
 }
 /**
  * Check if a given object implements the Product interface.
  */
 export declare function instanceOfProduct(value: object): value is Product;
 export declare function ProductFromJSON(json: any): Product;
-export declare function ProductFromJSONTyped(json: any, ignoreDiscriminator: boolean): Product;
+export declare function ProductFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): Product;
 export declare function ProductToJSON(json: any): Product;
-export declare function ProductToJSONTyped(value?: Product | null, ignoreDiscriminator?: boolean): any;
+export declare function ProductToJSONTyped(
+	value?: Product | null,
+	ignoreDiscriminator?: boolean,
+): any;

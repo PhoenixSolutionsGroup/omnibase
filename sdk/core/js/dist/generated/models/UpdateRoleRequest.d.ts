@@ -15,18 +15,26 @@
  * @interface UpdateRoleRequest
  */
 export interface UpdateRoleRequest {
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof UpdateRoleRequest
-     */
-    permissions: Array<string> | null;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof UpdateRoleRequest
+	 */
+	permissions: Array<string> | null;
 }
 /**
  * Check if a given object implements the UpdateRoleRequest interface.
  */
-export declare function instanceOfUpdateRoleRequest(value: object): value is UpdateRoleRequest;
+export declare function instanceOfUpdateRoleRequest(
+	value: object,
+): value is UpdateRoleRequest;
 export declare function UpdateRoleRequestFromJSON(json: any): UpdateRoleRequest;
-export declare function UpdateRoleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateRoleRequest;
+export declare function UpdateRoleRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): UpdateRoleRequest;
 export declare function UpdateRoleRequestToJSON(json: any): UpdateRoleRequest;
-export declare function UpdateRoleRequestToJSONTyped(value?: UpdateRoleRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function UpdateRoleRequestToJSONTyped(
+	value?: UpdateRoleRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

@@ -15,18 +15,28 @@
  * @interface MeterValueSettings
  */
 export interface MeterValueSettings {
-    /**
-     *
-     * @type {string}
-     * @memberof MeterValueSettings
-     */
-    eventPayloadKey: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof MeterValueSettings
+	 */
+	eventPayloadKey: string;
 }
 /**
  * Check if a given object implements the MeterValueSettings interface.
  */
-export declare function instanceOfMeterValueSettings(value: object): value is MeterValueSettings;
-export declare function MeterValueSettingsFromJSON(json: any): MeterValueSettings;
-export declare function MeterValueSettingsFromJSONTyped(json: any, ignoreDiscriminator: boolean): MeterValueSettings;
+export declare function instanceOfMeterValueSettings(
+	value: object,
+): value is MeterValueSettings;
+export declare function MeterValueSettingsFromJSON(
+	json: any,
+): MeterValueSettings;
+export declare function MeterValueSettingsFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): MeterValueSettings;
 export declare function MeterValueSettingsToJSON(json: any): MeterValueSettings;
-export declare function MeterValueSettingsToJSONTyped(value?: MeterValueSettings | null, ignoreDiscriminator?: boolean): any;
+export declare function MeterValueSettingsToJSONTyped(
+	value?: MeterValueSettings | null,
+	ignoreDiscriminator?: boolean,
+): any;

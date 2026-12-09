@@ -15,18 +15,30 @@
  * @interface ArchiveAllInputBody
  */
 export interface ArchiveAllInputBody {
-    /**
-     *
-     * @type {boolean}
-     * @memberof ArchiveAllInputBody
-     */
-    force?: boolean;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof ArchiveAllInputBody
+	 */
+	force?: boolean;
 }
 /**
  * Check if a given object implements the ArchiveAllInputBody interface.
  */
-export declare function instanceOfArchiveAllInputBody(value: object): value is ArchiveAllInputBody;
-export declare function ArchiveAllInputBodyFromJSON(json: any): ArchiveAllInputBody;
-export declare function ArchiveAllInputBodyFromJSONTyped(json: any, ignoreDiscriminator: boolean): ArchiveAllInputBody;
-export declare function ArchiveAllInputBodyToJSON(json: any): ArchiveAllInputBody;
-export declare function ArchiveAllInputBodyToJSONTyped(value?: ArchiveAllInputBody | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfArchiveAllInputBody(
+	value: object,
+): value is ArchiveAllInputBody;
+export declare function ArchiveAllInputBodyFromJSON(
+	json: any,
+): ArchiveAllInputBody;
+export declare function ArchiveAllInputBodyFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ArchiveAllInputBody;
+export declare function ArchiveAllInputBodyToJSON(
+	json: any,
+): ArchiveAllInputBody;
+export declare function ArchiveAllInputBodyToJSONTyped(
+	value?: ArchiveAllInputBody | null,
+	ignoreDiscriminator?: boolean,
+): any;

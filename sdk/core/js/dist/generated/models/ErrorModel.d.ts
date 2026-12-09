@@ -16,48 +16,56 @@ import type { ErrorDetail } from "./ErrorDetail";
  * @interface ErrorModel
  */
 export interface ErrorModel {
-    /**
-     * A human-readable explanation specific to this occurrence of the problem.
-     * @type {string}
-     * @memberof ErrorModel
-     */
-    detail?: string;
-    /**
-     * Optional list of individual error details
-     * @type {Array<ErrorDetail>}
-     * @memberof ErrorModel
-     */
-    errors?: Array<ErrorDetail> | null;
-    /**
-     * A URI reference that identifies the specific occurrence of the problem.
-     * @type {string}
-     * @memberof ErrorModel
-     */
-    instance?: string;
-    /**
-     * HTTP status code
-     * @type {number}
-     * @memberof ErrorModel
-     */
-    status?: number;
-    /**
-     * A short, human-readable summary of the problem type. This value should not change between occurrences of the error.
-     * @type {string}
-     * @memberof ErrorModel
-     */
-    title?: string;
-    /**
-     * A URI reference to human-readable documentation for the error.
-     * @type {string}
-     * @memberof ErrorModel
-     */
-    type?: string;
+	/**
+	 * A human-readable explanation specific to this occurrence of the problem.
+	 * @type {string}
+	 * @memberof ErrorModel
+	 */
+	detail?: string;
+	/**
+	 * Optional list of individual error details
+	 * @type {Array<ErrorDetail>}
+	 * @memberof ErrorModel
+	 */
+	errors?: Array<ErrorDetail> | null;
+	/**
+	 * A URI reference that identifies the specific occurrence of the problem.
+	 * @type {string}
+	 * @memberof ErrorModel
+	 */
+	instance?: string;
+	/**
+	 * HTTP status code
+	 * @type {number}
+	 * @memberof ErrorModel
+	 */
+	status?: number;
+	/**
+	 * A short, human-readable summary of the problem type. This value should not change between occurrences of the error.
+	 * @type {string}
+	 * @memberof ErrorModel
+	 */
+	title?: string;
+	/**
+	 * A URI reference to human-readable documentation for the error.
+	 * @type {string}
+	 * @memberof ErrorModel
+	 */
+	type?: string;
 }
 /**
  * Check if a given object implements the ErrorModel interface.
  */
-export declare function instanceOfErrorModel(value: object): value is ErrorModel;
+export declare function instanceOfErrorModel(
+	value: object,
+): value is ErrorModel;
 export declare function ErrorModelFromJSON(json: any): ErrorModel;
-export declare function ErrorModelFromJSONTyped(json: any, ignoreDiscriminator: boolean): ErrorModel;
+export declare function ErrorModelFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ErrorModel;
 export declare function ErrorModelToJSON(json: any): ErrorModel;
-export declare function ErrorModelToJSONTyped(value?: ErrorModel | null, ignoreDiscriminator?: boolean): any;
+export declare function ErrorModelToJSONTyped(
+	value?: ErrorModel | null,
+	ignoreDiscriminator?: boolean,
+): any;

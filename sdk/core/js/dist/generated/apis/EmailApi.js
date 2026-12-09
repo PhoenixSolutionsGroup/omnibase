@@ -12,48 +12,95 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    var desc = Object.getOwnPropertyDescriptor(m, k);
-    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-      desc = { enumerable: true, get: function() { return m[k]; } };
-    }
-    Object.defineProperty(o, k2, desc);
-}) : (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-}));
-var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
-    Object.defineProperty(o, "default", { enumerable: true, value: v });
-}) : function(o, v) {
-    o["default"] = v;
-});
-var __importStar = (this && this.__importStar) || (function () {
-    var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function (o) {
-            var ar = [];
-            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
-            return ar;
-        };
-        return ownKeys(o);
-    };
-    return function (mod) {
-        if (mod && mod.__esModule) return mod;
-        var result = {};
-        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
-        __setModuleDefault(result, mod);
-        return result;
-    };
-})();
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
+var __createBinding =
+	(this && this.__createBinding) ||
+	(Object.create
+		? function (o, m, k, k2) {
+				if (k2 === undefined) k2 = k;
+				var desc = Object.getOwnPropertyDescriptor(m, k);
+				if (
+					!desc ||
+					("get" in desc ? !m.__esModule : desc.writable || desc.configurable)
+				) {
+					desc = {
+						enumerable: true,
+						get: function () {
+							return m[k];
+						},
+					};
+				}
+				Object.defineProperty(o, k2, desc);
+			}
+		: function (o, m, k, k2) {
+				if (k2 === undefined) k2 = k;
+				o[k2] = m[k];
+			});
+var __setModuleDefault =
+	(this && this.__setModuleDefault) ||
+	(Object.create
+		? function (o, v) {
+				Object.defineProperty(o, "default", { enumerable: true, value: v });
+			}
+		: function (o, v) {
+				o["default"] = v;
+			});
+var __importStar =
+	(this && this.__importStar) ||
+	(function () {
+		var ownKeys = function (o) {
+			ownKeys =
+				Object.getOwnPropertyNames ||
+				function (o) {
+					var ar = [];
+					for (var k in o)
+						if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+					return ar;
+				};
+			return ownKeys(o);
+		};
+		return function (mod) {
+			if (mod && mod.__esModule) return mod;
+			var result = {};
+			if (mod != null)
+				for (var k = ownKeys(mod), i = 0; i < k.length; i++)
+					if (k[i] !== "default") __createBinding(result, mod, k[i]);
+			__setModuleDefault(result, mod);
+			return result;
+		};
+	})();
+var __awaiter =
+	(this && this.__awaiter) ||
+	function (thisArg, _arguments, P, generator) {
+		function adopt(value) {
+			return value instanceof P
+				? value
+				: new P(function (resolve) {
+						resolve(value);
+					});
+		}
+		return new (P || (P = Promise))(function (resolve, reject) {
+			function fulfilled(value) {
+				try {
+					step(generator.next(value));
+				} catch (e) {
+					reject(e);
+				}
+			}
+			function rejected(value) {
+				try {
+					step(generator["throw"](value));
+				} catch (e) {
+					reject(e);
+				}
+			}
+			function step(result) {
+				result.done
+					? resolve(result.value)
+					: adopt(result.value).then(fulfilled, rejected);
+			}
+			step((generator = generator.apply(thisArg, _arguments || [])).next());
+		});
+	};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.EmailApi = void 0;
 const runtime = __importStar(require("../runtime"));
@@ -62,407 +109,531 @@ const index_1 = require("../models/index");
  *
  */
 class EmailApi extends runtime.BaseAPI {
-    /**
-     * Create or update email template
-     */
-    createOrUpdateEmailTemplateRaw(requestParameters, initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            if (requestParameters["upsertTemplateRequest"] == null) {
-                throw new runtime.RequiredError("upsertTemplateRequest", 'Required parameter "upsertTemplateRequest" was null or undefined when calling createOrUpdateEmailTemplate().');
-            }
-            const queryParameters = {};
-            const headerParameters = {};
-            headerParameters["Content-Type"] = "application/json";
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-Service-Key"] =
-                    yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
-            }
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-App-Key"] =
-                    yield this.configuration.apiKey("X-App-Key"); // AppKeyAuth authentication
-            }
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-Session-Token"] =
-                    yield this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
-            }
-            let urlPath = `/api/v1/email/templates`;
-            const response = yield this.request({
-                path: urlPath,
-                method: "POST",
-                headers: headerParameters,
-                query: queryParameters,
-                body: (0, index_1.UpsertTemplateRequestToJSON)(requestParameters["upsertTemplateRequest"]),
-            }, initOverrides);
-            return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.UpsertTemplateResponseFromJSON)(jsonValue));
-        });
-    }
-    /**
-     * Create or update email template
-     */
-    createOrUpdateEmailTemplate(requestParameters, initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const response = yield this.createOrUpdateEmailTemplateRaw(requestParameters, initOverrides);
-            return yield response.value();
-        });
-    }
-    /**
-     * Create or update a system email template
-     */
-    createOrUpdateSystemEmailTemplateRaw(requestParameters, initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            if (requestParameters["upsertSystemTemplateRequest"] == null) {
-                throw new runtime.RequiredError("upsertSystemTemplateRequest", 'Required parameter "upsertSystemTemplateRequest" was null or undefined when calling createOrUpdateSystemEmailTemplate().');
-            }
-            const queryParameters = {};
-            const headerParameters = {};
-            headerParameters["Content-Type"] = "application/json";
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-Service-Key"] =
-                    yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
-            }
-            let urlPath = `/api/v1/email/system-templates`;
-            const response = yield this.request({
-                path: urlPath,
-                method: "POST",
-                headers: headerParameters,
-                query: queryParameters,
-                body: (0, index_1.UpsertSystemTemplateRequestToJSON)(requestParameters["upsertSystemTemplateRequest"]),
-            }, initOverrides);
-            return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.UpsertSystemTemplateResponseFromJSON)(jsonValue));
-        });
-    }
-    /**
-     * Create or update a system email template
-     */
-    createOrUpdateSystemEmailTemplate(requestParameters, initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const response = yield this.createOrUpdateSystemEmailTemplateRaw(requestParameters, initOverrides);
-            return yield response.value();
-        });
-    }
-    /**
-     * Delete email template
-     */
-    deleteEmailTemplateRaw(requestParameters, initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            if (requestParameters["type"] == null) {
-                throw new runtime.RequiredError("type", 'Required parameter "type" was null or undefined when calling deleteEmailTemplate().');
-            }
-            const queryParameters = {};
-            const headerParameters = {};
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-Service-Key"] =
-                    yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
-            }
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-App-Key"] =
-                    yield this.configuration.apiKey("X-App-Key"); // AppKeyAuth authentication
-            }
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-Session-Token"] =
-                    yield this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
-            }
-            let urlPath = `/api/v1/email/templates/{type}`;
-            urlPath = urlPath.replace(`{${"type"}}`, encodeURIComponent(String(requestParameters["type"])));
-            const response = yield this.request({
-                path: urlPath,
-                method: "DELETE",
-                headers: headerParameters,
-                query: queryParameters,
-            }, initOverrides);
-            return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DeleteTemplateResponseFromJSON)(jsonValue));
-        });
-    }
-    /**
-     * Delete email template
-     */
-    deleteEmailTemplate(requestParameters, initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const response = yield this.deleteEmailTemplateRaw(requestParameters, initOverrides);
-            return yield response.value();
-        });
-    }
-    /**
-     * Delete a system email template
-     */
-    deleteSystemEmailTemplateRaw(requestParameters, initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            if (requestParameters["name"] == null) {
-                throw new runtime.RequiredError("name", 'Required parameter "name" was null or undefined when calling deleteSystemEmailTemplate().');
-            }
-            const queryParameters = {};
-            const headerParameters = {};
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-Service-Key"] =
-                    yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
-            }
-            let urlPath = `/api/v1/email/system-templates/{name}`;
-            urlPath = urlPath.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters["name"])));
-            const response = yield this.request({
-                path: urlPath,
-                method: "DELETE",
-                headers: headerParameters,
-                query: queryParameters,
-            }, initOverrides);
-            return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DeleteSystemTemplateResponseFromJSON)(jsonValue));
-        });
-    }
-    /**
-     * Delete a system email template
-     */
-    deleteSystemEmailTemplate(requestParameters, initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const response = yield this.deleteSystemEmailTemplateRaw(requestParameters, initOverrides);
-            return yield response.value();
-        });
-    }
-    /**
-     * Get all email templates
-     */
-    getEmailTemplatesRaw(initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const queryParameters = {};
-            const headerParameters = {};
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-Service-Key"] =
-                    yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
-            }
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-App-Key"] =
-                    yield this.configuration.apiKey("X-App-Key"); // AppKeyAuth authentication
-            }
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-Session-Token"] =
-                    yield this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
-            }
-            let urlPath = `/api/v1/email/templates`;
-            const response = yield this.request({
-                path: urlPath,
-                method: "GET",
-                headers: headerParameters,
-                query: queryParameters,
-            }, initOverrides);
-            return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ListTemplatesResponseFromJSON)(jsonValue));
-        });
-    }
-    /**
-     * Get all email templates
-     */
-    getEmailTemplates(initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const response = yield this.getEmailTemplatesRaw(initOverrides);
-            return yield response.value();
-        });
-    }
-    /**
-     * Get all system email templates
-     */
-    getSystemEmailTemplatesRaw(initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const queryParameters = {};
-            const headerParameters = {};
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-Service-Key"] =
-                    yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
-            }
-            let urlPath = `/api/v1/email/system-templates`;
-            const response = yield this.request({
-                path: urlPath,
-                method: "GET",
-                headers: headerParameters,
-                query: queryParameters,
-            }, initOverrides);
-            return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ListSystemTemplatesResponseFromJSON)(jsonValue));
-        });
-    }
-    /**
-     * Get all system email templates
-     */
-    getSystemEmailTemplates(initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const response = yield this.getSystemEmailTemplatesRaw(initOverrides);
-            return yield response.value();
-        });
-    }
-    /**
-     * Send an email using an app template
-     */
-    sendEmailRaw(requestParameters, initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            if (requestParameters["sendTemplateRequest"] == null) {
-                throw new runtime.RequiredError("sendTemplateRequest", 'Required parameter "sendTemplateRequest" was null or undefined when calling sendEmail().');
-            }
-            const queryParameters = {};
-            const headerParameters = {};
-            headerParameters["Content-Type"] = "application/json";
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-Service-Key"] =
-                    yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
-            }
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-App-Key"] =
-                    yield this.configuration.apiKey("X-App-Key"); // AppKeyAuth authentication
-            }
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-Session-Token"] =
-                    yield this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
-            }
-            let urlPath = `/api/v1/email/send`;
-            const response = yield this.request({
-                path: urlPath,
-                method: "POST",
-                headers: headerParameters,
-                query: queryParameters,
-                body: (0, index_1.SendTemplateRequestToJSON)(requestParameters["sendTemplateRequest"]),
-            }, initOverrides);
-            return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SendResponseFromJSON)(jsonValue));
-        });
-    }
-    /**
-     * Send an email using an app template
-     */
-    sendEmail(requestParameters, initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const response = yield this.sendEmailRaw(requestParameters, initOverrides);
-            return yield response.value();
-        });
-    }
-    /**
-     * Send a raw HTML email
-     */
-    sendEmailHTMLRaw(requestParameters, initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            if (requestParameters["sendHTMLRequest"] == null) {
-                throw new runtime.RequiredError("sendHTMLRequest", 'Required parameter "sendHTMLRequest" was null or undefined when calling sendEmailHTML().');
-            }
-            const queryParameters = {};
-            const headerParameters = {};
-            headerParameters["Content-Type"] = "application/json";
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-Service-Key"] =
-                    yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
-            }
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-App-Key"] =
-                    yield this.configuration.apiKey("X-App-Key"); // AppKeyAuth authentication
-            }
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-Session-Token"] =
-                    yield this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
-            }
-            let urlPath = `/api/v1/email/send/html`;
-            const response = yield this.request({
-                path: urlPath,
-                method: "POST",
-                headers: headerParameters,
-                query: queryParameters,
-                body: (0, index_1.SendHTMLRequestToJSON)(requestParameters["sendHTMLRequest"]),
-            }, initOverrides);
-            return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SendResponseFromJSON)(jsonValue));
-        });
-    }
-    /**
-     * Send a raw HTML email
-     */
-    sendEmailHTML(requestParameters, initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const response = yield this.sendEmailHTMLRaw(requestParameters, initOverrides);
-            return yield response.value();
-        });
-    }
-    /**
-     * Serve an email template file
-     */
-    serveEmailTemplateRaw(requestParameters, initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            if (requestParameters["templateName"] == null) {
-                throw new runtime.RequiredError("templateName", 'Required parameter "templateName" was null or undefined when calling serveEmailTemplate().');
-            }
-            if (requestParameters["type"] == null) {
-                throw new runtime.RequiredError("type", 'Required parameter "type" was null or undefined when calling serveEmailTemplate().');
-            }
-            const queryParameters = {};
-            const headerParameters = {};
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-Service-Key"] =
-                    yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
-            }
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-App-Key"] =
-                    yield this.configuration.apiKey("X-App-Key"); // AppKeyAuth authentication
-            }
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-Session-Token"] =
-                    yield this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
-            }
-            let urlPath = `/api/v1/email/templates/{template_name}/{type}`;
-            urlPath = urlPath.replace(`{${"template_name"}}`, encodeURIComponent(String(requestParameters["templateName"])));
-            urlPath = urlPath.replace(`{${"type"}}`, encodeURIComponent(String(requestParameters["type"])));
-            const response = yield this.request({
-                path: urlPath,
-                method: "GET",
-                headers: headerParameters,
-                query: queryParameters,
-            }, initOverrides);
-            if (this.isJsonMime(response.headers.get("content-type"))) {
-                return new runtime.JSONApiResponse(response);
-            }
-            else {
-                return new runtime.TextApiResponse(response);
-            }
-        });
-    }
-    /**
-     * Serve an email template file
-     */
-    serveEmailTemplate(requestParameters, initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const response = yield this.serveEmailTemplateRaw(requestParameters, initOverrides);
-            return yield response.value();
-        });
-    }
-    /**
-     * Serve a system email template file
-     */
-    serveSystemEmailTemplateRaw(requestParameters, initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            if (requestParameters["name"] == null) {
-                throw new runtime.RequiredError("name", 'Required parameter "name" was null or undefined when calling serveSystemEmailTemplate().');
-            }
-            if (requestParameters["type"] == null) {
-                throw new runtime.RequiredError("type", 'Required parameter "type" was null or undefined when calling serveSystemEmailTemplate().');
-            }
-            const queryParameters = {};
-            const headerParameters = {};
-            if (this.configuration && this.configuration.apiKey) {
-                headerParameters["X-Service-Key"] =
-                    yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
-            }
-            let urlPath = `/api/v1/email/system-templates/{name}/{type}`;
-            urlPath = urlPath.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters["name"])));
-            urlPath = urlPath.replace(`{${"type"}}`, encodeURIComponent(String(requestParameters["type"])));
-            const response = yield this.request({
-                path: urlPath,
-                method: "GET",
-                headers: headerParameters,
-                query: queryParameters,
-            }, initOverrides);
-            if (this.isJsonMime(response.headers.get("content-type"))) {
-                return new runtime.JSONApiResponse(response);
-            }
-            else {
-                return new runtime.TextApiResponse(response);
-            }
-        });
-    }
-    /**
-     * Serve a system email template file
-     */
-    serveSystemEmailTemplate(requestParameters, initOverrides) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const response = yield this.serveSystemEmailTemplateRaw(requestParameters, initOverrides);
-            return yield response.value();
-        });
-    }
+	/**
+	 * Create or update email template
+	 */
+	createOrUpdateEmailTemplateRaw(requestParameters, initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			if (requestParameters["upsertTemplateRequest"] == null) {
+				throw new runtime.RequiredError(
+					"upsertTemplateRequest",
+					'Required parameter "upsertTemplateRequest" was null or undefined when calling createOrUpdateEmailTemplate().',
+				);
+			}
+			const queryParameters = {};
+			const headerParameters = {};
+			headerParameters["Content-Type"] = "application/json";
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-Service-Key"] =
+					yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
+			}
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-App-Key"] =
+					yield this.configuration.apiKey("X-App-Key"); // AppKeyAuth authentication
+			}
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-Session-Token"] =
+					yield this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
+			}
+			let urlPath = `/api/v1/email/templates`;
+			const response = yield this.request(
+				{
+					path: urlPath,
+					method: "POST",
+					headers: headerParameters,
+					query: queryParameters,
+					body: (0, index_1.UpsertTemplateRequestToJSON)(
+						requestParameters["upsertTemplateRequest"],
+					),
+				},
+				initOverrides,
+			);
+			return new runtime.JSONApiResponse(response, (jsonValue) =>
+				(0, index_1.UpsertTemplateResponseFromJSON)(jsonValue),
+			);
+		});
+	}
+	/**
+	 * Create or update email template
+	 */
+	createOrUpdateEmailTemplate(requestParameters, initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			const response = yield this.createOrUpdateEmailTemplateRaw(
+				requestParameters,
+				initOverrides,
+			);
+			return yield response.value();
+		});
+	}
+	/**
+	 * Create or update a system email template
+	 */
+	createOrUpdateSystemEmailTemplateRaw(requestParameters, initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			if (requestParameters["upsertSystemTemplateRequest"] == null) {
+				throw new runtime.RequiredError(
+					"upsertSystemTemplateRequest",
+					'Required parameter "upsertSystemTemplateRequest" was null or undefined when calling createOrUpdateSystemEmailTemplate().',
+				);
+			}
+			const queryParameters = {};
+			const headerParameters = {};
+			headerParameters["Content-Type"] = "application/json";
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-Service-Key"] =
+					yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
+			}
+			let urlPath = `/api/v1/email/system-templates`;
+			const response = yield this.request(
+				{
+					path: urlPath,
+					method: "POST",
+					headers: headerParameters,
+					query: queryParameters,
+					body: (0, index_1.UpsertSystemTemplateRequestToJSON)(
+						requestParameters["upsertSystemTemplateRequest"],
+					),
+				},
+				initOverrides,
+			);
+			return new runtime.JSONApiResponse(response, (jsonValue) =>
+				(0, index_1.UpsertSystemTemplateResponseFromJSON)(jsonValue),
+			);
+		});
+	}
+	/**
+	 * Create or update a system email template
+	 */
+	createOrUpdateSystemEmailTemplate(requestParameters, initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			const response = yield this.createOrUpdateSystemEmailTemplateRaw(
+				requestParameters,
+				initOverrides,
+			);
+			return yield response.value();
+		});
+	}
+	/**
+	 * Delete email template
+	 */
+	deleteEmailTemplateRaw(requestParameters, initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			if (requestParameters["type"] == null) {
+				throw new runtime.RequiredError(
+					"type",
+					'Required parameter "type" was null or undefined when calling deleteEmailTemplate().',
+				);
+			}
+			const queryParameters = {};
+			const headerParameters = {};
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-Service-Key"] =
+					yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
+			}
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-App-Key"] =
+					yield this.configuration.apiKey("X-App-Key"); // AppKeyAuth authentication
+			}
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-Session-Token"] =
+					yield this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
+			}
+			let urlPath = `/api/v1/email/templates/{type}`;
+			urlPath = urlPath.replace(
+				`{${"type"}}`,
+				encodeURIComponent(String(requestParameters["type"])),
+			);
+			const response = yield this.request(
+				{
+					path: urlPath,
+					method: "DELETE",
+					headers: headerParameters,
+					query: queryParameters,
+				},
+				initOverrides,
+			);
+			return new runtime.JSONApiResponse(response, (jsonValue) =>
+				(0, index_1.DeleteTemplateResponseFromJSON)(jsonValue),
+			);
+		});
+	}
+	/**
+	 * Delete email template
+	 */
+	deleteEmailTemplate(requestParameters, initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			const response = yield this.deleteEmailTemplateRaw(
+				requestParameters,
+				initOverrides,
+			);
+			return yield response.value();
+		});
+	}
+	/**
+	 * Delete a system email template
+	 */
+	deleteSystemEmailTemplateRaw(requestParameters, initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			if (requestParameters["name"] == null) {
+				throw new runtime.RequiredError(
+					"name",
+					'Required parameter "name" was null or undefined when calling deleteSystemEmailTemplate().',
+				);
+			}
+			const queryParameters = {};
+			const headerParameters = {};
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-Service-Key"] =
+					yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
+			}
+			let urlPath = `/api/v1/email/system-templates/{name}`;
+			urlPath = urlPath.replace(
+				`{${"name"}}`,
+				encodeURIComponent(String(requestParameters["name"])),
+			);
+			const response = yield this.request(
+				{
+					path: urlPath,
+					method: "DELETE",
+					headers: headerParameters,
+					query: queryParameters,
+				},
+				initOverrides,
+			);
+			return new runtime.JSONApiResponse(response, (jsonValue) =>
+				(0, index_1.DeleteSystemTemplateResponseFromJSON)(jsonValue),
+			);
+		});
+	}
+	/**
+	 * Delete a system email template
+	 */
+	deleteSystemEmailTemplate(requestParameters, initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			const response = yield this.deleteSystemEmailTemplateRaw(
+				requestParameters,
+				initOverrides,
+			);
+			return yield response.value();
+		});
+	}
+	/**
+	 * Get all email templates
+	 */
+	getEmailTemplatesRaw(initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			const queryParameters = {};
+			const headerParameters = {};
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-Service-Key"] =
+					yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
+			}
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-App-Key"] =
+					yield this.configuration.apiKey("X-App-Key"); // AppKeyAuth authentication
+			}
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-Session-Token"] =
+					yield this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
+			}
+			let urlPath = `/api/v1/email/templates`;
+			const response = yield this.request(
+				{
+					path: urlPath,
+					method: "GET",
+					headers: headerParameters,
+					query: queryParameters,
+				},
+				initOverrides,
+			);
+			return new runtime.JSONApiResponse(response, (jsonValue) =>
+				(0, index_1.ListTemplatesResponseFromJSON)(jsonValue),
+			);
+		});
+	}
+	/**
+	 * Get all email templates
+	 */
+	getEmailTemplates(initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			const response = yield this.getEmailTemplatesRaw(initOverrides);
+			return yield response.value();
+		});
+	}
+	/**
+	 * Get all system email templates
+	 */
+	getSystemEmailTemplatesRaw(initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			const queryParameters = {};
+			const headerParameters = {};
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-Service-Key"] =
+					yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
+			}
+			let urlPath = `/api/v1/email/system-templates`;
+			const response = yield this.request(
+				{
+					path: urlPath,
+					method: "GET",
+					headers: headerParameters,
+					query: queryParameters,
+				},
+				initOverrides,
+			);
+			return new runtime.JSONApiResponse(response, (jsonValue) =>
+				(0, index_1.ListSystemTemplatesResponseFromJSON)(jsonValue),
+			);
+		});
+	}
+	/**
+	 * Get all system email templates
+	 */
+	getSystemEmailTemplates(initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			const response = yield this.getSystemEmailTemplatesRaw(initOverrides);
+			return yield response.value();
+		});
+	}
+	/**
+	 * Send an email using an app template
+	 */
+	sendEmailRaw(requestParameters, initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			if (requestParameters["sendTemplateRequest"] == null) {
+				throw new runtime.RequiredError(
+					"sendTemplateRequest",
+					'Required parameter "sendTemplateRequest" was null or undefined when calling sendEmail().',
+				);
+			}
+			const queryParameters = {};
+			const headerParameters = {};
+			headerParameters["Content-Type"] = "application/json";
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-Service-Key"] =
+					yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
+			}
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-App-Key"] =
+					yield this.configuration.apiKey("X-App-Key"); // AppKeyAuth authentication
+			}
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-Session-Token"] =
+					yield this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
+			}
+			let urlPath = `/api/v1/email/send`;
+			const response = yield this.request(
+				{
+					path: urlPath,
+					method: "POST",
+					headers: headerParameters,
+					query: queryParameters,
+					body: (0, index_1.SendTemplateRequestToJSON)(
+						requestParameters["sendTemplateRequest"],
+					),
+				},
+				initOverrides,
+			);
+			return new runtime.JSONApiResponse(response, (jsonValue) =>
+				(0, index_1.SendResponseFromJSON)(jsonValue),
+			);
+		});
+	}
+	/**
+	 * Send an email using an app template
+	 */
+	sendEmail(requestParameters, initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			const response = yield this.sendEmailRaw(
+				requestParameters,
+				initOverrides,
+			);
+			return yield response.value();
+		});
+	}
+	/**
+	 * Send a raw HTML email
+	 */
+	sendEmailHTMLRaw(requestParameters, initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			if (requestParameters["sendHTMLRequest"] == null) {
+				throw new runtime.RequiredError(
+					"sendHTMLRequest",
+					'Required parameter "sendHTMLRequest" was null or undefined when calling sendEmailHTML().',
+				);
+			}
+			const queryParameters = {};
+			const headerParameters = {};
+			headerParameters["Content-Type"] = "application/json";
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-Service-Key"] =
+					yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
+			}
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-App-Key"] =
+					yield this.configuration.apiKey("X-App-Key"); // AppKeyAuth authentication
+			}
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-Session-Token"] =
+					yield this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
+			}
+			let urlPath = `/api/v1/email/send/html`;
+			const response = yield this.request(
+				{
+					path: urlPath,
+					method: "POST",
+					headers: headerParameters,
+					query: queryParameters,
+					body: (0, index_1.SendHTMLRequestToJSON)(
+						requestParameters["sendHTMLRequest"],
+					),
+				},
+				initOverrides,
+			);
+			return new runtime.JSONApiResponse(response, (jsonValue) =>
+				(0, index_1.SendResponseFromJSON)(jsonValue),
+			);
+		});
+	}
+	/**
+	 * Send a raw HTML email
+	 */
+	sendEmailHTML(requestParameters, initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			const response = yield this.sendEmailHTMLRaw(
+				requestParameters,
+				initOverrides,
+			);
+			return yield response.value();
+		});
+	}
+	/**
+	 * Serve an email template file
+	 */
+	serveEmailTemplateRaw(requestParameters, initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			if (requestParameters["templateName"] == null) {
+				throw new runtime.RequiredError(
+					"templateName",
+					'Required parameter "templateName" was null or undefined when calling serveEmailTemplate().',
+				);
+			}
+			if (requestParameters["type"] == null) {
+				throw new runtime.RequiredError(
+					"type",
+					'Required parameter "type" was null or undefined when calling serveEmailTemplate().',
+				);
+			}
+			const queryParameters = {};
+			const headerParameters = {};
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-Service-Key"] =
+					yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
+			}
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-App-Key"] =
+					yield this.configuration.apiKey("X-App-Key"); // AppKeyAuth authentication
+			}
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-Session-Token"] =
+					yield this.configuration.apiKey("X-Session-Token"); // SessionTokenAuth authentication
+			}
+			let urlPath = `/api/v1/email/templates/{template_name}/{type}`;
+			urlPath = urlPath.replace(
+				`{${"template_name"}}`,
+				encodeURIComponent(String(requestParameters["templateName"])),
+			);
+			urlPath = urlPath.replace(
+				`{${"type"}}`,
+				encodeURIComponent(String(requestParameters["type"])),
+			);
+			const response = yield this.request(
+				{
+					path: urlPath,
+					method: "GET",
+					headers: headerParameters,
+					query: queryParameters,
+				},
+				initOverrides,
+			);
+			if (this.isJsonMime(response.headers.get("content-type"))) {
+				return new runtime.JSONApiResponse(response);
+			} else {
+				return new runtime.TextApiResponse(response);
+			}
+		});
+	}
+	/**
+	 * Serve an email template file
+	 */
+	serveEmailTemplate(requestParameters, initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			const response = yield this.serveEmailTemplateRaw(
+				requestParameters,
+				initOverrides,
+			);
+			return yield response.value();
+		});
+	}
+	/**
+	 * Serve a system email template file
+	 */
+	serveSystemEmailTemplateRaw(requestParameters, initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			if (requestParameters["name"] == null) {
+				throw new runtime.RequiredError(
+					"name",
+					'Required parameter "name" was null or undefined when calling serveSystemEmailTemplate().',
+				);
+			}
+			if (requestParameters["type"] == null) {
+				throw new runtime.RequiredError(
+					"type",
+					'Required parameter "type" was null or undefined when calling serveSystemEmailTemplate().',
+				);
+			}
+			const queryParameters = {};
+			const headerParameters = {};
+			if (this.configuration && this.configuration.apiKey) {
+				headerParameters["X-Service-Key"] =
+					yield this.configuration.apiKey("X-Service-Key"); // ServiceKeyAuth authentication
+			}
+			let urlPath = `/api/v1/email/system-templates/{name}/{type}`;
+			urlPath = urlPath.replace(
+				`{${"name"}}`,
+				encodeURIComponent(String(requestParameters["name"])),
+			);
+			urlPath = urlPath.replace(
+				`{${"type"}}`,
+				encodeURIComponent(String(requestParameters["type"])),
+			);
+			const response = yield this.request(
+				{
+					path: urlPath,
+					method: "GET",
+					headers: headerParameters,
+					query: queryParameters,
+				},
+				initOverrides,
+			);
+			if (this.isJsonMime(response.headers.get("content-type"))) {
+				return new runtime.JSONApiResponse(response);
+			} else {
+				return new runtime.TextApiResponse(response);
+			}
+		});
+	}
+	/**
+	 * Serve a system email template file
+	 */
+	serveSystemEmailTemplate(requestParameters, initOverrides) {
+		return __awaiter(this, void 0, void 0, function* () {
+			const response = yield this.serveSystemEmailTemplateRaw(
+				requestParameters,
+				initOverrides,
+			);
+			return yield response.value();
+		});
+	}
 }
 exports.EmailApi = EmailApi;

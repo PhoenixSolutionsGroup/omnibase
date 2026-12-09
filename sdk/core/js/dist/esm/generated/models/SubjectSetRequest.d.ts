@@ -15,30 +15,38 @@
  * @interface SubjectSetRequest
  */
 export interface SubjectSetRequest {
-    /**
-     *
-     * @type {string}
-     * @memberof SubjectSetRequest
-     */
-    namespace: string;
-    /**
-     *
-     * @type {string}
-     * @memberof SubjectSetRequest
-     */
-    object: string;
-    /**
-     *
-     * @type {string}
-     * @memberof SubjectSetRequest
-     */
-    relation?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SubjectSetRequest
+	 */
+	namespace: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SubjectSetRequest
+	 */
+	object: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SubjectSetRequest
+	 */
+	relation?: string;
 }
 /**
  * Check if a given object implements the SubjectSetRequest interface.
  */
-export declare function instanceOfSubjectSetRequest(value: object): value is SubjectSetRequest;
+export declare function instanceOfSubjectSetRequest(
+	value: object,
+): value is SubjectSetRequest;
 export declare function SubjectSetRequestFromJSON(json: any): SubjectSetRequest;
-export declare function SubjectSetRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SubjectSetRequest;
+export declare function SubjectSetRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): SubjectSetRequest;
 export declare function SubjectSetRequestToJSON(json: any): SubjectSetRequest;
-export declare function SubjectSetRequestToJSONTyped(value?: SubjectSetRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function SubjectSetRequestToJSONTyped(
+	value?: SubjectSetRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

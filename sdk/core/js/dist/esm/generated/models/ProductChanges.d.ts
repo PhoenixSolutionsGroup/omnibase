@@ -16,30 +16,38 @@ import type { ProductChange } from "./ProductChange";
  * @interface ProductChanges
  */
 export interface ProductChanges {
-    /**
-     *
-     * @type {Array<ProductChange>}
-     * @memberof ProductChanges
-     */
-    archived?: Array<ProductChange> | null;
-    /**
-     *
-     * @type {Array<ProductChange>}
-     * @memberof ProductChanges
-     */
-    created?: Array<ProductChange> | null;
-    /**
-     *
-     * @type {Array<ProductChange>}
-     * @memberof ProductChanges
-     */
-    updated?: Array<ProductChange> | null;
+	/**
+	 *
+	 * @type {Array<ProductChange>}
+	 * @memberof ProductChanges
+	 */
+	archived?: Array<ProductChange> | null;
+	/**
+	 *
+	 * @type {Array<ProductChange>}
+	 * @memberof ProductChanges
+	 */
+	created?: Array<ProductChange> | null;
+	/**
+	 *
+	 * @type {Array<ProductChange>}
+	 * @memberof ProductChanges
+	 */
+	updated?: Array<ProductChange> | null;
 }
 /**
  * Check if a given object implements the ProductChanges interface.
  */
-export declare function instanceOfProductChanges(value: object): value is ProductChanges;
+export declare function instanceOfProductChanges(
+	value: object,
+): value is ProductChanges;
 export declare function ProductChangesFromJSON(json: any): ProductChanges;
-export declare function ProductChangesFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProductChanges;
+export declare function ProductChangesFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ProductChanges;
 export declare function ProductChangesToJSON(json: any): ProductChanges;
-export declare function ProductChangesToJSONTyped(value?: ProductChanges | null, ignoreDiscriminator?: boolean): any;
+export declare function ProductChangesToJSONTyped(
+	value?: ProductChanges | null,
+	ignoreDiscriminator?: boolean,
+): any;

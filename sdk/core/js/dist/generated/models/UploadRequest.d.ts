@@ -15,24 +15,32 @@
  * @interface UploadRequest
  */
 export interface UploadRequest {
-    /**
-     *
-     * @type {object}
-     * @memberof UploadRequest
-     */
-    metadata?: object;
-    /**
-     * Bucket-wide object path. Prefix with the tenant ID or another unique namespace.
-     * @type {string}
-     * @memberof UploadRequest
-     */
-    path: string;
+	/**
+	 *
+	 * @type {object}
+	 * @memberof UploadRequest
+	 */
+	metadata?: object;
+	/**
+	 * Bucket-wide object path. Prefix with the tenant ID or another unique namespace.
+	 * @type {string}
+	 * @memberof UploadRequest
+	 */
+	path: string;
 }
 /**
  * Check if a given object implements the UploadRequest interface.
  */
-export declare function instanceOfUploadRequest(value: object): value is UploadRequest;
+export declare function instanceOfUploadRequest(
+	value: object,
+): value is UploadRequest;
 export declare function UploadRequestFromJSON(json: any): UploadRequest;
-export declare function UploadRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UploadRequest;
+export declare function UploadRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): UploadRequest;
 export declare function UploadRequestToJSON(json: any): UploadRequest;
-export declare function UploadRequestToJSONTyped(value?: UploadRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function UploadRequestToJSONTyped(
+	value?: UploadRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

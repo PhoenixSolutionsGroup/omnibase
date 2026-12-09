@@ -15,48 +15,56 @@
  * @interface RelationMetadata
  */
 export interface RelationMetadata {
-    /**
-     *
-     * @type {string}
-     * @memberof RelationMetadata
-     */
-    displayName: string;
-    /**
-     *
-     * @type {string}
-     * @memberof RelationMetadata
-     */
-    group: string | null;
-    /**
-     *
-     * @type {string}
-     * @memberof RelationMetadata
-     */
-    name: string;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof RelationMetadata
-     */
-    roles: Array<string> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof RelationMetadata
-     */
-    subGroup: string | null;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof RelationMetadata
-     */
-    subjects: Array<string> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof RelationMetadata
+	 */
+	displayName: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof RelationMetadata
+	 */
+	group: string | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof RelationMetadata
+	 */
+	name: string;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof RelationMetadata
+	 */
+	roles: Array<string> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof RelationMetadata
+	 */
+	subGroup: string | null;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof RelationMetadata
+	 */
+	subjects: Array<string> | null;
 }
 /**
  * Check if a given object implements the RelationMetadata interface.
  */
-export declare function instanceOfRelationMetadata(value: object): value is RelationMetadata;
+export declare function instanceOfRelationMetadata(
+	value: object,
+): value is RelationMetadata;
 export declare function RelationMetadataFromJSON(json: any): RelationMetadata;
-export declare function RelationMetadataFromJSONTyped(json: any, ignoreDiscriminator: boolean): RelationMetadata;
+export declare function RelationMetadataFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): RelationMetadata;
 export declare function RelationMetadataToJSON(json: any): RelationMetadata;
-export declare function RelationMetadataToJSONTyped(value?: RelationMetadata | null, ignoreDiscriminator?: boolean): any;
+export declare function RelationMetadataToJSONTyped(
+	value?: RelationMetadata | null,
+	ignoreDiscriminator?: boolean,
+): any;

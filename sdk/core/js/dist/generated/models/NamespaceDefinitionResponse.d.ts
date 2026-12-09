@@ -16,50 +16,62 @@ import type { RelationMetadataResponse } from "./RelationMetadataResponse";
  * @interface NamespaceDefinitionResponse
  */
 export interface NamespaceDefinitionResponse {
-    /**
-     *
-     * @type {string}
-     * @memberof NamespaceDefinitionResponse
-     */
-    id: string;
-    /**
-     *
-     * @type {string}
-     * @memberof NamespaceDefinitionResponse
-     */
-    namespace: string;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof NamespaceDefinitionResponse
-     */
-    relations: Array<string> | null;
-    /**
-     *
-     * @type {Array<RelationMetadataResponse>}
-     * @memberof NamespaceDefinitionResponse
-     */
-    relationsMetadata: Array<RelationMetadataResponse> | null;
-    /**
-     *
-     * @type {{ [key: string]: Array<string> | null; }}
-     * @memberof NamespaceDefinitionResponse
-     */
-    subjectRelations: {
-        [key: string]: Array<string> | null;
-    };
-    /**
-     *
-     * @type {Date}
-     * @memberof NamespaceDefinitionResponse
-     */
-    updatedAt: Date;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof NamespaceDefinitionResponse
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof NamespaceDefinitionResponse
+	 */
+	namespace: string;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof NamespaceDefinitionResponse
+	 */
+	relations: Array<string> | null;
+	/**
+	 *
+	 * @type {Array<RelationMetadataResponse>}
+	 * @memberof NamespaceDefinitionResponse
+	 */
+	relationsMetadata: Array<RelationMetadataResponse> | null;
+	/**
+	 *
+	 * @type {{ [key: string]: Array<string> | null; }}
+	 * @memberof NamespaceDefinitionResponse
+	 */
+	subjectRelations: {
+		[key: string]: Array<string> | null;
+	};
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof NamespaceDefinitionResponse
+	 */
+	updatedAt: Date;
 }
 /**
  * Check if a given object implements the NamespaceDefinitionResponse interface.
  */
-export declare function instanceOfNamespaceDefinitionResponse(value: object): value is NamespaceDefinitionResponse;
-export declare function NamespaceDefinitionResponseFromJSON(json: any): NamespaceDefinitionResponse;
-export declare function NamespaceDefinitionResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): NamespaceDefinitionResponse;
-export declare function NamespaceDefinitionResponseToJSON(json: any): NamespaceDefinitionResponse;
-export declare function NamespaceDefinitionResponseToJSONTyped(value?: NamespaceDefinitionResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfNamespaceDefinitionResponse(
+	value: object,
+): value is NamespaceDefinitionResponse;
+export declare function NamespaceDefinitionResponseFromJSON(
+	json: any,
+): NamespaceDefinitionResponse;
+export declare function NamespaceDefinitionResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): NamespaceDefinitionResponse;
+export declare function NamespaceDefinitionResponseToJSON(
+	json: any,
+): NamespaceDefinitionResponse;
+export declare function NamespaceDefinitionResponseToJSONTyped(
+	value?: NamespaceDefinitionResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

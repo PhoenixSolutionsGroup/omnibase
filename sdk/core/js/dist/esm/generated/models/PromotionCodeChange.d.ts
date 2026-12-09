@@ -15,36 +15,48 @@
  * @interface PromotionCodeChange
  */
 export interface PromotionCodeChange {
-    /**
-     *
-     * @type {string}
-     * @memberof PromotionCodeChange
-     */
-    action: string;
-    /**
-     *
-     * @type {string}
-     * @memberof PromotionCodeChange
-     */
-    code: string;
-    /**
-     *
-     * @type {string}
-     * @memberof PromotionCodeChange
-     */
-    promoId: string;
-    /**
-     *
-     * @type {string}
-     * @memberof PromotionCodeChange
-     */
-    stripeId?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PromotionCodeChange
+	 */
+	action: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PromotionCodeChange
+	 */
+	code: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PromotionCodeChange
+	 */
+	promoId: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PromotionCodeChange
+	 */
+	stripeId?: string;
 }
 /**
  * Check if a given object implements the PromotionCodeChange interface.
  */
-export declare function instanceOfPromotionCodeChange(value: object): value is PromotionCodeChange;
-export declare function PromotionCodeChangeFromJSON(json: any): PromotionCodeChange;
-export declare function PromotionCodeChangeFromJSONTyped(json: any, ignoreDiscriminator: boolean): PromotionCodeChange;
-export declare function PromotionCodeChangeToJSON(json: any): PromotionCodeChange;
-export declare function PromotionCodeChangeToJSONTyped(value?: PromotionCodeChange | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfPromotionCodeChange(
+	value: object,
+): value is PromotionCodeChange;
+export declare function PromotionCodeChangeFromJSON(
+	json: any,
+): PromotionCodeChange;
+export declare function PromotionCodeChangeFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): PromotionCodeChange;
+export declare function PromotionCodeChangeToJSON(
+	json: any,
+): PromotionCodeChange;
+export declare function PromotionCodeChangeToJSONTyped(
+	value?: PromotionCodeChange | null,
+	ignoreDiscriminator?: boolean,
+): any;

@@ -24,33 +24,32 @@ const Requirements_1 = require("./Requirements");
  * Check if a given object implements the PlatformRequirements interface.
  */
 function instanceOfPlatformRequirements(value) {
-    if (!("permissions" in value) || value["permissions"] === undefined)
-        return false;
-    if (!("platform" in value) || value["platform"] === undefined)
-        return false;
-    return true;
+	if (!("permissions" in value) || value["permissions"] === undefined)
+		return false;
+	if (!("platform" in value) || value["platform"] === undefined) return false;
+	return true;
 }
 function PlatformRequirementsFromJSON(json) {
-    return PlatformRequirementsFromJSONTyped(json, false);
+	return PlatformRequirementsFromJSONTyped(json, false);
 }
 function PlatformRequirementsFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        permissions: (0, Requirements_1.RequirementsFromJSON)(json["permissions"]),
-        platform: (0, Platform_1.PlatformFromJSON)(json["platform"]),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		permissions: (0, Requirements_1.RequirementsFromJSON)(json["permissions"]),
+		platform: (0, Platform_1.PlatformFromJSON)(json["platform"]),
+	};
 }
 function PlatformRequirementsToJSON(json) {
-    return PlatformRequirementsToJSONTyped(json, false);
+	return PlatformRequirementsToJSONTyped(json, false);
 }
 function PlatformRequirementsToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        permissions: (0, Requirements_1.RequirementsToJSON)(value["permissions"]),
-        platform: (0, Platform_1.PlatformToJSON)(value["platform"]),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		permissions: (0, Requirements_1.RequirementsToJSON)(value["permissions"]),
+		platform: (0, Platform_1.PlatformToJSON)(value["platform"]),
+	};
 }

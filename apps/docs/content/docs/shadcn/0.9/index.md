@@ -1,6 +1,6 @@
 ---
-title: "shadcn"
----
+
+## title: "shadcn"
 
 # @omnibase/shadcn
 

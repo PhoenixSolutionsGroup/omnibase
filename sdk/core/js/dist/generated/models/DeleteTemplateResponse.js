@@ -15,36 +15,36 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.instanceOfDeleteTemplateResponse = instanceOfDeleteTemplateResponse;
 exports.DeleteTemplateResponseFromJSON = DeleteTemplateResponseFromJSON;
-exports.DeleteTemplateResponseFromJSONTyped = DeleteTemplateResponseFromJSONTyped;
+exports.DeleteTemplateResponseFromJSONTyped =
+	DeleteTemplateResponseFromJSONTyped;
 exports.DeleteTemplateResponseToJSON = DeleteTemplateResponseToJSON;
 exports.DeleteTemplateResponseToJSONTyped = DeleteTemplateResponseToJSONTyped;
 /**
  * Check if a given object implements the DeleteTemplateResponse interface.
  */
 function instanceOfDeleteTemplateResponse(value) {
-    if (!("message" in value) || value["message"] === undefined)
-        return false;
-    return true;
+	if (!("message" in value) || value["message"] === undefined) return false;
+	return true;
 }
 function DeleteTemplateResponseFromJSON(json) {
-    return DeleteTemplateResponseFromJSONTyped(json, false);
+	return DeleteTemplateResponseFromJSONTyped(json, false);
 }
 function DeleteTemplateResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        message: json["message"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		message: json["message"],
+	};
 }
 function DeleteTemplateResponseToJSON(json) {
-    return DeleteTemplateResponseToJSONTyped(json, false);
+	return DeleteTemplateResponseToJSONTyped(json, false);
 }
 function DeleteTemplateResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        message: value["message"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		message: value["message"],
+	};
 }

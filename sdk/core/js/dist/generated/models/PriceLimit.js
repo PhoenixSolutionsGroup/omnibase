@@ -22,33 +22,32 @@ exports.PriceLimitToJSONTyped = PriceLimitToJSONTyped;
  * Check if a given object implements the PriceLimit interface.
  */
 function instanceOfPriceLimit(value) {
-    if (!("text" in value) || value["text"] === undefined)
-        return false;
-    return true;
+	if (!("text" in value) || value["text"] === undefined) return false;
+	return true;
 }
 function PriceLimitFromJSON(json) {
-    return PriceLimitFromJSONTyped(json, false);
+	return PriceLimitFromJSONTyped(json, false);
 }
 function PriceLimitFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        text: json["text"],
-        unit: json["unit"] == null ? undefined : json["unit"],
-        value: json["value"] == null ? undefined : json["value"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		text: json["text"],
+		unit: json["unit"] == null ? undefined : json["unit"],
+		value: json["value"] == null ? undefined : json["value"],
+	};
 }
 function PriceLimitToJSON(json) {
-    return PriceLimitToJSONTyped(json, false);
+	return PriceLimitToJSONTyped(json, false);
 }
 function PriceLimitToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        text: value["text"],
-        unit: value["unit"],
-        value: value["value"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		text: value["text"],
+		unit: value["unit"],
+		value: value["value"],
+	};
 }

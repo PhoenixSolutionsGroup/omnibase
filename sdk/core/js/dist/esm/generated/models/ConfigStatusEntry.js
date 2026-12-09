@@ -22,43 +22,40 @@ exports.ConfigStatusEntryToJSONTyped = ConfigStatusEntryToJSONTyped;
  * Check if a given object implements the ConfigStatusEntry interface.
  */
 function instanceOfConfigStatusEntry(value) {
-    if (!("id" in value) || value["id"] === undefined)
-        return false;
-    if (!("kind" in value) || value["kind"] === undefined)
-        return false;
-    if (!("state" in value) || value["state"] === undefined)
-        return false;
-    return true;
+	if (!("id" in value) || value["id"] === undefined) return false;
+	if (!("kind" in value) || value["kind"] === undefined) return false;
+	if (!("state" in value) || value["state"] === undefined) return false;
+	return true;
 }
 function ConfigStatusEntryFromJSON(json) {
-    return ConfigStatusEntryFromJSONTyped(json, false);
+	return ConfigStatusEntryFromJSONTyped(json, false);
 }
 function ConfigStatusEntryFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        id: json["id"],
-        kind: json["kind"],
-        name: json["name"] == null ? undefined : json["name"],
-        reason: json["reason"] == null ? undefined : json["reason"],
-        state: json["state"],
-        stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		id: json["id"],
+		kind: json["kind"],
+		name: json["name"] == null ? undefined : json["name"],
+		reason: json["reason"] == null ? undefined : json["reason"],
+		state: json["state"],
+		stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
+	};
 }
 function ConfigStatusEntryToJSON(json) {
-    return ConfigStatusEntryToJSONTyped(json, false);
+	return ConfigStatusEntryToJSONTyped(json, false);
 }
 function ConfigStatusEntryToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        id: value["id"],
-        kind: value["kind"],
-        name: value["name"],
-        reason: value["reason"],
-        state: value["state"],
-        stripe_id: value["stripeId"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		id: value["id"],
+		kind: value["kind"],
+		name: value["name"],
+		reason: value["reason"],
+		state: value["state"],
+		stripe_id: value["stripeId"],
+	};
 }

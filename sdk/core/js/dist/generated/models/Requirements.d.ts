@@ -16,24 +16,32 @@ import type { ParsedNamespaceDefinition } from "./ParsedNamespaceDefinition";
  * @interface Requirements
  */
 export interface Requirements {
-    /**
-     *
-     * @type {Array<any>}
-     * @memberof Requirements
-     */
-    files: Array<any> | null;
-    /**
-     *
-     * @type {Array<ParsedNamespaceDefinition>}
-     * @memberof Requirements
-     */
-    namespaces: Array<ParsedNamespaceDefinition> | null;
+	/**
+	 *
+	 * @type {Array<any>}
+	 * @memberof Requirements
+	 */
+	files: Array<any> | null;
+	/**
+	 *
+	 * @type {Array<ParsedNamespaceDefinition>}
+	 * @memberof Requirements
+	 */
+	namespaces: Array<ParsedNamespaceDefinition> | null;
 }
 /**
  * Check if a given object implements the Requirements interface.
  */
-export declare function instanceOfRequirements(value: object): value is Requirements;
+export declare function instanceOfRequirements(
+	value: object,
+): value is Requirements;
 export declare function RequirementsFromJSON(json: any): Requirements;
-export declare function RequirementsFromJSONTyped(json: any, ignoreDiscriminator: boolean): Requirements;
+export declare function RequirementsFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): Requirements;
 export declare function RequirementsToJSON(json: any): Requirements;
-export declare function RequirementsToJSONTyped(value?: Requirements | null, ignoreDiscriminator?: boolean): any;
+export declare function RequirementsToJSONTyped(
+	value?: Requirements | null,
+	ignoreDiscriminator?: boolean,
+): any;

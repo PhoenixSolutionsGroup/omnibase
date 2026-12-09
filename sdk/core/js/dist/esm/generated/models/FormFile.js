@@ -22,41 +22,38 @@ exports.FormFileToJSONTyped = FormFileToJSONTyped;
  * Check if a given object implements the FormFile interface.
  */
 function instanceOfFormFile(value) {
-    if (!("contentType" in value) || value["contentType"] === undefined)
-        return false;
-    if (!("filename" in value) || value["filename"] === undefined)
-        return false;
-    if (!("isSet" in value) || value["isSet"] === undefined)
-        return false;
-    if (!("size" in value) || value["size"] === undefined)
-        return false;
-    return true;
+	if (!("contentType" in value) || value["contentType"] === undefined)
+		return false;
+	if (!("filename" in value) || value["filename"] === undefined) return false;
+	if (!("isSet" in value) || value["isSet"] === undefined) return false;
+	if (!("size" in value) || value["size"] === undefined) return false;
+	return true;
 }
 function FormFileFromJSON(json) {
-    return FormFileFromJSONTyped(json, false);
+	return FormFileFromJSONTyped(json, false);
 }
 function FormFileFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        contentType: json["ContentType"],
-        filename: json["Filename"],
-        isSet: json["IsSet"],
-        size: json["Size"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		contentType: json["ContentType"],
+		filename: json["Filename"],
+		isSet: json["IsSet"],
+		size: json["Size"],
+	};
 }
 function FormFileToJSON(json) {
-    return FormFileToJSONTyped(json, false);
+	return FormFileToJSONTyped(json, false);
 }
 function FormFileToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        ContentType: value["contentType"],
-        Filename: value["filename"],
-        IsSet: value["isSet"],
-        Size: value["size"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		ContentType: value["contentType"],
+		Filename: value["filename"],
+		IsSet: value["isSet"],
+		Size: value["size"],
+	};
 }

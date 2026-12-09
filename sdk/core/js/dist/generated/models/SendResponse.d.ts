@@ -15,18 +15,26 @@
  * @interface SendResponse
  */
 export interface SendResponse {
-    /**
-     *
-     * @type {string}
-     * @memberof SendResponse
-     */
-    message: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SendResponse
+	 */
+	message: string;
 }
 /**
  * Check if a given object implements the SendResponse interface.
  */
-export declare function instanceOfSendResponse(value: object): value is SendResponse;
+export declare function instanceOfSendResponse(
+	value: object,
+): value is SendResponse;
 export declare function SendResponseFromJSON(json: any): SendResponse;
-export declare function SendResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): SendResponse;
+export declare function SendResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): SendResponse;
 export declare function SendResponseToJSON(json: any): SendResponse;
-export declare function SendResponseToJSONTyped(value?: SendResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function SendResponseToJSONTyped(
+	value?: SendResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

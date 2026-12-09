@@ -16,36 +16,44 @@ import type { SubjectSetRequest } from "./SubjectSetRequest";
  * @interface CheckRequest
  */
 export interface CheckRequest {
-    /**
-     *
-     * @type {string}
-     * @memberof CheckRequest
-     */
-    namespace: string;
-    /**
-     *
-     * @type {string}
-     * @memberof CheckRequest
-     */
-    object: string;
-    /**
-     *
-     * @type {string}
-     * @memberof CheckRequest
-     */
-    relation: string;
-    /**
-     *
-     * @type {SubjectSetRequest}
-     * @memberof CheckRequest
-     */
-    subjectSet: SubjectSetRequest;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CheckRequest
+	 */
+	namespace: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CheckRequest
+	 */
+	object: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CheckRequest
+	 */
+	relation: string;
+	/**
+	 *
+	 * @type {SubjectSetRequest}
+	 * @memberof CheckRequest
+	 */
+	subjectSet: SubjectSetRequest;
 }
 /**
  * Check if a given object implements the CheckRequest interface.
  */
-export declare function instanceOfCheckRequest(value: object): value is CheckRequest;
+export declare function instanceOfCheckRequest(
+	value: object,
+): value is CheckRequest;
 export declare function CheckRequestFromJSON(json: any): CheckRequest;
-export declare function CheckRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CheckRequest;
+export declare function CheckRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): CheckRequest;
 export declare function CheckRequestToJSON(json: any): CheckRequest;
-export declare function CheckRequestToJSONTyped(value?: CheckRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function CheckRequestToJSONTyped(
+	value?: CheckRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

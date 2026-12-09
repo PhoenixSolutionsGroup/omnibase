@@ -23,37 +23,37 @@ const EmailTemplate_1 = require("./EmailTemplate");
  * Check if a given object implements the ListTemplatesResponse interface.
  */
 function instanceOfListTemplatesResponse(value) {
-    if (!("count" in value) || value["count"] === undefined)
-        return false;
-    if (!("templates" in value) || value["templates"] === undefined)
-        return false;
-    return true;
+	if (!("count" in value) || value["count"] === undefined) return false;
+	if (!("templates" in value) || value["templates"] === undefined) return false;
+	return true;
 }
 function ListTemplatesResponseFromJSON(json) {
-    return ListTemplatesResponseFromJSONTyped(json, false);
+	return ListTemplatesResponseFromJSONTyped(json, false);
 }
 function ListTemplatesResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        count: json["count"],
-        templates: json["templates"] == null
-            ? null
-            : json["templates"].map(EmailTemplate_1.EmailTemplateFromJSON),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		count: json["count"],
+		templates:
+			json["templates"] == null
+				? null
+				: json["templates"].map(EmailTemplate_1.EmailTemplateFromJSON),
+	};
 }
 function ListTemplatesResponseToJSON(json) {
-    return ListTemplatesResponseToJSONTyped(json, false);
+	return ListTemplatesResponseToJSONTyped(json, false);
 }
 function ListTemplatesResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        count: value["count"],
-        templates: value["templates"] == null
-            ? null
-            : value["templates"].map(EmailTemplate_1.EmailTemplateToJSON),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		count: value["count"],
+		templates:
+			value["templates"] == null
+				? null
+				: value["templates"].map(EmailTemplate_1.EmailTemplateToJSON),
+	};
 }

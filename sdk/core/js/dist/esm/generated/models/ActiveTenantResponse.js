@@ -23,27 +23,30 @@ const AuthTenant_1 = require("./AuthTenant");
  * Check if a given object implements the ActiveTenantResponse interface.
  */
 function instanceOfActiveTenantResponse(value) {
-    return true;
+	return true;
 }
 function ActiveTenantResponseFromJSON(json) {
-    return ActiveTenantResponseFromJSONTyped(json, false);
+	return ActiveTenantResponseFromJSONTyped(json, false);
 }
 function ActiveTenantResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        tenant: json["tenant"] == null ? undefined : (0, AuthTenant_1.AuthTenantFromJSON)(json["tenant"]),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		tenant:
+			json["tenant"] == null
+				? undefined
+				: (0, AuthTenant_1.AuthTenantFromJSON)(json["tenant"]),
+	};
 }
 function ActiveTenantResponseToJSON(json) {
-    return ActiveTenantResponseToJSONTyped(json, false);
+	return ActiveTenantResponseToJSONTyped(json, false);
 }
 function ActiveTenantResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        tenant: (0, AuthTenant_1.AuthTenantToJSON)(value["tenant"]),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		tenant: (0, AuthTenant_1.AuthTenantToJSON)(value["tenant"]),
+	};
 }

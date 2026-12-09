@@ -22,37 +22,34 @@ exports.UpsertTemplateRequestToJSONTyped = UpsertTemplateRequestToJSONTyped;
  * Check if a given object implements the UpsertTemplateRequest interface.
  */
 function instanceOfUpsertTemplateRequest(value) {
-    if (!("htmlBody" in value) || value["htmlBody"] === undefined)
-        return false;
-    if (!("subject" in value) || value["subject"] === undefined)
-        return false;
-    if (!("type" in value) || value["type"] === undefined)
-        return false;
-    return true;
+	if (!("htmlBody" in value) || value["htmlBody"] === undefined) return false;
+	if (!("subject" in value) || value["subject"] === undefined) return false;
+	if (!("type" in value) || value["type"] === undefined) return false;
+	return true;
 }
 function UpsertTemplateRequestFromJSON(json) {
-    return UpsertTemplateRequestFromJSONTyped(json, false);
+	return UpsertTemplateRequestFromJSONTyped(json, false);
 }
 function UpsertTemplateRequestFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        htmlBody: json["html_body"],
-        subject: json["subject"],
-        type: json["type"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		htmlBody: json["html_body"],
+		subject: json["subject"],
+		type: json["type"],
+	};
 }
 function UpsertTemplateRequestToJSON(json) {
-    return UpsertTemplateRequestToJSONTyped(json, false);
+	return UpsertTemplateRequestToJSONTyped(json, false);
 }
 function UpsertTemplateRequestToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        html_body: value["htmlBody"],
-        subject: value["subject"],
-        type: value["type"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		html_body: value["htmlBody"],
+		subject: value["subject"],
+		type: value["type"],
+	};
 }

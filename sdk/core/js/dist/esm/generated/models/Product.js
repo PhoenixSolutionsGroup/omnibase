@@ -24,51 +24,49 @@ const Price_1 = require("./Price");
  * Check if a given object implements the Product interface.
  */
 function instanceOfProduct(value) {
-    if (!("id" in value) || value["id"] === undefined)
-        return false;
-    if (!("name" in value) || value["name"] === undefined)
-        return false;
-    if (!("prices" in value) || value["prices"] === undefined)
-        return false;
-    return true;
+	if (!("id" in value) || value["id"] === undefined) return false;
+	if (!("name" in value) || value["name"] === undefined) return false;
+	if (!("prices" in value) || value["prices"] === undefined) return false;
+	return true;
 }
 function ProductFromJSON(json) {
-    return ProductFromJSONTyped(json, false);
+	return ProductFromJSONTyped(json, false);
 }
 function ProductFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        description: json["description"] == null ? undefined : json["description"],
-        id: json["id"],
-        metadata: json["metadata"] == null ? undefined : json["metadata"],
-        name: json["name"],
-        prices: json["prices"] == null
-            ? null
-            : json["prices"].map(Price_1.PriceFromJSON),
-        stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
-        type: json["type"] == null ? undefined : json["type"],
-        ui: json["ui"] == null ? undefined : (0, ProductUI_1.ProductUIFromJSON)(json["ui"]),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		description: json["description"] == null ? undefined : json["description"],
+		id: json["id"],
+		metadata: json["metadata"] == null ? undefined : json["metadata"],
+		name: json["name"],
+		prices:
+			json["prices"] == null ? null : json["prices"].map(Price_1.PriceFromJSON),
+		stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
+		type: json["type"] == null ? undefined : json["type"],
+		ui:
+			json["ui"] == null
+				? undefined
+				: (0, ProductUI_1.ProductUIFromJSON)(json["ui"]),
+	};
 }
 function ProductToJSON(json) {
-    return ProductToJSONTyped(json, false);
+	return ProductToJSONTyped(json, false);
 }
 function ProductToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        description: value["description"],
-        id: value["id"],
-        metadata: value["metadata"],
-        name: value["name"],
-        prices: value["prices"] == null
-            ? null
-            : value["prices"].map(Price_1.PriceToJSON),
-        stripe_id: value["stripeId"],
-        type: value["type"],
-        ui: (0, ProductUI_1.ProductUIToJSON)(value["ui"]),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		description: value["description"],
+		id: value["id"],
+		metadata: value["metadata"],
+		name: value["name"],
+		prices:
+			value["prices"] == null ? null : value["prices"].map(Price_1.PriceToJSON),
+		stripe_id: value["stripeId"],
+		type: value["type"],
+		ui: (0, ProductUI_1.ProductUIToJSON)(value["ui"]),
+	};
 }

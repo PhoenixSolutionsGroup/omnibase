@@ -15,18 +15,26 @@
  * @interface DownloadRequest
  */
 export interface DownloadRequest {
-    /**
-     * Bucket-wide object path. Prefix with the tenant ID or another unique namespace.
-     * @type {string}
-     * @memberof DownloadRequest
-     */
-    path: string;
+	/**
+	 * Bucket-wide object path. Prefix with the tenant ID or another unique namespace.
+	 * @type {string}
+	 * @memberof DownloadRequest
+	 */
+	path: string;
 }
 /**
  * Check if a given object implements the DownloadRequest interface.
  */
-export declare function instanceOfDownloadRequest(value: object): value is DownloadRequest;
+export declare function instanceOfDownloadRequest(
+	value: object,
+): value is DownloadRequest;
 export declare function DownloadRequestFromJSON(json: any): DownloadRequest;
-export declare function DownloadRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): DownloadRequest;
+export declare function DownloadRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): DownloadRequest;
 export declare function DownloadRequestToJSON(json: any): DownloadRequest;
-export declare function DownloadRequestToJSONTyped(value?: DownloadRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function DownloadRequestToJSONTyped(
+	value?: DownloadRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

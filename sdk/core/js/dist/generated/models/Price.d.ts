@@ -17,110 +17,116 @@ import type { PriceUI } from "./PriceUI";
  * @interface Price
  */
 export interface Price {
-    /**
-     *
-     * @type {number}
-     * @memberof Price
-     */
-    amount?: number;
-    /**
-     *
-     * @type {string}
-     * @memberof Price
-     */
-    billingScheme?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof Price
-     */
-    currency: string;
-    /**
-     *
-     * @type {boolean}
-     * @memberof Price
-     */
-    _default?: boolean;
-    /**
-     *
-     * @type {string}
-     * @memberof Price
-     */
-    id: string;
-    /**
-     *
-     * @type {string}
-     * @memberof Price
-     */
-    interval?: string;
-    /**
-     *
-     * @type {number}
-     * @memberof Price
-     */
-    intervalCount?: number;
-    /**
-     *
-     * @type {{ [key: string]: string; }}
-     * @memberof Price
-     */
-    metadata?: {
-        [key: string]: string;
-    };
-    /**
-     *
-     * @type {string}
-     * @memberof Price
-     */
-    meter?: string;
-    /**
-     *
-     * @type {boolean}
-     * @memberof Price
-     */
-    _public?: boolean;
-    /**
-     *
-     * @type {string}
-     * @memberof Price
-     */
-    stripeId?: string;
-    /**
-     *
-     * @type {boolean}
-     * @memberof Price
-     */
-    taxIncludedInPrice?: boolean;
-    /**
-     *
-     * @type {Array<Tier>}
-     * @memberof Price
-     */
-    tiers?: Array<Tier> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof Price
-     */
-    tiersMode?: string;
-    /**
-     *
-     * @type {PriceUI}
-     * @memberof Price
-     */
-    ui?: PriceUI;
-    /**
-     *
-     * @type {string}
-     * @memberof Price
-     */
-    usageType?: string;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof Price
+	 */
+	amount?: number;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Price
+	 */
+	billingScheme?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Price
+	 */
+	currency: string;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof Price
+	 */
+	_default?: boolean;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Price
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Price
+	 */
+	interval?: string;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof Price
+	 */
+	intervalCount?: number;
+	/**
+	 *
+	 * @type {{ [key: string]: string; }}
+	 * @memberof Price
+	 */
+	metadata?: {
+		[key: string]: string;
+	};
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Price
+	 */
+	meter?: string;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof Price
+	 */
+	_public?: boolean;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Price
+	 */
+	stripeId?: string;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof Price
+	 */
+	taxIncludedInPrice?: boolean;
+	/**
+	 *
+	 * @type {Array<Tier>}
+	 * @memberof Price
+	 */
+	tiers?: Array<Tier> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Price
+	 */
+	tiersMode?: string;
+	/**
+	 *
+	 * @type {PriceUI}
+	 * @memberof Price
+	 */
+	ui?: PriceUI;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof Price
+	 */
+	usageType?: string;
 }
 /**
  * Check if a given object implements the Price interface.
  */
 export declare function instanceOfPrice(value: object): value is Price;
 export declare function PriceFromJSON(json: any): Price;
-export declare function PriceFromJSONTyped(json: any, ignoreDiscriminator: boolean): Price;
+export declare function PriceFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): Price;
 export declare function PriceToJSON(json: any): Price;
-export declare function PriceToJSONTyped(value?: Price | null, ignoreDiscriminator?: boolean): any;
+export declare function PriceToJSONTyped(
+	value?: Price | null,
+	ignoreDiscriminator?: boolean,
+): any;

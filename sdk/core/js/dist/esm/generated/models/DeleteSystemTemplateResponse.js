@@ -13,38 +13,44 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.instanceOfDeleteSystemTemplateResponse = instanceOfDeleteSystemTemplateResponse;
-exports.DeleteSystemTemplateResponseFromJSON = DeleteSystemTemplateResponseFromJSON;
-exports.DeleteSystemTemplateResponseFromJSONTyped = DeleteSystemTemplateResponseFromJSONTyped;
+exports.instanceOfDeleteSystemTemplateResponse =
+	instanceOfDeleteSystemTemplateResponse;
+exports.DeleteSystemTemplateResponseFromJSON =
+	DeleteSystemTemplateResponseFromJSON;
+exports.DeleteSystemTemplateResponseFromJSONTyped =
+	DeleteSystemTemplateResponseFromJSONTyped;
 exports.DeleteSystemTemplateResponseToJSON = DeleteSystemTemplateResponseToJSON;
-exports.DeleteSystemTemplateResponseToJSONTyped = DeleteSystemTemplateResponseToJSONTyped;
+exports.DeleteSystemTemplateResponseToJSONTyped =
+	DeleteSystemTemplateResponseToJSONTyped;
 /**
  * Check if a given object implements the DeleteSystemTemplateResponse interface.
  */
 function instanceOfDeleteSystemTemplateResponse(value) {
-    if (!("message" in value) || value["message"] === undefined)
-        return false;
-    return true;
+	if (!("message" in value) || value["message"] === undefined) return false;
+	return true;
 }
 function DeleteSystemTemplateResponseFromJSON(json) {
-    return DeleteSystemTemplateResponseFromJSONTyped(json, false);
+	return DeleteSystemTemplateResponseFromJSONTyped(json, false);
 }
 function DeleteSystemTemplateResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        message: json["message"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		message: json["message"],
+	};
 }
 function DeleteSystemTemplateResponseToJSON(json) {
-    return DeleteSystemTemplateResponseToJSONTyped(json, false);
+	return DeleteSystemTemplateResponseToJSONTyped(json, false);
 }
-function DeleteSystemTemplateResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        message: value["message"],
-    };
+function DeleteSystemTemplateResponseToJSONTyped(
+	value,
+	ignoreDiscriminator = false,
+) {
+	if (value == null) {
+		return value;
+	}
+	return {
+		message: value["message"],
+	};
 }

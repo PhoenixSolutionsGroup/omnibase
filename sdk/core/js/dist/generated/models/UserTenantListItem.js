@@ -23,33 +23,31 @@ const AuthTenant_1 = require("./AuthTenant");
  * Check if a given object implements the UserTenantListItem interface.
  */
 function instanceOfUserTenantListItem(value) {
-    if (!("isActive" in value) || value["isActive"] === undefined)
-        return false;
-    if (!("tenant" in value) || value["tenant"] === undefined)
-        return false;
-    return true;
+	if (!("isActive" in value) || value["isActive"] === undefined) return false;
+	if (!("tenant" in value) || value["tenant"] === undefined) return false;
+	return true;
 }
 function UserTenantListItemFromJSON(json) {
-    return UserTenantListItemFromJSONTyped(json, false);
+	return UserTenantListItemFromJSONTyped(json, false);
 }
 function UserTenantListItemFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        isActive: json["is_active"],
-        tenant: (0, AuthTenant_1.AuthTenantFromJSON)(json["tenant"]),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		isActive: json["is_active"],
+		tenant: (0, AuthTenant_1.AuthTenantFromJSON)(json["tenant"]),
+	};
 }
 function UserTenantListItemToJSON(json) {
-    return UserTenantListItemToJSONTyped(json, false);
+	return UserTenantListItemToJSONTyped(json, false);
 }
 function UserTenantListItemToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        is_active: value["isActive"],
-        tenant: (0, AuthTenant_1.AuthTenantToJSON)(value["tenant"]),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		is_active: value["isActive"],
+		tenant: (0, AuthTenant_1.AuthTenantToJSON)(value["tenant"]),
+	};
 }

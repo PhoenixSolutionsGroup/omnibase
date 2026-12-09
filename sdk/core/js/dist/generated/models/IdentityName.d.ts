@@ -15,24 +15,32 @@
  * @interface IdentityName
  */
 export interface IdentityName {
-    /**
-     *
-     * @type {string}
-     * @memberof IdentityName
-     */
-    first: string;
-    /**
-     *
-     * @type {string}
-     * @memberof IdentityName
-     */
-    last: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof IdentityName
+	 */
+	first: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof IdentityName
+	 */
+	last: string;
 }
 /**
  * Check if a given object implements the IdentityName interface.
  */
-export declare function instanceOfIdentityName(value: object): value is IdentityName;
+export declare function instanceOfIdentityName(
+	value: object,
+): value is IdentityName;
 export declare function IdentityNameFromJSON(json: any): IdentityName;
-export declare function IdentityNameFromJSONTyped(json: any, ignoreDiscriminator: boolean): IdentityName;
+export declare function IdentityNameFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): IdentityName;
 export declare function IdentityNameToJSON(json: any): IdentityName;
-export declare function IdentityNameToJSONTyped(value?: IdentityName | null, ignoreDiscriminator?: boolean): any;
+export declare function IdentityNameToJSONTyped(
+	value?: IdentityName | null,
+	ignoreDiscriminator?: boolean,
+): any;

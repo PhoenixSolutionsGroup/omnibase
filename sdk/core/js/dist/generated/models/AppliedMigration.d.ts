@@ -15,54 +15,62 @@
  * @interface AppliedMigration
  */
 export interface AppliedMigration {
-    /**
-     *
-     * @type {number}
-     * @memberof AppliedMigration
-     */
-    applied: number;
-    /**
-     *
-     * @type {string}
-     * @memberof AppliedMigration
-     */
-    description: string;
-    /**
-     *
-     * @type {string}
-     * @memberof AppliedMigration
-     */
-    error?: string;
-    /**
-     *
-     * @type {Date}
-     * @memberof AppliedMigration
-     */
-    executedAt?: Date;
-    /**
-     *
-     * @type {number}
-     * @memberof AppliedMigration
-     */
-    total: number;
-    /**
-     *
-     * @type {string}
-     * @memberof AppliedMigration
-     */
-    type: string;
-    /**
-     *
-     * @type {string}
-     * @memberof AppliedMigration
-     */
-    version: string;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof AppliedMigration
+	 */
+	applied: number;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AppliedMigration
+	 */
+	description: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AppliedMigration
+	 */
+	error?: string;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof AppliedMigration
+	 */
+	executedAt?: Date;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof AppliedMigration
+	 */
+	total: number;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AppliedMigration
+	 */
+	type: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AppliedMigration
+	 */
+	version: string;
 }
 /**
  * Check if a given object implements the AppliedMigration interface.
  */
-export declare function instanceOfAppliedMigration(value: object): value is AppliedMigration;
+export declare function instanceOfAppliedMigration(
+	value: object,
+): value is AppliedMigration;
 export declare function AppliedMigrationFromJSON(json: any): AppliedMigration;
-export declare function AppliedMigrationFromJSONTyped(json: any, ignoreDiscriminator: boolean): AppliedMigration;
+export declare function AppliedMigrationFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): AppliedMigration;
 export declare function AppliedMigrationToJSON(json: any): AppliedMigration;
-export declare function AppliedMigrationToJSONTyped(value?: AppliedMigration | null, ignoreDiscriminator?: boolean): any;
+export declare function AppliedMigrationToJSONTyped(
+	value?: AppliedMigration | null,
+	ignoreDiscriminator?: boolean,
+): any;

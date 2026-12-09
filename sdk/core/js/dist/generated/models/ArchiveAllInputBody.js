@@ -22,27 +22,27 @@ exports.ArchiveAllInputBodyToJSONTyped = ArchiveAllInputBodyToJSONTyped;
  * Check if a given object implements the ArchiveAllInputBody interface.
  */
 function instanceOfArchiveAllInputBody(value) {
-    return true;
+	return true;
 }
 function ArchiveAllInputBodyFromJSON(json) {
-    return ArchiveAllInputBodyFromJSONTyped(json, false);
+	return ArchiveAllInputBodyFromJSONTyped(json, false);
 }
 function ArchiveAllInputBodyFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        force: json["force"] == null ? undefined : json["force"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		force: json["force"] == null ? undefined : json["force"],
+	};
 }
 function ArchiveAllInputBodyToJSON(json) {
-    return ArchiveAllInputBodyToJSONTyped(json, false);
+	return ArchiveAllInputBodyToJSONTyped(json, false);
 }
 function ArchiveAllInputBodyToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        force: value["force"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		force: value["force"],
+	};
 }

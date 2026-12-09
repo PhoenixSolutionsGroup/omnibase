@@ -15,30 +15,36 @@
  * @interface Tier
  */
 export interface Tier {
-    /**
-     *
-     * @type {number}
-     * @memberof Tier
-     */
-    flatAmount?: number;
-    /**
-     *
-     * @type {number}
-     * @memberof Tier
-     */
-    unitAmount?: number;
-    /**
-     *
-     * @type {any}
-     * @memberof Tier
-     */
-    upTo: any | null;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof Tier
+	 */
+	flatAmount?: number;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof Tier
+	 */
+	unitAmount?: number;
+	/**
+	 *
+	 * @type {any}
+	 * @memberof Tier
+	 */
+	upTo: any | null;
 }
 /**
  * Check if a given object implements the Tier interface.
  */
 export declare function instanceOfTier(value: object): value is Tier;
 export declare function TierFromJSON(json: any): Tier;
-export declare function TierFromJSONTyped(json: any, ignoreDiscriminator: boolean): Tier;
+export declare function TierFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): Tier;
 export declare function TierToJSON(json: any): Tier;
-export declare function TierToJSONTyped(value?: Tier | null, ignoreDiscriminator?: boolean): any;
+export declare function TierToJSONTyped(
+	value?: Tier | null,
+	ignoreDiscriminator?: boolean,
+): any;

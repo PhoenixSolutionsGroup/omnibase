@@ -15,24 +15,34 @@
  * @interface MakePublicResponse
  */
 export interface MakePublicResponse {
-    /**
-     *
-     * @type {string}
-     * @memberof MakePublicResponse
-     */
-    message: string;
-    /**
-     *
-     * @type {string}
-     * @memberof MakePublicResponse
-     */
-    path: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof MakePublicResponse
+	 */
+	message: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof MakePublicResponse
+	 */
+	path: string;
 }
 /**
  * Check if a given object implements the MakePublicResponse interface.
  */
-export declare function instanceOfMakePublicResponse(value: object): value is MakePublicResponse;
-export declare function MakePublicResponseFromJSON(json: any): MakePublicResponse;
-export declare function MakePublicResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): MakePublicResponse;
+export declare function instanceOfMakePublicResponse(
+	value: object,
+): value is MakePublicResponse;
+export declare function MakePublicResponseFromJSON(
+	json: any,
+): MakePublicResponse;
+export declare function MakePublicResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): MakePublicResponse;
 export declare function MakePublicResponseToJSON(json: any): MakePublicResponse;
-export declare function MakePublicResponseToJSONTyped(value?: MakePublicResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function MakePublicResponseToJSONTyped(
+	value?: MakePublicResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

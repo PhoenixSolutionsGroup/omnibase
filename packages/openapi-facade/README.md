@@ -22,17 +22,17 @@ go run . \
 
 Flags:
 
-| Flag | Default | Description |
-| --- | --- | --- |
-| `-i`, `-input` | required | OpenAPI spec (`.json`, `.yaml`, `.yml`) |
-| `-o`, `-output` | required | Output directory |
-| `-lang` | `go,typescript` | Target languages; repeatable or comma-separated |
-| `-go-package` | `facade` | Go package name |
-| `-go-types` | none | Go import path that provides generated model types |
-| `-ts-types` | none | TypeScript module that provides generated model types |
-| `-namespace-extension` | `x-namespace` | Tag extension holding the namespace path |
-| `-client-name` | `Client` | Name of the root client type |
-| `-emit-ir` | `false` | Write the normalized `ir.json` |
+| Flag                   | Default         | Description                                           |
+| ---------------------- | --------------- | ----------------------------------------------------- |
+| `-i`, `-input`         | required        | OpenAPI spec (`.json`, `.yaml`, `.yml`)               |
+| `-o`, `-output`        | required        | Output directory                                      |
+| `-lang`                | `go,typescript` | Target languages; repeatable or comma-separated       |
+| `-go-package`          | `facade`        | Go package name                                       |
+| `-go-types`            | none            | Go import path that provides generated model types    |
+| `-ts-types`            | none            | TypeScript module that provides generated model types |
+| `-namespace-extension` | `x-namespace`   | Tag extension holding the namespace path              |
+| `-client-name`         | `Client`        | Name of the root client type                          |
+| `-emit-ir`             | `false`         | Write the normalized `ir.json`                        |
 
 Output is written per language:
 
@@ -83,12 +83,12 @@ command = ["bunx", "biome", "format", "--write", "sdk/core"]
 
 Config-mode flags:
 
-| Flag | Description |
-| --- | --- |
-| `--only-facade` | Skip pre/base/assemble and only emit the facade |
-| `--skip-base` | Reuse the existing base output; skip pre/base/assemble |
-| `--dry-run` | Print commands and copies without executing |
-| `--keep-temp` | Keep the temporary base directories |
+| Flag            | Description                                            |
+| --------------- | ------------------------------------------------------ |
+| `--only-facade` | Skip pre/base/assemble and only emit the facade        |
+| `--skip-base`   | Reuse the existing base output; skip pre/base/assemble |
+| `--dry-run`     | Print commands and copies without executing            |
+| `--keep-temp`   | Keep the temporary base directories                    |
 
 ## Namespaces
 
@@ -116,10 +116,10 @@ TypeScript:
 import { Configuration, createClient } from "@omnibase/core-js";
 
 const client = createClient(
-  new Configuration({
-    basePath: "http://localhost:8080",
-    headers: { "X-Service-Key": process.env.OMNIBASE_SERVICE_KEY! },
-  }),
+	new Configuration({
+		basePath: "http://localhost:8080",
+		headers: { "X-Service-Key": process.env.OMNIBASE_SERVICE_KEY! },
+	}),
 );
 
 const tenants = await client.auth.listTenants();

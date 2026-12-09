@@ -15,24 +15,32 @@
  * @interface PlatformIdentity
  */
 export interface PlatformIdentity {
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof PlatformIdentity
-     */
-    requiredTraits: Array<string> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof PlatformIdentity
-     */
-    schemaId: string;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof PlatformIdentity
+	 */
+	requiredTraits: Array<string> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PlatformIdentity
+	 */
+	schemaId: string;
 }
 /**
  * Check if a given object implements the PlatformIdentity interface.
  */
-export declare function instanceOfPlatformIdentity(value: object): value is PlatformIdentity;
+export declare function instanceOfPlatformIdentity(
+	value: object,
+): value is PlatformIdentity;
 export declare function PlatformIdentityFromJSON(json: any): PlatformIdentity;
-export declare function PlatformIdentityFromJSONTyped(json: any, ignoreDiscriminator: boolean): PlatformIdentity;
+export declare function PlatformIdentityFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): PlatformIdentity;
 export declare function PlatformIdentityToJSON(json: any): PlatformIdentity;
-export declare function PlatformIdentityToJSONTyped(value?: PlatformIdentity | null, ignoreDiscriminator?: boolean): any;
+export declare function PlatformIdentityToJSONTyped(
+	value?: PlatformIdentity | null,
+	ignoreDiscriminator?: boolean,
+): any;

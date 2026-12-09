@@ -22,29 +22,28 @@ exports.DeleteObjectResponseToJSONTyped = DeleteObjectResponseToJSONTyped;
  * Check if a given object implements the DeleteObjectResponse interface.
  */
 function instanceOfDeleteObjectResponse(value) {
-    if (!("message" in value) || value["message"] === undefined)
-        return false;
-    return true;
+	if (!("message" in value) || value["message"] === undefined) return false;
+	return true;
 }
 function DeleteObjectResponseFromJSON(json) {
-    return DeleteObjectResponseFromJSONTyped(json, false);
+	return DeleteObjectResponseFromJSONTyped(json, false);
 }
 function DeleteObjectResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        message: json["message"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		message: json["message"],
+	};
 }
 function DeleteObjectResponseToJSON(json) {
-    return DeleteObjectResponseToJSONTyped(json, false);
+	return DeleteObjectResponseToJSONTyped(json, false);
 }
 function DeleteObjectResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        message: value["message"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		message: value["message"],
+	};
 }

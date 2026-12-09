@@ -15,54 +15,66 @@
  * @interface GetStorageCredentialsResponse
  */
 export interface GetStorageCredentialsResponse {
-    /**
-     * S3 access key ID.
-     * @type {string}
-     * @memberof GetStorageCredentialsResponse
-     */
-    accessKey: string;
-    /**
-     *
-     * @type {string}
-     * @memberof GetStorageCredentialsResponse
-     */
-    bucketName: string;
-    /**
-     *
-     * @type {string}
-     * @memberof GetStorageCredentialsResponse
-     */
-    endpoint: string;
-    /**
-     * Credential expiration time.
-     * @type {Date}
-     * @memberof GetStorageCredentialsResponse
-     */
-    expiration?: Date;
-    /**
-     *
-     * @type {string}
-     * @memberof GetStorageCredentialsResponse
-     */
-    region: string;
-    /**
-     * S3 secret access key.
-     * @type {string}
-     * @memberof GetStorageCredentialsResponse
-     */
-    secretKey: string;
-    /**
-     * Session token required with temporary credentials.
-     * @type {string}
-     * @memberof GetStorageCredentialsResponse
-     */
-    sessionToken?: string;
+	/**
+	 * S3 access key ID.
+	 * @type {string}
+	 * @memberof GetStorageCredentialsResponse
+	 */
+	accessKey: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof GetStorageCredentialsResponse
+	 */
+	bucketName: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof GetStorageCredentialsResponse
+	 */
+	endpoint: string;
+	/**
+	 * Credential expiration time.
+	 * @type {Date}
+	 * @memberof GetStorageCredentialsResponse
+	 */
+	expiration?: Date;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof GetStorageCredentialsResponse
+	 */
+	region: string;
+	/**
+	 * S3 secret access key.
+	 * @type {string}
+	 * @memberof GetStorageCredentialsResponse
+	 */
+	secretKey: string;
+	/**
+	 * Session token required with temporary credentials.
+	 * @type {string}
+	 * @memberof GetStorageCredentialsResponse
+	 */
+	sessionToken?: string;
 }
 /**
  * Check if a given object implements the GetStorageCredentialsResponse interface.
  */
-export declare function instanceOfGetStorageCredentialsResponse(value: object): value is GetStorageCredentialsResponse;
-export declare function GetStorageCredentialsResponseFromJSON(json: any): GetStorageCredentialsResponse;
-export declare function GetStorageCredentialsResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetStorageCredentialsResponse;
-export declare function GetStorageCredentialsResponseToJSON(json: any): GetStorageCredentialsResponse;
-export declare function GetStorageCredentialsResponseToJSONTyped(value?: GetStorageCredentialsResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfGetStorageCredentialsResponse(
+	value: object,
+): value is GetStorageCredentialsResponse;
+export declare function GetStorageCredentialsResponseFromJSON(
+	json: any,
+): GetStorageCredentialsResponse;
+export declare function GetStorageCredentialsResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): GetStorageCredentialsResponse;
+export declare function GetStorageCredentialsResponseToJSON(
+	json: any,
+): GetStorageCredentialsResponse;
+export declare function GetStorageCredentialsResponseToJSONTyped(
+	value?: GetStorageCredentialsResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

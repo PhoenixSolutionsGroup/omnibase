@@ -16,20 +16,26 @@ import type { PlatformService } from "./PlatformService";
  * @interface Platform
  */
 export interface Platform {
-    /**
-     *
-     * @type {{ [key: string]: PlatformService; }}
-     * @memberof Platform
-     */
-    services: {
-        [key: string]: PlatformService;
-    };
+	/**
+	 *
+	 * @type {{ [key: string]: PlatformService; }}
+	 * @memberof Platform
+	 */
+	services: {
+		[key: string]: PlatformService;
+	};
 }
 /**
  * Check if a given object implements the Platform interface.
  */
 export declare function instanceOfPlatform(value: object): value is Platform;
 export declare function PlatformFromJSON(json: any): Platform;
-export declare function PlatformFromJSONTyped(json: any, ignoreDiscriminator: boolean): Platform;
+export declare function PlatformFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): Platform;
 export declare function PlatformToJSON(json: any): Platform;
-export declare function PlatformToJSONTyped(value?: Platform | null, ignoreDiscriminator?: boolean): any;
+export declare function PlatformToJSONTyped(
+	value?: Platform | null,
+	ignoreDiscriminator?: boolean,
+): any;

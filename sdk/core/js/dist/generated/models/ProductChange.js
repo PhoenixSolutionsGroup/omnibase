@@ -22,41 +22,39 @@ exports.ProductChangeToJSONTyped = ProductChangeToJSONTyped;
  * Check if a given object implements the ProductChange interface.
  */
 function instanceOfProductChange(value) {
-    if (!("action" in value) || value["action"] === undefined)
-        return false;
-    if (!("productId" in value) || value["productId"] === undefined)
-        return false;
-    if (!("productName" in value) || value["productName"] === undefined)
-        return false;
-    return true;
+	if (!("action" in value) || value["action"] === undefined) return false;
+	if (!("productId" in value) || value["productId"] === undefined) return false;
+	if (!("productName" in value) || value["productName"] === undefined)
+		return false;
+	return true;
 }
 function ProductChangeFromJSON(json) {
-    return ProductChangeFromJSONTyped(json, false);
+	return ProductChangeFromJSONTyped(json, false);
 }
 function ProductChangeFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        action: json["action"],
-        details: json["details"] == null ? undefined : json["details"],
-        productId: json["product_id"],
-        productName: json["product_name"],
-        stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		action: json["action"],
+		details: json["details"] == null ? undefined : json["details"],
+		productId: json["product_id"],
+		productName: json["product_name"],
+		stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
+	};
 }
 function ProductChangeToJSON(json) {
-    return ProductChangeToJSONTyped(json, false);
+	return ProductChangeToJSONTyped(json, false);
 }
 function ProductChangeToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        action: value["action"],
-        details: value["details"],
-        product_id: value["productId"],
-        product_name: value["productName"],
-        stripe_id: value["stripeId"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		action: value["action"],
+		details: value["details"],
+		product_id: value["productId"],
+		product_name: value["productName"],
+		stripe_id: value["stripeId"],
+	};
 }

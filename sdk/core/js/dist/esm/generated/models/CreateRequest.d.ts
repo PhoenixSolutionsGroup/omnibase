@@ -15,30 +15,38 @@
  * @interface CreateRequest
  */
 export interface CreateRequest {
-    /**
-     *
-     * @type {string}
-     * @memberof CreateRequest
-     */
-    email: string;
-    /**
-     *
-     * @type {string}
-     * @memberof CreateRequest
-     */
-    inviteUrl: string;
-    /**
-     *
-     * @type {string}
-     * @memberof CreateRequest
-     */
-    role: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CreateRequest
+	 */
+	email: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CreateRequest
+	 */
+	inviteUrl: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof CreateRequest
+	 */
+	role: string;
 }
 /**
  * Check if a given object implements the CreateRequest interface.
  */
-export declare function instanceOfCreateRequest(value: object): value is CreateRequest;
+export declare function instanceOfCreateRequest(
+	value: object,
+): value is CreateRequest;
 export declare function CreateRequestFromJSON(json: any): CreateRequest;
-export declare function CreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRequest;
+export declare function CreateRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): CreateRequest;
 export declare function CreateRequestToJSON(json: any): CreateRequest;
-export declare function CreateRequestToJSONTyped(value?: CreateRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function CreateRequestToJSONTyped(
+	value?: CreateRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

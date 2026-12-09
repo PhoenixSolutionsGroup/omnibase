@@ -22,33 +22,31 @@ exports.UpdateUserRoleRequestToJSONTyped = UpdateUserRoleRequestToJSONTyped;
  * Check if a given object implements the UpdateUserRoleRequest interface.
  */
 function instanceOfUpdateUserRoleRequest(value) {
-    if (!("role" in value) || value["role"] === undefined)
-        return false;
-    if (!("userId" in value) || value["userId"] === undefined)
-        return false;
-    return true;
+	if (!("role" in value) || value["role"] === undefined) return false;
+	if (!("userId" in value) || value["userId"] === undefined) return false;
+	return true;
 }
 function UpdateUserRoleRequestFromJSON(json) {
-    return UpdateUserRoleRequestFromJSONTyped(json, false);
+	return UpdateUserRoleRequestFromJSONTyped(json, false);
 }
 function UpdateUserRoleRequestFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        role: json["role"],
-        userId: json["user_id"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		role: json["role"],
+		userId: json["user_id"],
+	};
 }
 function UpdateUserRoleRequestToJSON(json) {
-    return UpdateUserRoleRequestToJSONTyped(json, false);
+	return UpdateUserRoleRequestToJSONTyped(json, false);
 }
 function UpdateUserRoleRequestToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        role: value["role"],
-        user_id: value["userId"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		role: value["role"],
+		user_id: value["userId"],
+	};
 }

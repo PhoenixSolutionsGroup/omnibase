@@ -15,18 +15,26 @@
  * @interface DownloadResponse
  */
 export interface DownloadResponse {
-    /**
-     *
-     * @type {string}
-     * @memberof DownloadResponse
-     */
-    downloadUrl: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof DownloadResponse
+	 */
+	downloadUrl: string;
 }
 /**
  * Check if a given object implements the DownloadResponse interface.
  */
-export declare function instanceOfDownloadResponse(value: object): value is DownloadResponse;
+export declare function instanceOfDownloadResponse(
+	value: object,
+): value is DownloadResponse;
 export declare function DownloadResponseFromJSON(json: any): DownloadResponse;
-export declare function DownloadResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): DownloadResponse;
+export declare function DownloadResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): DownloadResponse;
 export declare function DownloadResponseToJSON(json: any): DownloadResponse;
-export declare function DownloadResponseToJSONTyped(value?: DownloadResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function DownloadResponseToJSONTyped(
+	value?: DownloadResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

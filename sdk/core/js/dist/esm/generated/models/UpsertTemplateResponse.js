@@ -15,7 +15,8 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.instanceOfUpsertTemplateResponse = instanceOfUpsertTemplateResponse;
 exports.UpsertTemplateResponseFromJSON = UpsertTemplateResponseFromJSON;
-exports.UpsertTemplateResponseFromJSONTyped = UpsertTemplateResponseFromJSONTyped;
+exports.UpsertTemplateResponseFromJSONTyped =
+	UpsertTemplateResponseFromJSONTyped;
 exports.UpsertTemplateResponseToJSON = UpsertTemplateResponseToJSON;
 exports.UpsertTemplateResponseToJSONTyped = UpsertTemplateResponseToJSONTyped;
 const EmailTemplate_1 = require("./EmailTemplate");
@@ -23,33 +24,31 @@ const EmailTemplate_1 = require("./EmailTemplate");
  * Check if a given object implements the UpsertTemplateResponse interface.
  */
 function instanceOfUpsertTemplateResponse(value) {
-    if (!("message" in value) || value["message"] === undefined)
-        return false;
-    if (!("template" in value) || value["template"] === undefined)
-        return false;
-    return true;
+	if (!("message" in value) || value["message"] === undefined) return false;
+	if (!("template" in value) || value["template"] === undefined) return false;
+	return true;
 }
 function UpsertTemplateResponseFromJSON(json) {
-    return UpsertTemplateResponseFromJSONTyped(json, false);
+	return UpsertTemplateResponseFromJSONTyped(json, false);
 }
 function UpsertTemplateResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        message: json["message"],
-        template: (0, EmailTemplate_1.EmailTemplateFromJSON)(json["template"]),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		message: json["message"],
+		template: (0, EmailTemplate_1.EmailTemplateFromJSON)(json["template"]),
+	};
 }
 function UpsertTemplateResponseToJSON(json) {
-    return UpsertTemplateResponseToJSONTyped(json, false);
+	return UpsertTemplateResponseToJSONTyped(json, false);
 }
 function UpsertTemplateResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        message: value["message"],
-        template: (0, EmailTemplate_1.EmailTemplateToJSON)(value["template"]),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		message: value["message"],
+		template: (0, EmailTemplate_1.EmailTemplateToJSON)(value["template"]),
+	};
 }

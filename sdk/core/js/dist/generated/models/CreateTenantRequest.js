@@ -22,37 +22,35 @@ exports.CreateTenantRequestToJSONTyped = CreateTenantRequestToJSONTyped;
  * Check if a given object implements the CreateTenantRequest interface.
  */
 function instanceOfCreateTenantRequest(value) {
-    if (!("billingEmail" in value) || value["billingEmail"] === undefined)
-        return false;
-    if (!("name" in value) || value["name"] === undefined)
-        return false;
-    if (!("type" in value) || value["type"] === undefined)
-        return false;
-    return true;
+	if (!("billingEmail" in value) || value["billingEmail"] === undefined)
+		return false;
+	if (!("name" in value) || value["name"] === undefined) return false;
+	if (!("type" in value) || value["type"] === undefined) return false;
+	return true;
 }
 function CreateTenantRequestFromJSON(json) {
-    return CreateTenantRequestFromJSONTyped(json, false);
+	return CreateTenantRequestFromJSONTyped(json, false);
 }
 function CreateTenantRequestFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        billingEmail: json["billing_email"],
-        name: json["name"],
-        type: json["type"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		billingEmail: json["billing_email"],
+		name: json["name"],
+		type: json["type"],
+	};
 }
 function CreateTenantRequestToJSON(json) {
-    return CreateTenantRequestToJSONTyped(json, false);
+	return CreateTenantRequestToJSONTyped(json, false);
 }
 function CreateTenantRequestToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        billing_email: value["billingEmail"],
-        name: value["name"],
-        type: value["type"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		billing_email: value["billingEmail"],
+		name: value["name"],
+		type: value["type"],
+	};
 }

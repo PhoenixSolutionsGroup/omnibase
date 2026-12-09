@@ -17,24 +17,32 @@ import type { PriceWithStripeID } from "./PriceWithStripeID";
  * @interface GetPriceResponse
  */
 export interface GetPriceResponse {
-    /**
-     *
-     * @type {PriceWithStripeID}
-     * @memberof GetPriceResponse
-     */
-    price: PriceWithStripeID;
-    /**
-     *
-     * @type {ProductWithStripeIDs}
-     * @memberof GetPriceResponse
-     */
-    product: ProductWithStripeIDs;
+	/**
+	 *
+	 * @type {PriceWithStripeID}
+	 * @memberof GetPriceResponse
+	 */
+	price: PriceWithStripeID;
+	/**
+	 *
+	 * @type {ProductWithStripeIDs}
+	 * @memberof GetPriceResponse
+	 */
+	product: ProductWithStripeIDs;
 }
 /**
  * Check if a given object implements the GetPriceResponse interface.
  */
-export declare function instanceOfGetPriceResponse(value: object): value is GetPriceResponse;
+export declare function instanceOfGetPriceResponse(
+	value: object,
+): value is GetPriceResponse;
 export declare function GetPriceResponseFromJSON(json: any): GetPriceResponse;
-export declare function GetPriceResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetPriceResponse;
+export declare function GetPriceResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): GetPriceResponse;
 export declare function GetPriceResponseToJSON(json: any): GetPriceResponse;
-export declare function GetPriceResponseToJSONTyped(value?: GetPriceResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function GetPriceResponseToJSONTyped(
+	value?: GetPriceResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

@@ -25,35 +25,36 @@ const Session_1 = require("./Session");
  * Check if a given object implements the SessionResponse interface.
  */
 function instanceOfSessionResponse(value) {
-    if (!("identity" in value) || value["identity"] === undefined)
-        return false;
-    if (!("session" in value) || value["session"] === undefined)
-        return false;
-    return true;
+	if (!("identity" in value) || value["identity"] === undefined) return false;
+	if (!("session" in value) || value["session"] === undefined) return false;
+	return true;
 }
 function SessionResponseFromJSON(json) {
-    return SessionResponseFromJSONTyped(json, false);
+	return SessionResponseFromJSONTyped(json, false);
 }
 function SessionResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        identity: (0, Identity_1.IdentityFromJSON)(json["identity"]),
-        session: (0, Session_1.SessionFromJSON)(json["session"]),
-        tenant: json["tenant"] == null ? undefined : (0, AuthTenant_1.AuthTenantFromJSON)(json["tenant"]),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		identity: (0, Identity_1.IdentityFromJSON)(json["identity"]),
+		session: (0, Session_1.SessionFromJSON)(json["session"]),
+		tenant:
+			json["tenant"] == null
+				? undefined
+				: (0, AuthTenant_1.AuthTenantFromJSON)(json["tenant"]),
+	};
 }
 function SessionResponseToJSON(json) {
-    return SessionResponseToJSONTyped(json, false);
+	return SessionResponseToJSONTyped(json, false);
 }
 function SessionResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        identity: (0, Identity_1.IdentityToJSON)(value["identity"]),
-        session: (0, Session_1.SessionToJSON)(value["session"]),
-        tenant: (0, AuthTenant_1.AuthTenantToJSON)(value["tenant"]),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		identity: (0, Identity_1.IdentityToJSON)(value["identity"]),
+		session: (0, Session_1.SessionToJSON)(value["session"]),
+		tenant: (0, AuthTenant_1.AuthTenantToJSON)(value["tenant"]),
+	};
 }

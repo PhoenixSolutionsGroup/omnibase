@@ -23,41 +23,42 @@ const SubjectSetRequest_1 = require("./SubjectSetRequest");
  * Check if a given object implements the CheckRequest interface.
  */
 function instanceOfCheckRequest(value) {
-    if (!("namespace" in value) || value["namespace"] === undefined)
-        return false;
-    if (!("object" in value) || value["object"] === undefined)
-        return false;
-    if (!("relation" in value) || value["relation"] === undefined)
-        return false;
-    if (!("subjectSet" in value) || value["subjectSet"] === undefined)
-        return false;
-    return true;
+	if (!("namespace" in value) || value["namespace"] === undefined) return false;
+	if (!("object" in value) || value["object"] === undefined) return false;
+	if (!("relation" in value) || value["relation"] === undefined) return false;
+	if (!("subjectSet" in value) || value["subjectSet"] === undefined)
+		return false;
+	return true;
 }
 function CheckRequestFromJSON(json) {
-    return CheckRequestFromJSONTyped(json, false);
+	return CheckRequestFromJSONTyped(json, false);
 }
 function CheckRequestFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        namespace: json["namespace"],
-        object: json["object"],
-        relation: json["relation"],
-        subjectSet: (0, SubjectSetRequest_1.SubjectSetRequestFromJSON)(json["subject_set"]),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		namespace: json["namespace"],
+		object: json["object"],
+		relation: json["relation"],
+		subjectSet: (0, SubjectSetRequest_1.SubjectSetRequestFromJSON)(
+			json["subject_set"],
+		),
+	};
 }
 function CheckRequestToJSON(json) {
-    return CheckRequestToJSONTyped(json, false);
+	return CheckRequestToJSONTyped(json, false);
 }
 function CheckRequestToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        namespace: value["namespace"],
-        object: value["object"],
-        relation: value["relation"],
-        subject_set: (0, SubjectSetRequest_1.SubjectSetRequestToJSON)(value["subjectSet"]),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		namespace: value["namespace"],
+		object: value["object"],
+		relation: value["relation"],
+		subject_set: (0, SubjectSetRequest_1.SubjectSetRequestToJSON)(
+			value["subjectSet"],
+		),
+	};
 }

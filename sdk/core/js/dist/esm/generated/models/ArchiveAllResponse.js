@@ -22,47 +22,48 @@ exports.ArchiveAllResponseToJSONTyped = ArchiveAllResponseToJSONTyped;
  * Check if a given object implements the ArchiveAllResponse interface.
  */
 function instanceOfArchiveAllResponse(value) {
-    if (!("archiveErrors" in value) || value["archiveErrors"] === undefined)
-        return false;
-    if (!("archivedItems" in value) || value["archivedItems"] === undefined)
-        return false;
-    if (!("message" in value) || value["message"] === undefined)
-        return false;
-    if (!("totalArchived" in value) || value["totalArchived"] === undefined)
-        return false;
-    if (!("totalErrors" in value) || value["totalErrors"] === undefined)
-        return false;
-    return true;
+	if (!("archiveErrors" in value) || value["archiveErrors"] === undefined)
+		return false;
+	if (!("archivedItems" in value) || value["archivedItems"] === undefined)
+		return false;
+	if (!("message" in value) || value["message"] === undefined) return false;
+	if (!("totalArchived" in value) || value["totalArchived"] === undefined)
+		return false;
+	if (!("totalErrors" in value) || value["totalErrors"] === undefined)
+		return false;
+	return true;
 }
 function ArchiveAllResponseFromJSON(json) {
-    return ArchiveAllResponseFromJSONTyped(json, false);
+	return ArchiveAllResponseFromJSONTyped(json, false);
 }
 function ArchiveAllResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        archiveErrors: json["archive_errors"] == null ? null : json["archive_errors"],
-        archivedItems: json["archived_items"] == null ? null : json["archived_items"],
-        message: json["message"],
-        totalArchived: json["total_archived"],
-        totalErrors: json["total_errors"],
-        warning: json["warning"] == null ? undefined : json["warning"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		archiveErrors:
+			json["archive_errors"] == null ? null : json["archive_errors"],
+		archivedItems:
+			json["archived_items"] == null ? null : json["archived_items"],
+		message: json["message"],
+		totalArchived: json["total_archived"],
+		totalErrors: json["total_errors"],
+		warning: json["warning"] == null ? undefined : json["warning"],
+	};
 }
 function ArchiveAllResponseToJSON(json) {
-    return ArchiveAllResponseToJSONTyped(json, false);
+	return ArchiveAllResponseToJSONTyped(json, false);
 }
 function ArchiveAllResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        archive_errors: value["archiveErrors"],
-        archived_items: value["archivedItems"],
-        message: value["message"],
-        total_archived: value["totalArchived"],
-        total_errors: value["totalErrors"],
-        warning: value["warning"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		archive_errors: value["archiveErrors"],
+		archived_items: value["archivedItems"],
+		message: value["message"],
+		total_archived: value["totalArchived"],
+		total_errors: value["totalErrors"],
+		warning: value["warning"],
+	};
 }

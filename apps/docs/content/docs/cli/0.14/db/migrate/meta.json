@@ -1,11 +1,4 @@
 {
-  "title": "Migrate",
-  "pages": [
-    "new",
-    "push",
-    "status",
-    "reset",
-    "generate",
-    "down"
-  ]
+	"title": "Migrate",
+	"pages": ["new", "push", "status", "reset", "generate", "down"]
 }

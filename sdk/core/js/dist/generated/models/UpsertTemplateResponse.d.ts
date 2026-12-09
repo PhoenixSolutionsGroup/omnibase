@@ -16,24 +16,36 @@ import type { EmailTemplate } from "./EmailTemplate";
  * @interface UpsertTemplateResponse
  */
 export interface UpsertTemplateResponse {
-    /**
-     *
-     * @type {string}
-     * @memberof UpsertTemplateResponse
-     */
-    message: string;
-    /**
-     *
-     * @type {EmailTemplate}
-     * @memberof UpsertTemplateResponse
-     */
-    template: EmailTemplate;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof UpsertTemplateResponse
+	 */
+	message: string;
+	/**
+	 *
+	 * @type {EmailTemplate}
+	 * @memberof UpsertTemplateResponse
+	 */
+	template: EmailTemplate;
 }
 /**
  * Check if a given object implements the UpsertTemplateResponse interface.
  */
-export declare function instanceOfUpsertTemplateResponse(value: object): value is UpsertTemplateResponse;
-export declare function UpsertTemplateResponseFromJSON(json: any): UpsertTemplateResponse;
-export declare function UpsertTemplateResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpsertTemplateResponse;
-export declare function UpsertTemplateResponseToJSON(json: any): UpsertTemplateResponse;
-export declare function UpsertTemplateResponseToJSONTyped(value?: UpsertTemplateResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfUpsertTemplateResponse(
+	value: object,
+): value is UpsertTemplateResponse;
+export declare function UpsertTemplateResponseFromJSON(
+	json: any,
+): UpsertTemplateResponse;
+export declare function UpsertTemplateResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): UpsertTemplateResponse;
+export declare function UpsertTemplateResponseToJSON(
+	json: any,
+): UpsertTemplateResponse;
+export declare function UpsertTemplateResponseToJSONTyped(
+	value?: UpsertTemplateResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

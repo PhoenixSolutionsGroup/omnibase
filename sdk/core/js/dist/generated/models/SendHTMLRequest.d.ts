@@ -15,36 +15,44 @@
  * @interface SendHTMLRequest
  */
 export interface SendHTMLRequest {
-    /**
-     *
-     * @type {string}
-     * @memberof SendHTMLRequest
-     */
-    body: string;
-    /**
-     *
-     * @type {string}
-     * @memberof SendHTMLRequest
-     */
-    plain?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof SendHTMLRequest
-     */
-    subject: string;
-    /**
-     *
-     * @type {string}
-     * @memberof SendHTMLRequest
-     */
-    to: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SendHTMLRequest
+	 */
+	body: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SendHTMLRequest
+	 */
+	plain?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SendHTMLRequest
+	 */
+	subject: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SendHTMLRequest
+	 */
+	to: string;
 }
 /**
  * Check if a given object implements the SendHTMLRequest interface.
  */
-export declare function instanceOfSendHTMLRequest(value: object): value is SendHTMLRequest;
+export declare function instanceOfSendHTMLRequest(
+	value: object,
+): value is SendHTMLRequest;
 export declare function SendHTMLRequestFromJSON(json: any): SendHTMLRequest;
-export declare function SendHTMLRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SendHTMLRequest;
+export declare function SendHTMLRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): SendHTMLRequest;
 export declare function SendHTMLRequestToJSON(json: any): SendHTMLRequest;
-export declare function SendHTMLRequestToJSONTyped(value?: SendHTMLRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function SendHTMLRequestToJSONTyped(
+	value?: SendHTMLRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

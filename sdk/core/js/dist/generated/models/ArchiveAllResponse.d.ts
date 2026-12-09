@@ -15,48 +15,58 @@
  * @interface ArchiveAllResponse
  */
 export interface ArchiveAllResponse {
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof ArchiveAllResponse
-     */
-    archiveErrors: Array<string> | null;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof ArchiveAllResponse
-     */
-    archivedItems: Array<string> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof ArchiveAllResponse
-     */
-    message: string;
-    /**
-     *
-     * @type {number}
-     * @memberof ArchiveAllResponse
-     */
-    totalArchived: number;
-    /**
-     *
-     * @type {number}
-     * @memberof ArchiveAllResponse
-     */
-    totalErrors: number;
-    /**
-     *
-     * @type {string}
-     * @memberof ArchiveAllResponse
-     */
-    warning?: string;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof ArchiveAllResponse
+	 */
+	archiveErrors: Array<string> | null;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof ArchiveAllResponse
+	 */
+	archivedItems: Array<string> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ArchiveAllResponse
+	 */
+	message: string;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof ArchiveAllResponse
+	 */
+	totalArchived: number;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof ArchiveAllResponse
+	 */
+	totalErrors: number;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ArchiveAllResponse
+	 */
+	warning?: string;
 }
 /**
  * Check if a given object implements the ArchiveAllResponse interface.
  */
-export declare function instanceOfArchiveAllResponse(value: object): value is ArchiveAllResponse;
-export declare function ArchiveAllResponseFromJSON(json: any): ArchiveAllResponse;
-export declare function ArchiveAllResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): ArchiveAllResponse;
+export declare function instanceOfArchiveAllResponse(
+	value: object,
+): value is ArchiveAllResponse;
+export declare function ArchiveAllResponseFromJSON(
+	json: any,
+): ArchiveAllResponse;
+export declare function ArchiveAllResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ArchiveAllResponse;
 export declare function ArchiveAllResponseToJSON(json: any): ArchiveAllResponse;
-export declare function ArchiveAllResponseToJSONTyped(value?: ArchiveAllResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function ArchiveAllResponseToJSONTyped(
+	value?: ArchiveAllResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

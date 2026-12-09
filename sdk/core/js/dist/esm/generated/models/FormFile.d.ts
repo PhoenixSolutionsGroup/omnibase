@@ -15,36 +15,42 @@
  * @interface FormFile
  */
 export interface FormFile {
-    /**
-     *
-     * @type {string}
-     * @memberof FormFile
-     */
-    contentType: string;
-    /**
-     *
-     * @type {string}
-     * @memberof FormFile
-     */
-    filename: string;
-    /**
-     *
-     * @type {boolean}
-     * @memberof FormFile
-     */
-    isSet: boolean;
-    /**
-     *
-     * @type {number}
-     * @memberof FormFile
-     */
-    size: number;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof FormFile
+	 */
+	contentType: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof FormFile
+	 */
+	filename: string;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof FormFile
+	 */
+	isSet: boolean;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof FormFile
+	 */
+	size: number;
 }
 /**
  * Check if a given object implements the FormFile interface.
  */
 export declare function instanceOfFormFile(value: object): value is FormFile;
 export declare function FormFileFromJSON(json: any): FormFile;
-export declare function FormFileFromJSONTyped(json: any, ignoreDiscriminator: boolean): FormFile;
+export declare function FormFileFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): FormFile;
 export declare function FormFileToJSON(json: any): FormFile;
-export declare function FormFileToJSONTyped(value?: FormFile | null, ignoreDiscriminator?: boolean): any;
+export declare function FormFileToJSONTyped(
+	value?: FormFile | null,
+	ignoreDiscriminator?: boolean,
+): any;

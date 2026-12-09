@@ -15,40 +15,42 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.instanceOfApplyMigrationsResponse = instanceOfApplyMigrationsResponse;
 exports.ApplyMigrationsResponseFromJSON = ApplyMigrationsResponseFromJSON;
-exports.ApplyMigrationsResponseFromJSONTyped = ApplyMigrationsResponseFromJSONTyped;
+exports.ApplyMigrationsResponseFromJSONTyped =
+	ApplyMigrationsResponseFromJSONTyped;
 exports.ApplyMigrationsResponseToJSON = ApplyMigrationsResponseToJSON;
 exports.ApplyMigrationsResponseToJSONTyped = ApplyMigrationsResponseToJSONTyped;
 /**
  * Check if a given object implements the ApplyMigrationsResponse interface.
  */
 function instanceOfApplyMigrationsResponse(value) {
-    if (!("message" in value) || value["message"] === undefined)
-        return false;
-    if (!("status" in value) || value["status"] === undefined)
-        return false;
-    return true;
+	if (!("message" in value) || value["message"] === undefined) return false;
+	if (!("status" in value) || value["status"] === undefined) return false;
+	return true;
 }
 function ApplyMigrationsResponseFromJSON(json) {
-    return ApplyMigrationsResponseFromJSONTyped(json, false);
+	return ApplyMigrationsResponseFromJSONTyped(json, false);
 }
 function ApplyMigrationsResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        message: json["message"],
-        status: json["status"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		message: json["message"],
+		status: json["status"],
+	};
 }
 function ApplyMigrationsResponseToJSON(json) {
-    return ApplyMigrationsResponseToJSONTyped(json, false);
+	return ApplyMigrationsResponseToJSONTyped(json, false);
 }
-function ApplyMigrationsResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        message: value["message"],
-        status: value["status"],
-    };
+function ApplyMigrationsResponseToJSONTyped(
+	value,
+	ignoreDiscriminator = false,
+) {
+	if (value == null) {
+		return value;
+	}
+	return {
+		message: value["message"],
+		status: value["status"],
+	};
 }

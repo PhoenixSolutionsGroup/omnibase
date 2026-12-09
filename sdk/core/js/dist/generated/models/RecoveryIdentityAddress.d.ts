@@ -15,48 +15,60 @@
  * @interface RecoveryIdentityAddress
  */
 export interface RecoveryIdentityAddress {
-    /**
-     *
-     * @type {object}
-     * @memberof RecoveryIdentityAddress
-     */
-    additionalProperties?: object;
-    /**
-     *
-     * @type {Date}
-     * @memberof RecoveryIdentityAddress
-     */
-    createdAt?: Date;
-    /**
-     *
-     * @type {string}
-     * @memberof RecoveryIdentityAddress
-     */
-    id: string;
-    /**
-     *
-     * @type {Date}
-     * @memberof RecoveryIdentityAddress
-     */
-    updatedAt?: Date;
-    /**
-     *
-     * @type {string}
-     * @memberof RecoveryIdentityAddress
-     */
-    value: string;
-    /**
-     *
-     * @type {string}
-     * @memberof RecoveryIdentityAddress
-     */
-    via: string;
+	/**
+	 *
+	 * @type {object}
+	 * @memberof RecoveryIdentityAddress
+	 */
+	additionalProperties?: object;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof RecoveryIdentityAddress
+	 */
+	createdAt?: Date;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof RecoveryIdentityAddress
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof RecoveryIdentityAddress
+	 */
+	updatedAt?: Date;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof RecoveryIdentityAddress
+	 */
+	value: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof RecoveryIdentityAddress
+	 */
+	via: string;
 }
 /**
  * Check if a given object implements the RecoveryIdentityAddress interface.
  */
-export declare function instanceOfRecoveryIdentityAddress(value: object): value is RecoveryIdentityAddress;
-export declare function RecoveryIdentityAddressFromJSON(json: any): RecoveryIdentityAddress;
-export declare function RecoveryIdentityAddressFromJSONTyped(json: any, ignoreDiscriminator: boolean): RecoveryIdentityAddress;
-export declare function RecoveryIdentityAddressToJSON(json: any): RecoveryIdentityAddress;
-export declare function RecoveryIdentityAddressToJSONTyped(value?: RecoveryIdentityAddress | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfRecoveryIdentityAddress(
+	value: object,
+): value is RecoveryIdentityAddress;
+export declare function RecoveryIdentityAddressFromJSON(
+	json: any,
+): RecoveryIdentityAddress;
+export declare function RecoveryIdentityAddressFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): RecoveryIdentityAddress;
+export declare function RecoveryIdentityAddressToJSON(
+	json: any,
+): RecoveryIdentityAddress;
+export declare function RecoveryIdentityAddressToJSONTyped(
+	value?: RecoveryIdentityAddress | null,
+	ignoreDiscriminator?: boolean,
+): any;

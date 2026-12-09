@@ -22,51 +22,49 @@ exports.AppliedMigrationToJSONTyped = AppliedMigrationToJSONTyped;
  * Check if a given object implements the AppliedMigration interface.
  */
 function instanceOfAppliedMigration(value) {
-    if (!("applied" in value) || value["applied"] === undefined)
-        return false;
-    if (!("description" in value) || value["description"] === undefined)
-        return false;
-    if (!("total" in value) || value["total"] === undefined)
-        return false;
-    if (!("type" in value) || value["type"] === undefined)
-        return false;
-    if (!("version" in value) || value["version"] === undefined)
-        return false;
-    return true;
+	if (!("applied" in value) || value["applied"] === undefined) return false;
+	if (!("description" in value) || value["description"] === undefined)
+		return false;
+	if (!("total" in value) || value["total"] === undefined) return false;
+	if (!("type" in value) || value["type"] === undefined) return false;
+	if (!("version" in value) || value["version"] === undefined) return false;
+	return true;
 }
 function AppliedMigrationFromJSON(json) {
-    return AppliedMigrationFromJSONTyped(json, false);
+	return AppliedMigrationFromJSONTyped(json, false);
 }
 function AppliedMigrationFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        applied: json["applied"],
-        description: json["description"],
-        error: json["error"] == null ? undefined : json["error"],
-        executedAt: json["executed_at"] == null ? undefined : new Date(json["executed_at"]),
-        total: json["total"],
-        type: json["type"],
-        version: json["version"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		applied: json["applied"],
+		description: json["description"],
+		error: json["error"] == null ? undefined : json["error"],
+		executedAt:
+			json["executed_at"] == null ? undefined : new Date(json["executed_at"]),
+		total: json["total"],
+		type: json["type"],
+		version: json["version"],
+	};
 }
 function AppliedMigrationToJSON(json) {
-    return AppliedMigrationToJSONTyped(json, false);
+	return AppliedMigrationToJSONTyped(json, false);
 }
 function AppliedMigrationToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        applied: value["applied"],
-        description: value["description"],
-        error: value["error"],
-        executed_at: value["executedAt"] == null
-            ? value["executedAt"]
-            : value["executedAt"].toISOString(),
-        total: value["total"],
-        type: value["type"],
-        version: value["version"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		applied: value["applied"],
+		description: value["description"],
+		error: value["error"],
+		executed_at:
+			value["executedAt"] == null
+				? value["executedAt"]
+				: value["executedAt"].toISOString(),
+		total: value["total"],
+		type: value["type"],
+		version: value["version"],
+	};
 }

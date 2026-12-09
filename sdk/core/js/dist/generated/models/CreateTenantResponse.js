@@ -23,33 +23,31 @@ const TenantPayload_1 = require("./TenantPayload");
  * Check if a given object implements the CreateTenantResponse interface.
  */
 function instanceOfCreateTenantResponse(value) {
-    if (!("message" in value) || value["message"] === undefined)
-        return false;
-    if (!("tenant" in value) || value["tenant"] === undefined)
-        return false;
-    return true;
+	if (!("message" in value) || value["message"] === undefined) return false;
+	if (!("tenant" in value) || value["tenant"] === undefined) return false;
+	return true;
 }
 function CreateTenantResponseFromJSON(json) {
-    return CreateTenantResponseFromJSONTyped(json, false);
+	return CreateTenantResponseFromJSONTyped(json, false);
 }
 function CreateTenantResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        message: json["message"],
-        tenant: (0, TenantPayload_1.TenantPayloadFromJSON)(json["tenant"]),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		message: json["message"],
+		tenant: (0, TenantPayload_1.TenantPayloadFromJSON)(json["tenant"]),
+	};
 }
 function CreateTenantResponseToJSON(json) {
-    return CreateTenantResponseToJSONTyped(json, false);
+	return CreateTenantResponseToJSONTyped(json, false);
 }
 function CreateTenantResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        message: value["message"],
-        tenant: (0, TenantPayload_1.TenantPayloadToJSON)(value["tenant"]),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		message: value["message"],
+		tenant: (0, TenantPayload_1.TenantPayloadToJSON)(value["tenant"]),
+	};
 }

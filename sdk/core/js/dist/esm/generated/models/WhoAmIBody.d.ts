@@ -15,24 +15,32 @@
  * @interface WhoAmIBody
  */
 export interface WhoAmIBody {
-    /**
-     *
-     * @type {boolean}
-     * @memberof WhoAmIBody
-     */
-    authenticated: boolean;
-    /**
-     *
-     * @type {string}
-     * @memberof WhoAmIBody
-     */
-    userId: string;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof WhoAmIBody
+	 */
+	authenticated: boolean;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof WhoAmIBody
+	 */
+	userId: string;
 }
 /**
  * Check if a given object implements the WhoAmIBody interface.
  */
-export declare function instanceOfWhoAmIBody(value: object): value is WhoAmIBody;
+export declare function instanceOfWhoAmIBody(
+	value: object,
+): value is WhoAmIBody;
 export declare function WhoAmIBodyFromJSON(json: any): WhoAmIBody;
-export declare function WhoAmIBodyFromJSONTyped(json: any, ignoreDiscriminator: boolean): WhoAmIBody;
+export declare function WhoAmIBodyFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): WhoAmIBody;
 export declare function WhoAmIBodyToJSON(json: any): WhoAmIBody;
-export declare function WhoAmIBodyToJSONTyped(value?: WhoAmIBody | null, ignoreDiscriminator?: boolean): any;
+export declare function WhoAmIBodyToJSONTyped(
+	value?: WhoAmIBody | null,
+	ignoreDiscriminator?: boolean,
+): any;

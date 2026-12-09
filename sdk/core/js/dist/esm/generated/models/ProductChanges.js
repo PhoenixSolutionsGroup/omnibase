@@ -23,43 +23,49 @@ const ProductChange_1 = require("./ProductChange");
  * Check if a given object implements the ProductChanges interface.
  */
 function instanceOfProductChanges(value) {
-    return true;
+	return true;
 }
 function ProductChangesFromJSON(json) {
-    return ProductChangesFromJSONTyped(json, false);
+	return ProductChangesFromJSONTyped(json, false);
 }
 function ProductChangesFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        archived: json["archived"] == null
-            ? undefined
-            : json["archived"].map(ProductChange_1.ProductChangeFromJSON),
-        created: json["created"] == null
-            ? undefined
-            : json["created"].map(ProductChange_1.ProductChangeFromJSON),
-        updated: json["updated"] == null
-            ? undefined
-            : json["updated"].map(ProductChange_1.ProductChangeFromJSON),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		archived:
+			json["archived"] == null
+				? undefined
+				: json["archived"].map(ProductChange_1.ProductChangeFromJSON),
+		created:
+			json["created"] == null
+				? undefined
+				: json["created"].map(ProductChange_1.ProductChangeFromJSON),
+		updated:
+			json["updated"] == null
+				? undefined
+				: json["updated"].map(ProductChange_1.ProductChangeFromJSON),
+	};
 }
 function ProductChangesToJSON(json) {
-    return ProductChangesToJSONTyped(json, false);
+	return ProductChangesToJSONTyped(json, false);
 }
 function ProductChangesToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        archived: value["archived"] == null
-            ? undefined
-            : value["archived"].map(ProductChange_1.ProductChangeToJSON),
-        created: value["created"] == null
-            ? undefined
-            : value["created"].map(ProductChange_1.ProductChangeToJSON),
-        updated: value["updated"] == null
-            ? undefined
-            : value["updated"].map(ProductChange_1.ProductChangeToJSON),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		archived:
+			value["archived"] == null
+				? undefined
+				: value["archived"].map(ProductChange_1.ProductChangeToJSON),
+		created:
+			value["created"] == null
+				? undefined
+				: value["created"].map(ProductChange_1.ProductChangeToJSON),
+		updated:
+			value["updated"] == null
+				? undefined
+				: value["updated"].map(ProductChange_1.ProductChangeToJSON),
+	};
 }

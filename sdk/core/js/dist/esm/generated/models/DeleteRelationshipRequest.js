@@ -13,51 +13,58 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.instanceOfDeleteRelationshipRequest = instanceOfDeleteRelationshipRequest;
+exports.instanceOfDeleteRelationshipRequest =
+	instanceOfDeleteRelationshipRequest;
 exports.DeleteRelationshipRequestFromJSON = DeleteRelationshipRequestFromJSON;
-exports.DeleteRelationshipRequestFromJSONTyped = DeleteRelationshipRequestFromJSONTyped;
+exports.DeleteRelationshipRequestFromJSONTyped =
+	DeleteRelationshipRequestFromJSONTyped;
 exports.DeleteRelationshipRequestToJSON = DeleteRelationshipRequestToJSON;
-exports.DeleteRelationshipRequestToJSONTyped = DeleteRelationshipRequestToJSONTyped;
+exports.DeleteRelationshipRequestToJSONTyped =
+	DeleteRelationshipRequestToJSONTyped;
 const SubjectSetRequest_1 = require("./SubjectSetRequest");
 /**
  * Check if a given object implements the DeleteRelationshipRequest interface.
  */
 function instanceOfDeleteRelationshipRequest(value) {
-    if (!("namespace" in value) || value["namespace"] === undefined)
-        return false;
-    if (!("object" in value) || value["object"] === undefined)
-        return false;
-    if (!("relation" in value) || value["relation"] === undefined)
-        return false;
-    if (!("subjectSet" in value) || value["subjectSet"] === undefined)
-        return false;
-    return true;
+	if (!("namespace" in value) || value["namespace"] === undefined) return false;
+	if (!("object" in value) || value["object"] === undefined) return false;
+	if (!("relation" in value) || value["relation"] === undefined) return false;
+	if (!("subjectSet" in value) || value["subjectSet"] === undefined)
+		return false;
+	return true;
 }
 function DeleteRelationshipRequestFromJSON(json) {
-    return DeleteRelationshipRequestFromJSONTyped(json, false);
+	return DeleteRelationshipRequestFromJSONTyped(json, false);
 }
 function DeleteRelationshipRequestFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        namespace: json["namespace"],
-        object: json["object"],
-        relation: json["relation"],
-        subjectSet: (0, SubjectSetRequest_1.SubjectSetRequestFromJSON)(json["subject_set"]),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		namespace: json["namespace"],
+		object: json["object"],
+		relation: json["relation"],
+		subjectSet: (0, SubjectSetRequest_1.SubjectSetRequestFromJSON)(
+			json["subject_set"],
+		),
+	};
 }
 function DeleteRelationshipRequestToJSON(json) {
-    return DeleteRelationshipRequestToJSONTyped(json, false);
+	return DeleteRelationshipRequestToJSONTyped(json, false);
 }
-function DeleteRelationshipRequestToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        namespace: value["namespace"],
-        object: value["object"],
-        relation: value["relation"],
-        subject_set: (0, SubjectSetRequest_1.SubjectSetRequestToJSON)(value["subjectSet"]),
-    };
+function DeleteRelationshipRequestToJSONTyped(
+	value,
+	ignoreDiscriminator = false,
+) {
+	if (value == null) {
+		return value;
+	}
+	return {
+		namespace: value["namespace"],
+		object: value["object"],
+		relation: value["relation"],
+		subject_set: (0, SubjectSetRequest_1.SubjectSetRequestToJSON)(
+			value["subjectSet"],
+		),
+	};
 }

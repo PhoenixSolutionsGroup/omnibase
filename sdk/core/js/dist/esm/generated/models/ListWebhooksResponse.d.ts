@@ -16,24 +16,36 @@ import type { ListStripeWebhooksRow } from "./ListStripeWebhooksRow";
  * @interface ListWebhooksResponse
  */
 export interface ListWebhooksResponse {
-    /**
-     *
-     * @type {number}
-     * @memberof ListWebhooksResponse
-     */
-    count: number;
-    /**
-     *
-     * @type {Array<ListStripeWebhooksRow>}
-     * @memberof ListWebhooksResponse
-     */
-    webhooks: Array<ListStripeWebhooksRow> | null;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof ListWebhooksResponse
+	 */
+	count: number;
+	/**
+	 *
+	 * @type {Array<ListStripeWebhooksRow>}
+	 * @memberof ListWebhooksResponse
+	 */
+	webhooks: Array<ListStripeWebhooksRow> | null;
 }
 /**
  * Check if a given object implements the ListWebhooksResponse interface.
  */
-export declare function instanceOfListWebhooksResponse(value: object): value is ListWebhooksResponse;
-export declare function ListWebhooksResponseFromJSON(json: any): ListWebhooksResponse;
-export declare function ListWebhooksResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): ListWebhooksResponse;
-export declare function ListWebhooksResponseToJSON(json: any): ListWebhooksResponse;
-export declare function ListWebhooksResponseToJSONTyped(value?: ListWebhooksResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfListWebhooksResponse(
+	value: object,
+): value is ListWebhooksResponse;
+export declare function ListWebhooksResponseFromJSON(
+	json: any,
+): ListWebhooksResponse;
+export declare function ListWebhooksResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ListWebhooksResponse;
+export declare function ListWebhooksResponseToJSON(
+	json: any,
+): ListWebhooksResponse;
+export declare function ListWebhooksResponseToJSONTyped(
+	value?: ListWebhooksResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

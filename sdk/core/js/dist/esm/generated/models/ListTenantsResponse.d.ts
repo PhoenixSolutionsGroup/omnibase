@@ -16,18 +16,30 @@ import type { UserTenantListItem } from "./UserTenantListItem";
  * @interface ListTenantsResponse
  */
 export interface ListTenantsResponse {
-    /**
-     *
-     * @type {Array<UserTenantListItem>}
-     * @memberof ListTenantsResponse
-     */
-    tenants: Array<UserTenantListItem> | null;
+	/**
+	 *
+	 * @type {Array<UserTenantListItem>}
+	 * @memberof ListTenantsResponse
+	 */
+	tenants: Array<UserTenantListItem> | null;
 }
 /**
  * Check if a given object implements the ListTenantsResponse interface.
  */
-export declare function instanceOfListTenantsResponse(value: object): value is ListTenantsResponse;
-export declare function ListTenantsResponseFromJSON(json: any): ListTenantsResponse;
-export declare function ListTenantsResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): ListTenantsResponse;
-export declare function ListTenantsResponseToJSON(json: any): ListTenantsResponse;
-export declare function ListTenantsResponseToJSONTyped(value?: ListTenantsResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfListTenantsResponse(
+	value: object,
+): value is ListTenantsResponse;
+export declare function ListTenantsResponseFromJSON(
+	json: any,
+): ListTenantsResponse;
+export declare function ListTenantsResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ListTenantsResponse;
+export declare function ListTenantsResponseToJSON(
+	json: any,
+): ListTenantsResponse;
+export declare function ListTenantsResponseToJSONTyped(
+	value?: ListTenantsResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

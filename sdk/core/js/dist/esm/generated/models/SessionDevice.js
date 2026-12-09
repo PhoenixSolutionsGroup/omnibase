@@ -22,39 +22,39 @@ exports.SessionDeviceToJSONTyped = SessionDeviceToJSONTyped;
  * Check if a given object implements the SessionDevice interface.
  */
 function instanceOfSessionDevice(value) {
-    if (!("id" in value) || value["id"] === undefined)
-        return false;
-    return true;
+	if (!("id" in value) || value["id"] === undefined) return false;
+	return true;
 }
 function SessionDeviceFromJSON(json) {
-    return SessionDeviceFromJSONTyped(json, false);
+	return SessionDeviceFromJSONTyped(json, false);
 }
 function SessionDeviceFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        additionalProperties: json["AdditionalProperties"] == null
-            ? undefined
-            : json["AdditionalProperties"],
-        id: json["id"],
-        ipAddress: json["ip_address"] == null ? undefined : json["ip_address"],
-        location: json["location"] == null ? undefined : json["location"],
-        userAgent: json["user_agent"] == null ? undefined : json["user_agent"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		additionalProperties:
+			json["AdditionalProperties"] == null
+				? undefined
+				: json["AdditionalProperties"],
+		id: json["id"],
+		ipAddress: json["ip_address"] == null ? undefined : json["ip_address"],
+		location: json["location"] == null ? undefined : json["location"],
+		userAgent: json["user_agent"] == null ? undefined : json["user_agent"],
+	};
 }
 function SessionDeviceToJSON(json) {
-    return SessionDeviceToJSONTyped(json, false);
+	return SessionDeviceToJSONTyped(json, false);
 }
 function SessionDeviceToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        AdditionalProperties: value["additionalProperties"],
-        id: value["id"],
-        ip_address: value["ipAddress"],
-        location: value["location"],
-        user_agent: value["userAgent"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		AdditionalProperties: value["additionalProperties"],
+		id: value["id"],
+		ip_address: value["ipAddress"],
+		location: value["location"],
+		user_agent: value["userAgent"],
+	};
 }

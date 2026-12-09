@@ -23,45 +23,45 @@ const StripeConfigurationWithIDs_1 = require("./StripeConfigurationWithIDs");
  * Check if a given object implements the StripeConfigResponse interface.
  */
 function instanceOfStripeConfigResponse(value) {
-    if (!("config" in value) || value["config"] === undefined)
-        return false;
-    if (!("createdAt" in value) || value["createdAt"] === undefined)
-        return false;
-    if (!("id" in value) || value["id"] === undefined)
-        return false;
-    if (!("updatedAt" in value) || value["updatedAt"] === undefined)
-        return false;
-    if (!("version" in value) || value["version"] === undefined)
-        return false;
-    return true;
+	if (!("config" in value) || value["config"] === undefined) return false;
+	if (!("createdAt" in value) || value["createdAt"] === undefined) return false;
+	if (!("id" in value) || value["id"] === undefined) return false;
+	if (!("updatedAt" in value) || value["updatedAt"] === undefined) return false;
+	if (!("version" in value) || value["version"] === undefined) return false;
+	return true;
 }
 function StripeConfigResponseFromJSON(json) {
-    return StripeConfigResponseFromJSONTyped(json, false);
+	return StripeConfigResponseFromJSONTyped(json, false);
 }
 function StripeConfigResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        config: (0, StripeConfigurationWithIDs_1.StripeConfigurationWithIDsFromJSON)(json["config"]),
-        createdAt: json["created_at"],
-        id: json["id"],
-        updatedAt: json["updated_at"],
-        version: json["version"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		config: (0,
+		StripeConfigurationWithIDs_1.StripeConfigurationWithIDsFromJSON)(
+			json["config"],
+		),
+		createdAt: json["created_at"],
+		id: json["id"],
+		updatedAt: json["updated_at"],
+		version: json["version"],
+	};
 }
 function StripeConfigResponseToJSON(json) {
-    return StripeConfigResponseToJSONTyped(json, false);
+	return StripeConfigResponseToJSONTyped(json, false);
 }
 function StripeConfigResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        config: (0, StripeConfigurationWithIDs_1.StripeConfigurationWithIDsToJSON)(value["config"]),
-        created_at: value["createdAt"],
-        id: value["id"],
-        updated_at: value["updatedAt"],
-        version: value["version"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		config: (0, StripeConfigurationWithIDs_1.StripeConfigurationWithIDsToJSON)(
+			value["config"],
+		),
+		created_at: value["createdAt"],
+		id: value["id"],
+		updated_at: value["updatedAt"],
+		version: value["version"],
+	};
 }

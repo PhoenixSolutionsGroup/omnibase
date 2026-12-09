@@ -1,6 +1,6 @@
 ---
-title: "Variables"
----
+
+## title: "Variables"
 
 # Variables
 

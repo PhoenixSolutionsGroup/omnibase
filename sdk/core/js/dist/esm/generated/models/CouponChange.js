@@ -22,39 +22,36 @@ exports.CouponChangeToJSONTyped = CouponChangeToJSONTyped;
  * Check if a given object implements the CouponChange interface.
  */
 function instanceOfCouponChange(value) {
-    if (!("action" in value) || value["action"] === undefined)
-        return false;
-    if (!("couponId" in value) || value["couponId"] === undefined)
-        return false;
-    if (!("name" in value) || value["name"] === undefined)
-        return false;
-    return true;
+	if (!("action" in value) || value["action"] === undefined) return false;
+	if (!("couponId" in value) || value["couponId"] === undefined) return false;
+	if (!("name" in value) || value["name"] === undefined) return false;
+	return true;
 }
 function CouponChangeFromJSON(json) {
-    return CouponChangeFromJSONTyped(json, false);
+	return CouponChangeFromJSONTyped(json, false);
 }
 function CouponChangeFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        action: json["action"],
-        couponId: json["coupon_id"],
-        name: json["name"],
-        stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		action: json["action"],
+		couponId: json["coupon_id"],
+		name: json["name"],
+		stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
+	};
 }
 function CouponChangeToJSON(json) {
-    return CouponChangeToJSONTyped(json, false);
+	return CouponChangeToJSONTyped(json, false);
 }
 function CouponChangeToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        action: value["action"],
-        coupon_id: value["couponId"],
-        name: value["name"],
-        stripe_id: value["stripeId"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		action: value["action"],
+		coupon_id: value["couponId"],
+		name: value["name"],
+		stripe_id: value["stripeId"],
+	};
 }

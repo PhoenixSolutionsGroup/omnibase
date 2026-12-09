@@ -15,48 +15,60 @@
  * @interface DeployNamespacesResponse
  */
 export interface DeployNamespacesResponse {
-    /**
-     *
-     * @type {boolean}
-     * @memberof DeployNamespacesResponse
-     */
-    managedMode: boolean;
-    /**
-     *
-     * @type {string}
-     * @memberof DeployNamespacesResponse
-     */
-    message: string;
-    /**
-     *
-     * @type {string}
-     * @memberof DeployNamespacesResponse
-     */
-    path: string;
-    /**
-     *
-     * @type {number}
-     * @memberof DeployNamespacesResponse
-     */
-    rolesBackfilled?: number;
-    /**
-     *
-     * @type {number}
-     * @memberof DeployNamespacesResponse
-     */
-    rolesSynced?: number;
-    /**
-     *
-     * @type {string}
-     * @memberof DeployNamespacesResponse
-     */
-    tenantId: string;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof DeployNamespacesResponse
+	 */
+	managedMode: boolean;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof DeployNamespacesResponse
+	 */
+	message: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof DeployNamespacesResponse
+	 */
+	path: string;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof DeployNamespacesResponse
+	 */
+	rolesBackfilled?: number;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof DeployNamespacesResponse
+	 */
+	rolesSynced?: number;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof DeployNamespacesResponse
+	 */
+	tenantId: string;
 }
 /**
  * Check if a given object implements the DeployNamespacesResponse interface.
  */
-export declare function instanceOfDeployNamespacesResponse(value: object): value is DeployNamespacesResponse;
-export declare function DeployNamespacesResponseFromJSON(json: any): DeployNamespacesResponse;
-export declare function DeployNamespacesResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): DeployNamespacesResponse;
-export declare function DeployNamespacesResponseToJSON(json: any): DeployNamespacesResponse;
-export declare function DeployNamespacesResponseToJSONTyped(value?: DeployNamespacesResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfDeployNamespacesResponse(
+	value: object,
+): value is DeployNamespacesResponse;
+export declare function DeployNamespacesResponseFromJSON(
+	json: any,
+): DeployNamespacesResponse;
+export declare function DeployNamespacesResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): DeployNamespacesResponse;
+export declare function DeployNamespacesResponseToJSON(
+	json: any,
+): DeployNamespacesResponse;
+export declare function DeployNamespacesResponseToJSONTyped(
+	value?: DeployNamespacesResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

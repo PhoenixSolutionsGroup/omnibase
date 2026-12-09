@@ -23,37 +23,42 @@ const ParsedNamespaceDefinition_1 = require("./ParsedNamespaceDefinition");
  * Check if a given object implements the Requirements interface.
  */
 function instanceOfRequirements(value) {
-    if (!("files" in value) || value["files"] === undefined)
-        return false;
-    if (!("namespaces" in value) || value["namespaces"] === undefined)
-        return false;
-    return true;
+	if (!("files" in value) || value["files"] === undefined) return false;
+	if (!("namespaces" in value) || value["namespaces"] === undefined)
+		return false;
+	return true;
 }
 function RequirementsFromJSON(json) {
-    return RequirementsFromJSONTyped(json, false);
+	return RequirementsFromJSONTyped(json, false);
 }
 function RequirementsFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        files: json["files"] == null ? null : json["files"],
-        namespaces: json["namespaces"] == null
-            ? null
-            : json["namespaces"].map(ParsedNamespaceDefinition_1.ParsedNamespaceDefinitionFromJSON),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		files: json["files"] == null ? null : json["files"],
+		namespaces:
+			json["namespaces"] == null
+				? null
+				: json["namespaces"].map(
+						ParsedNamespaceDefinition_1.ParsedNamespaceDefinitionFromJSON,
+					),
+	};
 }
 function RequirementsToJSON(json) {
-    return RequirementsToJSONTyped(json, false);
+	return RequirementsToJSONTyped(json, false);
 }
 function RequirementsToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        files: value["files"],
-        namespaces: value["namespaces"] == null
-            ? null
-            : value["namespaces"].map(ParsedNamespaceDefinition_1.ParsedNamespaceDefinitionToJSON),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		files: value["files"],
+		namespaces:
+			value["namespaces"] == null
+				? null
+				: value["namespaces"].map(
+						ParsedNamespaceDefinition_1.ParsedNamespaceDefinitionToJSON,
+					),
+	};
 }

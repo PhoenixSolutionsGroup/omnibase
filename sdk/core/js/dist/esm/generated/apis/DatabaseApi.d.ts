@@ -10,76 +10,110 @@
  * Do not edit the class manually.
  */
 import * as runtime from "../runtime";
-import type { ApplyMigrationsResponse, MigrationsDownResponse, PlatformMigrationsResponse, StatusResult } from "../models/index";
+import type {
+	ApplyMigrationsResponse,
+	MigrationsDownResponse,
+	PlatformMigrationsResponse,
+	StatusResult,
+} from "../models/index";
 export interface GenerateDatabaseTypesRequest {
-    language?: GenerateDatabaseTypesLanguageEnum;
-    schemas?: string;
+	language?: GenerateDatabaseTypesLanguageEnum;
+	schemas?: string;
 }
 export interface GetDatabaseMigrationStatusRequest {
-    migrations: Blob;
+	migrations: Blob;
 }
 export interface RollbackDatabaseMigrationsRequest {
-    migrations: Blob;
-    steps: string;
+	migrations: Blob;
+	steps: string;
 }
 export interface UploadDatabaseMigrationsRequest {
-    migrations: Blob;
+	migrations: Blob;
 }
 /**
  *
  */
 export declare class DatabaseApi extends runtime.BaseAPI {
-    /**
-     * Generate type definitions for the database schema
-     */
-    generateDatabaseTypesRaw(requestParameters: GenerateDatabaseTypesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>>;
-    /**
-     * Generate type definitions for the database schema
-     */
-    generateDatabaseTypes(requestParameters?: GenerateDatabaseTypesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string>;
-    /**
-     * Get applied and pending migrations
-     */
-    getDatabaseMigrationStatusRaw(requestParameters: GetDatabaseMigrationStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StatusResult>>;
-    /**
-     * Get applied and pending migrations
-     */
-    getDatabaseMigrationStatus(requestParameters: GetDatabaseMigrationStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StatusResult>;
-    /**
-     * Returns the platform baseline migrations embedded in the API. Used by the CLI to initialize a shadow database for migration generation.
-     * Download the embedded platform migrations
-     */
-    getPlatformMigrationsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PlatformMigrationsResponse>>;
-    /**
-     * Returns the platform baseline migrations embedded in the API. Used by the CLI to initialize a shadow database for migration generation.
-     * Download the embedded platform migrations
-     */
-    getPlatformMigrations(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PlatformMigrationsResponse>;
-    /**
-     * Roll back database migrations
-     */
-    rollbackDatabaseMigrationsRaw(requestParameters: RollbackDatabaseMigrationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MigrationsDownResponse>>;
-    /**
-     * Roll back database migrations
-     */
-    rollbackDatabaseMigrations(requestParameters: RollbackDatabaseMigrationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MigrationsDownResponse>;
-    /**
-     * Upload a zip of <version>_<name>/migration.sql and down.sql files. Migrations are normalized to an Atlas directory, hashed, and applied with Atlas. Existing golang-migrate histories are baselined automatically on the first Atlas push.
-     * Apply database migrations
-     */
-    uploadDatabaseMigrationsRaw(requestParameters: UploadDatabaseMigrationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ApplyMigrationsResponse>>;
-    /**
-     * Upload a zip of <version>_<name>/migration.sql and down.sql files. Migrations are normalized to an Atlas directory, hashed, and applied with Atlas. Existing golang-migrate histories are baselined automatically on the first Atlas push.
-     * Apply database migrations
-     */
-    uploadDatabaseMigrations(requestParameters: UploadDatabaseMigrationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApplyMigrationsResponse>;
+	/**
+	 * Generate type definitions for the database schema
+	 */
+	generateDatabaseTypesRaw(
+		requestParameters: GenerateDatabaseTypesRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<string>>;
+	/**
+	 * Generate type definitions for the database schema
+	 */
+	generateDatabaseTypes(
+		requestParameters?: GenerateDatabaseTypesRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<string>;
+	/**
+	 * Get applied and pending migrations
+	 */
+	getDatabaseMigrationStatusRaw(
+		requestParameters: GetDatabaseMigrationStatusRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<StatusResult>>;
+	/**
+	 * Get applied and pending migrations
+	 */
+	getDatabaseMigrationStatus(
+		requestParameters: GetDatabaseMigrationStatusRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<StatusResult>;
+	/**
+	 * Returns the platform baseline migrations embedded in the API. Used by the CLI to initialize a shadow database for migration generation.
+	 * Download the embedded platform migrations
+	 */
+	getPlatformMigrationsRaw(
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<PlatformMigrationsResponse>>;
+	/**
+	 * Returns the platform baseline migrations embedded in the API. Used by the CLI to initialize a shadow database for migration generation.
+	 * Download the embedded platform migrations
+	 */
+	getPlatformMigrations(
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<PlatformMigrationsResponse>;
+	/**
+	 * Roll back database migrations
+	 */
+	rollbackDatabaseMigrationsRaw(
+		requestParameters: RollbackDatabaseMigrationsRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<MigrationsDownResponse>>;
+	/**
+	 * Roll back database migrations
+	 */
+	rollbackDatabaseMigrations(
+		requestParameters: RollbackDatabaseMigrationsRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<MigrationsDownResponse>;
+	/**
+	 * Upload a zip of <version>_<name>/migration.sql and down.sql files. Migrations are normalized to an Atlas directory, hashed, and applied with Atlas. Existing golang-migrate histories are baselined automatically on the first Atlas push.
+	 * Apply database migrations
+	 */
+	uploadDatabaseMigrationsRaw(
+		requestParameters: UploadDatabaseMigrationsRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<ApplyMigrationsResponse>>;
+	/**
+	 * Upload a zip of <version>_<name>/migration.sql and down.sql files. Migrations are normalized to an Atlas directory, hashed, and applied with Atlas. Existing golang-migrate histories are baselined automatically on the first Atlas push.
+	 * Apply database migrations
+	 */
+	uploadDatabaseMigrations(
+		requestParameters: UploadDatabaseMigrationsRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<ApplyMigrationsResponse>;
 }
 /**
  * @export
  */
 export declare const GenerateDatabaseTypesLanguageEnum: {
-    readonly Typescript: "typescript";
-    readonly Go: "go";
-    readonly Swift: "swift";
+	readonly Typescript: "typescript";
+	readonly Go: "go";
+	readonly Swift: "swift";
 };
-export type GenerateDatabaseTypesLanguageEnum = (typeof GenerateDatabaseTypesLanguageEnum)[keyof typeof GenerateDatabaseTypesLanguageEnum];
+export type GenerateDatabaseTypesLanguageEnum =
+	(typeof GenerateDatabaseTypesLanguageEnum)[keyof typeof GenerateDatabaseTypesLanguageEnum];

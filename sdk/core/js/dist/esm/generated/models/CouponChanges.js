@@ -23,43 +23,49 @@ const CouponChange_1 = require("./CouponChange");
  * Check if a given object implements the CouponChanges interface.
  */
 function instanceOfCouponChanges(value) {
-    return true;
+	return true;
 }
 function CouponChangesFromJSON(json) {
-    return CouponChangesFromJSONTyped(json, false);
+	return CouponChangesFromJSONTyped(json, false);
 }
 function CouponChangesFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        archived: json["archived"] == null
-            ? undefined
-            : json["archived"].map(CouponChange_1.CouponChangeFromJSON),
-        created: json["created"] == null
-            ? undefined
-            : json["created"].map(CouponChange_1.CouponChangeFromJSON),
-        updated: json["updated"] == null
-            ? undefined
-            : json["updated"].map(CouponChange_1.CouponChangeFromJSON),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		archived:
+			json["archived"] == null
+				? undefined
+				: json["archived"].map(CouponChange_1.CouponChangeFromJSON),
+		created:
+			json["created"] == null
+				? undefined
+				: json["created"].map(CouponChange_1.CouponChangeFromJSON),
+		updated:
+			json["updated"] == null
+				? undefined
+				: json["updated"].map(CouponChange_1.CouponChangeFromJSON),
+	};
 }
 function CouponChangesToJSON(json) {
-    return CouponChangesToJSONTyped(json, false);
+	return CouponChangesToJSONTyped(json, false);
 }
 function CouponChangesToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        archived: value["archived"] == null
-            ? undefined
-            : value["archived"].map(CouponChange_1.CouponChangeToJSON),
-        created: value["created"] == null
-            ? undefined
-            : value["created"].map(CouponChange_1.CouponChangeToJSON),
-        updated: value["updated"] == null
-            ? undefined
-            : value["updated"].map(CouponChange_1.CouponChangeToJSON),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		archived:
+			value["archived"] == null
+				? undefined
+				: value["archived"].map(CouponChange_1.CouponChangeToJSON),
+		created:
+			value["created"] == null
+				? undefined
+				: value["created"].map(CouponChange_1.CouponChangeToJSON),
+		updated:
+			value["updated"] == null
+				? undefined
+				: value["updated"].map(CouponChange_1.CouponChangeToJSON),
+	};
 }

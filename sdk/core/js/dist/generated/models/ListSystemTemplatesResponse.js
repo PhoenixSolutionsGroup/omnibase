@@ -13,47 +13,58 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.instanceOfListSystemTemplatesResponse = instanceOfListSystemTemplatesResponse;
-exports.ListSystemTemplatesResponseFromJSON = ListSystemTemplatesResponseFromJSON;
-exports.ListSystemTemplatesResponseFromJSONTyped = ListSystemTemplatesResponseFromJSONTyped;
+exports.instanceOfListSystemTemplatesResponse =
+	instanceOfListSystemTemplatesResponse;
+exports.ListSystemTemplatesResponseFromJSON =
+	ListSystemTemplatesResponseFromJSON;
+exports.ListSystemTemplatesResponseFromJSONTyped =
+	ListSystemTemplatesResponseFromJSONTyped;
 exports.ListSystemTemplatesResponseToJSON = ListSystemTemplatesResponseToJSON;
-exports.ListSystemTemplatesResponseToJSONTyped = ListSystemTemplatesResponseToJSONTyped;
+exports.ListSystemTemplatesResponseToJSONTyped =
+	ListSystemTemplatesResponseToJSONTyped;
 const EmailSystemTemplate_1 = require("./EmailSystemTemplate");
 /**
  * Check if a given object implements the ListSystemTemplatesResponse interface.
  */
 function instanceOfListSystemTemplatesResponse(value) {
-    if (!("count" in value) || value["count"] === undefined)
-        return false;
-    if (!("templates" in value) || value["templates"] === undefined)
-        return false;
-    return true;
+	if (!("count" in value) || value["count"] === undefined) return false;
+	if (!("templates" in value) || value["templates"] === undefined) return false;
+	return true;
 }
 function ListSystemTemplatesResponseFromJSON(json) {
-    return ListSystemTemplatesResponseFromJSONTyped(json, false);
+	return ListSystemTemplatesResponseFromJSONTyped(json, false);
 }
 function ListSystemTemplatesResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        count: json["count"],
-        templates: json["templates"] == null
-            ? null
-            : json["templates"].map(EmailSystemTemplate_1.EmailSystemTemplateFromJSON),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		count: json["count"],
+		templates:
+			json["templates"] == null
+				? null
+				: json["templates"].map(
+						EmailSystemTemplate_1.EmailSystemTemplateFromJSON,
+					),
+	};
 }
 function ListSystemTemplatesResponseToJSON(json) {
-    return ListSystemTemplatesResponseToJSONTyped(json, false);
+	return ListSystemTemplatesResponseToJSONTyped(json, false);
 }
-function ListSystemTemplatesResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        count: value["count"],
-        templates: value["templates"] == null
-            ? null
-            : value["templates"].map(EmailSystemTemplate_1.EmailSystemTemplateToJSON),
-    };
+function ListSystemTemplatesResponseToJSONTyped(
+	value,
+	ignoreDiscriminator = false,
+) {
+	if (value == null) {
+		return value;
+	}
+	return {
+		count: value["count"],
+		templates:
+			value["templates"] == null
+				? null
+				: value["templates"].map(
+						EmailSystemTemplate_1.EmailSystemTemplateToJSON,
+					),
+	};
 }

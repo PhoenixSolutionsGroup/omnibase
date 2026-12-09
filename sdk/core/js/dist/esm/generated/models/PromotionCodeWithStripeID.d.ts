@@ -15,80 +15,92 @@
  * @interface PromotionCodeWithStripeID
  */
 export interface PromotionCodeWithStripeID {
-    /**
-     *
-     * @type {boolean}
-     * @memberof PromotionCodeWithStripeID
-     */
-    active?: boolean;
-    /**
-     *
-     * @type {string}
-     * @memberof PromotionCodeWithStripeID
-     */
-    code: string;
-    /**
-     *
-     * @type {string}
-     * @memberof PromotionCodeWithStripeID
-     */
-    coupon: string;
-    /**
-     *
-     * @type {number}
-     * @memberof PromotionCodeWithStripeID
-     */
-    expiresAt?: number;
-    /**
-     *
-     * @type {boolean}
-     * @memberof PromotionCodeWithStripeID
-     */
-    firstTimeTransaction?: boolean;
-    /**
-     *
-     * @type {string}
-     * @memberof PromotionCodeWithStripeID
-     */
-    id: string;
-    /**
-     *
-     * @type {number}
-     * @memberof PromotionCodeWithStripeID
-     */
-    maxRedemptions?: number;
-    /**
-     *
-     * @type {{ [key: string]: string; }}
-     * @memberof PromotionCodeWithStripeID
-     */
-    metadata?: {
-        [key: string]: string;
-    };
-    /**
-     *
-     * @type {number}
-     * @memberof PromotionCodeWithStripeID
-     */
-    minimumAmount?: number;
-    /**
-     *
-     * @type {string}
-     * @memberof PromotionCodeWithStripeID
-     */
-    minimumAmountCurrency?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof PromotionCodeWithStripeID
-     */
-    stripeId?: string;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof PromotionCodeWithStripeID
+	 */
+	active?: boolean;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PromotionCodeWithStripeID
+	 */
+	code: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PromotionCodeWithStripeID
+	 */
+	coupon: string;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof PromotionCodeWithStripeID
+	 */
+	expiresAt?: number;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof PromotionCodeWithStripeID
+	 */
+	firstTimeTransaction?: boolean;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PromotionCodeWithStripeID
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof PromotionCodeWithStripeID
+	 */
+	maxRedemptions?: number;
+	/**
+	 *
+	 * @type {{ [key: string]: string; }}
+	 * @memberof PromotionCodeWithStripeID
+	 */
+	metadata?: {
+		[key: string]: string;
+	};
+	/**
+	 *
+	 * @type {number}
+	 * @memberof PromotionCodeWithStripeID
+	 */
+	minimumAmount?: number;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PromotionCodeWithStripeID
+	 */
+	minimumAmountCurrency?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PromotionCodeWithStripeID
+	 */
+	stripeId?: string;
 }
 /**
  * Check if a given object implements the PromotionCodeWithStripeID interface.
  */
-export declare function instanceOfPromotionCodeWithStripeID(value: object): value is PromotionCodeWithStripeID;
-export declare function PromotionCodeWithStripeIDFromJSON(json: any): PromotionCodeWithStripeID;
-export declare function PromotionCodeWithStripeIDFromJSONTyped(json: any, ignoreDiscriminator: boolean): PromotionCodeWithStripeID;
-export declare function PromotionCodeWithStripeIDToJSON(json: any): PromotionCodeWithStripeID;
-export declare function PromotionCodeWithStripeIDToJSONTyped(value?: PromotionCodeWithStripeID | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfPromotionCodeWithStripeID(
+	value: object,
+): value is PromotionCodeWithStripeID;
+export declare function PromotionCodeWithStripeIDFromJSON(
+	json: any,
+): PromotionCodeWithStripeID;
+export declare function PromotionCodeWithStripeIDFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): PromotionCodeWithStripeID;
+export declare function PromotionCodeWithStripeIDToJSON(
+	json: any,
+): PromotionCodeWithStripeID;
+export declare function PromotionCodeWithStripeIDToJSONTyped(
+	value?: PromotionCodeWithStripeID | null,
+	ignoreDiscriminator?: boolean,
+): any;

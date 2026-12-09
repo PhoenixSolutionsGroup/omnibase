@@ -1,9 +1,8 @@
 ## [0.10.1](https://github.com/PhoenixSolutionsGroup/omnibase/compare/shadcn-v0.10.0...shadcn-v0.10.1) (2026-12-03)
 
-
 ### Bug Fixes
 
-* remove duplicate login error message ([#255](https://github.com/PhoenixSolutionsGroup/omnibase/issues/255)) ([896c08a](https://github.com/PhoenixSolutionsGroup/omnibase/commit/896c08abdd8a00f78acc8dbc982b813237c7b79a))
+- remove duplicate login error message ([#255](https://github.com/PhoenixSolutionsGroup/omnibase/issues/255)) ([896c08a](https://github.com/PhoenixSolutionsGroup/omnibase/commit/896c08abdd8a00f78acc8dbc982b813237c7b79a))
 
 # [0.10.0](https://github.com/PhoenixSolutionsGroup/omnibase/compare/shadcn-v0.9.1...shadcn-v0.10.0) (2026-11-27)
 

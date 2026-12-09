@@ -15,48 +15,56 @@
  * @interface TenantPayload
  */
 export interface TenantPayload {
-    /**
-     *
-     * @type {Date}
-     * @memberof TenantPayload
-     */
-    createdAt: Date;
-    /**
-     *
-     * @type {string}
-     * @memberof TenantPayload
-     */
-    id: string;
-    /**
-     *
-     * @type {string}
-     * @memberof TenantPayload
-     */
-    name: string;
-    /**
-     *
-     * @type {string}
-     * @memberof TenantPayload
-     */
-    stripeCustomerId?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof TenantPayload
-     */
-    type: string;
-    /**
-     *
-     * @type {Date}
-     * @memberof TenantPayload
-     */
-    updatedAt: Date;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof TenantPayload
+	 */
+	createdAt: Date;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof TenantPayload
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof TenantPayload
+	 */
+	name: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof TenantPayload
+	 */
+	stripeCustomerId?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof TenantPayload
+	 */
+	type: string;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof TenantPayload
+	 */
+	updatedAt: Date;
 }
 /**
  * Check if a given object implements the TenantPayload interface.
  */
-export declare function instanceOfTenantPayload(value: object): value is TenantPayload;
+export declare function instanceOfTenantPayload(
+	value: object,
+): value is TenantPayload;
 export declare function TenantPayloadFromJSON(json: any): TenantPayload;
-export declare function TenantPayloadFromJSONTyped(json: any, ignoreDiscriminator: boolean): TenantPayload;
+export declare function TenantPayloadFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): TenantPayload;
 export declare function TenantPayloadToJSON(json: any): TenantPayload;
-export declare function TenantPayloadToJSONTyped(value?: TenantPayload | null, ignoreDiscriminator?: boolean): any;
+export declare function TenantPayloadToJSONTyped(
+	value?: TenantPayload | null,
+	ignoreDiscriminator?: boolean,
+): any;

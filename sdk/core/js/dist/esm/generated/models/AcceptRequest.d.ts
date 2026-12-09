@@ -15,18 +15,26 @@
  * @interface AcceptRequest
  */
 export interface AcceptRequest {
-    /**
-     *
-     * @type {string}
-     * @memberof AcceptRequest
-     */
-    token: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AcceptRequest
+	 */
+	token: string;
 }
 /**
  * Check if a given object implements the AcceptRequest interface.
  */
-export declare function instanceOfAcceptRequest(value: object): value is AcceptRequest;
+export declare function instanceOfAcceptRequest(
+	value: object,
+): value is AcceptRequest;
 export declare function AcceptRequestFromJSON(json: any): AcceptRequest;
-export declare function AcceptRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): AcceptRequest;
+export declare function AcceptRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): AcceptRequest;
 export declare function AcceptRequestToJSON(json: any): AcceptRequest;
-export declare function AcceptRequestToJSONTyped(value?: AcceptRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function AcceptRequestToJSONTyped(
+	value?: AcceptRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

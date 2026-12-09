@@ -23,29 +23,28 @@ const MeterWithStripeID_1 = require("./MeterWithStripeID");
  * Check if a given object implements the GetMeterResponse interface.
  */
 function instanceOfGetMeterResponse(value) {
-    if (!("meter" in value) || value["meter"] === undefined)
-        return false;
-    return true;
+	if (!("meter" in value) || value["meter"] === undefined) return false;
+	return true;
 }
 function GetMeterResponseFromJSON(json) {
-    return GetMeterResponseFromJSONTyped(json, false);
+	return GetMeterResponseFromJSONTyped(json, false);
 }
 function GetMeterResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        meter: (0, MeterWithStripeID_1.MeterWithStripeIDFromJSON)(json["meter"]),
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		meter: (0, MeterWithStripeID_1.MeterWithStripeIDFromJSON)(json["meter"]),
+	};
 }
 function GetMeterResponseToJSON(json) {
-    return GetMeterResponseToJSONTyped(json, false);
+	return GetMeterResponseToJSONTyped(json, false);
 }
 function GetMeterResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        meter: (0, MeterWithStripeID_1.MeterWithStripeIDToJSON)(value["meter"]),
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		meter: (0, MeterWithStripeID_1.MeterWithStripeIDToJSON)(value["meter"]),
+	};
 }

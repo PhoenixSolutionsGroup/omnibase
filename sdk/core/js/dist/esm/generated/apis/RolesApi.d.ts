@@ -10,62 +10,97 @@
  * Do not edit the class manually.
  */
 import * as runtime from "../runtime";
-import type { CreateRoleRequest, CreateRoleRow, ListRolesByTenantRow, NamespaceDefinitionResponse, UpdateRolePermissionsRow, UpdateRoleRequest } from "../models/index";
+import type {
+	CreateRoleRequest,
+	CreateRoleRow,
+	ListRolesByTenantRow,
+	NamespaceDefinitionResponse,
+	UpdateRolePermissionsRow,
+	UpdateRoleRequest,
+} from "../models/index";
 export interface CreateRoleOperationRequest {
-    createRoleRequest: CreateRoleRequest;
+	createRoleRequest: CreateRoleRequest;
 }
 export interface DeleteRoleRequest {
-    roleId: string;
+	roleId: string;
 }
 export interface ListRoleDefinitionsRequest {
-    subject?: string;
+	subject?: string;
 }
 export interface UpdateRoleOperationRequest {
-    roleId: string;
-    updateRoleRequest: UpdateRoleRequest;
+	roleId: string;
+	updateRoleRequest: UpdateRoleRequest;
 }
 /**
  *
  */
 export declare class RolesApi extends runtime.BaseAPI {
-    /**
-     * Create a role
-     */
-    createRoleRaw(requestParameters: CreateRoleOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateRoleRow>>;
-    /**
-     * Create a role
-     */
-    createRole(requestParameters: CreateRoleOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateRoleRow>;
-    /**
-     * Delete a role
-     */
-    deleteRoleRaw(requestParameters: DeleteRoleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>>;
-    /**
-     * Delete a role
-     */
-    deleteRole(requestParameters: DeleteRoleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
-    /**
-     * List role definitions
-     */
-    listRoleDefinitionsRaw(requestParameters: ListRoleDefinitionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<NamespaceDefinitionResponse>>>;
-    /**
-     * List role definitions
-     */
-    listRoleDefinitions(requestParameters?: ListRoleDefinitionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<NamespaceDefinitionResponse>>;
-    /**
-     * List roles for the tenant
-     */
-    listRolesRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ListRolesByTenantRow>>>;
-    /**
-     * List roles for the tenant
-     */
-    listRoles(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ListRolesByTenantRow>>;
-    /**
-     * Update a role
-     */
-    updateRoleRaw(requestParameters: UpdateRoleOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateRolePermissionsRow>>;
-    /**
-     * Update a role
-     */
-    updateRole(requestParameters: UpdateRoleOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateRolePermissionsRow>;
+	/**
+	 * Create a role
+	 */
+	createRoleRaw(
+		requestParameters: CreateRoleOperationRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<CreateRoleRow>>;
+	/**
+	 * Create a role
+	 */
+	createRole(
+		requestParameters: CreateRoleOperationRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<CreateRoleRow>;
+	/**
+	 * Delete a role
+	 */
+	deleteRoleRaw(
+		requestParameters: DeleteRoleRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<any>>;
+	/**
+	 * Delete a role
+	 */
+	deleteRole(
+		requestParameters: DeleteRoleRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<any>;
+	/**
+	 * List role definitions
+	 */
+	listRoleDefinitionsRaw(
+		requestParameters: ListRoleDefinitionsRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<Array<NamespaceDefinitionResponse>>>;
+	/**
+	 * List role definitions
+	 */
+	listRoleDefinitions(
+		requestParameters?: ListRoleDefinitionsRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<Array<NamespaceDefinitionResponse>>;
+	/**
+	 * List roles for the tenant
+	 */
+	listRolesRaw(
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<Array<ListRolesByTenantRow>>>;
+	/**
+	 * List roles for the tenant
+	 */
+	listRoles(
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<Array<ListRolesByTenantRow>>;
+	/**
+	 * Update a role
+	 */
+	updateRoleRaw(
+		requestParameters: UpdateRoleOperationRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<runtime.ApiResponse<UpdateRolePermissionsRow>>;
+	/**
+	 * Update a role
+	 */
+	updateRole(
+		requestParameters: UpdateRoleOperationRequest,
+		initOverrides?: RequestInit | runtime.InitOverrideFunction,
+	): Promise<UpdateRolePermissionsRow>;
 }

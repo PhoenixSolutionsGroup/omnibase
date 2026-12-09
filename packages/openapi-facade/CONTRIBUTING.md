@@ -113,6 +113,7 @@ The TS facade requires `types_import` (the generated base package). The Go facad
 2. Ensure the tag has `x-namespace` in `internal/openapi/tags.go`.
 3. Run `bun run generate:openapi`, then `bun run generate:sdk`.
 4. Verify the generated facade and builds:
+
    ```bash
    cd public && bun run build:packages
    cd public/sdk/core/go && go build ./...

@@ -22,33 +22,32 @@ exports.LogoutResponseToJSONTyped = LogoutResponseToJSONTyped;
  * Check if a given object implements the LogoutResponse interface.
  */
 function instanceOfLogoutResponse(value) {
-    if (!("logoutToken" in value) || value["logoutToken"] === undefined)
-        return false;
-    if (!("logoutUrl" in value) || value["logoutUrl"] === undefined)
-        return false;
-    return true;
+	if (!("logoutToken" in value) || value["logoutToken"] === undefined)
+		return false;
+	if (!("logoutUrl" in value) || value["logoutUrl"] === undefined) return false;
+	return true;
 }
 function LogoutResponseFromJSON(json) {
-    return LogoutResponseFromJSONTyped(json, false);
+	return LogoutResponseFromJSONTyped(json, false);
 }
 function LogoutResponseFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        logoutToken: json["logout_token"],
-        logoutUrl: json["logout_url"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		logoutToken: json["logout_token"],
+		logoutUrl: json["logout_url"],
+	};
 }
 function LogoutResponseToJSON(json) {
-    return LogoutResponseToJSONTyped(json, false);
+	return LogoutResponseToJSONTyped(json, false);
 }
 function LogoutResponseToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        logout_token: value["logoutToken"],
-        logout_url: value["logoutUrl"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		logout_token: value["logoutToken"],
+		logout_url: value["logoutUrl"],
+	};
 }

@@ -15,66 +15,78 @@
  * @interface VerifiableIdentityAddress
  */
 export interface VerifiableIdentityAddress {
-    /**
-     *
-     * @type {object}
-     * @memberof VerifiableIdentityAddress
-     */
-    additionalProperties?: object;
-    /**
-     *
-     * @type {Date}
-     * @memberof VerifiableIdentityAddress
-     */
-    createdAt?: Date;
-    /**
-     *
-     * @type {string}
-     * @memberof VerifiableIdentityAddress
-     */
-    id?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof VerifiableIdentityAddress
-     */
-    status: string;
-    /**
-     *
-     * @type {Date}
-     * @memberof VerifiableIdentityAddress
-     */
-    updatedAt?: Date;
-    /**
-     *
-     * @type {string}
-     * @memberof VerifiableIdentityAddress
-     */
-    value: string;
-    /**
-     *
-     * @type {boolean}
-     * @memberof VerifiableIdentityAddress
-     */
-    verified: boolean;
-    /**
-     *
-     * @type {Date}
-     * @memberof VerifiableIdentityAddress
-     */
-    verifiedAt?: Date;
-    /**
-     *
-     * @type {string}
-     * @memberof VerifiableIdentityAddress
-     */
-    via: string;
+	/**
+	 *
+	 * @type {object}
+	 * @memberof VerifiableIdentityAddress
+	 */
+	additionalProperties?: object;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof VerifiableIdentityAddress
+	 */
+	createdAt?: Date;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof VerifiableIdentityAddress
+	 */
+	id?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof VerifiableIdentityAddress
+	 */
+	status: string;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof VerifiableIdentityAddress
+	 */
+	updatedAt?: Date;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof VerifiableIdentityAddress
+	 */
+	value: string;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof VerifiableIdentityAddress
+	 */
+	verified: boolean;
+	/**
+	 *
+	 * @type {Date}
+	 * @memberof VerifiableIdentityAddress
+	 */
+	verifiedAt?: Date;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof VerifiableIdentityAddress
+	 */
+	via: string;
 }
 /**
  * Check if a given object implements the VerifiableIdentityAddress interface.
  */
-export declare function instanceOfVerifiableIdentityAddress(value: object): value is VerifiableIdentityAddress;
-export declare function VerifiableIdentityAddressFromJSON(json: any): VerifiableIdentityAddress;
-export declare function VerifiableIdentityAddressFromJSONTyped(json: any, ignoreDiscriminator: boolean): VerifiableIdentityAddress;
-export declare function VerifiableIdentityAddressToJSON(json: any): VerifiableIdentityAddress;
-export declare function VerifiableIdentityAddressToJSONTyped(value?: VerifiableIdentityAddress | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfVerifiableIdentityAddress(
+	value: object,
+): value is VerifiableIdentityAddress;
+export declare function VerifiableIdentityAddressFromJSON(
+	json: any,
+): VerifiableIdentityAddress;
+export declare function VerifiableIdentityAddressFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): VerifiableIdentityAddress;
+export declare function VerifiableIdentityAddressToJSON(
+	json: any,
+): VerifiableIdentityAddress;
+export declare function VerifiableIdentityAddressToJSONTyped(
+	value?: VerifiableIdentityAddress | null,
+	ignoreDiscriminator?: boolean,
+): any;

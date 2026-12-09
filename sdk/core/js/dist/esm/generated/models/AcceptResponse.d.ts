@@ -15,24 +15,32 @@
  * @interface AcceptResponse
  */
 export interface AcceptResponse {
-    /**
-     *
-     * @type {string}
-     * @memberof AcceptResponse
-     */
-    message: string;
-    /**
-     *
-     * @type {string}
-     * @memberof AcceptResponse
-     */
-    tenantId: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AcceptResponse
+	 */
+	message: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof AcceptResponse
+	 */
+	tenantId: string;
 }
 /**
  * Check if a given object implements the AcceptResponse interface.
  */
-export declare function instanceOfAcceptResponse(value: object): value is AcceptResponse;
+export declare function instanceOfAcceptResponse(
+	value: object,
+): value is AcceptResponse;
 export declare function AcceptResponseFromJSON(json: any): AcceptResponse;
-export declare function AcceptResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): AcceptResponse;
+export declare function AcceptResponseFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): AcceptResponse;
 export declare function AcceptResponseToJSON(json: any): AcceptResponse;
-export declare function AcceptResponseToJSONTyped(value?: AcceptResponse | null, ignoreDiscriminator?: boolean): any;
+export declare function AcceptResponseToJSONTyped(
+	value?: AcceptResponse | null,
+	ignoreDiscriminator?: boolean,
+): any;

@@ -24,67 +24,73 @@ const PriceUI_1 = require("./PriceUI");
  * Check if a given object implements the Price interface.
  */
 function instanceOfPrice(value) {
-    if (!("currency" in value) || value["currency"] === undefined)
-        return false;
-    if (!("id" in value) || value["id"] === undefined)
-        return false;
-    return true;
+	if (!("currency" in value) || value["currency"] === undefined) return false;
+	if (!("id" in value) || value["id"] === undefined) return false;
+	return true;
 }
 function PriceFromJSON(json) {
-    return PriceFromJSONTyped(json, false);
+	return PriceFromJSONTyped(json, false);
 }
 function PriceFromJSONTyped(json, ignoreDiscriminator) {
-    if (json == null) {
-        return json;
-    }
-    return {
-        amount: json["amount"] == null ? undefined : json["amount"],
-        billingScheme: json["billing_scheme"] == null ? undefined : json["billing_scheme"],
-        currency: json["currency"],
-        _default: json["default"] == null ? undefined : json["default"],
-        id: json["id"],
-        interval: json["interval"] == null ? undefined : json["interval"],
-        intervalCount: json["interval_count"] == null ? undefined : json["interval_count"],
-        metadata: json["metadata"] == null ? undefined : json["metadata"],
-        meter: json["meter"] == null ? undefined : json["meter"],
-        _public: json["public"] == null ? undefined : json["public"],
-        stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
-        taxIncludedInPrice: json["tax_included_in_price"] == null
-            ? undefined
-            : json["tax_included_in_price"],
-        tiers: json["tiers"] == null
-            ? undefined
-            : json["tiers"].map(Tier_1.TierFromJSON),
-        tiersMode: json["tiers_mode"] == null ? undefined : json["tiers_mode"],
-        ui: json["ui"] == null ? undefined : (0, PriceUI_1.PriceUIFromJSON)(json["ui"]),
-        usageType: json["usage_type"] == null ? undefined : json["usage_type"],
-    };
+	if (json == null) {
+		return json;
+	}
+	return {
+		amount: json["amount"] == null ? undefined : json["amount"],
+		billingScheme:
+			json["billing_scheme"] == null ? undefined : json["billing_scheme"],
+		currency: json["currency"],
+		_default: json["default"] == null ? undefined : json["default"],
+		id: json["id"],
+		interval: json["interval"] == null ? undefined : json["interval"],
+		intervalCount:
+			json["interval_count"] == null ? undefined : json["interval_count"],
+		metadata: json["metadata"] == null ? undefined : json["metadata"],
+		meter: json["meter"] == null ? undefined : json["meter"],
+		_public: json["public"] == null ? undefined : json["public"],
+		stripeId: json["stripe_id"] == null ? undefined : json["stripe_id"],
+		taxIncludedInPrice:
+			json["tax_included_in_price"] == null
+				? undefined
+				: json["tax_included_in_price"],
+		tiers:
+			json["tiers"] == null
+				? undefined
+				: json["tiers"].map(Tier_1.TierFromJSON),
+		tiersMode: json["tiers_mode"] == null ? undefined : json["tiers_mode"],
+		ui:
+			json["ui"] == null
+				? undefined
+				: (0, PriceUI_1.PriceUIFromJSON)(json["ui"]),
+		usageType: json["usage_type"] == null ? undefined : json["usage_type"],
+	};
 }
 function PriceToJSON(json) {
-    return PriceToJSONTyped(json, false);
+	return PriceToJSONTyped(json, false);
 }
 function PriceToJSONTyped(value, ignoreDiscriminator = false) {
-    if (value == null) {
-        return value;
-    }
-    return {
-        amount: value["amount"],
-        billing_scheme: value["billingScheme"],
-        currency: value["currency"],
-        default: value["_default"],
-        id: value["id"],
-        interval: value["interval"],
-        interval_count: value["intervalCount"],
-        metadata: value["metadata"],
-        meter: value["meter"],
-        public: value["_public"],
-        stripe_id: value["stripeId"],
-        tax_included_in_price: value["taxIncludedInPrice"],
-        tiers: value["tiers"] == null
-            ? undefined
-            : value["tiers"].map(Tier_1.TierToJSON),
-        tiers_mode: value["tiersMode"],
-        ui: (0, PriceUI_1.PriceUIToJSON)(value["ui"]),
-        usage_type: value["usageType"],
-    };
+	if (value == null) {
+		return value;
+	}
+	return {
+		amount: value["amount"],
+		billing_scheme: value["billingScheme"],
+		currency: value["currency"],
+		default: value["_default"],
+		id: value["id"],
+		interval: value["interval"],
+		interval_count: value["intervalCount"],
+		metadata: value["metadata"],
+		meter: value["meter"],
+		public: value["_public"],
+		stripe_id: value["stripeId"],
+		tax_included_in_price: value["taxIncludedInPrice"],
+		tiers:
+			value["tiers"] == null
+				? undefined
+				: value["tiers"].map(Tier_1.TierToJSON),
+		tiers_mode: value["tiersMode"],
+		ui: (0, PriceUI_1.PriceUIToJSON)(value["ui"]),
+		usage_type: value["usageType"],
+	};
 }

@@ -15,48 +15,60 @@
  * @interface ConfigHistoryPagination
  */
 export interface ConfigHistoryPagination {
-    /**
-     *
-     * @type {boolean}
-     * @memberof ConfigHistoryPagination
-     */
-    hasNext: boolean;
-    /**
-     *
-     * @type {boolean}
-     * @memberof ConfigHistoryPagination
-     */
-    hasPrev: boolean;
-    /**
-     *
-     * @type {number}
-     * @memberof ConfigHistoryPagination
-     */
-    page: number;
-    /**
-     *
-     * @type {number}
-     * @memberof ConfigHistoryPagination
-     */
-    perPage: number;
-    /**
-     *
-     * @type {number}
-     * @memberof ConfigHistoryPagination
-     */
-    total: number;
-    /**
-     *
-     * @type {number}
-     * @memberof ConfigHistoryPagination
-     */
-    totalPages: number;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof ConfigHistoryPagination
+	 */
+	hasNext: boolean;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof ConfigHistoryPagination
+	 */
+	hasPrev: boolean;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof ConfigHistoryPagination
+	 */
+	page: number;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof ConfigHistoryPagination
+	 */
+	perPage: number;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof ConfigHistoryPagination
+	 */
+	total: number;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof ConfigHistoryPagination
+	 */
+	totalPages: number;
 }
 /**
  * Check if a given object implements the ConfigHistoryPagination interface.
  */
-export declare function instanceOfConfigHistoryPagination(value: object): value is ConfigHistoryPagination;
-export declare function ConfigHistoryPaginationFromJSON(json: any): ConfigHistoryPagination;
-export declare function ConfigHistoryPaginationFromJSONTyped(json: any, ignoreDiscriminator: boolean): ConfigHistoryPagination;
-export declare function ConfigHistoryPaginationToJSON(json: any): ConfigHistoryPagination;
-export declare function ConfigHistoryPaginationToJSONTyped(value?: ConfigHistoryPagination | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfConfigHistoryPagination(
+	value: object,
+): value is ConfigHistoryPagination;
+export declare function ConfigHistoryPaginationFromJSON(
+	json: any,
+): ConfigHistoryPagination;
+export declare function ConfigHistoryPaginationFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ConfigHistoryPagination;
+export declare function ConfigHistoryPaginationToJSON(
+	json: any,
+): ConfigHistoryPagination;
+export declare function ConfigHistoryPaginationToJSONTyped(
+	value?: ConfigHistoryPagination | null,
+	ignoreDiscriminator?: boolean,
+): any;

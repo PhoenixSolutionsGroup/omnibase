@@ -15,48 +15,56 @@
  * @interface ConfigStatusEntry
  */
 export interface ConfigStatusEntry {
-    /**
-     *
-     * @type {string}
-     * @memberof ConfigStatusEntry
-     */
-    id: string;
-    /**
-     *
-     * @type {string}
-     * @memberof ConfigStatusEntry
-     */
-    kind: string;
-    /**
-     *
-     * @type {string}
-     * @memberof ConfigStatusEntry
-     */
-    name?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof ConfigStatusEntry
-     */
-    reason?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof ConfigStatusEntry
-     */
-    state: string;
-    /**
-     *
-     * @type {string}
-     * @memberof ConfigStatusEntry
-     */
-    stripeId?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ConfigStatusEntry
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ConfigStatusEntry
+	 */
+	kind: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ConfigStatusEntry
+	 */
+	name?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ConfigStatusEntry
+	 */
+	reason?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ConfigStatusEntry
+	 */
+	state: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof ConfigStatusEntry
+	 */
+	stripeId?: string;
 }
 /**
  * Check if a given object implements the ConfigStatusEntry interface.
  */
-export declare function instanceOfConfigStatusEntry(value: object): value is ConfigStatusEntry;
+export declare function instanceOfConfigStatusEntry(
+	value: object,
+): value is ConfigStatusEntry;
 export declare function ConfigStatusEntryFromJSON(json: any): ConfigStatusEntry;
-export declare function ConfigStatusEntryFromJSONTyped(json: any, ignoreDiscriminator: boolean): ConfigStatusEntry;
+export declare function ConfigStatusEntryFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): ConfigStatusEntry;
 export declare function ConfigStatusEntryToJSON(json: any): ConfigStatusEntry;
-export declare function ConfigStatusEntryToJSONTyped(value?: ConfigStatusEntry | null, ignoreDiscriminator?: boolean): any;
+export declare function ConfigStatusEntryToJSONTyped(
+	value?: ConfigStatusEntry | null,
+	ignoreDiscriminator?: boolean,
+): any;

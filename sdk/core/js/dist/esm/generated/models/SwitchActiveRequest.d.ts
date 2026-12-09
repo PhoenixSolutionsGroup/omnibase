@@ -15,18 +15,30 @@
  * @interface SwitchActiveRequest
  */
 export interface SwitchActiveRequest {
-    /**
-     *
-     * @type {string}
-     * @memberof SwitchActiveRequest
-     */
-    tenantId: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof SwitchActiveRequest
+	 */
+	tenantId: string;
 }
 /**
  * Check if a given object implements the SwitchActiveRequest interface.
  */
-export declare function instanceOfSwitchActiveRequest(value: object): value is SwitchActiveRequest;
-export declare function SwitchActiveRequestFromJSON(json: any): SwitchActiveRequest;
-export declare function SwitchActiveRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SwitchActiveRequest;
-export declare function SwitchActiveRequestToJSON(json: any): SwitchActiveRequest;
-export declare function SwitchActiveRequestToJSONTyped(value?: SwitchActiveRequest | null, ignoreDiscriminator?: boolean): any;
+export declare function instanceOfSwitchActiveRequest(
+	value: object,
+): value is SwitchActiveRequest;
+export declare function SwitchActiveRequestFromJSON(
+	json: any,
+): SwitchActiveRequest;
+export declare function SwitchActiveRequestFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): SwitchActiveRequest;
+export declare function SwitchActiveRequestToJSON(
+	json: any,
+): SwitchActiveRequest;
+export declare function SwitchActiveRequestToJSONTyped(
+	value?: SwitchActiveRequest | null,
+	ignoreDiscriminator?: boolean,
+): any;

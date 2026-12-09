@@ -17,110 +17,118 @@ import type { PriceUI } from "./PriceUI";
  * @interface PriceWithStripeID
  */
 export interface PriceWithStripeID {
-    /**
-     *
-     * @type {number}
-     * @memberof PriceWithStripeID
-     */
-    amount?: number;
-    /**
-     *
-     * @type {string}
-     * @memberof PriceWithStripeID
-     */
-    billingScheme?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof PriceWithStripeID
-     */
-    currency: string;
-    /**
-     *
-     * @type {boolean}
-     * @memberof PriceWithStripeID
-     */
-    _default?: boolean;
-    /**
-     *
-     * @type {string}
-     * @memberof PriceWithStripeID
-     */
-    id: string;
-    /**
-     *
-     * @type {string}
-     * @memberof PriceWithStripeID
-     */
-    interval?: string;
-    /**
-     *
-     * @type {number}
-     * @memberof PriceWithStripeID
-     */
-    intervalCount?: number;
-    /**
-     *
-     * @type {{ [key: string]: string; }}
-     * @memberof PriceWithStripeID
-     */
-    metadata?: {
-        [key: string]: string;
-    };
-    /**
-     *
-     * @type {string}
-     * @memberof PriceWithStripeID
-     */
-    meter?: string;
-    /**
-     *
-     * @type {boolean}
-     * @memberof PriceWithStripeID
-     */
-    _public?: boolean;
-    /**
-     *
-     * @type {string}
-     * @memberof PriceWithStripeID
-     */
-    stripeId?: string;
-    /**
-     *
-     * @type {boolean}
-     * @memberof PriceWithStripeID
-     */
-    taxIncludedInPrice?: boolean;
-    /**
-     *
-     * @type {Array<Tier>}
-     * @memberof PriceWithStripeID
-     */
-    tiers?: Array<Tier> | null;
-    /**
-     *
-     * @type {string}
-     * @memberof PriceWithStripeID
-     */
-    tiersMode?: string;
-    /**
-     *
-     * @type {PriceUI}
-     * @memberof PriceWithStripeID
-     */
-    ui?: PriceUI;
-    /**
-     *
-     * @type {string}
-     * @memberof PriceWithStripeID
-     */
-    usageType?: string;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof PriceWithStripeID
+	 */
+	amount?: number;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PriceWithStripeID
+	 */
+	billingScheme?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PriceWithStripeID
+	 */
+	currency: string;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof PriceWithStripeID
+	 */
+	_default?: boolean;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PriceWithStripeID
+	 */
+	id: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PriceWithStripeID
+	 */
+	interval?: string;
+	/**
+	 *
+	 * @type {number}
+	 * @memberof PriceWithStripeID
+	 */
+	intervalCount?: number;
+	/**
+	 *
+	 * @type {{ [key: string]: string; }}
+	 * @memberof PriceWithStripeID
+	 */
+	metadata?: {
+		[key: string]: string;
+	};
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PriceWithStripeID
+	 */
+	meter?: string;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof PriceWithStripeID
+	 */
+	_public?: boolean;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PriceWithStripeID
+	 */
+	stripeId?: string;
+	/**
+	 *
+	 * @type {boolean}
+	 * @memberof PriceWithStripeID
+	 */
+	taxIncludedInPrice?: boolean;
+	/**
+	 *
+	 * @type {Array<Tier>}
+	 * @memberof PriceWithStripeID
+	 */
+	tiers?: Array<Tier> | null;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PriceWithStripeID
+	 */
+	tiersMode?: string;
+	/**
+	 *
+	 * @type {PriceUI}
+	 * @memberof PriceWithStripeID
+	 */
+	ui?: PriceUI;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PriceWithStripeID
+	 */
+	usageType?: string;
 }
 /**
  * Check if a given object implements the PriceWithStripeID interface.
  */
-export declare function instanceOfPriceWithStripeID(value: object): value is PriceWithStripeID;
+export declare function instanceOfPriceWithStripeID(
+	value: object,
+): value is PriceWithStripeID;
 export declare function PriceWithStripeIDFromJSON(json: any): PriceWithStripeID;
-export declare function PriceWithStripeIDFromJSONTyped(json: any, ignoreDiscriminator: boolean): PriceWithStripeID;
+export declare function PriceWithStripeIDFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): PriceWithStripeID;
 export declare function PriceWithStripeIDToJSON(json: any): PriceWithStripeID;
-export declare function PriceWithStripeIDToJSONTyped(value?: PriceWithStripeID | null, ignoreDiscriminator?: boolean): any;
+export declare function PriceWithStripeIDToJSONTyped(
+	value?: PriceWithStripeID | null,
+	ignoreDiscriminator?: boolean,
+): any;

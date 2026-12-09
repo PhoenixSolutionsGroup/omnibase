@@ -17,42 +17,48 @@ import type { PriceDisplay } from "./PriceDisplay";
  * @interface PriceUI
  */
 export interface PriceUI {
-    /**
-     *
-     * @type {string}
-     * @memberof PriceUI
-     */
-    billingPeriod?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof PriceUI
-     */
-    displayName?: string;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof PriceUI
-     */
-    features?: Array<string> | null;
-    /**
-     *
-     * @type {Array<PriceLimit>}
-     * @memberof PriceUI
-     */
-    limits?: Array<PriceLimit> | null;
-    /**
-     *
-     * @type {PriceDisplay}
-     * @memberof PriceUI
-     */
-    priceDisplay?: PriceDisplay;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PriceUI
+	 */
+	billingPeriod?: string;
+	/**
+	 *
+	 * @type {string}
+	 * @memberof PriceUI
+	 */
+	displayName?: string;
+	/**
+	 *
+	 * @type {Array<string>}
+	 * @memberof PriceUI
+	 */
+	features?: Array<string> | null;
+	/**
+	 *
+	 * @type {Array<PriceLimit>}
+	 * @memberof PriceUI
+	 */
+	limits?: Array<PriceLimit> | null;
+	/**
+	 *
+	 * @type {PriceDisplay}
+	 * @memberof PriceUI
+	 */
+	priceDisplay?: PriceDisplay;
 }
 /**
  * Check if a given object implements the PriceUI interface.
  */
 export declare function instanceOfPriceUI(value: object): value is PriceUI;
 export declare function PriceUIFromJSON(json: any): PriceUI;
-export declare function PriceUIFromJSONTyped(json: any, ignoreDiscriminator: boolean): PriceUI;
+export declare function PriceUIFromJSONTyped(
+	json: any,
+	ignoreDiscriminator: boolean,
+): PriceUI;
 export declare function PriceUIToJSON(json: any): PriceUI;
-export declare function PriceUIToJSONTyped(value?: PriceUI | null, ignoreDiscriminator?: boolean): any;
+export declare function PriceUIToJSONTyped(
+	value?: PriceUI | null,
+	ignoreDiscriminator?: boolean,
+): any;
