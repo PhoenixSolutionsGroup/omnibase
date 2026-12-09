@@ -265,7 +265,7 @@ By default, storage permissions are per-object: only the owner and explicitly sh
 
 ### Step 1: Add a Relation to the Tenant Namespace
 
-In your `permissions.ts` OPL file, add a `can_read_all_storage_objects` relation to the `Tenant` class and a corresponding permit:
+In `omnibase/permissions/tenants.ts`, add a `can_read_all_storage_objects` relation to the `Tenant` class and a corresponding permit:
 
 ```typescript
 class Tenant implements Namespace {
@@ -284,7 +284,7 @@ class Tenant implements Namespace {
 
 ### Step 2: Add Tenant Traversal to StorageObject
 
-Update the `StorageObject` class to traverse the `tenant` relation and check if the user has the tenant-wide permit:
+Update the `StorageObject` class in `omnibase/permissions/storage.ts` to traverse the `tenant` relation and check if the user has the tenant-wide permit:
 
 ```typescript
 class StorageObject implements Namespace {

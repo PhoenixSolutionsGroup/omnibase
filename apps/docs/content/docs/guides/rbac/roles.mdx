@@ -187,8 +187,8 @@ const role = await omnibase.tenants.roles.createRole({
   roleName: 'developer',
   permissions: [
     'tenant#can_view_users',
-    'tenant#can_create_api_keys',
-    'tenant#can_view_api_keys',
+    'tenant#can_create_roles',
+    'tenant#can_update_roles',
   ],
 });
 
@@ -214,8 +214,8 @@ role, err := client.Tenants.Roles.CreateRole(ctx, omnibase.CreateRoleRequest{
     RoleName: "developer",
     Permissions: []string{
         "tenant#can_view_users",
-        "tenant#can_create_api_keys",
-        "tenant#can_view_api_keys",
+        "tenant#can_create_roles",
+        "tenant#can_update_roles",
     },
 })
 fmt.Printf("Created role: %s\n", role.Id)
@@ -384,8 +384,8 @@ _, err := client.Tenants.Members.UpdateTenantUserRole(ctx, omnibase.UpdateUserRo
 
 Typical permissions:
 - All user management permissions
-- All API key permissions
-- All sensitive data access
+- All role and email permissions
+- Billing management
 - Tenant deletion
 
 ```typescript
@@ -394,13 +394,15 @@ const ownerPermissions = [
   'tenant#can_invite_user',
   'tenant#can_remove_user',
   'tenant#can_update_user_role',
+  'tenant#can_update_user_role_to_owner',
+  'tenant#can_remove_owner_role',
   'tenant#can_view_users',
+  'tenant#can_create_roles',
   'tenant#can_update_roles',
-  'tenant#can_create_api_keys',
-  'tenant#can_view_api_keys',
-  'tenant#can_revoke_api_keys',
-  'tenant#can_view_database_password',
-  'tenant#can_rotate_keys',
+  'tenant#can_delete_roles',
+  'tenant#can_send_email',
+  'tenant#can_manage_email_templates',
+  'tenant#can_manage_billing',
 ];
 ```
 </Tab>
@@ -410,7 +412,7 @@ const ownerPermissions = [
 
 Typical permissions:
 - User management (invite, remove, update roles)
-- API key management
+- Role and email management
 - Cannot delete tenant
 
 ```typescript
@@ -419,10 +421,11 @@ const adminPermissions = [
   'tenant#can_remove_user',
   'tenant#can_update_user_role',
   'tenant#can_view_users',
+  'tenant#can_create_roles',
   'tenant#can_update_roles',
-  'tenant#can_create_api_keys',
-  'tenant#can_view_api_keys',
-  'tenant#can_revoke_api_keys',
+  'tenant#can_delete_roles',
+  'tenant#can_send_email',
+  'tenant#can_manage_email_templates',
 ];
 ```
 </Tab>
@@ -432,16 +435,13 @@ const adminPermissions = [
 
 Typical permissions:
 - View team members
-- API key management
-- Database connection access
+- Create and update roles
 
 ```typescript
 const developerPermissions = [
   'tenant#can_view_users',
-  'tenant#can_create_api_keys',
-  'tenant#can_view_api_keys',
-  'tenant#can_view_database_connection_string',
-  'tenant#can_view_project_env',
+  'tenant#can_create_roles',
+  'tenant#can_update_roles',
 ];
 ```
 </Tab>
@@ -525,8 +525,11 @@ async function setupTenantRoles(omnibase: Client) {
       'tenant#can_remove_user',
       'tenant#can_update_user_role',
       'tenant#can_view_users',
-      'tenant#can_create_api_keys',
-      'tenant#can_view_api_keys',
+      'tenant#can_create_roles',
+      'tenant#can_update_roles',
+      'tenant#can_delete_roles',
+      'tenant#can_send_email',
+      'tenant#can_manage_email_templates',
     ],
   });
 
@@ -535,9 +538,8 @@ async function setupTenantRoles(omnibase: Client) {
     roleName: 'developer',
     permissions: [
       'tenant#can_view_users',
-      'tenant#can_create_api_keys',
-      'tenant#can_view_api_keys',
-      'tenant#can_view_database_connection_string',
+      'tenant#can_create_roles',
+      'tenant#can_update_roles',
     ],
   });
 
@@ -566,8 +568,11 @@ func setupTenantRoles(ctx context.Context, client *facade.Client) error {
             "tenant#can_remove_user",
             "tenant#can_update_user_role",
             "tenant#can_view_users",
-            "tenant#can_create_api_keys",
-            "tenant#can_view_api_keys",
+            "tenant#can_create_roles",
+            "tenant#can_update_roles",
+            "tenant#can_delete_roles",
+            "tenant#can_send_email",
+            "tenant#can_manage_email_templates",
         },
     })
     if err != nil {
@@ -579,9 +584,8 @@ func setupTenantRoles(ctx context.Context, client *facade.Client) error {
         RoleName: "developer",
         Permissions: []string{
             "tenant#can_view_users",
-            "tenant#can_create_api_keys",
-            "tenant#can_view_api_keys",
-            "tenant#can_view_database_connection_string",
+            "tenant#can_create_roles",
+            "tenant#can_update_roles",
         },
     })
     if err != nil {

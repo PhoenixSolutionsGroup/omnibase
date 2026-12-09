@@ -55,11 +55,15 @@ level = "info"
 # [local]
 
 # Version pins for the OmniBase control-plane images.
-# Omitted services use "latest". Must be exact published tags.
+# `api` is required and selects the platform requirements for every other service.
 [versions]
-auth = "0.4.1"
-api = "0.20.3"
-perm = "0.4.0"
+api = "0.25.2"
+
+# Optional overrides. Each pin must match the API release's requirements.
+# auth = "v25.4.0"
+# perm = "v25.4.0"
+# postgrest = "v14.3"
+# postgres = "17"
 ```
 
 ## Sections
@@ -112,6 +116,17 @@ Enables social login. One provider block per provider:
 - **`mapper_url`** — a Jsonnet mapper, typically `file://auth/oidc/<provider>.jsonnet`
 - **`scope`** — the scopes to request
 
+### `[postgrest]`
+
+PostgREST settings for the local control plane and self-hosted deployments.
+
+- **`schemas`** — the Postgres schemas PostgREST exposes. The CLI joins the list into `PGRST_DB_SCHEMAS`. When omitted, the local compose stack defaults to `public,auth,storage`.
+
+```toml
+[postgrest]
+schemas = ["public", "auth", "storage"]
+```
+
 ### `[local]`
 
 Local-development-only settings that are **never sent to the cloud**. Any key placed here stays on your machine; dev secrets and Stripe keys for local dev live in `omnibase/.env.local` (see [Environment Files](#environment-files)).
@@ -122,9 +137,14 @@ Extra `KEY=VALUE` pairs applied to the local control-plane containers (merged in
 
 ### `[versions]`
 
-Pins the Docker image tags for the control plane. Valid keys are `auth`, `api`, and `perm`. Values must be exact published tags (checked against Docker Hub before applying); omitted services use `latest`.
+Pins service versions for the control plane. Valid keys are `api`, `auth`, `perm`, `postgrest`, and `postgres`.
 
-`omnibase init` writes this block with the latest published versions, so a new project stays on those versions until you change them. The CLI version does not decide which service versions run: upgrade a service by editing its tag here, or remove the key to follow `latest`.
+- **`api` is required.** Pin an exact published API tag (or `latest`). It selects that API release's `apps/api/requirements/platform.json`, which declares the compatible Auth, Permissions, PostgREST, and Postgres versions.
+- **`auth`, `perm`, `postgrest`, and `postgres` are optional.** When omitted (or set to `latest`), they resolve to the versions declared by the pinned API release.
+- A non-API pin must match the API's requirement. Postgres is matched by major version; the others must match exactly. An incompatible pin fails startup.
+- Values are tags, not image references (`0.25.2`, `v25.4.0`, `17` — not `repo/image:tag`).
+
+`omnibase init` pins the latest published `api` tag. The CLI version does not decide which service versions run: upgrade by editing `api` here, or override a dependency only when the API release allows it.
 
 ## Environment Files
 

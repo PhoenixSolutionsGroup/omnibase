@@ -30,15 +30,15 @@ omnibase/
 
 The API owns the canonical namespace files in `apps/api/permissions/`. Every project's namespace class must contain **at least** every relation and permit the API checks or writes — extra relations, permits, and custom classes are fine. Missing entries make API requests fail permission checks with no obvious cause.
 
-Each API release carries the namespaces it needs, and the CLI keeps projects in sync:
+Each API release carries the namespaces it needs:
 
-- **`omnibase init`** fetches the namespace files for the pinned `api` version from GitHub and writes them to `omnibase/permissions/`.
-- **`omnibase start`** calls the running API's `GET /api/v1/permissions/requirements` endpoint, writes any missing namespace files, and warns about missing relations or permits.
-- **`omnibase permissions fix`** adds missing relations and permits using the API's own definitions. It only inserts members; existing members are never removed or rewritten.
+- **Keto** loads the namespace bundle deployed with the project. If no bundle has been deployed, it falls back to the API's embedded `apps/api/permissions` bundle.
+- **`omnibase init`** fetches the namespace files for the pinned `api` version from GitHub and writes them to `omnibase/permissions/`. If GitHub is unreachable, the directory is created empty.
+- **`omnibase permissions fix`** is the only command that writes missing namespace files, relations, and permits from the running API's definitions. It only inserts members; existing members are never removed or rewritten.
 - **`omnibase permissions push`** and cloud deploys reject namespace uploads that are missing required entries and name exactly what is missing.
 
 <Callout type="warn">
-  If the API does not expose `/api/v1/permissions/requirements`, the image is too old. Set the `api` version under `[versions]` in `omnibase.toml` to a release that includes it, then run `omnibase start` again.
+  If the API does not expose `/api/v1/permissions/requirements`, the image is too old. Set the `api` version under `[versions]` in `omnibase.toml` to a release that includes it, then run `omnibase start` and `omnibase permissions fix`.
 </Callout>
 
 ---
@@ -61,7 +61,6 @@ Each permission relation can have JSDoc annotations that provide metadata:
 import { Context, Namespace } from "./types";
 
 export class User implements Namespace {}
-export class ApiKey implements Namespace {}
 
 export class Tenant implements Namespace {
   related: {
@@ -91,13 +90,11 @@ export class Tenant implements Namespace {
     can_update_user_role_to_owner: User[];
 
     /**
-     * @group Database
-     * @subGroup Secrets
-     * @displayName View Database Password
+     * @group Billing
+     * @displayName Manage Billing
      * @role owner
-     * @role admin
      */
-    can_view_database_password: (User | ApiKey)[];
+    can_manage_billing: User[];
   };
 
   permits = {
@@ -125,11 +122,11 @@ export class Project implements Namespace {
 
     /**
      * @group Configuration
-     * @displayName View Environment
+     * @displayName Edit Project
      * @role owner
      * @role admin
      */
-    can_view_project_env: (User | ApiKey)[];
+    can_edit_project: (User | ApiKey)[];
   };
 }
 ```
@@ -232,26 +229,25 @@ export class Project implements Namespace {
     tenant: Tenant[];
 
     /**
-     * @group Database
-     * @subGroup Secrets
-     * @displayName View Database Password
+     * @group Configuration
+     * @displayName Edit Project
      * @role owner
      * @role admin
      */
-    can_view_database_password: (User | ApiKey)[];
+    can_edit_project: (User | ApiKey)[];
   };
 
   permits = {
-    view_database_password: (ctx: Context): boolean =>
+    edit_project: (ctx: Context): boolean =>
       // Check project-level permission
-      this.related.can_view_database_password.includes(ctx.subject) ||
+      this.related.can_edit_project.includes(ctx.subject) ||
       // Check parent project (for nested projects)
       this.related.parent_project.traverse((p) =>
-        p.permits.view_database_password(ctx)
+        p.permits.edit_project(ctx)
       ) ||
       // Fall back to tenant-level permission
       this.related.tenant.traverse((t) =>
-        t.related.can_view_database_password.includes(ctx.subject)
+        t.related.can_edit_project.includes(ctx.subject)
       ),
   };
 }
@@ -279,8 +275,8 @@ related: {
   can_delete_tenant: User[];
 
   // Permissions for both Users and API keys
-  can_view_database_password: (User | ApiKey)[];
-  can_rotate_keys: (User | ApiKey)[];
+  can_edit_project: (User | ApiKey)[];
+  can_rotate_project_keys: (User | ApiKey)[];
 }
 ```
 
@@ -503,22 +499,19 @@ export class Tenant implements Namespace {
     can_view_users: User[];
 
     /**
-     * @group API Keys
-     * @displayName Create API Keys
+     * @group Roles & Permissions
+     * @displayName Create Roles
      * @role owner
      * @role admin
-     * @role dev
      */
-    can_create_api_keys: User[];
+    can_create_roles: User[];
 
     /**
-     * @group Database
-     * @subGroup Secrets
-     * @displayName View Database Password
+     * @group Billing
+     * @displayName Manage Billing
      * @role owner
-     * @role admin
      */
-    can_view_database_password: (User | ApiKey)[];
+    can_manage_billing: User[];
   };
 
   permits = {
@@ -531,11 +524,11 @@ export class Tenant implements Namespace {
     view_users: (ctx: Context): boolean =>
       this.related.can_view_users.includes(ctx.subject),
 
-    create_api_keys: (ctx: Context): boolean =>
-      this.related.can_create_api_keys.includes(ctx.subject),
+    create_roles: (ctx: Context): boolean =>
+      this.related.can_create_roles.includes(ctx.subject),
 
-    view_database_password: (ctx: Context): boolean =>
-      this.related.can_view_database_password.includes(ctx.subject),
+    manage_billing: (ctx: Context): boolean =>
+      this.related.can_manage_billing.includes(ctx.subject),
   };
 }
 ```
@@ -555,41 +548,41 @@ export class Project implements Namespace {
     tenant: Tenant[];
 
     /**
-     * @group Database
-     * @subGroup Secrets
-     * @displayName View Database Password
-     * @role owner
-     * @role admin
-     */
-    can_view_database_password: (User | ApiKey)[];
-
-    /**
      * @group Configuration
-     * @displayName Update Environment
+     * @displayName Edit Project
      * @role owner
      * @role admin
      * @role dev
      */
-    can_update_project_env: (User | ApiKey)[];
+    can_edit_project: (User | ApiKey)[];
+
+    /**
+     * @group Configuration
+     * @displayName View Project
+     * @role owner
+     * @role admin
+     * @role dev
+     */
+    can_view_project: (User | ApiKey)[];
   };
 
   permits = {
-    view_database_password: (ctx: Context): boolean =>
-      this.related.can_view_database_password.includes(ctx.subject) ||
+    edit_project: (ctx: Context): boolean =>
+      this.related.can_edit_project.includes(ctx.subject) ||
       this.related.parent_project.traverse((p) =>
-        p.permits.view_database_password(ctx)
+        p.permits.edit_project(ctx)
       ) ||
       this.related.tenant.traverse((t) =>
-        t.related.can_view_database_password.includes(ctx.subject)
+        t.related.can_edit_project.includes(ctx.subject)
       ),
 
-    update_project_env: (ctx: Context): boolean =>
-      this.related.can_update_project_env.includes(ctx.subject) ||
+    view_project: (ctx: Context): boolean =>
+      this.related.can_view_project.includes(ctx.subject) ||
       this.related.parent_project.traverse((p) =>
-        p.permits.update_project_env(ctx)
+        p.permits.view_project(ctx)
       ) ||
       this.related.tenant.traverse((t) =>
-        t.related.can_update_project_env.includes(ctx.subject)
+        t.related.can_view_project.includes(ctx.subject)
       ),
   };
 }

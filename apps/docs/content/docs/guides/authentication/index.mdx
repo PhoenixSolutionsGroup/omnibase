@@ -42,6 +42,10 @@ Omnibase Auth provides a complete authentication system with support for email/p
 | **WebAuthn** | Security keys and biometric authentication |
 | **Passkeys** | Modern passwordless authentication |
 
+<Callout type="info">
+Authentication methods are opt-in. Enable each under `[auth.selfservice.methods.*]` in `omnibase.toml`: `password`, `code` (magic links and email codes), `totp`, `webauthn` (security keys and passkeys), and `oidc` (social providers). `omnibase init` enables only `password` and `code`.
+</Callout>
+
 ## Quick Start
 
 Here's how to add authentication to a Next.js application in three steps:
@@ -143,16 +147,13 @@ export default async function RootLayout({
 Create a `middleware.ts` file in your project root to handle authentication and tenant checking:
 
 ```typescript title="middleware.ts"
-import { createOmnibaseMiddleware } from '@omnibase/nextjs/middleware';
+import { createOmniBaseMiddleware } from '@omnibase/nextjs/middleware';
 
-export const middleware = createOmnibaseMiddleware(
-  process.env.OMNIBASE_API_URL!,
-  {
-    tenant_check: true,
-    tenant_check_paths: ['/'],
-    tenant_check_redirect_url: '/auth/onboarding',
-  }
-);
+export const middleware = createOmniBaseMiddleware({
+  tenant_check: true,
+  tenant_check_paths: ['/'],
+  tenant_check_redirect_url: '/auth/onboarding',
+});
 
 export const config = {
   matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\..*).*)'],
@@ -224,7 +225,7 @@ import {
   protectedRoute,
   FlowRouter
 } from '@omnibase/nextjs/auth';
-import { createOmnibaseMiddleware } from '@omnibase/nextjs/middleware';
+import { createOmniBaseMiddleware } from '@omnibase/nextjs/middleware';
 ```
 
 Features:
