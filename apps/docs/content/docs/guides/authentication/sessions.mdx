@@ -17,15 +17,14 @@ Sessions in Omnibase track authenticated users across requests. This guide cover
 ┌─────────────────────────────────────────────────────────────────┐
 │                         Browser                                  │
 ├─────────────────────────────────────────────────────────────────┤
-│  Cookie: ory_kratos_session=<session_token>                     │
-│  Cookie: omnibase_postgrest_jwt=<tenant_jwt>                    │
+│  Cookie: omnibase_session_token=<session_token>                 │
 └─────────────────────────────────────────────────────────────────┘
                               │
                               ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │                      Omnibase API                                │
 ├─────────────────────────────────────────────────────────────────┤
-│  1. Validates session cookie                                     │
+│  1. Validates session token (`X-Session-Token` or cookie)       │
 │  2. Extracts user identity                                       │
 │  3. Determines active tenant                                     │
 │  4. Sets database context for RLS                                │
@@ -231,9 +230,9 @@ Omnibase uses these cookies for authentication:
 
 | Cookie | Purpose |
 |--------|---------|
-| `ory_kratos_session` | Main session token from Omnibase Auth |
+| `omnibase_session_token` | First-party session token; the API accepts it as `X-Session-Token` or this cookie |
+| `ory_kratos_session` | Ory Kratos session cookie; used by the Next.js SDK fallback when no Omnibase token is present |
 | `ory_kratos_continuity` | Flow continuity for multi-step auth flows |
-| `omnibase_postgrest_jwt` | JWT for database access with tenant context |
 
 <Callout type="warn">
 All cookies are HTTP-only and secure. Never attempt to read or modify them via JavaScript.
@@ -244,8 +243,8 @@ All cookies are HTTP-only and secure. Never attempt to read or modify them via J
 When a user has an active tenant, the session includes tenant information:
 
 ```tsx title="app/dashboard/page.tsx"
-import { getServerSession } from '@omnibase/nextjs/auth';
-import { Configuration, AuthApi } from '@omnibase/core-js';
+import { getServerSession, getSessionConfiguration } from '@omnibase/nextjs/auth';
+import { createClient } from '@omnibase/core-js';
 
 export default async function DashboardPage() {
   const session = await getServerSession();
@@ -255,18 +254,15 @@ export default async function DashboardPage() {
   }
 
   // Get the active tenant for this user
-  const config = new Configuration({
-    basePath: process.env.OMNIBASE_API_URL,
-  });
-  const authApi = new AuthApi(config);
+  const omnibase = createClient(await getSessionConfiguration());
 
-  const { data: activeTenant } = await authApi.getActiveTenant();
+  const { tenant } = await omnibase.auth.getActiveTenant();
 
   return (
     <div>
       <h1>Dashboard</h1>
-      {activeTenant.data?.tenant ? (
-        <p>Organization: {activeTenant.data.tenant.name}</p>
+      {tenant ? (
+        <p>Organization: {tenant.name}</p>
       ) : (
         <a href="/auth/onboarding">Create or join an organization</a>
       )}

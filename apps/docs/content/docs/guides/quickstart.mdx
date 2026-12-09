@@ -230,6 +230,7 @@ const forUser = createClient(
 const { tenant } = await forUser.tenants.createTenant({
   name: 'Acme Corporation',
   billingEmail: 'billing@acme.com',
+  type: 'organization',
 });
 
 console.log('Tenant created:', tenant.id);

@@ -27,12 +27,10 @@ import { UserInvite } from '@omnibase/shadcn';
 <UserInvite
   roles={['admin', 'member', 'viewer']}
   onInvite={async (inviteData) => {
-    await tenantsApi.createInvite({
-      createTenantUserInviteRequest: {
-        email: inviteData.createTenantUserInviteRequest.email,
-        role: inviteData.createTenantUserInviteRequest.role,
-        inviteUrl: 'https://app.example.com/auth/onboarding',
-      },
+    await omnibase.tenants.invites.createInvite({
+      email: inviteData.email,
+      role: inviteData.role,
+      inviteUrl: 'https://app.example.com/auth/onboarding',
     });
   }}
 />
@@ -40,7 +38,7 @@ import { UserInvite } from '@omnibase/shadcn';
 
 **Props:**
 - `roles` — Array of available role names for selection
-- `onInvite` — Callback with `CreateInviteRequest` when form submits
+- `onInvite` — Callback with `CreateRequest` when form submits
 </Accordion>
 
 <Accordion title="UserViewer Component">
@@ -54,20 +52,16 @@ import { UserViewer } from '@omnibase/shadcn';
   availableRoles={['owner', 'admin', 'member']}
   canEditUsers={hasPermission('tenant#update_user_role')}
   onRoleUpdate={async (userId, newRole) => {
-    await tenantsApi.updateTenantUserRole({
-      updateTenantUserRoleRequest: { userId, role: newRole },
-    });
+    await omnibase.tenants.members.updateTenantUserRole({ userId, role: newRole });
   }}
   onRemoveUser={async (userId) => {
-    await tenantsApi.removeTenantUser({
-      removeTenantUserRequest: { userId },
-    });
+    await omnibase.tenants.members.removeTenantUser({ userId });
   }}
 />
 ```
 
 **Props:**
-- `users` — Array of `TenantUserResponse` from `listTenantUsers()`
+- `users` — Array of `UserResponse` from `listTenantUsers()`
 - `availableRoles` — Role names for the dropdown
 - `canEditUsers` — Whether to show edit controls
 - `onRoleUpdate` — Callback for role changes
@@ -88,18 +82,15 @@ import { TenantCreator } from '@omnibase/shadcn';
   }}
   formActions={{
     createOrganizationAction: async (formData) => {
-      await tenantsApi.createTenant({
-        createTenantRequest: {
-          name: formData.get('organizationName') as string,
-          billingEmail: formData.get('billingEmail') as string,
-        },
+      await omnibase.tenants.createTenant({
+        name: formData.get('organizationName') as string,
+        billingEmail: formData.get('billingEmail') as string,
+        type: 'organization',
       });
     },
     joinOrganizationAction: async (formData) => {
-      await tenantsApi.acceptInvite({
-        acceptInviteRequest: {
-          token: formData.get('token') as string,
-        },
+      await omnibase.tenants.invites.acceptInvite({
+        token: formData.get('token') as string,
       });
     },
   }}
@@ -142,20 +133,22 @@ Users with the `tenant#invite_user` permission can invite new members.
 ### Basic Invitation
 
 ```typescript
-import { Configuration, TenantsApi } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/core-js';
 
-const tenantsApi = new TenantsApi(config);
+const omnibase = createClient(
+  new Configuration({
+    basePath: process.env.OMNIBASE_API_URL,
+  }),
+);
 
-const { data: invite } = await tenantsApi.createInvite({
-  createTenantUserInviteRequest: {
-    email: 'newuser@example.com',
-    role: 'member',
-    inviteUrl: 'https://app.example.com/auth/onboarding',
-  },
+const { invite } = await omnibase.tenants.invites.createInvite({
+  email: 'newuser@example.com',
+  role: 'member',
+  inviteUrl: 'https://app.example.com/auth/onboarding',
 });
 
-console.log('Token:', invite.data.token);
-console.log('Expires:', invite.data.expires_at);
+console.log('Token:', invite.token);
+console.log('Expires:', invite.expiresAt);
 ```
 
 ### Automatic Email Delivery
@@ -181,16 +174,12 @@ The invited user must be authenticated before accepting. Their email must match 
 ### Accept an Invitation
 
 ```typescript
-const { data } = await tenantsApi.acceptInvite({
-  acceptInviteRequest: {
-    token: inviteToken,
-  },
+const { tenantId } = await omnibase.tenants.invites.acceptInvite({
+  token: inviteToken,
 });
 
 // User is now a member of the tenant
-console.log('Joined tenant:', data.data.tenant.name);
-console.log('Assigned role:', data.data.role);
-console.log('JWT Token:', data.data.token);
+console.log('Joined tenant:', tenantId);
 ```
 
 ### What Happens on Acceptance
@@ -223,7 +212,7 @@ The invitation is marked as used and cannot be reused.
 
 <Step>
 ### Tenant Activation
-The new tenant becomes the user's active tenant, and a JWT token is returned.
+The new tenant becomes the user's active tenant.
 </Step>
 </Steps>
 
@@ -237,7 +226,8 @@ Here's how to handle invitation acceptance in a Next.js app:
 
 ```tsx
 // app/auth/onboarding/page.tsx
-import { TenantsApi, Configuration } from '@omnibase/core-js';
+import { createClient } from '@omnibase/core-js';
+import { getSessionConfiguration } from '@omnibase/nextjs/auth';
 import { redirect } from 'next/navigation';
 
 export default async function OnboardingPage({
@@ -260,14 +250,9 @@ async function AcceptInviteForm({ token }: { token: string }) {
   async function acceptInvite() {
     'use server';
 
-    const config = new Configuration({
-      basePath: process.env.OMNIBASE_API_URL,
-    });
-    const tenantsApi = new TenantsApi(config);
+    const omnibase = createClient(await getSessionConfiguration());
 
-    await tenantsApi.acceptInvite({
-      acceptInviteRequest: { token },
-    });
+    await omnibase.tenants.invites.acceptInvite({ token });
 
     redirect('/');
   }
@@ -289,12 +274,11 @@ async function AcceptInviteForm({ token }: { token: string }) {
 ### List Tenant Members
 
 ```typescript
-const { data: members } = await tenantsApi.listTenantUsers();
+const members = await omnibase.tenants.members.listTenantUsers();
 
-for (const member of members.data) {
+for (const member of members) {
   console.log(`${member.email}: ${member.role}`);
-  console.log(`  User ID: ${member.user_id}`);
-  console.log(`  Joined: ${member.joined_at}`);
+  console.log(`  User ID: ${member.userId}`);
 }
 ```
 
@@ -305,11 +289,9 @@ for (const member of members.data) {
 Users with the `tenant#update_user_role` permission can change member roles.
 
 ```typescript
-await tenantsApi.updateTenantUserRole({
-  updateTenantUserRoleRequest: {
-    userId: targetUserId,
-    role: 'admin',
-  },
+await omnibase.tenants.members.updateTenantUserRole({
+  userId: targetUserId,
+  role: 'admin',
 });
 ```
 
@@ -332,10 +314,8 @@ await tenantsApi.updateTenantUserRole({
 Users with the `tenant#remove_user` permission can remove members.
 
 ```typescript
-await tenantsApi.removeTenantUser({
-  removeTenantUserRequest: {
-    userId: targetUserId,
-  },
+await omnibase.tenants.members.removeTenantUser({
+  userId: targetUserId,
 });
 ```
 
@@ -399,9 +379,7 @@ await tenantsApi.removeTenantUser({
 
 ```typescript
 try {
-  await tenantsApi.acceptInvite({
-    acceptInviteRequest: { token },
-  });
+  await omnibase.tenants.invites.acceptInvite({ token });
 } catch (error) {
   if (error.response?.status === 404) {
     console.error('Invalid or expired invitation');

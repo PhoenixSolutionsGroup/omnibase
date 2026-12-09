@@ -77,32 +77,30 @@ When you upload a file, Omnibase automatically creates an `owner` relation in Ke
 ### Step 1: Request Upload URL
 
 ```typescript
-import { Configuration, StorageApi } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/core-js';
 
-const config = new Configuration({
-  basePath: 'http://localhost:8080',
-  headers: {
-    'X-Service-Key': 'your-service-key',
-    'X-User-Id': userId,
-    'X-Tenant-Id': tenantId,
-  },
-});
-
-const storageApi = new StorageApi(config);
-
-const { data } = await storageApi.uploadFile({
-  uploadRequest: {
-    path: `tenants/${tenantId}/documents/report-2024.pdf`,
-    metadata: {
-      description: 'Annual report',
-      uploaded_by: userId,
+const omnibase = createClient(
+  new Configuration({
+    basePath: 'http://localhost:8080',
+    headers: {
+      'X-Service-Key': 'your-service-key',
+      'X-User-Id': userId,
+      'X-Tenant-Id': tenantId,
     },
+  }),
+);
+
+const upload = await omnibase.storage.uploadFile({
+  path: `tenants/${tenantId}/documents/report-2024.pdf`,
+  metadata: {
+    description: 'Annual report',
+    uploaded_by: userId,
   },
 });
 
-console.log('Upload URL:', data.data.upload_url);
-console.log('File path:', data.data.path);
-console.log('Object ID:', data.data.id); // Use this ID for sharing
+console.log('Upload URL:', upload.uploadUrl);
+console.log('File path:', upload.path);
+console.log('Object ID:', upload.id); // Use this ID for sharing
 ```
 
 The response includes an `id` field — this is the storage object's UUID. You'll need it to share the file with other users via the permissions API.
@@ -114,7 +112,7 @@ Upload the file directly to S3 using the presigned URL:
 ```typescript
 const file = document.getElementById('file-input').files[0];
 
-await fetch(data.data.upload_url, {
+await fetch(upload.uploadUrl, {
   method: 'PUT',
   body: file,
   headers: {
@@ -136,23 +134,21 @@ Downloads check Keto permissions. The requesting user must be the file owner or 
 ### Step 1: Request Download URL
 
 ```typescript
-const { data } = await storageApi.downloadFile({
-  downloadRequest: {
-    path: `tenants/${tenantId}/documents/report-2024.pdf`,
-  },
+const download = await omnibase.storage.downloadFile({
+  path: `tenants/${tenantId}/documents/report-2024.pdf`,
 });
 
-console.log('Download URL:', data.data.download_url);
+console.log('Download URL:', download.downloadUrl);
 ```
 
 ### Step 2: Download from S3
 
 ```typescript
 // Option 1: Direct browser download
-window.location.href = data.data.download_url;
+window.location.href = download.downloadUrl;
 
 // Option 2: Fetch and process
-const response = await fetch(data.data.download_url);
+const response = await fetch(download.downloadUrl);
 const blob = await response.blob();
 ```
 
@@ -163,13 +159,11 @@ const blob = await response.blob();
 Deletes check Keto permissions. The requesting user must be the file owner or have a `can_delete` relation. When a file is deleted, all its Keto permission tuples are cleaned up automatically.
 
 ```typescript
-const { data } = await storageApi.deleteObject({
-  deleteObjectRequest: {
-    path: `tenants/${tenantId}/documents/report-2024.pdf`,
-  },
+const { message } = await omnibase.storage.deleteObject({
+  path: `tenants/${tenantId}/documents/report-2024.pdf`,
 });
 
-console.log(data.data.message); // "file deleted"
+console.log(message); // "file deleted"
 ```
 
 <Callout type="warning">
@@ -185,21 +179,18 @@ By default, only the file owner can read, delete, or make a file public. To gran
 ### Grant Read Access
 
 ```typescript
-import { PermissionsApi } from '@omnibase/core-js';
+import { createClient } from '@omnibase/core-js';
 
-const permissionsApi = new PermissionsApi(config);
+const omnibase = createClient(config);
 
 // Share a file with another user (use the object ID from the upload response)
-await permissionsApi.createRelationship({
-  createRelationshipRequest: {
-    namespace: 'StorageObject',
-    object: fileObjectId,       // UUID from upload response
-    relation: 'can_read',
-    subject_set: {
-      namespace: 'User',
-      object: otherUserId,      // UUID of user to share with
-      relation: '',
-    },
+await omnibase.permissions.createRelationship({
+  namespace: 'StorageObject',
+  object: fileObjectId,       // UUID from upload response
+  relation: 'can_read',
+  subjectSet: {
+    namespace: 'User',
+    object: otherUserId,      // UUID of user to share with
   },
 });
 ```
@@ -207,16 +198,13 @@ await permissionsApi.createRelationship({
 ### Grant Delete Access
 
 ```typescript
-await permissionsApi.createRelationship({
-  createRelationshipRequest: {
-    namespace: 'StorageObject',
-    object: fileObjectId,
-    relation: 'can_delete',
-    subject_set: {
-      namespace: 'User',
-      object: otherUserId,
-      relation: '',
-    },
+await omnibase.permissions.createRelationship({
+  namespace: 'StorageObject',
+  object: fileObjectId,
+  relation: 'can_delete',
+  subjectSet: {
+    namespace: 'User',
+    object: otherUserId,
   },
 });
 ```
@@ -224,14 +212,13 @@ await permissionsApi.createRelationship({
 ### Revoke Access
 
 ```typescript
-await permissionsApi.deleteRelationship({
+await omnibase.permissions.deleteRelationship({
   namespace: 'StorageObject',
   object: fileObjectId,
   relation: 'can_read',
-  subject_set: {
+  subjectSet: {
     namespace: 'User',
     object: otherUserId,
-    relation: '',
   },
 });
 ```
@@ -254,13 +241,11 @@ Public files are accessible to any authenticated user, regardless of which tenan
 ### Make a File Public
 
 ```typescript
-const { data } = await storageApi.makeFilePublic({
-  makePublicRequest: {
-    path: `tenants/${tenantId}/assets/company-logo.png`,
-  },
+const { message } = await omnibase.storage.makeFilePublic({
+  path: `tenants/${tenantId}/assets/company-logo.png`,
 });
 
-console.log(data.data.message); // "file is now public"
+console.log(message); // "file is now public"
 ```
 
 Only the file owner or users with the `can_make_public` relation can make a file public. The operation is idempotent — calling it on an already-public file returns success.
@@ -330,16 +315,13 @@ When creating a role (e.g. `admin`), include `tenant#can_read_all_storage_object
 You can also assign it directly via the permissions API:
 
 ```typescript
-await permissionsApi.createRelationship({
-  createRelationshipRequest: {
-    namespace: 'Tenant',
-    object: tenantId,
-    relation: 'can_read_all_storage_objects',
-    subject_set: {
-      namespace: 'User',
-      object: adminUserId,
-      relation: '',
-    },
+await omnibase.permissions.createRelationship({
+  namespace: 'Tenant',
+  object: tenantId,
+  relation: 'can_read_all_storage_objects',
+  subjectSet: {
+    namespace: 'User',
+    object: adminUserId,
   },
 });
 ```
@@ -423,7 +405,7 @@ All storage endpoints require authentication via one of:
 
 | Method | Headers Required |
 |--------|------------------|
-| Session Auth | Cookie: `omnibase_postgrest_jwt` or Header: `X-Postgrest-Token` |
+| Session Auth | Cookie: `omnibase_session_token` or Header: `X-Session-Token` |
 | Service Key Auth | `X-Service-Key` + `X-User-Id` + `X-Tenant-Id` |
 
 ---
@@ -433,15 +415,13 @@ All storage endpoints require authentication via one of:
 Store custom metadata with each file:
 
 ```typescript
-await storageApi.uploadFile({
-  uploadRequest: {
-    path: 'documents/contract.pdf',
-    metadata: {
-      document_type: 'contract',
-      client_name: 'Acme Corp',
-      version: 2,
-      tags: ['legal', 'signed'],
-    },
+await omnibase.storage.uploadFile({
+  path: 'documents/contract.pdf',
+  metadata: {
+    document_type: 'contract',
+    client_name: 'Acme Corp',
+    version: 2,
+    tags: ['legal', 'signed'],
   },
 });
 ```
@@ -453,54 +433,49 @@ Metadata is stored as JSONB in PostgreSQL.
 ## Complete Example
 
 ```typescript
-import { Configuration, StorageApi, PermissionsApi } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/core-js';
 
 async function uploadAndShare(file: File, tenantId: string, userId: string, shareWithUserId: string) {
-  const config = new Configuration({
-    basePath: process.env.OMNIBASE_API_URL,
-    headers: {
-      'X-Service-Key': process.env.OMNIBASE_SERVICE_KEY,
-      'X-User-Id': userId,
-      'X-Tenant-Id': tenantId,
-    },
-  });
+  const omnibase = createClient(
+    new Configuration({
+      basePath: process.env.OMNIBASE_API_URL,
+      headers: {
+        'X-Service-Key': process.env.OMNIBASE_SERVICE_KEY!,
+        'X-User-Id': userId,
+        'X-Tenant-Id': tenantId,
+      },
+    }),
+  );
 
   // Upload file
-  const storageApi = new StorageApi(config);
-  const { data: uploadData } = await storageApi.uploadFile({
-    uploadRequest: {
-      path: `uploads/${Date.now()}-${file.name}`,
-      metadata: {
-        original_name: file.name,
-        content_type: file.type,
-        size: file.size,
-      },
+  const upload = await omnibase.storage.uploadFile({
+    path: `uploads/${Date.now()}-${file.name}`,
+    metadata: {
+      original_name: file.name,
+      content_type: file.type,
+      size: file.size,
     },
   });
 
   // Upload to S3
-  await fetch(uploadData.data.upload_url, {
+  await fetch(upload.uploadUrl, {
     method: 'PUT',
     body: file,
     headers: { 'Content-Type': file.type },
   });
 
   // Share with another user
-  const permissionsApi = new PermissionsApi(config);
-  await permissionsApi.createRelationship({
-    createRelationshipRequest: {
-      namespace: 'StorageObject',
-      object: uploadData.data.id,
-      relation: 'can_read',
-      subject_set: {
-        namespace: 'User',
-        object: shareWithUserId,
-        relation: '',
-      },
+  await omnibase.permissions.createRelationship({
+    namespace: 'StorageObject',
+    object: upload.id,
+    relation: 'can_read',
+    subjectSet: {
+      namespace: 'User',
+      object: shareWithUserId,
     },
   });
 
-  return { path: uploadData.data.path, id: uploadData.data.id };
+  return { path: upload.path, id: upload.id };
 }
 ```
 
@@ -516,9 +491,7 @@ async function uploadAndShare(file: File, tenantId: string, userId: string, shar
 
 ```typescript
 try {
-  await storageApi.downloadFile({
-    downloadRequest: { path: 'missing-file.pdf' },
-  });
+  await omnibase.storage.downloadFile({ path: 'missing-file.pdf' });
 } catch (error) {
   if (error.response?.status === 404) {
     console.log('File not found');

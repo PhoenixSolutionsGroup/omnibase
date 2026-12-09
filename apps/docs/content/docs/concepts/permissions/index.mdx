@@ -63,14 +63,11 @@ Traditional RBAC gives users flat roles with fixed permission sets. ReBAC gives 
 
 ```typescript
 // Check if a user can invite others to a tenant
-const { data } = await permissionsApi.checkPermission({
-  checkPermissionRequest: {
-    namespace: 'Tenant',
-    object: tenantId,
-    relation: 'can_invite_user',
-    subjectId: userId,
-    subjectNamespace: 'User',
-  },
+const { allowed } = await omnibase.permissions.checkPermission({
+  namespace: 'Tenant',
+  object: tenantId,
+  relation: 'can_invite_user',
+  subjectSet: { namespace: 'User', object: userId },
 });
 ```
 

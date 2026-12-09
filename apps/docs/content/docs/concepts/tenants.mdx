@@ -82,14 +82,12 @@ When a user authenticates:
 
 ```typescript
 // User has access to multiple tenants
-const tenants = await tenantsApi.listTenants();
-// [{ tenant: { id: 'acme', name: 'Acme Corp' } },
-//  { tenant: { id: 'globex', name: 'Globex Inc' } }]
+const { tenants } = await omnibase.auth.listTenants();
+// [{ tenant: { id: 'acme', name: 'Acme Corp' }, isActive: true },
+//  { tenant: { id: 'globex', name: 'Globex Inc' }, isActive: false }]
 
 // Switch to a different tenant
-await tenantsApi.switchActiveTenant({
-  switchTenantRequest: { tenantId: 'globex' }
-});
+await omnibase.tenants.switchActiveTenant({ tenantId: 'globex' });
 
 // Now all queries are scoped to Globex
 ```

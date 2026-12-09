@@ -94,22 +94,21 @@ bun add @omnibase/core-js
 ### Create a Tenant
 
 ```typescript
-import { Configuration, TenantsApi } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/core-js';
 
-const config = new Configuration({
-  basePath: process.env.OMNIBASE_API_URL,
+const omnibase = createClient(
+  new Configuration({
+    basePath: process.env.OMNIBASE_API_URL,
+  }),
+);
+
+const { tenant } = await omnibase.tenants.createTenant({
+  name: 'Acme Corporation',
+  billingEmail: 'billing@acme.com',
+  type: 'organization',
 });
 
-const tenantsApi = new TenantsApi(config);
-
-const { data } = await tenantsApi.createTenant({
-  createTenantRequest: {
-    name: 'Acme Corporation',
-    billingEmail: 'billing@acme.com',
-  },
-});
-
-console.log('Tenant ID:', data.data.tenant.id);
+console.log('Tenant ID:', tenant.id);
 ```
 </Step>
 
@@ -117,12 +116,10 @@ console.log('Tenant ID:', data.data.tenant.id);
 ### Invite Team Members
 
 ```typescript
-await tenantsApi.createInvite({
-  createTenantUserInviteRequest: {
-    email: 'teammate@example.com',
-    role: 'member',
-    inviteUrl: 'https://app.example.com/auth/onboarding',
-  },
+await omnibase.tenants.invites.createInvite({
+  email: 'teammate@example.com',
+  role: 'member',
+  inviteUrl: 'https://app.example.com/auth/onboarding',
 });
 ```
 </Step>
@@ -144,16 +141,15 @@ await tenantsApi.createInvite({
 ```tsx
 // Server Action for tenant switching
 'use server';
-import { TenantsApi } from '@omnibase/core-js';
+import { createClient } from '@omnibase/core-js';
 import { revalidatePath } from 'next/cache';
+
+const omnibase = createClient(config);
 
 export async function switchTenant(formData: FormData) {
   const tenantId = formData.get('tenant_id') as string;
-  const tenantsApi = new TenantsApi(config);
 
-  await tenantsApi.switchActiveTenant({
-    switchTenantRequest: { tenantId },
-  });
+  await omnibase.tenants.switchActiveTenant({ tenantId });
 
   revalidatePath('/');
 }
@@ -165,14 +161,13 @@ export async function switchTenant(formData: FormData) {
 
 ```tsx
 import { useCallback } from 'react';
-import { TenantsApi } from '@omnibase/core-js';
+import { createClient } from '@omnibase/core-js';
+
+const omnibase = createClient(config);
 
 function TenantSwitcher({ tenants }) {
   const switchTenant = useCallback(async (tenantId: string) => {
-    const api = new TenantsApi(config);
-    await api.switchActiveTenant({
-      switchTenantRequest: { tenantId },
-    });
+    await omnibase.tenants.switchActiveTenant({ tenantId });
     window.location.reload();
   }, []);
 
@@ -191,22 +186,26 @@ function TenantSwitcher({ tenants }) {
 **Best for:** Server-to-server, custom implementations
 
 ```typescript
-import { Configuration, TenantsApi } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/core-js';
 
-const config = new Configuration({
-  basePath: process.env.OMNIBASE_API_URL,
-  headers: { 'X-Service-Key': process.env.OMNIBASE_SERVICE_KEY },
-});
-
-const tenantsApi = new TenantsApi(config);
+const omnibase = createClient(
+  new Configuration({
+    basePath: process.env.OMNIBASE_API_URL,
+    headers: {
+      'X-Service-Key': process.env.OMNIBASE_SERVICE_KEY!,
+      'X-User-Id': userId,
+    },
+  }),
+);
 
 // Create tenant for a user
-const { data } = await tenantsApi.createTenant(
-  {
-    createTenantRequest: { name: 'New Org' },
-  },
-  { headers: { 'X-User-Id': userId } }
-);
+const { tenant } = await omnibase.tenants.createTenant({
+  name: 'New Org',
+  billingEmail: 'billing@example.com',
+  type: 'organization',
+});
+
+console.log('Tenant ID:', tenant.id);
 ```
 </Tab>
 </Tabs>
@@ -228,19 +227,17 @@ Support both individual and team contexts:
 
 ```typescript
 // Personal workspace
-const personal = await tenantsApi.createTenant({
-  createTenantRequest: {
-    name: 'My Workspace',
-    type: 'individual',
-  },
+const personal = await omnibase.tenants.createTenant({
+  name: 'My Workspace',
+  billingEmail: 'me@example.com',
+  type: 'individual',
 });
 
 // Team workspace
-const team = await tenantsApi.createTenant({
-  createTenantRequest: {
-    name: 'Acme Team',
-    type: 'organization',
-  },
+const team = await omnibase.tenants.createTenant({
+  name: 'Acme Team',
+  billingEmail: 'billing@acme.com',
+  type: 'organization',
 });
 ```
 

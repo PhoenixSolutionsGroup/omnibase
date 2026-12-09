@@ -54,25 +54,19 @@ checkPermission(ctx, "Codebase", codebaseId, "push")
 
 ```typescript
 // Check if user can invite on the tenant
-const { data } = await permissionsApi.checkPermission({
-  checkPermissionRequest: {
-    namespace: 'Tenant',
-    object: tenantId,
-    relation: 'can_invite_user',
-    subjectId: userId,
-    subjectNamespace: 'User',
-  },
+const { allowed } = await omnibase.permissions.checkPermission({
+  namespace: 'Tenant',
+  object: tenantId,
+  relation: 'can_invite_user',
+  subjectSet: { namespace: 'User', object: userId },
 });
 
 // Check if agent can push to a codebase
-const { data: pushCheck } = await permissionsApi.checkPermission({
-  checkPermissionRequest: {
-    namespace: 'Codebase',
-    object: codebaseId,
-    relation: 'push',
-    subjectId: agentId,
-    subjectNamespace: 'Agent',
-  },
+const { allowed: canPush } = await omnibase.permissions.checkPermission({
+  namespace: 'Codebase',
+  object: codebaseId,
+  relation: 'push',
+  subjectSet: { namespace: 'Agent', object: agentId },
 });
 ```
 

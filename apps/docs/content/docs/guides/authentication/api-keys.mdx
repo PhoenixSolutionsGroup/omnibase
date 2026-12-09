@@ -13,7 +13,7 @@ Server-side callers use one key. The request header selects how that key is inte
 |--------|------|--------------|--------|
 | `X-Service-Key` | Admin | optional, trusted | skipped |
 | `X-App-Key` | App | required (`X-User-Id`, `X-Tenant-Id`) | run as that user |
-| Cookie / `X-Session-Token` | Session | from the Kratos session | run as that user |
+| `omnibase_session_token` cookie / `X-Session-Token` | Session | from the Kratos session | run as that user |
 
 The admin key and app key are the **same value** (`API_SERVICE_KEY`). Do not create a second secret.
 

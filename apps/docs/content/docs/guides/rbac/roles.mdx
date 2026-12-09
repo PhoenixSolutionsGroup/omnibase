@@ -69,12 +69,12 @@ can_invite_user: User[];
 These `@role` annotations serve as **suggestions** when creating new roles in the UI. The permission metadata is returned by the API:
 
 ```typescript
-const { data } = await tenantsApi.getRoleDefinitions({ subject: 'User' });
+const definitions = await omnibase.tenants.roles.listRoleDefinitions({ subject: 'User' });
 
 // Each relation includes suggested roles
-for (const namespace of data.data.namespaces) {
-  for (const relation of namespace.relations) {
-    console.log(`${relation.name}: suggested for ${relation.roles?.join(', ')}`);
+for (const namespace of definitions) {
+  for (const relation of namespace.relationsMetadata ?? []) {
+    console.log(`${relation.name}: ${relation.displayName}`);
   }
 }
 ```
@@ -99,24 +99,22 @@ import { RoleCreator } from '@omnibase/shadcn';
     project: projects.map(p => ({ id: p.id, label: p.name })),
   }}
   onRoleCreate={async (data) => {
-    await tenantsApi.createRole({
-      createRoleRequest: {
-        roleName: data.role_name,
-        permissions: data.permissions,
-      },
+    await omnibase.tenants.roles.createRole({
+      roleName: data.role_name,
+      permissions: data.permissions,
     });
   }}
   onRoleUpdate={async (data) => {
-    await tenantsApi.updateRole({
+    await omnibase.tenants.roles.updateRole({
       roleId: data.role_id,
-      updateRoleRequest: { permissions: data.permissions },
+      body: { permissions: data.permissions },
     });
   }}
 />
 ```
 
 **Props:**
-- `definitions` — Namespace definitions from `getRoleDefinitions()`
+- `definitions` — Namespace definitions from `listRoleDefinitions()`
 - `roles` — Existing roles for autocomplete suggestions
 - `namespaceMap` — Optional mapping of namespace to selectable resources
 - `onRoleCreate` — Callback when creating a new role
@@ -134,14 +132,10 @@ import { UserViewer } from '@omnibase/shadcn';
   availableRoles={['owner', 'admin', 'member']}
   canEditUsers={hasPermission('tenant#update_user_role')}
   onRoleUpdate={async (userId, newRole) => {
-    await tenantsApi.updateTenantUserRole({
-      updateTenantUserRoleRequest: { userId, role: newRole },
-    });
+    await omnibase.tenants.members.updateTenantUserRole({ userId, role: newRole });
   }}
   onRemoveUser={async (userId) => {
-    await tenantsApi.removeTenantUser({
-      removeTenantUserRequest: { userId },
-    });
+    await omnibase.tenants.members.removeTenantUser({ userId });
   }}
 />
 ```
@@ -185,45 +179,46 @@ Create a new role for the current tenant:
 <Tab value="TypeScript">
 
 ```typescript
-import { TenantsApi } from '@omnibase/core-js';
+import { createClient } from '@omnibase/core-js';
 
-const tenantsApi = new TenantsApi(config);
+const omnibase = createClient(config);
 
-const { data } = await tenantsApi.createRole({
-  createRoleRequest: {
-    roleName: 'developer',
-    permissions: [
-      'tenant#can_view_users',
-      'tenant#can_create_api_keys',
-      'tenant#can_view_api_keys',
-    ],
-  },
+const role = await omnibase.tenants.roles.createRole({
+  roleName: 'developer',
+  permissions: [
+    'tenant#can_view_users',
+    'tenant#can_create_api_keys',
+    'tenant#can_view_api_keys',
+  ],
 });
 
-console.log('Created role:', data.data.role.id);
+console.log('Created role:', role.id);
 ```
 
 </Tab>
 <Tab value="Go">
 
 ```go
-import omnibase "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go"
+import (
+    omnibase "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go"
+    "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go/facade"
+)
 
-tenantsClient := omnibase.NewAPIClient(&omnibase.Configuration{
+client := facade.NewClient(&omnibase.Configuration{
     Servers: omnibase.ServerConfigurations{
         {URL: apiURL},
     },
-}).V1TenantsAPI
+})
 
-result, _, err := tenantsClient.CreateRole(ctx).CreateRoleRequest(omnibase.CreateRoleRequest{
+role, err := client.Tenants.Roles.CreateRole(ctx, omnibase.CreateRoleRequest{
     RoleName: "developer",
     Permissions: []string{
         "tenant#can_view_users",
         "tenant#can_create_api_keys",
         "tenant#can_view_api_keys",
     },
-}).Execute()
-fmt.Printf("Created role: %s\n", result.Data.Role.Id)
+})
+fmt.Printf("Created role: %s\n", role.Id)
 ```
 
 </Tab>
@@ -235,12 +230,12 @@ fmt.Printf("Created role: %s\n", result.Data.Role.Id)
 <Tab value="TypeScript">
 
 ```typescript
-const { data } = await tenantsApi.listRoles();
+const roles = await omnibase.tenants.roles.listRoles();
 
-for (const role of data.data.roles) {
-  console.log(`${role.role_name} (${role.id})`);
-  console.log(`  Permissions: ${role.permissions.join(', ')}`);
-  console.log(`  Users: ${role.user_ids.length}`);
+for (const role of roles) {
+  console.log(`${role.roleName} (${role.id})`);
+  console.log(`  Permissions: ${role.permissions?.join(', ')}`);
+  console.log(`  Users: ${role.userIds?.length}`);
 }
 ```
 
@@ -248,8 +243,8 @@ for (const role of data.data.roles) {
 <Tab value="Go">
 
 ```go
-result, _, err := tenantsClient.ListRoles(ctx).Execute()
-for _, role := range result.Data.Roles {
+roles, err := client.Tenants.Roles.ListRoles(ctx)
+for _, role := range roles {
     fmt.Printf("%s (%s)\n", role.RoleName, role.Id)
     fmt.Printf("  Permissions: %s\n", strings.Join(role.Permissions, ", "))
     fmt.Printf("  Users: %d\n", len(role.UserIds))
@@ -265,9 +260,9 @@ for _, role := range result.Data.Roles {
 <Tab value="TypeScript">
 
 ```typescript
-await tenantsApi.updateRole({
-  roleId: roleId,
-  updateRoleRequest: {
+await omnibase.tenants.roles.updateRole({
+  roleId,
+  body: {
     permissions: [
       'tenant#can_view_users',
       'tenant#can_invite_user',  // Added permission
@@ -280,12 +275,15 @@ await tenantsApi.updateRole({
 <Tab value="Go">
 
 ```go
-_, _, err := tenantsClient.UpdateRole(ctx, roleId).UpdateRoleRequest(omnibase.UpdateRoleRequest{
-    Permissions: []string{
-        "tenant#can_view_users",
-        "tenant#can_invite_user",
+_, err := client.Tenants.Roles.UpdateRole(ctx, facade.TenantsRolesUpdateRoleParams{
+    RoleID: roleId,
+    Body: omnibase.UpdateRoleRequest{
+        Permissions: []string{
+            "tenant#can_view_users",
+            "tenant#can_invite_user",
+        },
     },
-}).Execute()
+})
 ```
 
 </Tab>
@@ -299,16 +297,16 @@ Permission changes propagate immediately. All users with this role will have upd
 <Tab value="TypeScript">
 
 ```typescript
-await tenantsApi.deleteRole({
-  roleId: roleId,
-});
+await omnibase.tenants.roles.deleteRole({ roleId });
 ```
 
 </Tab>
 <Tab value="Go">
 
 ```go
-_, _, err := tenantsClient.DeleteRole(ctx, roleId).Execute()
+_, err := client.Tenants.Roles.DeleteRole(ctx, facade.TenantsRolesDeleteRoleParams{
+    RoleID: roleId,
+})
 ```
 
 </Tab>
@@ -330,12 +328,10 @@ When inviting users, specify their role:
 <Tab value="TypeScript">
 
 ```typescript
-await tenantsApi.createInvite({
-  createTenantUserInviteRequest: {
-    email: 'teammate@example.com',
-    role: 'developer',  // Role name
-    inviteUrl: 'https://app.example.com/auth/onboarding',
-  },
+await omnibase.tenants.invites.createInvite({
+  email: 'teammate@example.com',
+  role: 'developer',  // Role name
+  inviteUrl: 'https://app.example.com/auth/onboarding',
 });
 ```
 
@@ -343,11 +339,11 @@ await tenantsApi.createInvite({
 <Tab value="Go">
 
 ```go
-_, _, err := tenantsClient.CreateInvite(ctx).CreateTenantUserInviteRequest(omnibase.CreateTenantUserInviteRequest{
-    Email:    "teammate@example.com",
-    Role:     "developer",
+_, err := client.Tenants.Invites.CreateInvite(ctx, omnibase.CreateRequest{
+    Email:     "teammate@example.com",
+    Role:      "developer",
     InviteUrl: "https://app.example.com/auth/onboarding",
-}).Execute()
+})
 ```
 
 </Tab>
@@ -359,11 +355,9 @@ _, _, err := tenantsClient.CreateInvite(ctx).CreateTenantUserInviteRequest(omnib
 <Tab value="TypeScript">
 
 ```typescript
-await tenantsApi.updateTenantUserRole({
-  updateTenantUserRoleRequest: {
-    userId: targetUserId,
-    role: 'admin',  // New role name
-  },
+await omnibase.tenants.members.updateTenantUserRole({
+  userId: targetUserId,
+  role: 'admin',  // New role name
 });
 ```
 
@@ -371,10 +365,10 @@ await tenantsApi.updateTenantUserRole({
 <Tab value="Go">
 
 ```go
-_, _, err := tenantsClient.UpdateTenantUserRole(ctx).UpdateTenantUserRoleRequest(omnibase.UpdateTenantUserRoleRequest{
+_, err := client.Tenants.Members.UpdateTenantUserRole(ctx, omnibase.UpdateUserRoleRequest{
     Role:   "admin",
     UserId: targetUserId,
-}).Execute()
+})
 ```
 
 </Tab>
@@ -477,14 +471,11 @@ For fine-grained access to specific resources (projects, documents, etc.), use d
 
 ```typescript
 // Grant project-specific access
-await permissionsApi.createRelationship({
-  createRelationshipRequest: {
-    namespace: 'Project',
-    object: projectId,
-    relation: 'can_write',
-    subjectId: userId,
-    subjectNamespace: 'User',
-  },
+await omnibase.permissions.createRelationship({
+  namespace: 'Project',
+  object: projectId,
+  relation: 'can_write',
+  subjectSet: { namespace: 'User', object: userId },
 });
 ```
 
@@ -492,7 +483,7 @@ await permissionsApi.createRelationship({
 <Tab value="Go">
 
 ```go
-_, _, err := client.CreateRelationship(ctx).CreateRelationshipRequest(omnibase.CreateRelationshipRequest{
+_, err := client.Permissions.CreateRelationship(ctx, omnibase.CreateRelationshipRequest{
     Namespace: "Project",
     Object:    projectId,
     Relation:  "can_write",
@@ -500,7 +491,7 @@ _, _, err := client.CreateRelationship(ctx).CreateRelationshipRequest(omnibase.C
         Namespace: "User",
         Object:    userId,
     },
-}).Execute()
+})
 ```
 
 </Tab>
@@ -521,45 +512,41 @@ When a new tenant is created, you might want to set up default roles:
 <Tab value="TypeScript">
 
 ```typescript
-async function setupTenantRoles(tenantsApi: TenantsApi) {
+import { type Client } from '@omnibase/core-js';
+
+async function setupTenantRoles(omnibase: Client) {
   // Owner role is created automatically
 
   // Create admin role
-  await tenantsApi.createRole({
-    createRoleRequest: {
-      roleName: 'admin',
-      permissions: [
-        'tenant#can_invite_user',
-        'tenant#can_remove_user',
-        'tenant#can_update_user_role',
-        'tenant#can_view_users',
-        'tenant#can_create_api_keys',
-        'tenant#can_view_api_keys',
-      ],
-    },
+  await omnibase.tenants.roles.createRole({
+    roleName: 'admin',
+    permissions: [
+      'tenant#can_invite_user',
+      'tenant#can_remove_user',
+      'tenant#can_update_user_role',
+      'tenant#can_view_users',
+      'tenant#can_create_api_keys',
+      'tenant#can_view_api_keys',
+    ],
   });
 
   // Create developer role
-  await tenantsApi.createRole({
-    createRoleRequest: {
-      roleName: 'developer',
-      permissions: [
-        'tenant#can_view_users',
-        'tenant#can_create_api_keys',
-        'tenant#can_view_api_keys',
-        'tenant#can_view_database_connection_string',
-      ],
-    },
+  await omnibase.tenants.roles.createRole({
+    roleName: 'developer',
+    permissions: [
+      'tenant#can_view_users',
+      'tenant#can_create_api_keys',
+      'tenant#can_view_api_keys',
+      'tenant#can_view_database_connection_string',
+    ],
   });
 
   // Create member role
-  await tenantsApi.createRole({
-    createRoleRequest: {
-      roleName: 'member',
-      permissions: [
-        'tenant#can_view_users',
-      ],
-    },
+  await omnibase.tenants.roles.createRole({
+    roleName: 'member',
+    permissions: [
+      'tenant#can_view_users',
+    ],
   });
 }
 ```
@@ -568,11 +555,11 @@ async function setupTenantRoles(tenantsApi: TenantsApi) {
 <Tab value="Go">
 
 ```go
-func setupTenantRoles(ctx context.Context, tenantsClient *omnibase.V1TenantsAPIService) error {
+func setupTenantRoles(ctx context.Context, client *facade.Client) error {
     // Owner role is created automatically
 
     // Create admin role
-    _, _, err := tenantsClient.CreateRole(ctx).CreateRoleRequest(omnibase.CreateRoleRequest{
+    _, err := client.Tenants.Roles.CreateRole(ctx, omnibase.CreateRoleRequest{
         RoleName: "admin",
         Permissions: []string{
             "tenant#can_invite_user",
@@ -582,13 +569,13 @@ func setupTenantRoles(ctx context.Context, tenantsClient *omnibase.V1TenantsAPIS
             "tenant#can_create_api_keys",
             "tenant#can_view_api_keys",
         },
-    }).Execute()
+    })
     if err != nil {
         return err
     }
 
     // Create developer role
-    _, _, err = tenantsClient.CreateRole(ctx).CreateRoleRequest(omnibase.CreateRoleRequest{
+    _, err = client.Tenants.Roles.CreateRole(ctx, omnibase.CreateRoleRequest{
         RoleName: "developer",
         Permissions: []string{
             "tenant#can_view_users",
@@ -596,18 +583,18 @@ func setupTenantRoles(ctx context.Context, tenantsClient *omnibase.V1TenantsAPIS
             "tenant#can_view_api_keys",
             "tenant#can_view_database_connection_string",
         },
-    }).Execute()
+    })
     if err != nil {
         return err
     }
 
     // Create member role
-    _, _, err = tenantsClient.CreateRole(ctx).CreateRoleRequest(omnibase.CreateRoleRequest{
+    _, err = client.Tenants.Roles.CreateRole(ctx, omnibase.CreateRoleRequest{
         RoleName: "member",
         Permissions: []string{
             "tenant#can_view_users",
         },
-    }).Execute()
+    })
     return err
 }
 ```

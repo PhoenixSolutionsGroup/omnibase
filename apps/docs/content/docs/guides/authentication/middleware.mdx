@@ -9,7 +9,7 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 
 # Authentication Middleware
 
-Omnibase provides Next.js middleware that handles authentication validation, tenant membership checking, and PostgREST JWT management automatically.
+Omnibase provides Next.js middleware that handles authentication validation and tenant membership checking automatically.
 
 ## Overview
 
@@ -17,14 +17,12 @@ The middleware runs on every request and performs:
 
 1. **Session validation** - Verifies the user is authenticated
 2. **Tenant checking** - Ensures authenticated users belong to a tenant
-3. **JWT management** - Sets up database access tokens
 
 ```
 ┌─────────────┐     ┌──────────────────┐     ┌─────────────────┐
 │   Request   │────▶│   Middleware     │────▶│   Your App      │
 │             │     │   - Auth check   │     │                 │
 │             │     │   - Tenant check │     │                 │
-│             │     │   - JWT setup    │     │                 │
 └─────────────┘     └──────────────────┘     └─────────────────┘
         │                    │
         │                    ▼
@@ -111,17 +109,8 @@ Middleware retrieves the current session using `getServerSession()`.
 
 If `tenant_check` is enabled and the path matches `tenant_check_paths`:
 
-- **Has tenant**: Continue to JWT check
+- **Has tenant**: Continue
 - **No tenant**: Redirect to `tenant_check_redirect_url`
-</Step>
-
-<Step>
-### PostgREST JWT
-
-Ensures the `omnibase_postgrest_jwt` cookie is set for database access:
-
-- **Has JWT**: Continue
-- **No JWT**: Fetch new JWT from API and set cookie
 </Step>
 
 <Step>
@@ -231,7 +220,6 @@ This configuration:
 - Validates sessions on all routes
 - Requires tenant membership for the entire app
 - Redirects new users to `/auth/onboarding` to create or join an organization
-- Handles PostgREST JWT tokens automatically
 
 ## How It Works Internally
 
@@ -264,34 +252,7 @@ function tenantCheckMiddleware(req, session, config) {
 
 ### PostgREST JWT Middleware
 
-```typescript
-// Simplified version of internal implementation
-async function postgrestJWTCheckMiddleware(req, session, apiUrl) {
-  // Skip if no session
-  if (!session) return NextResponse.next();
-
-  // Check for existing JWT
-  const existingJWT = req.cookies.get('omnibase_postgrest_jwt');
-  if (existingJWT) return NextResponse.next();
-
-  // Fetch new JWT from API
-  const response = await fetch(`${apiUrl}/api/v1/tenants/jwt`, {
-    headers: { Cookie: req.headers.get('cookie') },
-  });
-
-  const { data } = await response.json();
-
-  // Set JWT cookie
-  const nextResponse = NextResponse.next();
-  nextResponse.cookies.set('omnibase_postgrest_jwt', data.token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-  });
-
-  return nextResponse;
-}
-```
+PostgREST access tokens are minted by the API layer per request, so no client-side JWT middleware is required.
 
 ## Troubleshooting
 
@@ -308,14 +269,6 @@ export const config = {
   matcher: ['/((?!auth/).*)'],
 };
 ```
-
-### JWT Cookie Not Set
-
-**Symptom**: Database queries fail with permission errors.
-
-**Cause**: PostgREST JWT middleware couldn't fetch the token.
-
-**Fix**: Ensure `OMNIBASE_API_URL` is correctly set and accessible from the middleware.
 
 ### Tenant Check Not Working
 

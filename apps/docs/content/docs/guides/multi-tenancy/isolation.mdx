@@ -366,7 +366,7 @@ const { data } = await db
 For administrative operations, use service key authentication:
 
 ```typescript
-import { Configuration, TenantsApi } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/core-js';
 
 const config = new Configuration({
   basePath: process.env.OMNIBASE_API_URL,
@@ -375,6 +375,8 @@ const config = new Configuration({
     'X-Tenant-Id': targetTenantId,  // Explicit tenant context
   },
 });
+
+const omnibase = createClient(config);
 ```
 
 ---

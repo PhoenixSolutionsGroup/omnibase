@@ -86,14 +86,11 @@ can_invite_user: User[];
 To grant access to resources like projects or documents, create relationships for each resource:
 
 ```typescript
-await permissionsApi.createRelationship({
-  createRelationshipRequest: {
-    namespace: 'Project',
-    object: projectId,        // Specific project UUID
-    relation: 'can_write',
-    subjectId: userId,
-    subjectNamespace: 'User',
-  },
+await omnibase.permissions.createRelationship({
+  namespace: 'Project',
+  object: projectId,        // Specific project UUID
+  relation: 'can_write',
+  subjectSet: { namespace: 'User', object: userId },
 });
 ```
 
@@ -114,22 +111,19 @@ await permissionsApi.createRelationship({
 <Tab value="TypeScript">
 
 ```typescript
-import { PermissionsApi } from '@omnibase/core-js';
+import { createClient } from '@omnibase/core-js';
 
-const permissionsApi = new PermissionsApi(config);
+const omnibase = createClient(config);
 
 // Check if user can delete tenant
-const { data } = await permissionsApi.checkPermission({
-  checkPermissionRequest: {
-    namespace: 'Tenant',
-    object: tenantId,
-    relation: 'can_delete_tenant',
-    subjectId: userId,
-    subjectNamespace: 'User',
-  },
+const { allowed } = await omnibase.permissions.checkPermission({
+  namespace: 'Tenant',
+  object: tenantId,
+  relation: 'can_delete_tenant',
+  subjectSet: { namespace: 'User', object: userId },
 });
 
-if (data.data.allowed) {
+if (allowed) {
   // User has permission
 }
 ```
@@ -138,16 +132,19 @@ if (data.data.allowed) {
 <Tab value="Go">
 
 ```go
-import omnibase "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go"
+import (
+    omnibase "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go"
+    "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go/facade"
+)
 
-client := omnibase.NewAPIClient(&omnibase.Configuration{
+client := facade.NewClient(&omnibase.Configuration{
     Servers: omnibase.ServerConfigurations{
         {URL: apiURL},
     },
-}).V1PermissionsAPI
+})
 
 // Check if user can delete tenant
-result, _, err := client.CheckPermission(ctx).CheckPermissionRequest(omnibase.CheckPermissionRequest{
+result, err := client.Permissions.CheckPermission(ctx, omnibase.CheckRequest{
     Namespace: "Tenant",
     Object:    tenantId,
     Relation:  "can_delete_tenant",
@@ -155,9 +152,9 @@ result, _, err := client.CheckPermission(ctx).CheckPermissionRequest(omnibase.Ch
         Namespace: "User",
         Object:    userId,
     },
-}).Execute()
+})
 
-if result.Data.Allowed {
+if result.Allowed {
     // User has permission
 }
 ```

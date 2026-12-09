@@ -301,8 +301,7 @@ After authentication, users often need to create or join an organization. Use th
 ```tsx title="FlowRouter onboarding handler"
 import { protectedRoute } from '@omnibase/nextjs/auth';
 import { TenantCreator } from '@omnibase/shadcn';
-import { TenantsApi } from '@omnibase/core-js';
-import { cookies } from 'next/headers';
+import { Configuration, createClient } from '@omnibase/core-js';
 import { redirect } from 'next/navigation';
 
 // Inside FlowRouter flowMap:
@@ -331,27 +330,34 @@ onboarding: async () => {
           const name = formData.get('organizationName') as string;
           const billingEmail = formData.get('billingEmail') as string;
 
-          const client = new TenantsApi(getConfig());
-          const { data } = await client.createTenant({
-            createTenantRequest: { name, billingEmail },
-            xUserId: session.identity?.id!,
-          });
+          const omnibase = createClient(
+            new Configuration({
+              basePath: process.env.OMNIBASE_API_URL,
+              headers: {
+                'X-Service-Key': process.env.OMNIBASE_SERVICE_KEY!,
+                'X-User-Id': session.identity?.id!,
+              },
+            }),
+          );
 
-          const c = await cookies();
-          c.set('omnibase_postgrest_jwt', data.token!);
+          await omnibase.tenants.createTenant({ name, billingEmail, type: 'organization' });
           redirect('/');
         },
-        joinOrganizationAction: async (formData: FormData) => {
+        joinOrganizationAction: async (formData) => {
           'use server';
           const token = formData.get('token') as string;
 
-          const client = new TenantsApi(getConfig());
-          const { data } = await client.acceptInvite({
-            acceptInviteRequest: { token },
-          });
+          const omnibase = createClient(
+            new Configuration({
+              basePath: process.env.OMNIBASE_API_URL,
+              headers: {
+                'X-Service-Key': process.env.OMNIBASE_SERVICE_KEY!,
+                'X-User-Id': session.identity?.id!,
+              },
+            }),
+          );
 
-          const c = await cookies();
-          c.set('omnibase_postgrest_jwt', data.token!);
+          await omnibase.tenants.invites.acceptInvite({ token });
           redirect('/');
         },
       }}

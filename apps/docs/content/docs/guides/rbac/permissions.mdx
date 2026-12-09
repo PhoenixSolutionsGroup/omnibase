@@ -151,14 +151,11 @@ When you check a `Tenant` permission, Omnibase automatically uses the user's act
 
 ```typescript
 // Check if user can invite others to the current tenant
-const result = await permissionsApi.checkPermission({
-  checkPermissionRequest: {
-    namespace: 'Tenant',
-    object: tenantId,  // From session context
-    relation: 'can_invite_user',
-    subjectId: userId,
-    subjectNamespace: 'User',
-  },
+const result = await omnibase.permissions.checkPermission({
+  namespace: 'Tenant',
+  object: tenantId,  // From session context
+  relation: 'can_invite_user',
+  subjectSet: { namespace: 'User', object: userId },
 });
 ```
 
@@ -166,7 +163,7 @@ const result = await permissionsApi.checkPermission({
 <Tab value="Go">
 
 ```go
-result, _, err := client.CheckPermission(ctx).CheckPermissionRequest(omnibase.CheckPermissionRequest{
+result, err := client.Permissions.CheckPermission(ctx, omnibase.CheckRequest{
     Namespace: "Tenant",
     Object:    tenantId,
     Relation:  "can_invite_user",
@@ -174,7 +171,7 @@ result, _, err := client.CheckPermission(ctx).CheckPermissionRequest(omnibase.Ch
         Namespace: "User",
         Object:    userId,
     },
-}).Execute()
+})
 ```
 
 </Tab>
@@ -193,14 +190,11 @@ For resources like projects, documents, or custom entities:
 
 ```typescript
 // Grant access to a specific project
-await permissionsApi.createRelationship({
-  createRelationshipRequest: {
-    namespace: 'Project',
-    object: 'proj-123-uuid',  // Specific UUID required
-    relation: 'can_write',
-    subjectId: userId,
-    subjectNamespace: 'User',
-  },
+await omnibase.permissions.createRelationship({
+  namespace: 'Project',
+  object: 'proj-123-uuid',  // Specific UUID required
+  relation: 'can_write',
+  subjectSet: { namespace: 'User', object: userId },
 });
 ```
 
@@ -208,7 +202,7 @@ await permissionsApi.createRelationship({
 <Tab value="Go">
 
 ```go
-_, _, err := client.CreateRelationship(ctx).CreateRelationshipRequest(omnibase.CreateRelationshipRequest{
+_, err := client.Permissions.CreateRelationship(ctx, omnibase.CreateRelationshipRequest{
     Namespace: "Project",
     Object:    "proj-123-uuid",
     Relation:  "can_write",
@@ -216,7 +210,7 @@ _, _, err := client.CreateRelationship(ctx).CreateRelationshipRequest(omnibase.C
         Namespace: "User",
         Object:    userId,
     },
-}).Execute()
+})
 ```
 
 </Tab>
@@ -338,21 +332,20 @@ The API returns all permission metadata including JSDoc annotations:
 <Tab value="TypeScript">
 
 ```typescript
-import { TenantsApi } from '@omnibase/core-js';
+import { createClient } from '@omnibase/core-js';
 
-const tenantsApi = new TenantsApi(config);
-const { data } = await tenantsApi.getRoleDefinitions({
+const omnibase = createClient(config);
+const definitions = await omnibase.tenants.roles.listRoleDefinitions({
   subject: 'User',  // or 'ApiKey'
 });
 
-for (const namespace of data.data.namespaces) {
-  console.log(`Namespace: ${namespace.name}`);
-  for (const relation of namespace.relations) {
+for (const namespace of definitions) {
+  console.log(`Namespace: ${namespace.namespace}`);
+  for (const relation of namespace.relationsMetadata ?? []) {
     console.log(`  ${relation.name}`);
     console.log(`    Display: ${relation.displayName}`);
     console.log(`    Group: ${relation.group}`);
     console.log(`    SubGroup: ${relation.subGroup}`);
-    console.log(`    Roles: ${relation.roles?.join(', ')}`);
   }
 }
 ```
@@ -361,26 +354,29 @@ for (const namespace of data.data.namespaces) {
 <Tab value="Go">
 
 ```go
-import omnibase "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go"
+import (
+    omnibase "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go"
+    "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go/facade"
+)
 
-tenantsClient := omnibase.NewAPIClient(&omnibase.Configuration{
+client := facade.NewClient(&omnibase.Configuration{
     Servers: omnibase.ServerConfigurations{
         {URL: apiURL},
     },
-}).V1TenantsAPI
+})
 
-result, _, err := tenantsClient.GetRoleDefinitions(ctx).
-    Subject("User").
-    Execute()
+subject := "User"
+definitions, err := client.Tenants.Roles.ListRoleDefinitions(ctx, facade.TenantsRolesListRoleDefinitionsParams{
+    Subject: &subject,
+})
 
-for _, ns := range result.Data.Namespaces {
-    fmt.Printf("Namespace: %s\n", ns.Name)
-    for _, rel := range ns.Relations {
+for _, ns := range definitions {
+    fmt.Printf("Namespace: %s\n", ns.Namespace)
+    for _, rel := range ns.RelationsMetadata {
         fmt.Printf("  %s\n", rel.Name)
         fmt.Printf("    Display: %s\n", rel.DisplayName)
-        fmt.Printf("    Group: %s\n", rel.Group)
-        fmt.Printf("    SubGroup: %s\n", rel.SubGroup)
-        fmt.Printf("    Roles: %s\n", strings.Join(rel.Roles, ", "))
+        fmt.Printf("    Group: %s\n", rel.GetGroup())
+        fmt.Printf("    SubGroup: %s\n", rel.GetSubGroup())
     }
 }
 ```
@@ -457,8 +453,9 @@ import { RoleCreator } from '@omnibase/shadcn';
   roles={existingRoles}
   namespaceMap={{ project: projects }}
   onRoleCreate={async ({ role_name, permissions }) => {
-    await tenantsApi.createRole({
-      createRoleRequest: { roleName: role_name, permissions },
+    await omnibase.tenants.roles.createRole({
+      roleName: role_name,
+      permissions,
     });
   }}
 />
@@ -715,14 +712,11 @@ Give an agent push access to a specific codebase:
 <Tab value="TypeScript">
 
 ```typescript
-await permissionsApi.createRelationship({
-  createRelationshipRequest: {
-    namespace: 'Codebase',
-    object: 'cb-123',
-    relation: 'can_push',
-    subjectId: 'agent-456',
-    subjectNamespace: 'Agent',
-  },
+await omnibase.permissions.createRelationship({
+  namespace: 'Codebase',
+  object: 'cb-123',
+  relation: 'can_push',
+  subjectSet: { namespace: 'Agent', object: 'agent-456' },
 });
 ```
 
@@ -730,7 +724,7 @@ await permissionsApi.createRelationship({
 <Tab value="Go">
 
 ```go
-_, _, err := client.CreateRelationship(ctx).CreateRelationshipRequest(omnibase.CreateRelationshipRequest{
+_, err := client.Permissions.CreateRelationship(ctx, omnibase.CreateRelationshipRequest{
     Namespace: "Codebase",
     Object:    "cb-123",
     Relation:  "can_push",
@@ -738,7 +732,7 @@ _, _, err := client.CreateRelationship(ctx).CreateRelationshipRequest(omnibase.C
         Namespace: "Agent",
         Object:    "agent-456",
     },
-}).Execute()
+})
 ```
 
 </Tab>
@@ -754,14 +748,11 @@ Give a user push access to all codebases in a tenant. The `traverse()` call casc
 <Tab value="TypeScript">
 
 ```typescript
-await permissionsApi.createRelationship({
-  createRelationshipRequest: {
-    namespace: 'Tenant',
-    object: 'tenant-789',
-    relation: 'can_push',
-    subjectId: 'user-abc',
-    subjectNamespace: 'User',
-  },
+await omnibase.permissions.createRelationship({
+  namespace: 'Tenant',
+  object: 'tenant-789',
+  relation: 'can_push',
+  subjectSet: { namespace: 'User', object: 'user-abc' },
 });
 ```
 
@@ -769,7 +760,7 @@ await permissionsApi.createRelationship({
 <Tab value="Go">
 
 ```go
-_, _, err := client.CreateRelationship(ctx).CreateRelationshipRequest(omnibase.CreateRelationshipRequest{
+_, err := client.Permissions.CreateRelationship(ctx, omnibase.CreateRelationshipRequest{
     Namespace: "Tenant",
     Object:    "tenant-789",
     Relation:  "can_push",
@@ -777,7 +768,7 @@ _, _, err := client.CreateRelationship(ctx).CreateRelationshipRequest(omnibase.C
         Namespace: "User",
         Object:    "user-abc",
     },
-}).Execute()
+})
 ```
 
 </Tab>
@@ -793,14 +784,11 @@ Set a user as the owner of a codebase. The traversal to `owner` handles the rest
 <Tab value="TypeScript">
 
 ```typescript
-await permissionsApi.createRelationship({
-  createRelationshipRequest: {
-    namespace: 'Codebase',
-    object: 'cb-123',
-    relation: 'owner',
-    subjectId: 'user-abc',
-    subjectNamespace: 'User',
-  },
+await omnibase.permissions.createRelationship({
+  namespace: 'Codebase',
+  object: 'cb-123',
+  relation: 'owner',
+  subjectSet: { namespace: 'User', object: 'user-abc' },
 });
 ```
 
@@ -808,7 +796,7 @@ await permissionsApi.createRelationship({
 <Tab value="Go">
 
 ```go
-_, _, err := client.CreateRelationship(ctx).CreateRelationshipRequest(omnibase.CreateRelationshipRequest{
+_, err := client.Permissions.CreateRelationship(ctx, omnibase.CreateRelationshipRequest{
     Namespace: "Codebase",
     Object:    "cb-123",
     Relation:  "owner",
@@ -816,7 +804,7 @@ _, _, err := client.CreateRelationship(ctx).CreateRelationshipRequest(omnibase.C
         Namespace: "User",
         Object:    "user-abc",
     },
-}).Execute()
+})
 ```
 
 </Tab>
@@ -836,23 +824,20 @@ Check if an agent can push to a codebase:
 <Tab value="TypeScript">
 
 ```typescript
-const { data } = await permissionsApi.checkPermission({
-  checkPermissionRequest: {
-    namespace: 'Codebase',
-    object: 'cb-123',
-    relation: 'push',
-    subjectId: 'agent-456',
-    subjectNamespace: 'Agent',
-  },
+const { allowed } = await omnibase.permissions.checkPermission({
+  namespace: 'Codebase',
+  object: 'cb-123',
+  relation: 'push',
+  subjectSet: { namespace: 'Agent', object: 'agent-456' },
 });
-// data.allowed → true (from the direct grant above)
+// allowed → true (from the direct grant above)
 ```
 
 </Tab>
 <Tab value="Go">
 
 ```go
-result, _, err := client.CheckPermission(ctx).CheckPermissionRequest(omnibase.CheckPermissionRequest{
+result, err := client.Permissions.CheckPermission(ctx, omnibase.CheckRequest{
     Namespace: "Codebase",
     Object:    "cb-123",
     Relation:  "push",
@@ -860,8 +845,8 @@ result, _, err := client.CheckPermission(ctx).CheckPermissionRequest(omnibase.Ch
         Namespace: "Agent",
         Object:    "agent-456",
     },
-}).Execute()
-// result.Data.Allowed → true
+})
+// result.Allowed → true
 ```
 
 </Tab>
@@ -878,23 +863,20 @@ Check if a user can edit a codebase (granted at tenant level):
 <Tab value="TypeScript">
 
 ```typescript
-const { data } = await permissionsApi.checkPermission({
-  checkPermissionRequest: {
-    namespace: 'Codebase',
-    object: 'cb-123',
-    relation: 'edit',
-    subjectId: 'user-abc',
-    subjectNamespace: 'User',
-  },
+const { allowed } = await omnibase.permissions.checkPermission({
+  namespace: 'Codebase',
+  object: 'cb-123',
+  relation: 'edit',
+  subjectSet: { namespace: 'User', object: 'user-abc' },
 });
-// data.allowed → true (from the tenant-level grant above)
+// allowed → true (from the tenant-level grant above)
 ```
 
 </Tab>
 <Tab value="Go">
 
 ```go
-result, _, err := client.CheckPermission(ctx).CheckPermissionRequest(omnibase.CheckPermissionRequest{
+result, err := client.Permissions.CheckPermission(ctx, omnibase.CheckRequest{
     Namespace: "Codebase",
     Object:    "cb-123",
     Relation:  "edit",
@@ -902,8 +884,8 @@ result, _, err := client.CheckPermission(ctx).CheckPermissionRequest(omnibase.Ch
         Namespace: "User",
         Object:    "user-abc",
     },
-}).Execute()
-// result.Data.Allowed → true
+})
+// result.Allowed → true
 ```
 
 </Tab>
@@ -924,15 +906,13 @@ Roles can include both User and Agent permissions. Create a "bot-admin" role tha
 <Tab value="TypeScript">
 
 ```typescript
-await tenantsApi.createRole({
-  createRoleRequest: {
-    roleName: 'bot-admin',
-    permissions: [
-      'codebase#can_push',
-      'codebase#can_edit',
-      'codebase#can_view',
-    ],
-  },
+await omnibase.tenants.roles.createRole({
+  roleName: 'bot-admin',
+  permissions: [
+    'codebase#can_push',
+    'codebase#can_edit',
+    'codebase#can_view',
+  ],
 });
 ```
 
@@ -940,14 +920,14 @@ await tenantsApi.createRole({
 <Tab value="Go">
 
 ```go
-_, _, err := tenantsClient.CreateRole(ctx).CreateRoleRequest(omnibase.CreateRoleRequest{
+_, err := client.Tenants.Roles.CreateRole(ctx, omnibase.CreateRoleRequest{
     RoleName: "bot-admin",
     Permissions: []string{
         "codebase#can_push",
         "codebase#can_edit",
         "codebase#can_view",
     },
-}).Execute()
+})
 ```
 
 </Tab>

@@ -409,6 +409,7 @@ The `TenantCreator` component includes billing-related functionality for initial
 
 ```tsx
 import { TenantCreator } from '@omnibase/shadcn';
+import { Configuration, createClient } from '@omnibase/core-js';
 
 export function OnboardingPage() {
   return (
@@ -426,15 +427,20 @@ export function OnboardingPage() {
           },
         },
       }}
-      actions={{
+      formActions={{
         createOrganizationAction: async (formData) => {
           'use server';
           // Create tenant with billing email
-          await tenantsApi.createTenant({
-            createTenantRequest: {
-              name: formData.get('name') as string,
-              billingEmail: formData.get('billing_email') as string,
-            },
+          const omnibase = createClient(
+            new Configuration({
+              basePath: process.env.OMNIBASE_API_URL,
+            }),
+          );
+
+          await omnibase.tenants.createTenant({
+            name: formData.get('name') as string,
+            billingEmail: formData.get('billing_email') as string,
+            type: 'organization',
           });
         },
       }}

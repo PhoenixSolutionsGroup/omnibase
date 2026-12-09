@@ -238,7 +238,7 @@ const [state, action, isPending] = useActionState(createTenantAction, null);
 | Feature                    | Description                                                     |
 | -------------------------- | --------------------------------------------------------------- |
 | Server-Side Sessions       | All session handling happens on the server for maximum security |
-| Encrypted Cookies          | JWT tokens are stored in secure, HTTP-only cookies              |
+| Encrypted Cookies          | Session tokens are stored in secure, HTTP-only cookies          |
 | CSRF Protection            | Built-in CSRF protection for all server actions                 |
 | Automatic Token Management | Seamless token refresh and rotation                             |
 
@@ -270,7 +270,7 @@ const [state, action, isPending] = useActionState(createTenantAction, null);
 
 **Middleware Module**: Offers Next.js middleware integration with OmniBase for automatic session validation, authentication redirects, and secure cookie management at the edge.
 
-**Tenant Module**: Enables multi-tenant functionality with server actions for creating, switching, deleting tenants, and managing user invitations with automatic JWT token management.
+**Tenant Module**: Enables multi-tenant functionality with server actions for creating, switching, deleting tenants, and managing user invitations with automatic tenant context management.
 
 ## Related Packages
 
