@@ -78,7 +78,7 @@ export function TenantCreator({
 	// Auto-fill invite token from URL parameters
 	useEffect(() => {
 		const urlParams = new URLSearchParams(window.location.search);
-		const inviteToken = urlParams.get("invite_token");
+		const inviteToken = urlParams.get("token");
 
 		if (inviteToken) {
 			setToken(inviteToken);
