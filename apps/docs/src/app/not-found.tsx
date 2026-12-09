@@ -9,7 +9,7 @@ export default function NotFound() {
 				<h1 className="text-fd-foreground mb-2 text-4xl font-bold">404</h1>
 				<p className="text-fd-muted-foreground mb-6">Page not found</p>
 				<Link
-					href="/docs/guides"
+					href="/guides"
 					className="bg-fd-primary text-fd-primary-foreground hover:bg-fd-primary/90 rounded-md px-4 py-2 text-sm font-medium"
 				>
 					Go to documentation

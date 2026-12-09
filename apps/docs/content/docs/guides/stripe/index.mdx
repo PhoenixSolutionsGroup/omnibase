@@ -20,25 +20,25 @@ Use the OmniBase client for configuration. Use the Stripe proxy (or an official 
 ## Key Features
 
 <Cards>
-  <Card title="Configuration as Code" icon={<CreditCard />} href="/docs/guides/stripe/configuration">
+  <Card title="Configuration as Code" icon={<CreditCard />} href="/guides/stripe/configuration">
     Version-controlled billing configuration with JSON
   </Card>
-  <Card title="Products & Prices" icon={<Package />} href="/docs/guides/stripe/products-prices">
+  <Card title="Products & Prices" icon={<Package />} href="/guides/stripe/products-prices">
     Define products with multiple pricing tiers and intervals
   </Card>
-  <Card title="Coupons & Promotions" icon={<Tag />} href="/docs/guides/stripe/coupons-promotions">
+  <Card title="Coupons & Promotions" icon={<Tag />} href="/guides/stripe/coupons-promotions">
     Create discount codes and promotional campaigns
   </Card>
-  <Card title="Webhooks" icon={<Webhook />} href="/docs/guides/stripe/webhooks">
+  <Card title="Webhooks" icon={<Webhook />} href="/guides/stripe/webhooks">
     Configure webhook endpoints for event handling
   </Card>
-  <Card title="Metering" icon={<Gauge />} href="/docs/guides/stripe/metering">
+  <Card title="Metering" icon={<Gauge />} href="/guides/stripe/metering">
     Define billing meters for usage-based prices
   </Card>
-  <Card title="Stripe Proxy" icon={<ArrowLeftRight />} href="/docs/guides/stripe/proxy">
+  <Card title="Stripe Proxy" icon={<ArrowLeftRight />} href="/guides/stripe/proxy">
     Call Stripe directly with tenant and config ID resolution
   </Card>
-  <Card title="UI Components" icon={<Palette />} href="/docs/guides/stripe/ui-components">
+  <Card title="UI Components" icon={<Palette />} href="/guides/stripe/ui-components">
     Pre-built shadcn components for pricing tables and billing UI
   </Card>
 </Cards>
@@ -118,7 +118,7 @@ session, err := client.V1CheckoutSessions.Create(ctx, &stripe.CheckoutSessionCre
 })
 ```
 
-For Node, use `fetch` against the proxy or a Stripe client with a custom HTTP client that prefixes `/stripe`. Do not ship the service key to a browser. See [Stripe Proxy](/docs/guides/stripe/proxy) for the full contract.
+For Node, use `fetch` against the proxy or a Stripe client with a custom HTTP client that prefixes `/stripe`. Do not ship the service key to a browser. See [Stripe Proxy](/guides/stripe/proxy) for the full contract.
 
 ## Quick Start
 
@@ -260,16 +260,16 @@ The proxy replaces the tenant UUID with the tenant's Stripe customer ID and reso
 ## What's Next?
 
 <Cards>
-  <Card title="Configuration Guide" href="/docs/guides/stripe/configuration">
+  <Card title="Configuration Guide" href="/guides/stripe/configuration">
     Schema, validation rules, and CLI commands
   </Card>
-  <Card title="Stripe Proxy" href="/docs/guides/stripe/proxy">
+  <Card title="Stripe Proxy" href="/guides/stripe/proxy">
     Auth, tenant resolution, config ID resolution, and blocked writes
   </Card>
-  <Card title="Products & Prices" href="/docs/guides/stripe/products-prices">
+  <Card title="Products & Prices" href="/guides/stripe/products-prices">
     Per-unit, tiered, and metered pricing
   </Card>
-  <Card title="Webhooks" href="/docs/guides/stripe/webhooks">
+  <Card title="Webhooks" href="/guides/stripe/webhooks">
     Webhook endpoints, signing secrets, and local testing
   </Card>
 </Cards>

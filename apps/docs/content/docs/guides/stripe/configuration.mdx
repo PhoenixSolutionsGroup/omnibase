@@ -406,7 +406,7 @@ Omnibase archives resources instead of deleting them because Stripe doesn't allo
 
 Products, coupons, and promotion codes carry their config ID in `metadata.omnibase_id`. Prices also use it as their `lookup_key`. Meters are matched by `event_name`; webhook endpoints are matched by their configured ID and URL.
 
-Products and prices can also carry user metadata. It is synced to Stripe, and removing a key from the config removes it from Stripe. See [Products & Prices](/docs/guides/stripe/products-prices#metadata) for limits and reserved keys.
+Products and prices can also carry user metadata. It is synced to Stripe, and removing a key from the config removes it from Stripe. See [Products & Prices](/guides/stripe/products-prices#metadata) for limits and reserved keys.
 
 ## Validation Rules
 
@@ -466,7 +466,7 @@ This associates your config ID with an existing Stripe resource.
 
 ## Related
 
-- [Products & Prices](/docs/guides/stripe/products-prices) — Detailed product and pricing configuration
-- [Webhooks](/docs/guides/stripe/webhooks) — Webhook endpoint configuration
-- [Metering](/docs/guides/stripe/metering) — Usage-based billing configuration
-- [Stripe Proxy](/docs/guides/stripe/proxy) — Calling Stripe for checkout and subscriptions
+- [Products & Prices](/guides/stripe/products-prices) — Detailed product and pricing configuration
+- [Webhooks](/guides/stripe/webhooks) — Webhook endpoint configuration
+- [Metering](/guides/stripe/metering) — Usage-based billing configuration
+- [Stripe Proxy](/guides/stripe/proxy) — Calling Stripe for checkout and subscriptions

@@ -19,6 +19,20 @@ describe("resolveRedirect", () => {
 		expect(resolve("/concepts")).toBe("/concepts/tenants");
 	});
 
+	test("strips the legacy /docs prefix and maps removed pages", () => {
+		expect(resolve("/docs")).toBe("/guides/quickstart");
+		expect(resolve("/docs/guides/stripe")).toBe("/guides/stripe");
+		expect(resolve("/guides/email-templates")).toBe(
+			"/guides/configuration#auth",
+		);
+		expect(resolve("/guides/multi-tenancy/rbac/roles")).toBe(
+			"/guides/rbac/roles",
+		);
+		expect(resolve("/guides/stripe/testing")).toBe(
+			"/guides/stripe/webhooks#testing-webhooks",
+		);
+	});
+
 	test("serves section landing pages without redirecting", () => {
 		expect(resolve("/cli")).toBeNull();
 		expect(resolve("/api/")).toBeNull();

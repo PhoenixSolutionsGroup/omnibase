@@ -16,7 +16,14 @@ const fallbacks: VersionFallbacks = fallbackManifest;
 
 const exact: Record<string, string> = {
 	"/": "/guides/quickstart",
+	"/docs": "/guides/quickstart",
 	"/guides": "/guides/quickstart",
+	"/guides/email-templates": "/guides/configuration#auth",
+	"/guides/multi-tenancy/rbac": "/guides/rbac",
+	"/guides/multi-tenancy/rbac/roles": "/guides/rbac/roles",
+	"/guides/multi-tenancy/roles": "/guides/rbac/roles",
+	"/guides/stripe-config": "/guides/stripe/configuration",
+	"/guides/stripe/testing": "/guides/stripe/webhooks#testing-webhooks",
 	"/concepts": "/concepts/tenants",
 	"/reference": "/overview",
 	"/reference/overview": "/overview",
@@ -24,6 +31,7 @@ const exact: Record<string, string> = {
 };
 
 const prefixes: [string, string][] = [
+	["/docs", ""],
 	["/reference/api/v1", "/api"],
 	["/reference/api", "/api"],
 	["/reference/cli", "/cli"],

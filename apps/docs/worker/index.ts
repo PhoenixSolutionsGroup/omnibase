@@ -13,8 +13,12 @@ const worker = {
 
 		const target = resolveRedirect(url.pathname);
 		if (target) {
-			const location = target.endsWith("/") ? target : `${target}/`;
-			return Response.redirect(new URL(location + url.search, url), 307);
+			const location = new URL(target, url);
+			location.search = url.search;
+			if (!location.hash && !location.pathname.endsWith("/")) {
+				location.pathname = `${location.pathname}/`;
+			}
+			return Response.redirect(location.toString(), 307);
 		}
 
 		const notFound = await env.ASSETS.fetch(new URL("/404/", url).toString());
