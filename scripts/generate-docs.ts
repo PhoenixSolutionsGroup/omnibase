@@ -1135,58 +1135,24 @@ async function generateOpenAPIDocs(): Promise<void> {
 	) as {
 		info?: { version?: string };
 		paths?: Record<string, Record<string, unknown>>;
-		tags?: { name: string }[];
+		tags?: {
+			name: string;
+			description?: string;
+			"x-description"?: string;
+			"x-icon"?: string;
+			"x-namespace"?: string[];
+			"x-displayName"?: string;
+		}[];
 		components?: { schemas?: Record<string, unknown> };
 	};
 	const schemas = spec.components?.schemas ?? {};
 	if (spec.info) spec.info.version = apiVersion;
 
-	const tagOrder = [
-		"Auth",
-		"Tenants",
-		"Members",
-		"Invites",
-		"Roles",
-		"Permissions",
-		"Platform",
-		"Storage",
-		"Database",
-		"Stripe",
-		"StripeConfig",
-		"Email",
-	];
-
-	const tagDescriptions: Record<string, string> = {
-		Auth: "Sessions, identities, and tenant switching",
-		Tenants: "Tenant lifecycle and active tenant",
-		Members: "Tenant members and their assigned roles",
-		Invites: "Tenant invitations and acceptance",
-		Roles: "Tenant role definitions and assignments",
-		Permissions: "Relationship-based access control checks",
-		Platform: "Platform service requirements",
-		Storage: "File uploads, downloads, and object visibility",
-		Database: "Migration status and database type generation",
-		Stripe: "Products, prices, meters, and webhook configuration",
-		StripeConfig: "Stripe configuration management and history",
-		Email: "Email templates and sending",
-	};
-
-	const tagIcons: Record<string, string> = {
-		Auth: "KeyRound",
-		Tenants: "Building2",
-		Members: "Users",
-		Invites: "UserPlus",
-		Roles: "UserCog",
-		Permissions: "Shield",
-		Platform: "Settings",
-		Storage: "HardDrive",
-		Database: "Database",
-		Stripe: "Layers",
-		StripeConfig: "Settings",
-		Email: "Mail",
-	};
-
 	const displayTag = (tag: string) => tag;
+	const declaredTags = new Map(
+		(spec.tags ?? []).map((tag) => [tag.name, tag] as const),
+	);
+	const declaredTagOrder = [...declaredTags.keys()];
 
 	const tags = new Set<string>();
 	for (const operations of Object.values(spec.paths ?? {})) {
@@ -1198,12 +1164,12 @@ async function generateOpenAPIDocs(): Promise<void> {
 	}
 
 	const tagIndex = (tag: string) => {
-		const index = tagOrder.indexOf(tag);
-		return index === -1 ? tagOrder.length : index;
+		const index = declaredTagOrder.indexOf(tag);
+		return index === -1 ? declaredTagOrder.length : index;
 	};
 	spec.tags = [...tags]
 		.sort((a, b) => tagIndex(a) - tagIndex(b) || a.localeCompare(b))
-		.map((name) => ({ name }));
+		.map((name) => declaredTags.get(name) ?? { name });
 
 	await mkdir(OPENAPI_SPECS_DIR, { recursive: true });
 
@@ -1257,8 +1223,7 @@ async function generateOpenAPIDocs(): Promise<void> {
 		for (const tag of tags) {
 			const tagName = tag.name as string;
 			const displayName =
-				(tag as { "x-displayName"?: string })["x-displayName"] ||
-				tagName.replace(/^V\d+\s+/i, "");
+				tag["x-displayName"] || tagName.replace(/^V\d+\s+/i, "");
 
 			// Convert tag name to folder name (same format as fumadocs-openapi uses)
 			const originalFolderName = tagName.toLowerCase().replace(/\s+/g, "-");
@@ -1275,8 +1240,8 @@ async function generateOpenAPIDocs(): Promise<void> {
 				}
 
 				const description =
-					tagDescriptions[displayName] ?? `${displayName} endpoints`;
-				const icon = tagIcons[displayName] ?? "Box";
+					tag.description || tag["x-description"] || `${displayName} endpoints`;
+				const icon = tag["x-icon"] || "Box";
 				tagFolderByTag.set(tagName, newFolderName);
 				tagEntries.push({
 					folderName: newFolderName,
@@ -1388,19 +1353,8 @@ async function generateOpenAPIDocs(): Promise<void> {
 		);
 
 		const icons = [
-			"KeyRound",
-			"Building2",
-			"Users",
-			"UserPlus",
-			"UserCog",
-			"Shield",
-			"Settings",
-			"HardDrive",
-			"Database",
-			"Layers",
-			"Mail",
-			"Box",
-		];
+			...new Set([...tagEntries.map((entry) => entry.icon), "Box"]),
+		].sort();
 		await writeFile(
 			join(stagingDir, "index.mdx"),
 			[

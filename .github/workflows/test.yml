@@ -41,9 +41,11 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.25"
+          go-version: "1.27.4"
           cache: true
-          cache-dependency-path: apps/api/go.sum
+          cache-dependency-path: |
+            apps/api/go.sum
+            packages/openapi-facade/go.sum
 
       - uses: oven-sh/setup-bun@v1
         with:
@@ -59,11 +61,11 @@ jobs:
       - name: Verify SDK has no drift
         run: |
           bun run generate:sdk
-          DRIFT=$(git status --porcelain -- sdk/core/js/src sdk/core/go apps/api/docs/openapi.json)
+          DRIFT=$(git status --porcelain -- sdk/core ':!sdk/core/js/dist' apps/api/docs/openapi.json)
           if [ -n "$DRIFT" ]; then
             echo "::error::SDK is out of sync with huma-emitted OpenAPI spec. Run 'bun run generate:sdk' and commit."
             printf '%s\n' "$DRIFT"
-            git diff --stat -- sdk/core/js/src sdk/core/go apps/api/docs/openapi.json
+            git diff --stat -- sdk/core ':!sdk/core/js/dist' apps/api/docs/openapi.json
             exit 1
           fi
 

@@ -8,6 +8,10 @@ node_modules
 dist
 tmp
 generated/
+!sdk/core/js/generated/
+!sdk/core/js/dist/
+!sdk/core/js/dist/generated/
+!sdk/core/js/dist/esm/generated/
 
 api-old
 .kilocode
