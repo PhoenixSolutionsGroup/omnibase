@@ -11,7 +11,7 @@
  *
  * function App() {
  *   return (
- *     <AuthClientProvider basePath="http://localhost:4000">
+ *     <AuthClientProvider basePath="http://localhost:8080">
  *       <YourApp />
  *     </AuthClientProvider>
  *   );

@@ -31,6 +31,10 @@ The `FlowRouter` is a server component that handles dynamic authentication routi
 
 ### Basic Setup
 
+Set `NEXT_PUBLIC_OMNIBASE_API_URL` (for local development,
+`http://localhost:8080`) before importing the auth module, which throws when the
+variable is missing.
+
 Create a catch-all route at `app/auth/[...flow]/page.tsx`:
 
 ```tsx title="app/auth/[...flow]/page.tsx"

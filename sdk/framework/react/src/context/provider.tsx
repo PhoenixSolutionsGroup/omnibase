@@ -10,7 +10,7 @@ const OryContext = createContext<FrontendApi | null>(null);
  * @example
  * ```tsx
  * const props: AuthProviderProps = {
- *   basePath: 'http://localhost:4000',
+ *   basePath: 'http://localhost:8080',
  *   children: <App />
  * };
  * ```
@@ -39,7 +39,7 @@ export type AuthProviderProps = {
  * client with automatic credential handling for cookie-based sessions.
  *
  * @param props - Configuration object for the provider
- * @param props.basePath - Base URL of your Omnibase API (e.g., 'http://localhost:4000')
+ * @param props.basePath - Base URL of your Omnibase API (e.g., 'http://localhost:8080')
  * @param props.children - React components to be wrapped by this provider
  *
  * @returns Provider component wrapping the children with authentication context
@@ -50,7 +50,7 @@ export type AuthProviderProps = {
  *
  * export default function ClientProvider({ children }: { children: React.ReactNode }) {
  *   return (
- *     <AuthClientProvider basePath={process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000'}>
+ *     <AuthClientProvider basePath={process.env.NEXT_PUBLIC_OMNIBASE_API_URL || 'http://localhost:8080'}>
  *       {children}
  *     </AuthClientProvider>
  *   );

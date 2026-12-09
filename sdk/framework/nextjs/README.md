@@ -90,13 +90,13 @@ bun add @omnibase/nextjs
 
 ```bash
 # Required
-OMNIBASE_AUTH_URL=http://localhost:4433             # Your OmniBase Auth URL
-SUPABASE_URL=http://localhost:8080                  # Your Supabase API URL
-# Optional - Tenant Management
-OMNIBASE_ONBOARDING_REDIRECT_URL=/dashboard         # Redirect after tenant creation
-OMNIBASE_DELETE_TENANT_REDIRECT_URL=/               # Redirect after tenant deletion
-OMNIBASE_ACCEPT_TENANT_INVITE_REDIRECT_URL=/dashboard # Redirect after accepting invite
+NEXT_PUBLIC_OMNIBASE_API_URL=http://localhost:8080
+
+# Optional - defaults to ${NEXT_PUBLIC_OMNIBASE_API_URL}/api/v1/auth/proxy
+# NEXT_PUBLIC_ORY_SDK_URL=
 ```
+
+Importing `@omnibase/nextjs/auth` throws when `NEXT_PUBLIC_OMNIBASE_API_URL` is not set.
 
 ## Complete Workflow Example
 

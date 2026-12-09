@@ -56,6 +56,18 @@ bun add @omnibase/nextjs @omnibase/shadcn
 </Step>
 
 <Step>
+### Set the API URL
+
+Add the OmniBase API URL to `.env.local`. The local API runs on port 8080:
+
+```bash
+NEXT_PUBLIC_OMNIBASE_API_URL=http://localhost:8080
+```
+
+Importing `@omnibase/nextjs/auth` throws when this variable is missing.
+</Step>
+
+<Step>
 ### Create the Auth Route
 
 Create a catch-all route at `app/auth/[...flow]/page.tsx`:

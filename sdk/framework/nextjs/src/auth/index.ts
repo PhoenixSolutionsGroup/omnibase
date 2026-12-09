@@ -13,6 +13,15 @@
  * - **Server Components**: Built for Next.js 13+ App Router with server components
  * - **TypeScript Support**: Full type safety with comprehensive TypeScript definitions
  *
+ * ## Environment
+ *
+ * `NEXT_PUBLIC_OMNIBASE_API_URL` is required and must be the OmniBase API origin
+ * (for local development, `http://localhost:8080`). Importing this module throws
+ * if it is not set.
+ *
+ * `NEXT_PUBLIC_ORY_SDK_URL` is optional; it defaults to
+ * `${NEXT_PUBLIC_OMNIBASE_API_URL}/api/v1/auth/proxy`.
+ *
  * ## Supported Authentication Flows
  *
  * - **Login**: User authentication with email/password or OAuth

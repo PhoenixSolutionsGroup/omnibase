@@ -6,7 +6,8 @@ const apiUrl = process.env.NEXT_PUBLIC_OMNIBASE_API_URL?.replace(/\/$/, "");
 if (!apiUrl) {
 	throw new Error(
 		"NEXT_PUBLIC_OMNIBASE_API_URL must be set in environment variables. " +
-			"This is required for OmniBase authentication to work.",
+			"This is required for OmniBase authentication to work " +
+			"(for local development, http://localhost:8080).",
 	);
 }
 
