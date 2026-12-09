@@ -16,7 +16,7 @@ var UpdateConfigError = errors.New("Failed to update stripe configuration")
 
 type UpdateConfigInput struct {
 	handlers.AuthCtx
-	Body stripe_config.ConfigData
+	Body StripeConfigBody
 }
 
 type UpdateConfigOutput struct {
@@ -28,7 +28,9 @@ func (h *Handler) UpdateConfig(ctx context.Context, in *UpdateConfigInput) (*Upd
 		return nil, huma.Error400BadRequest("Configuration data is required")
 	}
 
-	response, err := h.stripeConfig.Sync(ctx, stripe_config.SyncArgs{Config: in.Body})
+	response, err := h.stripeConfig.Sync(ctx, stripe_config.SyncArgs{
+		Config: stripe_config.ConfigData(in.Body),
+	})
 	if err != nil {
 		return nil, huma.Error500InternalServerError(fmt.Errorf("%w: %w", UpdateConfigError, err).Error())
 	}

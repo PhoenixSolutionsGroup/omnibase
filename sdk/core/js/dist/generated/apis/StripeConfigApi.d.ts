@@ -16,6 +16,7 @@ import type {
 	ConfigHistoryResponse,
 	ConfigResponse,
 	ConfigStatus,
+	StripeConfigRequest,
 	StripeConfiguration,
 } from "../models/index";
 export interface ArchiveAllStripeConfigRequest {
@@ -26,13 +27,13 @@ export interface GetStripeConfigHistoryRequest {
 	offset?: number;
 }
 export interface GetStripeConfigStatusRequest {
-	body: object;
+	stripeConfigRequest: StripeConfigRequest;
 }
 export interface UpdateStripeConfigRequest {
-	body: object;
+	stripeConfigRequest: StripeConfigRequest;
 }
 export interface ValidateStripeConfigRequest {
-	body: object;
+	stripeConfigRequest: StripeConfigRequest;
 }
 /**
  *

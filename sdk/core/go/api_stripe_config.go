@@ -370,13 +370,13 @@ func (a *StripeConfigAPIService) GetStripeConfigHistoryExecute(r ApiGetStripeCon
 }
 
 type ApiGetStripeConfigStatusRequest struct {
-	ctx        context.Context
-	ApiService *StripeConfigAPIService
-	body       *map[string]interface{}
+	ctx                 context.Context
+	ApiService          *StripeConfigAPIService
+	stripeConfigRequest *StripeConfigRequest
 }
 
-func (r ApiGetStripeConfigStatusRequest) Body(body map[string]interface{}) ApiGetStripeConfigStatusRequest {
-	r.body = &body
+func (r ApiGetStripeConfigStatusRequest) StripeConfigRequest(stripeConfigRequest StripeConfigRequest) ApiGetStripeConfigStatusRequest {
+	r.stripeConfigRequest = &stripeConfigRequest
 	return r
 }
 
@@ -418,8 +418,8 @@ func (a *StripeConfigAPIService) GetStripeConfigStatusExecute(r ApiGetStripeConf
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.body == nil {
-		return localVarReturnValue, nil, reportError("body is required and must be specified")
+	if r.stripeConfigRequest == nil {
+		return localVarReturnValue, nil, reportError("stripeConfigRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -440,7 +440,7 @@ func (a *StripeConfigAPIService) GetStripeConfigStatusExecute(r ApiGetStripeConf
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.body
+	localVarPostBody = r.stripeConfigRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -680,13 +680,13 @@ func (a *StripeConfigAPIService) PullStripeConfigExecute(r ApiPullStripeConfigRe
 }
 
 type ApiUpdateStripeConfigRequest struct {
-	ctx        context.Context
-	ApiService *StripeConfigAPIService
-	body       *map[string]interface{}
+	ctx                 context.Context
+	ApiService          *StripeConfigAPIService
+	stripeConfigRequest *StripeConfigRequest
 }
 
-func (r ApiUpdateStripeConfigRequest) Body(body map[string]interface{}) ApiUpdateStripeConfigRequest {
-	r.body = &body
+func (r ApiUpdateStripeConfigRequest) StripeConfigRequest(stripeConfigRequest StripeConfigRequest) ApiUpdateStripeConfigRequest {
+	r.stripeConfigRequest = &stripeConfigRequest
 	return r
 }
 
@@ -728,8 +728,8 @@ func (a *StripeConfigAPIService) UpdateStripeConfigExecute(r ApiUpdateStripeConf
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.body == nil {
-		return localVarReturnValue, nil, reportError("body is required and must be specified")
+	if r.stripeConfigRequest == nil {
+		return localVarReturnValue, nil, reportError("stripeConfigRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -750,7 +750,7 @@ func (a *StripeConfigAPIService) UpdateStripeConfigExecute(r ApiUpdateStripeConf
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.body
+	localVarPostBody = r.stripeConfigRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -846,13 +846,13 @@ func (a *StripeConfigAPIService) UpdateStripeConfigExecute(r ApiUpdateStripeConf
 }
 
 type ApiValidateStripeConfigRequest struct {
-	ctx        context.Context
-	ApiService *StripeConfigAPIService
-	body       *map[string]interface{}
+	ctx                 context.Context
+	ApiService          *StripeConfigAPIService
+	stripeConfigRequest *StripeConfigRequest
 }
 
-func (r ApiValidateStripeConfigRequest) Body(body map[string]interface{}) ApiValidateStripeConfigRequest {
-	r.body = &body
+func (r ApiValidateStripeConfigRequest) StripeConfigRequest(stripeConfigRequest StripeConfigRequest) ApiValidateStripeConfigRequest {
+	r.stripeConfigRequest = &stripeConfigRequest
 	return r
 }
 
@@ -894,8 +894,8 @@ func (a *StripeConfigAPIService) ValidateStripeConfigExecute(r ApiValidateStripe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.body == nil {
-		return localVarReturnValue, nil, reportError("body is required and must be specified")
+	if r.stripeConfigRequest == nil {
+		return localVarReturnValue, nil, reportError("stripeConfigRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -916,7 +916,7 @@ func (a *StripeConfigAPIService) ValidateStripeConfigExecute(r ApiValidateStripe
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.body
+	localVarPostBody = r.stripeConfigRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

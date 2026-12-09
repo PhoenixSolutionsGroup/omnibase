@@ -11,7 +11,7 @@ import (
 
 type ValidateConfigInput struct {
 	handlers.AuthCtx
-	Body stripe_config.ConfigData
+	Body StripeConfigBody
 }
 
 type ValidateConfigOutput struct {
@@ -19,7 +19,9 @@ type ValidateConfigOutput struct {
 }
 
 func (h *Handler) ValidateConfig(_ context.Context, in *ValidateConfigInput) (*ValidateConfigOutput, error) {
-	if _, err := h.stripeConfig.ParseAndValidate(in.Body); err != nil {
+	if _, err := h.stripeConfig.ParseAndValidate(
+		stripe_config.ConfigData(in.Body),
+	); err != nil {
 		return nil, huma.Error400BadRequest(err.Error())
 	}
 	return &ValidateConfigOutput{Body: ""}, nil

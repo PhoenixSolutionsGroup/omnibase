@@ -2728,6 +2728,49 @@
 				"required": ["status", "applied", "pending"],
 				"type": "object"
 			},
+			"StripeConfigRequest": {
+				"additionalProperties": true,
+				"properties": {
+					"$schema": {
+						"type": "string"
+					},
+					"coupons": {
+						"items": {
+							"$ref": "#/components/schemas/Coupon"
+						},
+						"type": ["array", "null"]
+					},
+					"meters": {
+						"items": {
+							"$ref": "#/components/schemas/Meter"
+						},
+						"type": ["array", "null"]
+					},
+					"products": {
+						"items": {
+							"$ref": "#/components/schemas/Product"
+						},
+						"type": ["array", "null"]
+					},
+					"promotion_codes": {
+						"items": {
+							"$ref": "#/components/schemas/PromotionCode"
+						},
+						"type": ["array", "null"]
+					},
+					"version": {
+						"type": "string"
+					},
+					"webhooks": {
+						"items": {
+							"$ref": "#/components/schemas/WebhookEndpointConfig"
+						},
+						"type": ["array", "null"]
+					}
+				},
+				"required": ["version", "products"],
+				"type": "object"
+			},
 			"StripeConfigResponse": {
 				"additionalProperties": false,
 				"properties": {
@@ -6735,8 +6778,7 @@
 					"content": {
 						"application/json": {
 							"schema": {
-								"additionalProperties": {},
-								"type": "object"
+								"$ref": "#/components/schemas/StripeConfigRequest"
 							}
 						}
 					},
@@ -7117,8 +7159,7 @@
 					"content": {
 						"application/json": {
 							"schema": {
-								"additionalProperties": {},
-								"type": "object"
+								"$ref": "#/components/schemas/StripeConfigRequest"
 							}
 						}
 					},
@@ -7218,8 +7259,7 @@
 					"content": {
 						"application/json": {
 							"schema": {
-								"additionalProperties": {},
-								"type": "object"
+								"$ref": "#/components/schemas/StripeConfigRequest"
 							}
 						}
 					},

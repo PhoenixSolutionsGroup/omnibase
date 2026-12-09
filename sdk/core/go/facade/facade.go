@@ -365,9 +365,9 @@ func (s *StripeConfigService) GetStripeConfigHistory(ctx context.Context, params
 	return out, err
 }
 
-func (s *StripeConfigService) GetStripeConfigStatus(ctx context.Context, body map[string]any) (*omnibase.ConfigStatus, error) {
+func (s *StripeConfigService) GetStripeConfigStatus(ctx context.Context, body omnibase.StripeConfigRequest) (*omnibase.ConfigStatus, error) {
 	request := s.API.GetStripeConfigStatus(ctx)
-	request = request.Body(body)
+	request = request.StripeConfigRequest(body)
 	out, _, err := request.Execute()
 	return out, err
 }
@@ -378,16 +378,16 @@ func (s *StripeConfigService) PullStripeConfig(ctx context.Context) (*omnibase.S
 	return out, err
 }
 
-func (s *StripeConfigService) UpdateStripeConfig(ctx context.Context, body map[string]any) (*omnibase.ConfigResponse, error) {
+func (s *StripeConfigService) UpdateStripeConfig(ctx context.Context, body omnibase.StripeConfigRequest) (*omnibase.ConfigResponse, error) {
 	request := s.API.UpdateStripeConfig(ctx)
-	request = request.Body(body)
+	request = request.StripeConfigRequest(body)
 	out, _, err := request.Execute()
 	return out, err
 }
 
-func (s *StripeConfigService) ValidateStripeConfig(ctx context.Context, body map[string]any) (string, error) {
+func (s *StripeConfigService) ValidateStripeConfig(ctx context.Context, body omnibase.StripeConfigRequest) (string, error) {
 	request := s.API.ValidateStripeConfig(ctx)
-	request = request.Body(body)
+	request = request.StripeConfigRequest(body)
 	out, _, err := request.Execute()
 	return out, err
 }

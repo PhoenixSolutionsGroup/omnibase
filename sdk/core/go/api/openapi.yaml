@@ -2288,7 +2288,7 @@ paths:
         content:
           application/json:
             schema:
-              additionalProperties: {}
+              $ref: "#/components/schemas/StripeConfigRequest"
         required: true
       responses:
         "200":
@@ -2538,7 +2538,7 @@ paths:
         content:
           application/json:
             schema:
-              additionalProperties: {}
+              $ref: "#/components/schemas/StripeConfigRequest"
         required: true
       responses:
         "200":
@@ -2602,8 +2602,7 @@ paths:
         content:
           application/json:
             schema:
-              additionalProperties: false
-              type: object
+              $ref: "#/components/schemas/StripeConfigRequest"
         required: true
       responses:
         "200":
@@ -9548,6 +9547,329 @@ components:
         - applied
         - pending
         - status
+    StripeConfigRequest:
+      additionalProperties: false
+      example:
+        promotion_codes:
+          - metadata:
+              key: metadata
+            code: code
+            expires_at: 7
+            first_time_transaction: true
+            coupon: coupon
+            max_redemptions: 1
+            active: true
+            minimum_amount_currency: minimum_amount_currency
+            id: id
+            minimum_amount: 1
+            stripe_id: stripe_id
+          - metadata:
+              key: metadata
+            code: code
+            expires_at: 7
+            first_time_transaction: true
+            coupon: coupon
+            max_redemptions: 1
+            active: true
+            minimum_amount_currency: minimum_amount_currency
+            id: id
+            minimum_amount: 1
+            stripe_id: stripe_id
+        $schema: $schema
+        coupons:
+          - duration: duration
+            duration_in_months: 6
+            redeem_by: 5
+            metadata:
+              key: metadata
+            applies_to:
+              - applies_to
+              - applies_to
+            max_redemptions: 1
+            name: name
+            currency: currency
+            percent_off: 5.962133916683182
+            id: id
+            stripe_id: stripe_id
+            amount_off: 0
+          - duration: duration
+            duration_in_months: 6
+            redeem_by: 5
+            metadata:
+              key: metadata
+            applies_to:
+              - applies_to
+              - applies_to
+            max_redemptions: 1
+            name: name
+            currency: currency
+            percent_off: 5.962133916683182
+            id: id
+            stripe_id: stripe_id
+            amount_off: 0
+        webhooks:
+          - id: id
+            connect: true
+            events:
+              - events
+              - events
+            url: url
+          - id: id
+            connect: true
+            events:
+              - events
+              - events
+            url: url
+        version: version
+        meters:
+          - default_aggregation:
+              formula: formula
+            value_settings:
+              event_payload_key: event_payload_key
+            event_name: event_name
+            customer_mapping:
+              event_payload_key: event_payload_key
+              type: type
+            id: id
+            display_name: display_name
+            stripe_id: stripe_id
+          - default_aggregation:
+              formula: formula
+            value_settings:
+              event_payload_key: event_payload_key
+            event_name: event_name
+            customer_mapping:
+              event_payload_key: event_payload_key
+              type: type
+            id: id
+            display_name: display_name
+            stripe_id: stripe_id
+        products:
+          - metadata:
+              key: metadata
+            ui:
+              badge: badge
+              features:
+                - features
+                - features
+              cta_text: cta_text
+              highlighted: true
+              tagline: tagline
+              display_name: display_name
+              sort_order: 4
+            name: name
+            description: description
+            id: id
+            prices:
+              - interval_count: 7
+                amount: 2.3021358869347655
+                metadata:
+                  key: metadata
+                tiers:
+                  - flat_amount: 9
+                    up_to: ""
+                    unit_amount: 3
+                  - flat_amount: 9
+                    up_to: ""
+                    unit_amount: 3
+                meter: meter
+                billing_scheme: billing_scheme
+                tiers_mode: tiers_mode
+                default: true
+                public: true
+                ui:
+                  billing_period: billing_period
+                  features:
+                    - features
+                    - features
+                  price_display:
+                    show_currency: true
+                    custom_text: custom_text
+                    suffix: suffix
+                  display_name: display_name
+                  limits:
+                    - unit: unit
+                      text: text
+                      value: 2.027123023002322
+                    - unit: unit
+                      text: text
+                      value: 2.027123023002322
+                usage_type: usage_type
+                currency: currency
+                interval: interval
+                id: id
+                tax_included_in_price: true
+                stripe_id: stripe_id
+              - interval_count: 7
+                amount: 2.3021358869347655
+                metadata:
+                  key: metadata
+                tiers:
+                  - flat_amount: 9
+                    up_to: ""
+                    unit_amount: 3
+                  - flat_amount: 9
+                    up_to: ""
+                    unit_amount: 3
+                meter: meter
+                billing_scheme: billing_scheme
+                tiers_mode: tiers_mode
+                default: true
+                public: true
+                ui:
+                  billing_period: billing_period
+                  features:
+                    - features
+                    - features
+                  price_display:
+                    show_currency: true
+                    custom_text: custom_text
+                    suffix: suffix
+                  display_name: display_name
+                  limits:
+                    - unit: unit
+                      text: text
+                      value: 2.027123023002322
+                    - unit: unit
+                      text: text
+                      value: 2.027123023002322
+                usage_type: usage_type
+                currency: currency
+                interval: interval
+                id: id
+                tax_included_in_price: true
+                stripe_id: stripe_id
+            type: type
+            stripe_id: stripe_id
+          - metadata:
+              key: metadata
+            ui:
+              badge: badge
+              features:
+                - features
+                - features
+              cta_text: cta_text
+              highlighted: true
+              tagline: tagline
+              display_name: display_name
+              sort_order: 4
+            name: name
+            description: description
+            id: id
+            prices:
+              - interval_count: 7
+                amount: 2.3021358869347655
+                metadata:
+                  key: metadata
+                tiers:
+                  - flat_amount: 9
+                    up_to: ""
+                    unit_amount: 3
+                  - flat_amount: 9
+                    up_to: ""
+                    unit_amount: 3
+                meter: meter
+                billing_scheme: billing_scheme
+                tiers_mode: tiers_mode
+                default: true
+                public: true
+                ui:
+                  billing_period: billing_period
+                  features:
+                    - features
+                    - features
+                  price_display:
+                    show_currency: true
+                    custom_text: custom_text
+                    suffix: suffix
+                  display_name: display_name
+                  limits:
+                    - unit: unit
+                      text: text
+                      value: 2.027123023002322
+                    - unit: unit
+                      text: text
+                      value: 2.027123023002322
+                usage_type: usage_type
+                currency: currency
+                interval: interval
+                id: id
+                tax_included_in_price: true
+                stripe_id: stripe_id
+              - interval_count: 7
+                amount: 2.3021358869347655
+                metadata:
+                  key: metadata
+                tiers:
+                  - flat_amount: 9
+                    up_to: ""
+                    unit_amount: 3
+                  - flat_amount: 9
+                    up_to: ""
+                    unit_amount: 3
+                meter: meter
+                billing_scheme: billing_scheme
+                tiers_mode: tiers_mode
+                default: true
+                public: true
+                ui:
+                  billing_period: billing_period
+                  features:
+                    - features
+                    - features
+                  price_display:
+                    show_currency: true
+                    custom_text: custom_text
+                    suffix: suffix
+                  display_name: display_name
+                  limits:
+                    - unit: unit
+                      text: text
+                      value: 2.027123023002322
+                    - unit: unit
+                      text: text
+                      value: 2.027123023002322
+                usage_type: usage_type
+                currency: currency
+                interval: interval
+                id: id
+                tax_included_in_price: true
+                stripe_id: stripe_id
+            type: type
+            stripe_id: stripe_id
+      properties:
+        $schema:
+          type: string
+        coupons:
+          items:
+            $ref: "#/components/schemas/Coupon"
+          nullable: true
+          type: array
+        meters:
+          items:
+            $ref: "#/components/schemas/Meter"
+          nullable: true
+          type: array
+        products:
+          items:
+            $ref: "#/components/schemas/Product"
+          nullable: true
+          type: array
+        promotion_codes:
+          items:
+            $ref: "#/components/schemas/PromotionCode"
+          nullable: true
+          type: array
+        version:
+          type: string
+        webhooks:
+          items:
+            $ref: "#/components/schemas/WebhookEndpointConfig"
+          nullable: true
+          type: array
+      required:
+        - products
+        - version
     StripeConfigResponse:
       additionalProperties: false
       example:

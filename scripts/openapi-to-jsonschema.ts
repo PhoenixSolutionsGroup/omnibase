@@ -69,6 +69,11 @@ for (const name of referenced) {
 }
 
 const root = transform(schemas[ROOT_SCHEMA]) as Schema;
+const rootRequired = Array.isArray(root.required)
+	? (root.required as string[]).filter(
+			(key) => key !== "version" && key !== "products",
+		)
+	: undefined;
 
 const jsonSchema = {
 	$schema: "http://json-schema.org/draft-07/schema#",
@@ -76,7 +81,7 @@ const jsonSchema = {
 	title: "Stripe Configuration Schema",
 	description: "Schema for Stripe product and pricing configuration",
 	type: root.type,
-	required: root.required,
+	required: rootRequired && rootRequired.length > 0 ? rootRequired : undefined,
 	properties: root.properties,
 	definitions,
 };

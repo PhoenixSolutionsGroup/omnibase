@@ -110,6 +110,7 @@ export * from "./SessionAuthenticationMethod";
 export * from "./SessionDevice";
 export * from "./SessionResponse";
 export * from "./StatusResult";
+export * from "./StripeConfigRequest";
 export * from "./StripeConfigResponse";
 export * from "./StripeConfiguration";
 export * from "./StripeConfigurationWithIDs";

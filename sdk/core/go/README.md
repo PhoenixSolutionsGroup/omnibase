@@ -257,6 +257,7 @@ All URIs are relative to _https://api.omnibase.tech_
 - [SessionDevice](docs/SessionDevice.md)
 - [SessionResponse](docs/SessionResponse.md)
 - [StatusResult](docs/StatusResult.md)
+- [StripeConfigRequest](docs/StripeConfigRequest.md)
 - [StripeConfigResponse](docs/StripeConfigResponse.md)
 - [StripeConfiguration](docs/StripeConfiguration.md)
 - [StripeConfigurationWithIDs](docs/StripeConfigurationWithIDs.md)

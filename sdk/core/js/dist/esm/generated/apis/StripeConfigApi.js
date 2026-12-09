@@ -211,10 +211,10 @@ class StripeConfigApi extends runtime.BaseAPI {
 	 */
 	getStripeConfigStatusRaw(requestParameters, initOverrides) {
 		return __awaiter(this, void 0, void 0, function* () {
-			if (requestParameters["body"] == null) {
+			if (requestParameters["stripeConfigRequest"] == null) {
 				throw new runtime.RequiredError(
-					"body",
-					'Required parameter "body" was null or undefined when calling getStripeConfigStatus().',
+					"stripeConfigRequest",
+					'Required parameter "stripeConfigRequest" was null or undefined when calling getStripeConfigStatus().',
 				);
 			}
 			const queryParameters = {};
@@ -231,7 +231,9 @@ class StripeConfigApi extends runtime.BaseAPI {
 					method: "POST",
 					headers: headerParameters,
 					query: queryParameters,
-					body: requestParameters["body"],
+					body: (0, index_1.StripeConfigRequestToJSON)(
+						requestParameters["stripeConfigRequest"],
+					),
 				},
 				initOverrides,
 			);
@@ -292,10 +294,10 @@ class StripeConfigApi extends runtime.BaseAPI {
 	 */
 	updateStripeConfigRaw(requestParameters, initOverrides) {
 		return __awaiter(this, void 0, void 0, function* () {
-			if (requestParameters["body"] == null) {
+			if (requestParameters["stripeConfigRequest"] == null) {
 				throw new runtime.RequiredError(
-					"body",
-					'Required parameter "body" was null or undefined when calling updateStripeConfig().',
+					"stripeConfigRequest",
+					'Required parameter "stripeConfigRequest" was null or undefined when calling updateStripeConfig().',
 				);
 			}
 			const queryParameters = {};
@@ -312,7 +314,9 @@ class StripeConfigApi extends runtime.BaseAPI {
 					method: "POST",
 					headers: headerParameters,
 					query: queryParameters,
-					body: requestParameters["body"],
+					body: (0, index_1.StripeConfigRequestToJSON)(
+						requestParameters["stripeConfigRequest"],
+					),
 				},
 				initOverrides,
 			);
@@ -338,10 +342,10 @@ class StripeConfigApi extends runtime.BaseAPI {
 	 */
 	validateStripeConfigRaw(requestParameters, initOverrides) {
 		return __awaiter(this, void 0, void 0, function* () {
-			if (requestParameters["body"] == null) {
+			if (requestParameters["stripeConfigRequest"] == null) {
 				throw new runtime.RequiredError(
-					"body",
-					'Required parameter "body" was null or undefined when calling validateStripeConfig().',
+					"stripeConfigRequest",
+					'Required parameter "stripeConfigRequest" was null or undefined when calling validateStripeConfig().',
 				);
 			}
 			const queryParameters = {};
@@ -358,7 +362,9 @@ class StripeConfigApi extends runtime.BaseAPI {
 					method: "POST",
 					headers: headerParameters,
 					query: queryParameters,
-					body: requestParameters["body"],
+					body: (0, index_1.StripeConfigRequestToJSON)(
+						requestParameters["stripeConfigRequest"],
+					),
 				},
 				initOverrides,
 			);

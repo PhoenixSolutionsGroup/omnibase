@@ -144,6 +144,7 @@ __exportStar(require("./SessionAuthenticationMethod"), exports);
 __exportStar(require("./SessionDevice"), exports);
 __exportStar(require("./SessionResponse"), exports);
 __exportStar(require("./StatusResult"), exports);
+__exportStar(require("./StripeConfigRequest"), exports);
 __exportStar(require("./StripeConfigResponse"), exports);
 __exportStar(require("./StripeConfiguration"), exports);
 __exportStar(require("./StripeConfigurationWithIDs"), exports);

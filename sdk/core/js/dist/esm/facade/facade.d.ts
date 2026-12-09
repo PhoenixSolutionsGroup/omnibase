@@ -267,22 +267,24 @@ export interface StripeConfigNamespace {
 		opts?: RequestOptions,
 	): ReturnType<StripeConfigApi["getStripeConfigHistory"]>;
 	getStripeConfigStatus(
-		request: NonNullable<
+		body: NonNullable<
 			Parameters<StripeConfigApi["getStripeConfigStatus"]>[0]
-		>,
+		>["stripeConfigRequest"],
 		opts?: RequestOptions,
 	): ReturnType<StripeConfigApi["getStripeConfigStatus"]>;
 	pullStripeConfig(
 		opts?: RequestOptions,
 	): ReturnType<StripeConfigApi["pullStripeConfig"]>;
 	updateStripeConfig(
-		request: NonNullable<Parameters<StripeConfigApi["updateStripeConfig"]>[0]>,
+		body: NonNullable<
+			Parameters<StripeConfigApi["updateStripeConfig"]>[0]
+		>["stripeConfigRequest"],
 		opts?: RequestOptions,
 	): ReturnType<StripeConfigApi["updateStripeConfig"]>;
 	validateStripeConfig(
-		request: NonNullable<
+		body: NonNullable<
 			Parameters<StripeConfigApi["validateStripeConfig"]>[0]
-		>,
+		>["stripeConfigRequest"],
 		opts?: RequestOptions,
 	): ReturnType<StripeConfigApi["validateStripeConfig"]>;
 }

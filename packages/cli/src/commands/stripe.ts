@@ -6,10 +6,15 @@ import {
 	type ConfigStatus,
 	type ConfigStatusEntry,
 	type Configuration,
+	type Coupon,
 	type ListStripeWebhooksRow,
+	type Meter,
+	type Product,
+	type PromotionCode,
 	ResponseError,
 	StripeApi,
 	StripeConfigApi,
+	type WebhookEndpointConfig,
 } from "@omnibase/core-js";
 import type { Command } from "commander";
 import { createOmnibaseSDKConfig } from "../utils/api-client";
@@ -54,13 +59,6 @@ function findConfigFiles(dir: string): string[] {
 	}
 
 	return files.sort();
-}
-
-interface WebhookConfig {
-	id?: string;
-	url: string;
-	events: string[];
-	connect?: boolean;
 }
 
 /**
@@ -246,22 +244,13 @@ async function logConfigChanges(
 	}
 }
 
-interface StripeIdRecord {
-	id: string;
-	[key: string]: unknown;
-}
-
-interface StripeProduct extends StripeIdRecord {
-	prices: StripeIdRecord[];
-}
-
 interface MergedConfig {
 	version: string;
-	webhooks: WebhookConfig[];
-	meters: StripeIdRecord[];
-	products: StripeProduct[];
-	coupons: StripeIdRecord[];
-	promotion_codes: StripeIdRecord[];
+	webhooks: WebhookEndpointConfig[];
+	meters: Meter[];
+	products: Product[];
+	coupons: Coupon[];
+	promotionCodes: PromotionCode[];
 }
 
 function mergeConfigs(paymentsDir: string): MergedConfig {
@@ -271,7 +260,7 @@ function mergeConfigs(paymentsDir: string): MergedConfig {
 		meters: [],
 		products: [],
 		coupons: [],
-		promotion_codes: [],
+		promotionCodes: [],
 	};
 
 	const configFiles = findConfigFiles(paymentsDir);
@@ -320,13 +309,13 @@ function mergeConfigs(paymentsDir: string): MergedConfig {
 
 		const promotionCodes = config.promotion_codes ?? config.promotionCodes;
 		for (const promo of promotionCodes ?? []) {
-			const existing = merged.promotion_codes.find(
+			const existing = merged.promotionCodes.find(
 				(item) => item.id === promo.id,
 			);
 			if (existing) {
 				Object.assign(existing, promo);
 			} else {
-				merged.promotion_codes.push(promo);
+				merged.promotionCodes.push(promo);
 			}
 		}
 
@@ -335,7 +324,10 @@ function mergeConfigs(paymentsDir: string): MergedConfig {
 				const existing = merged.products.find((p) => p.id === product.id);
 
 				if (existing) {
-					existing.prices.push(...product.prices);
+					existing.prices = [
+						...(existing.prices ?? []),
+						...(product.prices ?? []),
+					];
 				} else {
 					merged.products.push(product);
 				}
@@ -370,7 +362,7 @@ function expandWebhookUrls(
 
 	const rawEnv = loadRawEnv(envName);
 	const unresolved: string[] = [];
-	config.webhooks = config.webhooks.map((webhook: WebhookConfig) => {
+	config.webhooks = config.webhooks.map((webhook) => {
 		const url = expandEnvVars(webhook.url, rawEnv);
 		if (!url) {
 			unresolved.push(webhook.id ?? webhook.url);
@@ -406,7 +398,7 @@ export async function pushStripeConfig(envOverride?: string): Promise<void> {
 
 	try {
 		const response = await configApi.updateStripeConfig({
-			body: config,
+			stripeConfigRequest: config,
 		});
 
 		logger.succeed("Stripe configuration uploaded successfully");
@@ -499,7 +491,7 @@ export function addStripeCommands(program: Command): void {
 				const configApi = new StripeConfigApi(sdkConfig);
 
 				await configApi.validateStripeConfig({
-					body: config,
+					stripeConfigRequest: config,
 				});
 
 				logger.succeed("Configuration is valid!");
@@ -553,7 +545,7 @@ export function addStripeCommands(program: Command): void {
 				}
 
 				const status = await configApi.getStripeConfigStatus({
-					body: config,
+					stripeConfigRequest: config,
 				});
 
 				if (!options.json) {
@@ -616,7 +608,7 @@ export function addStripeCommands(program: Command): void {
 
 				try {
 					const response = await configApi.updateStripeConfig({
-						body: config,
+						stripeConfigRequest: config,
 					});
 
 					logger.succeed("Configuration uploaded successfully!");

@@ -140,6 +140,7 @@ docs/StatusResult.md
 docs/StorageAPI.md
 docs/StripeAPI.md
 docs/StripeConfigAPI.md
+docs/StripeConfigRequest.md
 docs/StripeConfigResponse.md
 docs/StripeConfiguration.md
 docs/StripeConfigurationWithIDs.md
@@ -281,6 +282,7 @@ model_session_authentication_method.go
 model_session_device.go
 model_session_response.go
 model_status_result.go
+model_stripe_config_request.go
 model_stripe_config_response.go
 model_stripe_configuration.go
 model_stripe_configuration_with_ids.go

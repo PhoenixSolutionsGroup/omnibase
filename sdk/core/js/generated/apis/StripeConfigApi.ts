@@ -20,6 +20,7 @@ import type {
 	ConfigResponse,
 	ConfigStatus,
 	ErrorModel,
+	StripeConfigRequest,
 	StripeConfiguration,
 } from "../models/index";
 import {
@@ -35,6 +36,8 @@ import {
 	ConfigStatusToJSON,
 	ErrorModelFromJSON,
 	ErrorModelToJSON,
+	StripeConfigRequestFromJSON,
+	StripeConfigRequestToJSON,
 	StripeConfigurationFromJSON,
 	StripeConfigurationToJSON,
 } from "../models/index";
@@ -49,15 +52,15 @@ export interface GetStripeConfigHistoryRequest {
 }
 
 export interface GetStripeConfigStatusRequest {
-	body: object;
+	stripeConfigRequest: StripeConfigRequest;
 }
 
 export interface UpdateStripeConfigRequest {
-	body: object;
+	stripeConfigRequest: StripeConfigRequest;
 }
 
 export interface ValidateStripeConfigRequest {
-	body: object;
+	stripeConfigRequest: StripeConfigRequest;
 }
 
 /**
@@ -185,10 +188,10 @@ export class StripeConfigApi extends runtime.BaseAPI {
 		requestParameters: GetStripeConfigStatusRequest,
 		initOverrides?: RequestInit | runtime.InitOverrideFunction,
 	): Promise<runtime.ApiResponse<ConfigStatus>> {
-		if (requestParameters["body"] == null) {
+		if (requestParameters["stripeConfigRequest"] == null) {
 			throw new runtime.RequiredError(
-				"body",
-				'Required parameter "body" was null or undefined when calling getStripeConfigStatus().',
+				"stripeConfigRequest",
+				'Required parameter "stripeConfigRequest" was null or undefined when calling getStripeConfigStatus().',
 			);
 		}
 
@@ -211,7 +214,9 @@ export class StripeConfigApi extends runtime.BaseAPI {
 				method: "POST",
 				headers: headerParameters,
 				query: queryParameters,
-				body: requestParameters["body"] as any,
+				body: StripeConfigRequestToJSON(
+					requestParameters["stripeConfigRequest"],
+				),
 			},
 			initOverrides,
 		);
@@ -284,10 +289,10 @@ export class StripeConfigApi extends runtime.BaseAPI {
 		requestParameters: UpdateStripeConfigRequest,
 		initOverrides?: RequestInit | runtime.InitOverrideFunction,
 	): Promise<runtime.ApiResponse<ConfigResponse>> {
-		if (requestParameters["body"] == null) {
+		if (requestParameters["stripeConfigRequest"] == null) {
 			throw new runtime.RequiredError(
-				"body",
-				'Required parameter "body" was null or undefined when calling updateStripeConfig().',
+				"stripeConfigRequest",
+				'Required parameter "stripeConfigRequest" was null or undefined when calling updateStripeConfig().',
 			);
 		}
 
@@ -310,7 +315,9 @@ export class StripeConfigApi extends runtime.BaseAPI {
 				method: "POST",
 				headers: headerParameters,
 				query: queryParameters,
-				body: requestParameters["body"] as any,
+				body: StripeConfigRequestToJSON(
+					requestParameters["stripeConfigRequest"],
+				),
 			},
 			initOverrides,
 		);
@@ -341,10 +348,10 @@ export class StripeConfigApi extends runtime.BaseAPI {
 		requestParameters: ValidateStripeConfigRequest,
 		initOverrides?: RequestInit | runtime.InitOverrideFunction,
 	): Promise<runtime.ApiResponse<string>> {
-		if (requestParameters["body"] == null) {
+		if (requestParameters["stripeConfigRequest"] == null) {
 			throw new runtime.RequiredError(
-				"body",
-				'Required parameter "body" was null or undefined when calling validateStripeConfig().',
+				"stripeConfigRequest",
+				'Required parameter "stripeConfigRequest" was null or undefined when calling validateStripeConfig().',
 			);
 		}
 
@@ -367,7 +374,9 @@ export class StripeConfigApi extends runtime.BaseAPI {
 				method: "POST",
 				headers: headerParameters,
 				query: queryParameters,
-				body: requestParameters["body"] as any,
+				body: StripeConfigRequestToJSON(
+					requestParameters["stripeConfigRequest"],
+				),
 			},
 			initOverrides,
 		);

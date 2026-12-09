@@ -13,7 +13,7 @@ import (
 var GetConfigStatusError = errors.New("Failed to get stripe config status")
 
 type GetConfigStatusInput struct {
-	Body stripe_config.ConfigData
+	Body StripeConfigBody
 }
 
 type GetConfigStatusOutput struct {
@@ -21,7 +21,9 @@ type GetConfigStatusOutput struct {
 }
 
 func (h *Handler) GetConfigStatus(ctx context.Context, in *GetConfigStatusInput) (*GetConfigStatusOutput, error) {
-	parsed, err := h.stripeConfig.ParseAndValidate(in.Body)
+	parsed, err := h.stripeConfig.ParseAndValidate(
+		stripe_config.ConfigData(in.Body),
+	)
 	if err != nil {
 		return nil, huma.Error400BadRequest(err.Error())
 	}

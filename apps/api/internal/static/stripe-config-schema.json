@@ -4,7 +4,6 @@
 	"title": "Stripe Configuration Schema",
 	"description": "Schema for Stripe product and pricing configuration",
 	"type": "object",
-	"required": ["version", "products"],
 	"properties": {
 		"coupons": {
 			"items": {

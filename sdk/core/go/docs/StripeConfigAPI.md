@@ -30,7 +30,7 @@ import (
 )
 
 func main() {
-	archiveAllInputBody := *openapiclient.NewArchiveAllInputBody() // ArchiveAllInputBody | 
+	archiveAllInputBody := *openapiclient.NewArchiveAllInputBody() // ArchiveAllInputBody |
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -135,7 +135,7 @@ Other parameters are passed through a pointer to a apiGetStripeConfigHistoryRequ
 
 ## GetStripeConfigStatus
 
-> ConfigStatus GetStripeConfigStatus(ctx).Body(body).Execute()
+> ConfigStatus GetStripeConfigStatus(ctx).StripeConfigRequest(stripeConfigRequest).Execute()
 
 Get Stripe config status
 
@@ -152,11 +152,11 @@ import (
 )
 
 func main() {
-	body := map[string]interface{}{ ... } // map[string]interface{} | 
+	stripeConfigRequest := *openapiclient.NewStripeConfigRequest([]openapiclient.Product{*openapiclient.NewProduct("Id_example", "Name_example", []openapiclient.Price{*openapiclient.NewPrice("Currency_example", "Id_example")})}, "Version_example") // StripeConfigRequest |
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StripeConfigAPI.GetStripeConfigStatus(context.Background()).Body(body).Execute()
+	resp, r, err := apiClient.StripeConfigAPI.GetStripeConfigStatus(context.Background()).StripeConfigRequest(stripeConfigRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `StripeConfigAPI.GetStripeConfigStatus``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -172,9 +172,9 @@ func main() {
 
 Other parameters are passed through a pointer to a apiGetStripeConfigStatusRequest struct via the builder pattern
 
-| Name     | Type                       | Description | Notes |
-| -------- | -------------------------- | ----------- | ----- |
-| **body** | **map[string]interface{}** |             |
+| Name                    | Type                                              | Description | Notes |
+| ----------------------- | ------------------------------------------------- | ----------- | ----- |
+| **stripeConfigRequest** | [**StripeConfigRequest**](StripeConfigRequest.md) |             |
 
 ### Return type
 
@@ -252,7 +252,7 @@ Other parameters are passed through a pointer to a apiPullStripeConfigRequest st
 
 ## UpdateStripeConfig
 
-> ConfigResponse UpdateStripeConfig(ctx).Body(body).Execute()
+> ConfigResponse UpdateStripeConfig(ctx).StripeConfigRequest(stripeConfigRequest).Execute()
 
 Update Stripe config
 
@@ -269,11 +269,11 @@ import (
 )
 
 func main() {
-	body := map[string]interface{}{ ... } // map[string]interface{} | 
+	stripeConfigRequest := *openapiclient.NewStripeConfigRequest([]openapiclient.Product{*openapiclient.NewProduct("Id_example", "Name_example", []openapiclient.Price{*openapiclient.NewPrice("Currency_example", "Id_example")})}, "Version_example") // StripeConfigRequest |
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StripeConfigAPI.UpdateStripeConfig(context.Background()).Body(body).Execute()
+	resp, r, err := apiClient.StripeConfigAPI.UpdateStripeConfig(context.Background()).StripeConfigRequest(stripeConfigRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `StripeConfigAPI.UpdateStripeConfig``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -289,9 +289,9 @@ func main() {
 
 Other parameters are passed through a pointer to a apiUpdateStripeConfigRequest struct via the builder pattern
 
-| Name     | Type                       | Description | Notes |
-| -------- | -------------------------- | ----------- | ----- |
-| **body** | **map[string]interface{}** |             |
+| Name                    | Type                                              | Description | Notes |
+| ----------------------- | ------------------------------------------------- | ----------- | ----- |
+| **stripeConfigRequest** | [**StripeConfigRequest**](StripeConfigRequest.md) |             |
 
 ### Return type
 
@@ -312,7 +312,7 @@ Other parameters are passed through a pointer to a apiUpdateStripeConfigRequest 
 
 ## ValidateStripeConfig
 
-> string ValidateStripeConfig(ctx).Body(body).Execute()
+> string ValidateStripeConfig(ctx).StripeConfigRequest(stripeConfigRequest).Execute()
 
 Validate Stripe config
 
@@ -329,11 +329,11 @@ import (
 )
 
 func main() {
-	body := map[string]interface{}{ ... } // map[string]interface{} | 
+	stripeConfigRequest := *openapiclient.NewStripeConfigRequest([]openapiclient.Product{*openapiclient.NewProduct("Id_example", "Name_example", []openapiclient.Price{*openapiclient.NewPrice("Currency_example", "Id_example")})}, "Version_example") // StripeConfigRequest |
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StripeConfigAPI.ValidateStripeConfig(context.Background()).Body(body).Execute()
+	resp, r, err := apiClient.StripeConfigAPI.ValidateStripeConfig(context.Background()).StripeConfigRequest(stripeConfigRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `StripeConfigAPI.ValidateStripeConfig``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -349,9 +349,9 @@ func main() {
 
 Other parameters are passed through a pointer to a apiValidateStripeConfigRequest struct via the builder pattern
 
-| Name     | Type                       | Description | Notes |
-| -------- | -------------------------- | ----------- | ----- |
-| **body** | **map[string]interface{}** |             |
+| Name                    | Type                                              | Description | Notes |
+| ----------------------- | ------------------------------------------------- | ----------- | ----- |
+| **stripeConfigRequest** | [**StripeConfigRequest**](StripeConfigRequest.md) |             |
 
 ### Return type
 

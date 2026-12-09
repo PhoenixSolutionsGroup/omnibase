@@ -123,13 +123,16 @@ function createStripeConfig(configuration) {
 			),
 		getStripeConfigHistory: (params, opts) =>
 			stripeConfigApi.getStripeConfigHistory(params, opts),
-		getStripeConfigStatus: (request, opts) =>
-			stripeConfigApi.getStripeConfigStatus(request, opts),
+		getStripeConfigStatus: (body, opts) =>
+			stripeConfigApi.getStripeConfigStatus(
+				{ stripeConfigRequest: body },
+				opts,
+			),
 		pullStripeConfig: (opts) => stripeConfigApi.pullStripeConfig(opts),
-		updateStripeConfig: (request, opts) =>
-			stripeConfigApi.updateStripeConfig(request, opts),
-		validateStripeConfig: (request, opts) =>
-			stripeConfigApi.validateStripeConfig(request, opts),
+		updateStripeConfig: (body, opts) =>
+			stripeConfigApi.updateStripeConfig({ stripeConfigRequest: body }, opts),
+		validateStripeConfig: (body, opts) =>
+			stripeConfigApi.validateStripeConfig({ stripeConfigRequest: body }, opts),
 	};
 }
 function createStripe(configuration) {
