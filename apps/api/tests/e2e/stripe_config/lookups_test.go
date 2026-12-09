@@ -21,13 +21,13 @@ func TestStripeConfigLookups(t *testing.T) {
 	t.Cleanup(func() { archiveAll(t, sb.Client) })
 
 	t.Run("get_price_by_id_happy", func(t *testing.T) {
-		out, resp, err := sb.Client.StripeAPI.GetPriceByID(helpers.Ctx(), "price_test_base_monthly").Execute()
+		out, resp, err := sb.Client.StripeAPI.GetPriceByID(helpers.Ctx(), "test_base_monthly").Execute()
 		require.NoError(t, err)
 		require.NotNil(t, resp)
 		require.Equal(t, http.StatusOK, resp.StatusCode)
 		require.NotNil(t, out)
-		assert.Equal(t, "price_test_base_monthly", out.Price.Id)
-		assert.Equal(t, "prod_test_enterprise_base", out.Product.Id)
+		assert.Equal(t, "test_base_monthly", out.Price.Id)
+		assert.Equal(t, "test_enterprise_base", out.Product.Id)
 	})
 
 	t.Run("get_price_by_id_not_found", func(t *testing.T) {
@@ -38,12 +38,12 @@ func TestStripeConfigLookups(t *testing.T) {
 	})
 
 	t.Run("get_product_by_id_happy", func(t *testing.T) {
-		out, resp, err := sb.Client.StripeAPI.GetProductByID(helpers.Ctx(), "prod_test_enterprise_base").Execute()
+		out, resp, err := sb.Client.StripeAPI.GetProductByID(helpers.Ctx(), "test_enterprise_base").Execute()
 		require.NoError(t, err)
 		require.NotNil(t, resp)
 		require.Equal(t, http.StatusOK, resp.StatusCode)
 		require.NotNil(t, out)
-		assert.Equal(t, "prod_test_enterprise_base", out.Product.Id)
+		assert.Equal(t, "test_enterprise_base", out.Product.Id)
 		assert.NotEmpty(t, out.Product.Prices)
 	})
 

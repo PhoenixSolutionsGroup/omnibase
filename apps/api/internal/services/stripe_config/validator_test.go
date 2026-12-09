@@ -66,12 +66,81 @@ func TestValidator(t *testing.T) {
 			wantErr: "product ID is required",
 		},
 		{
+			name: "product id with stripe prefix rejected",
+			cfg: ConfigData{
+				"version": "1.0.0",
+				"products": []any{
+					map[string]any{
+						"id": "prod_basic", "name": "Basic",
+						"prices": []any{
+							map[string]any{"id": "p1", "currency": "usd", "amount": 100.0},
+						},
+					},
+				},
+			},
+			wantErr: "reserved Stripe ID prefix",
+		},
+		{
+			name: "price id with stripe prefix rejected",
+			cfg: ConfigData{
+				"version": "1.0.0",
+				"products": []any{
+					map[string]any{
+						"id": "product_1", "name": "Basic",
+						"prices": []any{
+							map[string]any{"id": "price_basic_monthly", "currency": "usd", "amount": 100.0},
+						},
+					},
+				},
+			},
+			wantErr: "reserved Stripe ID prefix",
+		},
+		{
+			name: "meter id with stripe prefix rejected",
+			cfg: ConfigData{
+				"version":  "1.0.0",
+				"products": []any{},
+				"meters": []any{
+					map[string]any{
+						"id": "mtr_api", "display_name": "API", "event_name": "api_call",
+						"default_aggregation": map[string]any{"formula": "sum"},
+					},
+				},
+			},
+			wantErr: "reserved Stripe ID prefix",
+		},
+		{
+			name: "coupon id with stripe prefix rejected",
+			cfg: ConfigData{
+				"version":  "1.0.0",
+				"products": []any{},
+				"coupons": []any{
+					map[string]any{"id": "promo_spring", "duration": "once", "percent_off": 10.0},
+				},
+			},
+			wantErr: "reserved Stripe ID prefix",
+		},
+		{
+			name: "promotion code id with stripe prefix rejected",
+			cfg: ConfigData{
+				"version":  "1.0.0",
+				"products": []any{},
+				"coupons": []any{
+					map[string]any{"id": "coupon_spring", "duration": "once", "percent_off": 10.0},
+				},
+				"promotion_codes": []any{
+					map[string]any{"id": "promo_spring", "code": "SPRING", "coupon": "coupon_spring"},
+				},
+			},
+			wantErr: "reserved Stripe ID prefix",
+		},
+		{
 			name: "missing product name rejected",
 			cfg: ConfigData{
 				"version": "1.0.0",
 				"products": []any{
 					map[string]any{
-						"id": "prod_1",
+						"id": "product_1",
 						"prices": []any{
 							map[string]any{"id": "p1", "currency": "usd", "amount": 100.0},
 						},
@@ -86,7 +155,7 @@ func TestValidator(t *testing.T) {
 				"version": "1.0.0",
 				"products": []any{
 					map[string]any{
-						"id":     "prod_1",
+						"id":     "product_1",
 						"name":   "Test",
 						"prices": []any{},
 					},
@@ -100,11 +169,11 @@ func TestValidator(t *testing.T) {
 				"version": "1.0.0",
 				"products": []any{
 					map[string]any{
-						"id": "prod_1", "name": "A",
+						"id": "product_1", "name": "A",
 						"prices": []any{map[string]any{"id": "p1", "currency": "usd", "amount": 100.0}},
 					},
 					map[string]any{
-						"id": "prod_1", "name": "B",
+						"id": "product_1", "name": "B",
 						"prices": []any{map[string]any{"id": "p2", "currency": "usd", "amount": 200.0}},
 					},
 				},
@@ -117,7 +186,7 @@ func TestValidator(t *testing.T) {
 				"version": "1.0.0",
 				"products": []any{
 					map[string]any{
-						"id": "prod_1", "name": "A",
+						"id": "product_1", "name": "A",
 						"prices": []any{map[string]any{"currency": "usd", "amount": 100.0}},
 					},
 				},
@@ -130,7 +199,7 @@ func TestValidator(t *testing.T) {
 				"version": "1.0.0",
 				"products": []any{
 					map[string]any{
-						"id": "prod_1", "name": "A",
+						"id": "product_1", "name": "A",
 						"prices": []any{map[string]any{"id": "p1", "currency": "usd", "amount": -50.0}},
 					},
 				},
@@ -143,7 +212,7 @@ func TestValidator(t *testing.T) {
 				"version": "1.0.0",
 				"products": []any{
 					map[string]any{
-						"id": "prod_1", "name": "A",
+						"id": "product_1", "name": "A",
 						"prices": []any{map[string]any{"id": "p1", "currency": "xyz", "amount": 100.0}},
 					},
 				},
@@ -156,7 +225,7 @@ func TestValidator(t *testing.T) {
 				"version": "1.0.0",
 				"products": []any{
 					map[string]any{
-						"id": "prod_1", "name": "A",
+						"id": "product_1", "name": "A",
 						"prices": []any{map[string]any{
 							"id": "p1", "currency": "usd", "amount": 100.0,
 							"interval": "fortnight",
@@ -172,11 +241,11 @@ func TestValidator(t *testing.T) {
 				"version": "1.0.0",
 				"products": []any{
 					map[string]any{
-						"id": "prod_1", "name": "A",
+						"id": "product_1", "name": "A",
 						"prices": []any{map[string]any{"id": "p1", "currency": "usd", "amount": 100.0}},
 					},
 					map[string]any{
-						"id": "prod_2", "name": "B",
+						"id": "product_2", "name": "B",
 						"prices": []any{map[string]any{"id": "p1", "currency": "usd", "amount": 200.0}},
 					},
 				},
@@ -189,7 +258,7 @@ func TestValidator(t *testing.T) {
 				"version": "1.0.0",
 				"products": []any{
 					map[string]any{
-						"id": "prod_1", "name": "A",
+						"id": "product_1", "name": "A",
 						"prices": []any{map[string]any{
 							"id": "p1", "currency": "usd", "amount": 100.0,
 							"billing_scheme": "tiered", "tiers_mode": "graduated",
@@ -208,7 +277,7 @@ func TestValidator(t *testing.T) {
 				"version": "1.0.0",
 				"products": []any{
 					map[string]any{
-						"id": "prod_1", "name": "A",
+						"id": "product_1", "name": "A",
 						"prices": []any{map[string]any{
 							"id": "p1", "currency": "usd",
 							"billing_scheme": "tiered",
@@ -227,7 +296,7 @@ func TestValidator(t *testing.T) {
 				"version": "1.0.0",
 				"products": []any{
 					map[string]any{
-						"id": "prod_1", "name": "A",
+						"id": "product_1", "name": "A",
 						"prices": []any{map[string]any{
 							"id": "p1", "currency": "usd",
 							"billing_scheme": "tiered", "tiers_mode": "graduated",
@@ -244,7 +313,7 @@ func TestValidator(t *testing.T) {
 				"version": "1.0.0",
 				"products": []any{
 					map[string]any{
-						"id": "prod_1", "name": "A",
+						"id": "product_1", "name": "A",
 						"prices": []any{map[string]any{
 							"id": "p1", "currency": "usd",
 							"billing_scheme": "tiered", "tiers_mode": "graduated",
@@ -263,7 +332,7 @@ func TestValidator(t *testing.T) {
 				"version": "1.0.0",
 				"products": []any{
 					map[string]any{
-						"id": "prod_1", "name": "A",
+						"id": "product_1", "name": "A",
 						"prices": []any{map[string]any{
 							"id": "p1", "currency": "usd", "amount": 100.0,
 							"billing_scheme": "per_unit", "tiers_mode": "graduated",

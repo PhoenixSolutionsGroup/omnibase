@@ -43,24 +43,24 @@ func TestManagedMetadata(t *testing.T) {
 
 func TestProductConfigHashIgnoresPresentationFields(t *testing.T) {
 	original := Product{
-		ID:          "prod_a",
+		ID:          "product_a",
 		Name:        "Product A",
 		Description: "original",
 		Prices: []Price{
-			{ID: "price_a1", Amount: 1000, Currency: "usd", Interval: "month"},
+			{ID: "plan_a1", Amount: 1000, Currency: "usd", Interval: "month"},
 		},
 		UI: &ProductUI{DisplayName: "A"},
 	}
 	changed := original
 	changed.StripeID = "prod_linked"
 	changed.UI = &ProductUI{DisplayName: "B", Tagline: "new", Highlighted: true}
-	changed.Prices = append(changed.Prices, Price{ID: "price_a2", Amount: 2000, Currency: "usd"})
+	changed.Prices = append(changed.Prices, Price{ID: "plan_a2", Amount: 2000, Currency: "usd"})
 
 	require.Equal(t, productConfigHash(original), productConfigHash(changed))
 }
 
 func TestProductConfigHashTracksStripeFields(t *testing.T) {
-	original := Product{ID: "prod_a", Name: "Product A", Description: "original"}
+	original := Product{ID: "product_a", Name: "Product A", Description: "original"}
 
 	nameChanged := original
 	nameChanged.Name = "Product A renamed"
@@ -78,7 +78,7 @@ func TestProductConfigHashTracksStripeFields(t *testing.T) {
 func TestPriceConfigHashIgnoresPresentationFields(t *testing.T) {
 	public := true
 	original := Price{
-		ID:                 "price_a1",
+		ID:                 "plan_a1",
 		Amount:             1000,
 		Currency:           "usd",
 		Interval:           "month",
@@ -94,7 +94,7 @@ func TestPriceConfigHashIgnoresPresentationFields(t *testing.T) {
 }
 
 func TestPriceConfigHashTracksStripeFields(t *testing.T) {
-	original := Price{ID: "price_a1", Amount: 1000, Currency: "usd", Interval: "month"}
+	original := Price{ID: "plan_a1", Amount: 1000, Currency: "usd", Interval: "month"}
 
 	amountChanged := original
 	amountChanged.Amount = 2000
@@ -274,7 +274,7 @@ func TestPullStripsManagedMetadata(t *testing.T) {
 			Code: "SAVE10",
 			Metadata: map[string]string{
 				"campaign":          "launch",
-				MetadataKeyConfigID: "promo_a",
+				MetadataKeyConfigID: "promotion_a",
 				MetadataKeyManaged:  MetadataManagedValue,
 				MetadataKeyHash:     "abc",
 			},
@@ -337,11 +337,11 @@ func base() StripeConfiguration {
 	return StripeConfiguration{
 		Version: "1.0.0",
 		Products: []Product{{
-			ID:          "prod_a",
+			ID:          "product_a",
 			Name:        "Product A",
 			Description: "original",
 			Prices: []Price{{
-				ID:       "price_a1",
+				ID:       "plan_a1",
 				Amount:   1000,
 				Currency: "usd",
 				Interval: "month",
@@ -352,13 +352,13 @@ func base() StripeConfiguration {
 
 func TestConfigHashesCanonicalizeStripeDefaults(t *testing.T) {
 	t.Run("product type defaults to service", func(t *testing.T) {
-		require.Equal(t, productConfigHash(Product{ID: "prod_a", Name: "A"}), productConfigHash(Product{ID: "prod_a", Name: "A", Type: "service"}))
+		require.Equal(t, productConfigHash(Product{ID: "product_a", Name: "A"}), productConfigHash(Product{ID: "product_a", Name: "A", Type: "service"}))
 	})
 
 	t.Run("price defaults match explicit stripe defaults", func(t *testing.T) {
-		implicit := Price{ID: "price_a", Amount: 1000, Currency: "usd", Interval: "month"}
+		implicit := Price{ID: "plan_a", Amount: 1000, Currency: "usd", Interval: "month"}
 		explicit := Price{
-			ID:            "price_a",
+			ID:            "plan_a",
 			Amount:        1000,
 			Currency:      "usd",
 			Interval:      "month",
@@ -391,9 +391,9 @@ func TestConfigHashesCanonicalizeStripeDefaults(t *testing.T) {
 	})
 
 	t.Run("promotion code defaults match explicit values", func(t *testing.T) {
-		implicit := PromotionCode{ID: "promo_a", Code: "SAVE", Coupon: "coupon_a"}
+		implicit := PromotionCode{ID: "promotion_a", Code: "SAVE", Coupon: "coupon_a"}
 		explicit := PromotionCode{
-			ID:                   "promo_a",
+			ID:                   "promotion_a",
 			Code:                 "SAVE",
 			Coupon:               "coupon_a",
 			Active:               boolPointer(true),
