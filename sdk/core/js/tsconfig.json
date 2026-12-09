@@ -6,7 +6,8 @@
 		"moduleResolution": "node16",
 		"outDir": "dist",
 		"typeRoots": ["node_modules/@types"],
-		"rootDir": "./src"
+		"rootDir": "."
 	},
+	"include": ["index.ts", "facade/**/*.ts", "generated/**/*.ts"],
 	"exclude": ["dist", "node_modules"]
 }
