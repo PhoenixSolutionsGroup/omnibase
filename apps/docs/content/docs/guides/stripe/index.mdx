@@ -254,6 +254,65 @@ console.log('Checkout URL:', checkout.url);
 </Step>
 </Steps>
 
+## Using the Official Stripe SDKs
+
+OmniBase exposes a Stripe-compatible proxy at `/stripe`. Point an official Stripe SDK at that base URL and use your OmniBase API service key as the Stripe API key:
+
+```text
+https://your-omnibase-api/stripe/v1/...
+```
+
+The proxy accepts `Authorization: Bearer <OMNIBASE_API_SERVICE_KEY>` and still accepts `X-Service-Key` for existing clients.
+
+For tenant-scoped calls, pass the OmniBase tenant UUID as the Stripe `customer` value:
+
+```go
+session, err := client.V1CheckoutSessions.Create(ctx, &stripe.CheckoutSessionCreateParams{
+    Customer: stripe.String(tenantID.String()),
+    Mode:     stripe.String(string(stripe.CheckoutSessionModeSubscription)),
+    LineItems: []*stripe.CheckoutSessionCreateLineItemParams{
+        {Price: stripe.String("pro_monthly"), Quantity: stripe.Int64(1)},
+    },
+    SuccessURL: stripe.String("https://example.com/success"),
+    CancelURL:  stripe.String("https://example.com/cancel"),
+})
+```
+
+The proxy resolves the tenant, creates the tenant's Stripe customer if needed, and forwards the real `cus_...` value. Requests without a `customer` value are forwarded unchanged, and passing an existing `cus_...` value passes through. The `Omnibase-Resolved-Ids` response header lists the IDs the proxy resolved.
+
+### Go
+
+```go
+backends := stripe.NewBackendsWithConfig(&stripe.BackendConfig{
+    URL: stripe.String("https://your-omnibase-api/stripe"),
+})
+client := stripe.NewClient(os.Getenv("OMNIBASE_API_SERVICE_KEY"), stripe.WithBackends(backends))
+```
+
+### Node
+
+`stripe-node` does not accept a path in `host`, so set the path explicitly. `basePath` is a private field today:
+
+```ts
+import Stripe from "stripe";
+
+const stripe = new Stripe(process.env.OMNIBASE_API_SERVICE_KEY!, {
+  host: "your-omnibase-api",
+});
+
+(stripe as any)._setApiField("basePath", "/stripe/v1/");
+
+await stripe.checkout.sessions.create({
+  customer: tenantId,
+  mode: "subscription",
+  line_items: [{ price: "pro_monthly", quantity: 1 }],
+  success_url: "https://example.com/success",
+  cancel_url: "https://example.com/cancel",
+});
+```
+
+If you do not want to rely on `basePath`, configure a custom `httpClient` that prefixes requests with `/stripe`. The SDK still sends `Authorization`; the custom client only needs to rewrite the path. The OmniBase service key is a server-side credential; do not ship it to browsers or mobile apps.
+
 ## Architecture Overview
 
 ```

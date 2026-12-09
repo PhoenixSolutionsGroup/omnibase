@@ -64,7 +64,7 @@ func SetUpStripeRoutes(group *gin.RouterGroup, root *gin.RouterGroup, api huma.A
 			Billing:       billingSvc,
 		})
 		proxyHandler := stripeProxyHandlers.New(proxyService)
-		root.Any("/stripe/*path", d.Auth.RequireAuth(authn.AuthServiceKey), proxyHandler.Proxy)
+		root.Any("/stripe/*path", d.Auth.RequireServiceKeyOrBearer(), proxyHandler.Proxy)
 	}
 
 	register(api, d.Auth, huma.Operation{

@@ -43,6 +43,28 @@ func runRequireAuth(t *testing.T, allowed authn.AuthMethod, headers map[string]s
 	return runRequireAuthWith(t, &AuthMiddleware{APIServiceKey: testServiceKey}, allowed, headers)
 }
 
+func runMiddlewareWith(t *testing.T, middleware gin.HandlerFunc, headers map[string]string) (int, *authn.Principal) {
+	t.Helper()
+	gin.SetMode(gin.TestMode)
+
+	r := gin.New()
+
+	var principal *authn.Principal
+	r.GET("/", middleware, func(c *gin.Context) {
+		principal, _ = authn.Get(c)
+		c.Status(http.StatusNoContent)
+	})
+
+	req := httptest.NewRequest(http.MethodGet, "/", nil)
+	for key, value := range headers {
+		req.Header.Set(key, value)
+	}
+	recorder := httptest.NewRecorder()
+	r.ServeHTTP(recorder, req)
+
+	return recorder.Code, principal
+}
+
 func TestRequireAuth_ServiceKey(t *testing.T) {
 	t.Run("allowed and credential present", func(t *testing.T) {
 		code, principal := runRequireAuth(t, authn.AuthServiceKey, map[string]string{"X-Service-Key": testServiceKey})
@@ -75,6 +97,64 @@ func TestRequireAuth_InvalidServiceKey(t *testing.T) {
 	code, principal := runRequireAuth(t, authn.AuthServiceKey, map[string]string{"X-Service-Key": "wrong"})
 	assert.Equal(t, http.StatusUnauthorized, code)
 	assert.Nil(t, principal)
+}
+
+func TestRequireServiceKeyOrBearer(t *testing.T) {
+	middleware := &AuthMiddleware{APIServiceKey: testServiceKey}
+
+	t.Run("accepts bearer token", func(t *testing.T) {
+		code, principal := runMiddlewareWith(t, middleware.RequireServiceKeyOrBearer(), map[string]string{
+			"Authorization": "Bearer " + testServiceKey,
+		})
+		assert.Equal(t, http.StatusNoContent, code)
+		if assert.NotNil(t, principal) {
+			assert.Equal(t, authn.AuthServiceKey, principal.Method)
+		}
+	})
+
+	t.Run("accepts case-insensitive scheme", func(t *testing.T) {
+		code, principal := runMiddlewareWith(t, middleware.RequireServiceKeyOrBearer(), map[string]string{
+			"Authorization": "bearer " + testServiceKey,
+		})
+		assert.Equal(t, http.StatusNoContent, code)
+		assert.NotNil(t, principal)
+	})
+
+	t.Run("rejects invalid bearer token", func(t *testing.T) {
+		code, principal := runMiddlewareWith(t, middleware.RequireServiceKeyOrBearer(), map[string]string{
+			"Authorization": "Bearer wrong",
+		})
+		assert.Equal(t, http.StatusUnauthorized, code)
+		assert.Nil(t, principal)
+	})
+
+	t.Run("keeps tenant header", func(t *testing.T) {
+		tenantID := uuid.New()
+		code, principal := runMiddlewareWith(t, middleware.RequireServiceKeyOrBearer(), map[string]string{
+			"Authorization": "Bearer " + testServiceKey,
+			"X-Tenant-Id":   tenantID.String(),
+		})
+		assert.Equal(t, http.StatusNoContent, code)
+		if assert.NotNil(t, principal) {
+			assert.Equal(t, tenantID, principal.TenantID)
+		}
+	})
+
+	t.Run("service key header still works", func(t *testing.T) {
+		code, principal := runMiddlewareWith(t, middleware.RequireServiceKeyOrBearer(), map[string]string{
+			"X-Service-Key": testServiceKey,
+		})
+		assert.Equal(t, http.StatusNoContent, code)
+		assert.NotNil(t, principal)
+	})
+
+	t.Run("default service-key middleware rejects bearer", func(t *testing.T) {
+		code, principal := runRequireAuth(t, authn.AuthServiceKey, map[string]string{
+			"Authorization": "Bearer " + testServiceKey,
+		})
+		assert.Equal(t, http.StatusUnauthorized, code)
+		assert.Nil(t, principal)
+	})
 }
 
 func TestRequireAuth_ServiceKeyHeaders(t *testing.T) {

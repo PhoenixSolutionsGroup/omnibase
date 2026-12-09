@@ -80,21 +80,33 @@ func (m *AuthMiddleware) validateSessionWithToken(ctx context.Context, sessionTo
 
 func (m *AuthMiddleware) RequireAuth(allowed authn.AuthMethod) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		m.authenticate(c, allowed, false)
+		m.authenticate(c, allowed, false, false)
+	}
+}
+
+func (m *AuthMiddleware) RequireServiceKeyOrBearer() gin.HandlerFunc {
+	return func(c *gin.Context) {
+		m.authenticate(c, authn.AuthServiceKey, false, true)
 	}
 }
 
 func (m *AuthMiddleware) OptionalAuth(allowed authn.AuthMethod) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		m.authenticate(c, allowed, true)
+		m.authenticate(c, allowed, true, false)
 	}
 }
 
-func (m *AuthMiddleware) authenticate(c *gin.Context, allowed authn.AuthMethod, optional bool) {
+func (m *AuthMiddleware) authenticate(c *gin.Context, allowed authn.AuthMethod, optional, bearerServiceKey bool) {
 	if allowed&authn.AuthServiceKey != 0 {
 		if serviceKey := c.GetHeader("X-Service-Key"); serviceKey != "" {
 			m.authenticateServiceKey(c, serviceKey)
 			return
+		}
+		if bearerServiceKey {
+			if serviceKey, ok := bearerToken(c.Request); ok {
+				m.authenticateServiceKey(c, serviceKey)
+				return
+			}
 		}
 	}
 
@@ -225,6 +237,22 @@ func (m *AuthMiddleware) isTenantMember(ctx context.Context, userID, tenantID uu
 		Where("user_id = ? AND tenant_id = ? AND is_active = true", userID, tenantID).
 		Count(&count).Error
 	return count > 0, err
+}
+
+func bearerToken(r *http.Request) (string, bool) {
+	header := strings.TrimSpace(r.Header.Get("Authorization"))
+	if header == "" {
+		return "", false
+	}
+	scheme, token, ok := strings.Cut(header, " ")
+	if !ok || !strings.EqualFold(scheme, "Bearer") {
+		return "", false
+	}
+	token = strings.TrimSpace(token)
+	if token == "" {
+		return "", false
+	}
+	return token, true
 }
 
 func sessionTokenFromRequest(r *http.Request) string {
