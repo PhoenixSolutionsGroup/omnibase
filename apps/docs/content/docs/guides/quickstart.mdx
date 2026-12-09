@@ -52,10 +52,12 @@ my-app/
 └── omnibase/
     ├── omnibase.toml        # Project config: deployments, auth, versions
     ├── .env.local           # Local env vars & secrets (gitignored)
-    ├── db/                  # Database migrations + RLS policies
-    ├── email/               # HTML email templates
-    ├── permissions/         # RBAC permission namespaces
-    └── stripe/              # Stripe product/price config (*.config.json)
+    ├── auth/                # Kratos identity schema + OIDC mappers
+    ├── db/                  # Prisma schema + RLS policies
+    ├── email/               # Kratos courier + HTML email templates
+    ├── permissions/         # RBAC namespaces
+    ├── stripe/              # Stripe product/price config (*.config.json)
+    └── workers/             # Sample worker for `omnibase start`
 ```
 
 <Callout type="info">
@@ -143,7 +145,7 @@ Wait for the health check to pass:
 
 ```bash
 curl http://localhost:8080/health/ready
-# {"status":"ready","ready":true,"services":{"database":"ok","auth":"ok","permissions":"ok","postgrest":"ok","storage":"ok"}}
+# {"status":"ready","ready":true,"services":{"database":{"ready":true,"latency_ms":3},"auth":{"ready":true,"latency_ms":9},"permissions":{"ready":true,"latency_ms":7},"postgrest":{"ready":true,"latency_ms":5},"storage":{"ready":true,"latency_ms":12}}}
 ```
 
 <Cards>
@@ -197,41 +199,45 @@ bun add @omnibase/core-js
 Create a user and tenant programmatically:
 
 ```typescript
-import { Configuration, AuthApi, TenantsApi } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/core-js';
 
-const config = new Configuration({
-  basePath: 'http://localhost:8080',
-  apiKey: (name) => (name === 'X-Service-Key' ? 'VERY_SECRET_KEY' : ''), // Server-side operations
-});
+const baseConfig = {
+  basePath: process.env.OMNIBASE_API_URL ?? 'http://localhost:8080',
+  apiKey: (name: string) =>
+    name === 'X-Service-Key' ? process.env.OMNIBASE_SERVICE_KEY! : '',
+};
+
+const admin = createClient(new Configuration(baseConfig));
 
 // Create a user
-const authApi = new AuthApi(config);
-const user = await authApi.createUser({
-  createUserRequest: {
-    email: 'admin@example.com',
-    password: 'secure-password-123',
-    name: { first: 'Admin', last: 'User' },
-  },
+const user = await admin.auth.createUser({
+  email: 'admin@example.com',
+  password: 'secure-password-123',
+  name: { first: 'Admin', last: 'User' },
 });
 
 console.log('User created:', user.id);
 
+// The service key needs X-User-Id to act on behalf of the user.
+const forUser = createClient(
+  new Configuration({
+    ...baseConfig,
+    headers: { 'X-User-Id': user.id },
+  }),
+);
+
 // Create a tenant (organization). The creator becomes the tenant owner.
-const tenantsApi = new TenantsApi(config);
-const { tenant, token } = await tenantsApi.createTenant({
-  createTenantRequest: {
-    name: 'Acme Corporation',
-    billingEmail: 'billing@acme.com',
-  },
+const { tenant } = await forUser.tenants.createTenant({
+  name: 'Acme Corporation',
+  billingEmail: 'billing@acme.com',
 });
 
 console.log('Tenant created:', tenant.id);
 console.log('Stripe Customer:', tenant.stripeCustomerId);
-console.log('Tenant JWT:', token);
 ```
 
 <Callout type="info">
-When a tenant is created, Omnibase automatically creates a Stripe customer and returns a tenant-scoped JWT (`token`) you can use for subsequent requests.
+Passing `billing_email` creates a Stripe customer and returns it as `stripe_customer_id` (SDK: `stripeCustomerId`). Tenant creation returns only the tenant. Subsequent requests identify the user with `X-User-Id` (and `X-Tenant-Id` where a route requires it).
 </Callout>
 
 <Cards>
@@ -328,7 +334,7 @@ Now create a checkout session through the Stripe proxy:
 
 ```typescript
 const params = new URLSearchParams({
-  customer: tenantId,
+  customer: tenant.id,
   mode: 'subscription',
   'line_items[0][price]': 'pro_monthly',
   'line_items[0][quantity]': '1',
