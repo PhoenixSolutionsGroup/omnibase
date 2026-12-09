@@ -15,7 +15,7 @@ import (
 	"api/tests/testenv"
 )
 
-const tieredConfigPriceID = "price_test_tiered_seats_graduated"
+const tieredConfigPriceID = "test_tiered_seats_graduated"
 
 func TestTieredBillingPreview(t *testing.T) {
 	if testing.Short() {

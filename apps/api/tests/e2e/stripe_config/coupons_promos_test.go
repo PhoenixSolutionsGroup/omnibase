@@ -171,7 +171,7 @@ func TestStripeConfigCouponsAndPromos(t *testing.T) {
 		cfg := loadBase(t)
 		suffix := helpers.UniqueID()
 		couponID := "coupon_promo_" + suffix
-		promoID := "promo_" + suffix
+		promoID := "promotion_" + suffix
 		code := "SAVE" + strings.ReplaceAll(helpers.UniqueID(), "-", "")
 		cfg["coupons"] = []map[string]interface{}{
 			{
@@ -276,7 +276,7 @@ func TestStripeConfigCouponsAndPromos(t *testing.T) {
 	t.Run("delete_coupon_cascades_to_promos", func(t *testing.T) {
 		suffix := helpers.UniqueID()
 		couponID := "coupon_casc_" + suffix
-		promoID := "promo_casc_" + suffix
+		promoID := "promotion_casc_" + suffix
 		code := "CASC" + strings.ReplaceAll(helpers.UniqueID(), "-", "")
 
 		cfg := loadBase(t)

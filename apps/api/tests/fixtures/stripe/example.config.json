@@ -26,13 +26,13 @@
 	],
 	"products": [
 		{
-			"id": "prod_test_enterprise_base",
+			"id": "test_enterprise_base",
 			"name": "Enterprise Test Base Plan",
 			"description": "Base plan covering subscription + enterprise pricing flows",
 			"type": "service",
 			"prices": [
 				{
-					"id": "price_test_base_monthly",
+					"id": "test_base_monthly",
 					"public": true,
 					"amount": 10000,
 					"currency": "usd",
@@ -41,7 +41,7 @@
 					"default": true
 				},
 				{
-					"id": "price_test_base_monthly_tier1",
+					"id": "test_base_monthly_tier1",
 					"public": false,
 					"amount": 9000,
 					"currency": "usd",
@@ -49,7 +49,7 @@
 					"interval_count": 1
 				},
 				{
-					"id": "price_test_base_monthly_tier2",
+					"id": "test_base_monthly_tier2",
 					"public": false,
 					"amount": 7500,
 					"currency": "usd",
@@ -57,7 +57,7 @@
 					"interval_count": 1
 				},
 				{
-					"id": "price_test_base_monthly_acme",
+					"id": "test_base_monthly_acme",
 					"public": false,
 					"amount": 8000,
 					"currency": "usd",
@@ -67,13 +67,13 @@
 			]
 		},
 		{
-			"id": "prod_test_basic",
+			"id": "test_basic",
 			"name": "Test Basic Plan",
 			"description": "Basic test product",
 			"type": "service",
 			"prices": [
 				{
-					"id": "price_test_basic_monthly",
+					"id": "test_basic_monthly",
 					"amount": 999,
 					"currency": "usd",
 					"interval": "month",
@@ -82,13 +82,13 @@
 			]
 		},
 		{
-			"id": "prod_test_tiered_seats",
+			"id": "test_tiered_seats",
 			"name": "Tiered Seats Plan",
 			"description": "Graduated tiered licensed pricing per seat",
 			"type": "service",
 			"prices": [
 				{
-					"id": "price_test_tiered_seats_graduated",
+					"id": "test_tiered_seats_graduated",
 					"public": true,
 					"currency": "usd",
 					"interval": "month",
@@ -109,13 +109,13 @@
 			]
 		},
 		{
-			"id": "prod_test_enterprise_compute",
+			"id": "test_enterprise_compute",
 			"name": "Enterprise Test Compute",
 			"description": "Metered compute for enterprise pricing tests",
 			"type": "service",
 			"prices": [
 				{
-					"id": "price_test_compute_hourly",
+					"id": "test_compute_hourly",
 					"public": true,
 					"amount": 0.5,
 					"currency": "usd",
@@ -125,7 +125,7 @@
 					"default": true
 				},
 				{
-					"id": "price_test_compute_hourly_tier1",
+					"id": "test_compute_hourly_tier1",
 					"public": false,
 					"amount": 0.45,
 					"currency": "usd",
@@ -134,7 +134,7 @@
 					"meter": "meter_test_api_calls"
 				},
 				{
-					"id": "price_test_compute_hourly_tier2",
+					"id": "test_compute_hourly_tier2",
 					"public": false,
 					"amount": 0.375,
 					"currency": "usd",
@@ -143,7 +143,7 @@
 					"meter": "meter_test_api_calls"
 				},
 				{
-					"id": "price_test_compute_hourly_acme",
+					"id": "test_compute_hourly_acme",
 					"public": false,
 					"amount": 0.4,
 					"currency": "usd",

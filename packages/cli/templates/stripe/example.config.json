@@ -16,7 +16,7 @@
 	],
 	"products": [
 		{
-			"id": "prod_test_basic",
+			"id": "test_basic",
 			"name": "Test Basic Plan",
 			"description": "Basic test product",
 			"type": "service",
@@ -25,7 +25,7 @@
 			},
 			"prices": [
 				{
-					"id": "price_test_basic_monthly",
+					"id": "test_basic_monthly",
 					"amount": 999,
 					"currency": "usd",
 					"interval": "month",

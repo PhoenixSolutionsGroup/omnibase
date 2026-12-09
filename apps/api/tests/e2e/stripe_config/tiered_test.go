@@ -87,10 +87,10 @@ func TestStripeConfigTieredPricing(t *testing.T) {
 
 	t.Run("create_graduated_tiered_price", func(t *testing.T) {
 		suffix := strings.ReplaceAll(helpers.UniqueID(), "-", "_")
-		priceID := "price_tiered_grad_" + suffix
+		priceID := "test_tiered_grad_" + suffix
 
 		cfg := loadFixtureAsMap(t)
-		appendPriceToProduct(t, cfg, "prod_test_tiered_seats", map[string]interface{}{
+		appendPriceToProduct(t, cfg, "test_tiered_seats", map[string]interface{}{
 			"id":             priceID,
 			"public":         true,
 			"currency":       "usd",
@@ -110,7 +110,7 @@ func TestStripeConfigTieredPricing(t *testing.T) {
 			Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, resp.StatusCode)
-		assertCreatedPrice(t, out, "prod_test_tiered_seats", priceID)
+		assertCreatedPrice(t, out, "test_tiered_seats", priceID)
 
 		pr := findAdminPrice(t, sb.Client, priceID)
 		require.NotNil(t, pr.StripeId)
@@ -130,10 +130,10 @@ func TestStripeConfigTieredPricing(t *testing.T) {
 
 	t.Run("create_volume_tiered_price", func(t *testing.T) {
 		suffix := strings.ReplaceAll(helpers.UniqueID(), "-", "_")
-		priceID := "price_tiered_vol_" + suffix
+		priceID := "test_tiered_vol_" + suffix
 
 		cfg := loadFixtureAsMap(t)
-		appendPriceToProduct(t, cfg, "prod_test_tiered_seats", map[string]interface{}{
+		appendPriceToProduct(t, cfg, "test_tiered_seats", map[string]interface{}{
 			"id":             priceID,
 			"public":         true,
 			"currency":       "usd",
@@ -153,7 +153,7 @@ func TestStripeConfigTieredPricing(t *testing.T) {
 			Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, resp.StatusCode)
-		assertCreatedPrice(t, out, "prod_test_tiered_seats", priceID)
+		assertCreatedPrice(t, out, "test_tiered_seats", priceID)
 
 		pr := findAdminPrice(t, sb.Client, priceID)
 		require.NotNil(t, pr.StripeId)
@@ -167,10 +167,10 @@ func TestStripeConfigTieredPricing(t *testing.T) {
 
 	t.Run("tiers_include_infinity_tier", func(t *testing.T) {
 		suffix := strings.ReplaceAll(helpers.UniqueID(), "-", "_")
-		priceID := "price_tiered_inf_" + suffix
+		priceID := "test_tiered_inf_" + suffix
 
 		cfg := loadFixtureAsMap(t)
-		appendPriceToProduct(t, cfg, "prod_test_tiered_seats", map[string]interface{}{
+		appendPriceToProduct(t, cfg, "test_tiered_seats", map[string]interface{}{
 			"id":             priceID,
 			"public":         true,
 			"currency":       "usd",

@@ -94,7 +94,7 @@ func TestStripeConfigMeters(t *testing.T) {
 		var found bool
 		for _, p := range adm.Config.Products {
 			for _, pr := range p.Prices {
-				if pr.Id != "price_test_compute_hourly" {
+				if pr.Id != "test_compute_hourly" {
 					continue
 				}
 				found = true
@@ -104,7 +104,7 @@ func TestStripeConfigMeters(t *testing.T) {
 				assert.Equal(t, "meter_test_api_calls", *pr.Meter)
 			}
 		}
-		assert.True(t, found, "price_test_compute_hourly should appear in admin config")
+		assert.True(t, found, "test_compute_hourly should appear in admin config")
 	})
 
 	t.Run("meter_missing_event_name_rejected", func(t *testing.T) {
@@ -121,11 +121,11 @@ func TestStripeConfigMeters(t *testing.T) {
 			},
 			"products": []interface{}{
 				map[string]interface{}{
-					"id":   "prod_reject_missing_event",
+					"id":   "test_reject_missing_event_product",
 					"name": "Reject Missing Event",
 					"prices": []interface{}{
 						map[string]interface{}{
-							"id":       "price_reject_missing_event",
+							"id":       "test_reject_missing_event_price",
 							"amount":   float64(100),
 							"currency": "usd",
 							"interval": "month",
@@ -156,11 +156,11 @@ func TestStripeConfigMeters(t *testing.T) {
 			},
 			"products": []interface{}{
 				map[string]interface{}{
-					"id":   "prod_reject_missing_display",
+					"id":   "test_reject_missing_display_product",
 					"name": "Reject Missing Display",
 					"prices": []interface{}{
 						map[string]interface{}{
-							"id":       "price_reject_missing_display",
+							"id":       "test_reject_missing_display_price",
 							"amount":   float64(100),
 							"currency": "usd",
 							"interval": "month",

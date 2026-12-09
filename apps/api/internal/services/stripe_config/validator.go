@@ -151,9 +151,24 @@ func filterEmptyObjects(configData ConfigData, key string) {
 	configData[key] = filtered
 }
 
+var reservedConfigIDPrefixes = []string{"price_", "prod_", "promo_", "mtr_"}
+
+func validateConfigID(resource, id string) error {
+	lower := strings.ToLower(id)
+	for _, prefix := range reservedConfigIDPrefixes {
+		if strings.HasPrefix(lower, prefix) {
+			return fmt.Errorf("%s ID %q must not start with the reserved Stripe ID prefix %q", resource, id, prefix)
+		}
+	}
+	return nil
+}
+
 func (v *Validator) validateProduct(product Product) error {
 	if product.ID == "" {
 		return fmt.Errorf("product ID is required")
+	}
+	if err := validateConfigID("product", product.ID); err != nil {
+		return err
 	}
 	if product.Name == "" {
 		return fmt.Errorf("product name is required")
@@ -172,6 +187,9 @@ func (v *Validator) validateProduct(product Product) error {
 func (v *Validator) validatePrice(price Price, productType string) error {
 	if price.ID == "" {
 		return fmt.Errorf("price ID is required")
+	}
+	if err := validateConfigID("price", price.ID); err != nil {
+		return err
 	}
 	if price.BillingScheme != "tiered" {
 		if price.Amount < 0 {
@@ -249,6 +267,9 @@ func (v *Validator) isValidCurrency(currency string) bool {
 func (v *Validator) validateMeter(meter Meter) error {
 	if meter.ID == "" {
 		return fmt.Errorf("meter ID is required")
+	}
+	if err := validateConfigID("meter", meter.ID); err != nil {
+		return err
 	}
 	if meter.DisplayName == "" {
 		return fmt.Errorf("meter display_name is required")
@@ -344,6 +365,9 @@ func (v *Validator) validateCoupon(coupon Coupon, productIDs map[string]bool) er
 	if coupon.ID == "" {
 		return fmt.Errorf("coupon ID is required")
 	}
+	if err := validateConfigID("coupon", coupon.ID); err != nil {
+		return err
+	}
 	hasPercentOff := coupon.PercentOff != nil
 	hasAmountOff := coupon.AmountOff != nil
 	if !hasPercentOff && !hasAmountOff {
@@ -396,6 +420,9 @@ func (v *Validator) validateCoupon(coupon Coupon, productIDs map[string]bool) er
 func (v *Validator) validatePromotionCode(promo PromotionCode, couponIDs map[string]bool) error {
 	if promo.ID == "" {
 		return fmt.Errorf("promotion code ID is required")
+	}
+	if err := validateConfigID("promotion_code", promo.ID); err != nil {
+		return err
 	}
 	if promo.Code == "" {
 		return fmt.Errorf("promotion code is required")
