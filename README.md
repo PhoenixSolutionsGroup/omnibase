@@ -10,7 +10,7 @@
 **The open-source backend for multi-tenant SaaS.**
 
 Auth, tenants, permissions, Postgres, storage, email, and Stripe billing in one stack.
-Run it on your own machine with a single command, or deploy it to managed hosting.
+Run it on your own machine with a single command, or use our cloud platform.
 
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![CLI](https://img.shields.io/npm/v/@omnibase/cli?label=%40omnibase%2Fcli)](https://www.npmjs.com/package/@omnibase/cli)
