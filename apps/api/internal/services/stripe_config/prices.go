@@ -27,10 +27,6 @@ func (s *Service) createPrice(ctx context.Context, priceConfig Price, stripeProd
 		return priceConfig.StripeID, fmt.Sprintf("Linked existing Stripe price %s to config ID %s", priceConfig.StripeID, priceConfig.ID), nil
 	}
 
-	if priceConfig.ID == "free" {
-		return priceConfig.ID, fmt.Sprintf("Created free price: %s (local only)", priceConfig.ID), nil
-	}
-
 	params := &stripe.PriceCreateParams{
 		Product:           stripe.String(stripeProductID),
 		Currency:          stripe.String(priceConfig.Currency),
@@ -140,9 +136,6 @@ func (s *Service) findArchivedPriceByLookupKey(ctx context.Context, configPriceI
 }
 
 func (s *Service) archivePriceByStripeID(ctx context.Context, stripeID string) error {
-	if stripeID == "free" {
-		return nil
-	}
 	params := &stripe.PriceUpdateParams{Active: stripe.Bool(false)}
 	s.stripe.ApplyAccount(params)
 	if _, err := s.stripe.Stripe.V1Prices.Update(ctx, stripeID, params); err != nil {

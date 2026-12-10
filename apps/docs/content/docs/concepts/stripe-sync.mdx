@@ -60,7 +60,6 @@ The proxy's config ID mappings and meter payload mappings are derived from the l
 - Removed objects are archived (`active: false`), not deleted; Stripe keeps history.
 - Re-adding an archived price reuses it when the product and managed hash still match.
 - Changing an immutable price field (amount or currency) creates a new Stripe price and archives the old one.
-- A product or price with config ID exactly `free` stays local and is not sent to Stripe. Any other `$0` price is synced normally.
 - Unmanaged Stripe objects are left alone.
 
 ## Drift detection

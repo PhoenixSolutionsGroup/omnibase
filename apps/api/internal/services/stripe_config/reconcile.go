@@ -364,9 +364,6 @@ func (s *Service) reconcileMeters(ctx context.Context, config *StripeConfigurati
 
 func (s *Service) reconcileProducts(ctx context.Context, config *StripeConfiguration, actual map[string]*stripe.Product, state *reconcileState, changes *ConfigChanges) error {
 	for _, product := range config.Products {
-		if product.ID == "free" {
-			continue
-		}
 		live := actual[product.ID]
 		if live == nil {
 			change, err := s.createProduct(ctx, product)
@@ -407,13 +404,7 @@ func (s *Service) reconcileProducts(ctx context.Context, config *StripeConfigura
 
 func (s *Service) reconcilePrices(ctx context.Context, config *StripeConfiguration, actual map[string]*stripe.Price, state *reconcileState, changes *ConfigChanges) error {
 	for _, product := range config.Products {
-		if product.ID == "free" {
-			continue
-		}
 		for _, price := range product.Prices {
-			if price.ID == "free" {
-				continue
-			}
 			live := actual[price.ID]
 			forceRecreate := state.recreatedProducts[product.ID] ||
 				(price.UsageType == "metered" && state.recreatedMeters[price.Meter])
@@ -636,16 +627,13 @@ func appendWebhookResult(changes *ConfigChanges, result WebhookResult) {
 
 func (s *Service) applyDefaultPrices(ctx context.Context, config *StripeConfiguration, state *reconcileState) error {
 	for _, product := range config.Products {
-		if product.ID == "free" {
-			continue
-		}
 		productStripeID := state.productStripeIDs[product.ID]
 		if productStripeID == "" {
 			continue
 		}
 		desiredDefault := ""
 		for _, price := range product.Prices {
-			if price.Default && price.ID != "free" {
+			if price.Default {
 				desiredDefault = state.priceStripeIDs[price.ID]
 				break
 			}

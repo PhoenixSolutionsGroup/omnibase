@@ -53,10 +53,6 @@ Use the OmniBase client for configuration. Use the Stripe proxy (or an official 
 | Stripe metadata | Identifies managed objects with `omnibase_id`, `omnibase_managed`, and `omnibase_hash` |
 | `{API}/stripe/v1/*` | Proxies Stripe API calls for the current tenant |
 
-<Callout type="info">
-Only a product or price whose config ID is exactly `free` is stored locally without a Stripe object. A `$0` price with any other ID is synced to Stripe normally.
-</Callout>
-
 ## Two clients
 
 ### OmniBase client
@@ -153,7 +149,7 @@ Create a configuration file in `omnibase/stripe/`:
     {
       "id": "free",
       "name": "Free",
-      "description": "Local-only free tier",
+      "description": "Free tier",
       "type": "service",
       "prices": [
         {

@@ -29,15 +29,6 @@ func (s *Service) createProduct(ctx context.Context, productConfig Product) (*Pr
 		}, nil
 	}
 
-	if productConfig.ID == "free" {
-		return &ProductChange{
-			ProductID:   productConfig.ID,
-			ProductName: productConfig.Name,
-			Action:      "created_local",
-			Details:     []string{fmt.Sprintf("Created free product: %s (local only)", productConfig.ID)},
-		}, nil
-	}
-
 	params := buildProductCreateParams(productConfig, true)
 	s.stripe.ApplyAccount(params)
 
@@ -157,15 +148,6 @@ func (s *Service) archiveProduct(ctx context.Context, product *stripe.Product) (
 }
 
 func (s *Service) unarchiveExistingProduct(ctx context.Context, productConfig Product) (*ProductChange, error) {
-	if productConfig.ID == "free" {
-		return &ProductChange{
-			ProductID:   productConfig.ID,
-			ProductName: productConfig.Name,
-			Action:      "created_local",
-			Details:     []string{fmt.Sprintf("Created free product: %s (local only)", productConfig.ID)},
-		}, nil
-	}
-
 	getParams := &stripe.ProductRetrieveParams{}
 	s.stripe.ApplyAccount(getParams)
 	existing, err := s.stripe.Stripe.V1Products.Retrieve(ctx, productConfig.ID, getParams)

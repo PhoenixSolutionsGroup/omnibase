@@ -39,10 +39,8 @@ func (h *Handler) addStripeIDsToConfig(ctx context.Context, config stripe_config
 		prices := make([]stripe_config.PriceWithStripeID, 0, len(p.Prices))
 		for _, price := range p.Prices {
 			priceWith := stripe_config.PriceWithStripeID{Price: price}
-			if price.ID != "free" {
-				if id := identity.Prices[price.ID]; id != "" {
-					priceWith.StripeID = &id
-				}
+			if id := identity.Prices[price.ID]; id != "" {
+				priceWith.StripeID = &id
 			}
 			prices = append(prices, priceWith)
 		}

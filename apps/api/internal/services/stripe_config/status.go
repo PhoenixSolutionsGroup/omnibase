@@ -202,9 +202,6 @@ func pendingStatus(desired, applied *StripeConfiguration) []ConfigStatusEntry {
 	desiredProducts := desiredProductsByID(desired)
 	appliedProducts := desiredProductsByID(applied)
 	for _, id := range sortedKeys(desiredProducts) {
-		if id == "free" {
-			continue
-		}
 		desiredProduct := desiredProducts[id]
 		appliedProduct, ok := appliedProducts[id]
 		if !ok {
@@ -219,9 +216,6 @@ func pendingStatus(desired, applied *StripeConfiguration) []ConfigStatusEntry {
 		}
 	}
 	for _, id := range sortedKeys(appliedProducts) {
-		if id == "free" {
-			continue
-		}
 		if _, ok := desiredProducts[id]; !ok {
 			out = append(out, statusEntry(statusKindProduct, id, appliedProducts[id].Name, statusStateRemoved, "", ""))
 		}
@@ -230,9 +224,6 @@ func pendingStatus(desired, applied *StripeConfiguration) []ConfigStatusEntry {
 	desiredPrices := desiredPricesByID(desired)
 	appliedPrices := desiredPricesByID(applied)
 	for _, id := range sortedKeys(desiredPrices) {
-		if id == "free" {
-			continue
-		}
 		desiredPrice := desiredPrices[id]
 		appliedPrice, ok := appliedPrices[id]
 		if !ok {
@@ -244,9 +235,6 @@ func pendingStatus(desired, applied *StripeConfiguration) []ConfigStatusEntry {
 		}
 	}
 	for _, id := range sortedKeys(appliedPrices) {
-		if id == "free" {
-			continue
-		}
 		if _, ok := desiredPrices[id]; !ok {
 			out = append(out, statusEntry(statusKindPrice, id, "", statusStateRemoved, "", ""))
 		}
@@ -339,9 +327,6 @@ func driftStatus(applied *StripeConfiguration, live *liveState, actualWebhooks m
 
 	appliedProducts := desiredProductsByID(applied)
 	for _, id := range sortedKeys(appliedProducts) {
-		if id == "free" {
-			continue
-		}
 		product := appliedProducts[id]
 		liveProduct, ok := live.products[id]
 		if !ok {
@@ -368,9 +353,6 @@ func driftStatus(applied *StripeConfiguration, live *liveState, actualWebhooks m
 
 	appliedPrices := desiredPricesByID(applied)
 	for _, id := range sortedKeys(appliedPrices) {
-		if id == "free" {
-			continue
-		}
 		price := appliedPrices[id]
 		livePrice, ok := live.prices[id]
 		if !ok {
@@ -466,9 +448,6 @@ func untrackedStatus(desired, applied *StripeConfiguration, live *liveState, act
 	desiredProducts := desiredProductsByID(desired)
 	appliedProducts := desiredProductsByID(applied)
 	for _, id := range sortedKeys(live.products) {
-		if id == "free" {
-			continue
-		}
 		if _, ok := desiredProducts[id]; ok {
 			continue
 		}
@@ -482,9 +461,6 @@ func untrackedStatus(desired, applied *StripeConfiguration, live *liveState, act
 	desiredPrices := desiredPricesByID(desired)
 	appliedPrices := desiredPricesByID(applied)
 	for _, id := range sortedKeys(live.prices) {
-		if id == "free" {
-			continue
-		}
 		if _, ok := desiredPrices[id]; ok {
 			continue
 		}
@@ -653,7 +629,7 @@ func productConfigIDsByStripeID(live *liveState) map[string]string {
 
 func defaultPriceConfigID(product Product) string {
 	for _, price := range product.Prices {
-		if price.Default && price.ID != "free" {
+		if price.Default {
 			return price.ID
 		}
 	}

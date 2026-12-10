@@ -205,7 +205,10 @@ Omnibase supports decimal amounts for precise pricing.
 
 ## Free Tier
 
-The free product and price must use the config ID `free`. Only that exact ID stays local and bypasses Stripe:
+A free tier is one of two things:
+
+- **No subscription.** Leave the tenant without a Stripe subscription and gate the free features in your app. Nothing is created in Stripe.
+- **A `$0` price.** Define a normal product and price with `amount: 0`.
 
 ```json
 {
@@ -213,7 +216,7 @@ The free product and price must use the config ID `free`. Only that exact ID sta
   "name": "Free",
   "prices": [
     {
-      "id": "free",
+      "id": "free_monthly",
       "amount": 0,
       "currency": "usd",
       "interval": "month",
@@ -227,7 +230,19 @@ The free product and price must use the config ID `free`. Only that exact ID sta
 }
 ```
 
-A `$0` price with any other ID is synced to Stripe normally.
+When you create a Checkout Session for a `$0` price, set `payment_method_collection` to `if_required` so Stripe does not ask for a card:
+
+```ts
+body: new URLSearchParams({
+  customer: tenantId,
+  mode: "subscription",
+  payment_method_collection: "if_required",
+  "line_items[0][price]": "free_monthly",
+  "line_items[0][quantity]": "1",
+  success_url: "https://example.com/success",
+  cancel_url: "https://example.com/pricing",
+}),
+```
 
 ## UI Configuration
 

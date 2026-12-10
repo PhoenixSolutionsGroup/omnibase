@@ -426,7 +426,6 @@ Products and prices can also carry user metadata. It is synced to Stripe, and re
 - Product/price IDs are used as Stripe `lookup_key` values and are limited to 200 characters
 - Metadata is limited to 50 keys total, including the 3 `omnibase_*` keys; keys are capped at 40 characters and values at 500 characters
 - `omnibase_id`, `omnibase_managed`, and `omnibase_hash` are reserved metadata keys
-- Only the product and price with config ID exactly `free` stay local; any other `$0` price is synced to Stripe
 
 ### Duplicate Detection
 
