@@ -1,15 +1,33 @@
 ---
 title: API Changelog
-description: "Latest: v0.25. Release notes for every API version, newest first."
+description: "Latest: v0.26. Release notes for every API version, newest first."
 ---
 
-**Latest: v0.25**
+**Latest: v0.26**
 
 <Cards>
-  <Card title="Read the API v0.25 docs" href="/api/0.25" />
+  <Card title="Read the API v0.26 docs" href="/api/0.26" />
 </Cards>
 
 All API releases are listed below, newest first. Each version links to its docs, or to its GitHub release when the docs for that version are no longer published. See the [changelog for every package](/changelog).
+
+## v0.26.0
+
+[Docs](/api/0.26) · 2026-12-10 · [Compare changes](https://github.com/PhoenixSolutionsGroup/omnibase/compare/api-v0.25.2...api-v0.26.0)
+
+**Bug Fixes**
+
+* handle stripe prefixes ([#298](https://github.com/PhoenixSolutionsGroup/omnibase/issues/298)) [8fdd917](https://github.com/PhoenixSolutionsGroup/omnibase/commit/8fdd9176296bc9b0907b12d7ee9e7890b890e4d4)
+* remove the `free` id special case for stripe [df800fa](https://github.com/PhoenixSolutionsGroup/omnibase/commit/df800faea0c04ad326d89905c8af51fbd0e270cb), closes [#299](https://github.com/PhoenixSolutionsGroup/omnibase/issues/299)
+* type stripe config request bodies [197a849](https://github.com/PhoenixSolutionsGroup/omnibase/commit/197a849bbe969056b30ecaa81939af4b823d5840)
+
+**Features**
+
+* add email caps and limiters ([#261](https://github.com/PhoenixSolutionsGroup/omnibase/issues/261)) [0603a6a](https://github.com/PhoenixSolutionsGroup/omnibase/commit/0603a6ac360fa6b0eaf792e7cdcd4f9b26abfd45)
+* implement openapi facade package ([#296](https://github.com/PhoenixSolutionsGroup/omnibase/issues/296)) [93527be](https://github.com/PhoenixSolutionsGroup/omnibase/commit/93527be215744afd479d2f95023d32d1e9c37e0e)
+* move migrations to api ([#294](https://github.com/PhoenixSolutionsGroup/omnibase/issues/294)) [1c3f3db](https://github.com/PhoenixSolutionsGroup/omnibase/commit/1c3f3dbef1267f45577713a303f70bc782bce3bd)
+* rename openapi tags ([#295](https://github.com/PhoenixSolutionsGroup/omnibase/issues/295)) [41d820d](https://github.com/PhoenixSolutionsGroup/omnibase/commit/41d820d98b63d2401de385690973853b1ee1c934)
+* support base stripe sdk ([#297](https://github.com/PhoenixSolutionsGroup/omnibase/issues/297)) [27c6c50](https://github.com/PhoenixSolutionsGroup/omnibase/commit/27c6c50b3fffc1a69bd71b0bde04c5ef31d596ca)
 
 ## v0.25.2
 
@@ -17,7 +35,7 @@ All API releases are listed below, newest first. Each version links to its docs,
 
 **Bug Fixes**
 
-* fix atlas permissions [6bf7321](https://github.com/PhoenixSolutionsGroup/omnibase/commit/6bf732143d985e3cbce6ffaa1949a0de80fb52a5)
+- fix atlas permissions [6bf7321](https://github.com/PhoenixSolutionsGroup/omnibase/commit/6bf732143d985e3cbce6ffaa1949a0de80fb52a5)
 
 ## v0.25.1
 
@@ -25,7 +43,7 @@ All API releases are listed below, newest first. Each version links to its docs,
 
 **Bug Fixes**
 
-* fetch permissions from s3 [e3fe7f4](https://github.com/PhoenixSolutionsGroup/omnibase/commit/e3fe7f4f13b45381f5ebe5c714b7b5c7aa72a3a7)
+- fetch permissions from s3 [e3fe7f4](https://github.com/PhoenixSolutionsGroup/omnibase/commit/e3fe7f4f13b45381f5ebe5c714b7b5c7aa72a3a7)
 
 ## v0.25.0
 
@@ -33,12 +51,12 @@ All API releases are listed below, newest first. Each version links to its docs,
 
 **Bug Fixes**
 
-* **permissions:** role sync for non tenant namespaces ([#244](https://github.com/PhoenixSolutionsGroup/omnibase/issues/244)) [2ea8e25](https://github.com/PhoenixSolutionsGroup/omnibase/commit/2ea8e25db6cb86c5fc361edd38cd7cfe44ae778a)
+- **permissions:** role sync for non tenant namespaces ([#244](https://github.com/PhoenixSolutionsGroup/omnibase/issues/244)) [2ea8e25](https://github.com/PhoenixSolutionsGroup/omnibase/commit/2ea8e25db6cb86c5fc361edd38cd7cfe44ae778a)
 
 **Features**
 
-* api owned platform versions req ([#249](https://github.com/PhoenixSolutionsGroup/omnibase/issues/249)) [8e44fbb](https://github.com/PhoenixSolutionsGroup/omnibase/commit/8e44fbb7ce55c776a5594ec6f7fd0cc13f5d0669)
-* multi platform docker builds and releases ([#247](https://github.com/PhoenixSolutionsGroup/omnibase/issues/247)) [d316267](https://github.com/PhoenixSolutionsGroup/omnibase/commit/d31626726627886cc89ebf67b418372f39952d2e)
+- api owned platform versions req ([#249](https://github.com/PhoenixSolutionsGroup/omnibase/issues/249)) [8e44fbb](https://github.com/PhoenixSolutionsGroup/omnibase/commit/8e44fbb7ce55c776a5594ec6f7fd0cc13f5d0669)
+- multi platform docker builds and releases ([#247](https://github.com/PhoenixSolutionsGroup/omnibase/issues/247)) [d316267](https://github.com/PhoenixSolutionsGroup/omnibase/commit/d31626726627886cc89ebf67b418372f39952d2e)
 
 ## v0.24.0
 
@@ -46,9 +64,9 @@ All API releases are listed below, newest first. Each version links to its docs,
 
 **Features**
 
-* deprecate omnibase-permissions ([#238](https://github.com/PhoenixSolutionsGroup/omnibase/issues/238)) [fe9d1ba](https://github.com/PhoenixSolutionsGroup/omnibase/commit/fe9d1ba6b57a5bfa8cfccadf725473f6ea57c3e5)
-* **stripe:** use webhook id for identification instead of url [4bb58a9](https://github.com/PhoenixSolutionsGroup/omnibase/commit/4bb58a9ad9a1ad1e1e5abecfccc06a9a93cf90ab)
-* use Atlas for database migrations ([#234](https://github.com/PhoenixSolutionsGroup/omnibase/issues/234)) [9653a71](https://github.com/PhoenixSolutionsGroup/omnibase/commit/9653a716fdd09970e26da8567e3dcbedbbeb8a50)
+- deprecate omnibase-permissions ([#238](https://github.com/PhoenixSolutionsGroup/omnibase/issues/238)) [fe9d1ba](https://github.com/PhoenixSolutionsGroup/omnibase/commit/fe9d1ba6b57a5bfa8cfccadf725473f6ea57c3e5)
+- **stripe:** use webhook id for identification instead of url [4bb58a9](https://github.com/PhoenixSolutionsGroup/omnibase/commit/4bb58a9ad9a1ad1e1e5abecfccc06a9a93cf90ab)
+- use Atlas for database migrations ([#234](https://github.com/PhoenixSolutionsGroup/omnibase/issues/234)) [9653a71](https://github.com/PhoenixSolutionsGroup/omnibase/commit/9653a716fdd09970e26da8567e3dcbedbbeb8a50)
 
 ## v0.23.0
 

@@ -29,7 +29,7 @@ import { AuthClientProvider, useSession } from "@omnibase/react";
 
 function App() {
 	return (
-		<AuthClientProvider basePath="http://localhost:4000">
+		<AuthClientProvider basePath="http://localhost:8080">
 			<Dashboard />
 		</AuthClientProvider>
 	);
@@ -87,7 +87,7 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<AuthClientProvider basePath={process.env.NEXT_PUBLIC_API_URL!}>
+		<AuthClientProvider basePath={process.env.NEXT_PUBLIC_OMNIBASE_API_URL!}>
 			{children}
 		</AuthClientProvider>
 	);
@@ -170,7 +170,7 @@ function SecureComponent() {
 
 ```bash
 # Required: OmniBase API endpoint
-NEXT_PUBLIC_API_URL=https://your-api-endpoint.com
+NEXT_PUBLIC_OMNIBASE_API_URL=https://your-api-endpoint.com
 
 # Or pass directly to AuthClientProvider
 # basePath="https://your-api-endpoint.com"
