@@ -133,7 +133,7 @@ Users with the `tenant#invite_user` permission can invite new members.
 ### Basic Invitation
 
 ```typescript
-import { Configuration, createClient } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/sdk';
 
 const omnibase = createClient(
   new Configuration({
@@ -254,7 +254,7 @@ Here's how to handle invitation acceptance in a Next.js app:
 
 ```tsx
 // app/auth/onboarding/page.tsx
-import { createClient } from '@omnibase/core-js';
+import { createClient } from '@omnibase/sdk';
 import { getSessionConfiguration } from '@omnibase/nextjs/auth';
 import { redirect } from 'next/navigation';
 

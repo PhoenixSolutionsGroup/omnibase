@@ -60,7 +60,7 @@ Use the OmniBase client for configuration. Use the Stripe proxy (or an official 
 Use the generated facade for configuration and public billing data. It returns typed models directly, without a `{ data }` wrapper.
 
 ```ts title="server/omnibase.ts"
-import { Configuration, createClient } from "@omnibase/core-js";
+import { Configuration, createClient } from "@omnibase/sdk";
 
 export const omnibase = createClient(
   new Configuration({

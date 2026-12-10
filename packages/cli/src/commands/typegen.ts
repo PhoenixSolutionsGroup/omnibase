@@ -1,5 +1,5 @@
 import { select } from "@inquirer/prompts";
-import type { GenerateDatabaseTypesLanguageEnum } from "@omnibase/core-js";
+import type { GenerateDatabaseTypesLanguageEnum } from "@omnibase/sdk";
 import type { Command } from "commander";
 import { DatabaseMigrationService } from "../services/db/migrate";
 import { selectEnvironment } from "../utils/environment";

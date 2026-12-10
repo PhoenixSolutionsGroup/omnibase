@@ -1,6 +1,6 @@
 "use client";
 
-import type { AuthTenant as Tenant } from "@omnibase/core-js";
+import type { AuthTenant as Tenant } from "@omnibase/sdk";
 import { useRouter } from "next/navigation";
 import type * as React from "react";
 import { UnifiedSidebar } from "@/components/sidebar";

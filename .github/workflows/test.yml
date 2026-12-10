@@ -61,11 +61,11 @@ jobs:
       - name: Verify SDK has no drift
         run: |
           bun run generate:sdk
-          DRIFT=$(git status --porcelain -- sdk/core ':!sdk/core/js/dist' apps/api/docs/openapi.json)
+          DRIFT=$(git status --porcelain -- sdk/js sdk/go ':!sdk/js/dist' apps/api/docs/openapi.json)
           if [ -n "$DRIFT" ]; then
             echo "::error::SDK is out of sync with huma-emitted OpenAPI spec. Run 'bun run generate:sdk' and commit."
             printf '%s\n' "$DRIFT"
-            git diff --stat -- sdk/core ':!sdk/core/js/dist' apps/api/docs/openapi.json
+            git diff --stat -- sdk/js sdk/go ':!sdk/js/dist' apps/api/docs/openapi.json
             exit 1
           fi
 

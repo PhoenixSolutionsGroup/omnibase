@@ -86,7 +86,7 @@ A **tenant** represents an organization, workspace, or account that groups users
 ### Install the SDK
 
 ```bash
-bun add @omnibase/core-js
+bun add @omnibase/sdk
 ```
 </Step>
 
@@ -94,7 +94,7 @@ bun add @omnibase/core-js
 ### Create a Tenant
 
 ```typescript
-import { Configuration, createClient } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/sdk';
 
 const omnibase = createClient(
   new Configuration({
@@ -141,7 +141,7 @@ await omnibase.tenants.invites.createInvite({
 ```tsx
 // Server Action for tenant switching
 'use server';
-import { createClient } from '@omnibase/core-js';
+import { createClient } from '@omnibase/sdk';
 import { revalidatePath } from 'next/cache';
 
 const omnibase = createClient(config);
@@ -161,7 +161,7 @@ export async function switchTenant(formData: FormData) {
 
 ```tsx
 import { useCallback } from 'react';
-import { createClient } from '@omnibase/core-js';
+import { createClient } from '@omnibase/sdk';
 
 const omnibase = createClient(config);
 
@@ -186,7 +186,7 @@ function TenantSwitcher({ tenants }) {
 **Best for:** Server-to-server, custom implementations
 
 ```typescript
-import { Configuration, createClient } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/sdk';
 
 const omnibase = createClient(
   new Configuration({

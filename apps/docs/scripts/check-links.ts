@@ -158,7 +158,7 @@ function checkFile(file: string) {
 }
 
 for (const [route, page] of pages) {
-	if (generatedSection.test(route.replace(/^\//, "") + "/")) continue;
+	if (generatedSection.test(`${route.replace(/^\//, "")}/`)) continue;
 	checkFile(page.file);
 }
 

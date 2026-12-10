@@ -14,7 +14,7 @@ Omnibase provides pre-built React components via the `@omnibase/shadcn` package 
 ## Installation
 
 ```bash
-bun add @omnibase/shadcn @omnibase/core-js
+bun add @omnibase/shadcn @omnibase/sdk
 ```
 
 ## PricingTable
@@ -25,7 +25,7 @@ The `PricingTable` component displays your Stripe products with pricing, feature
 
 ```tsx
 import { PricingTable } from '@omnibase/shadcn';
-import { Configuration, createClient } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/sdk';
 
 const omnibase = createClient(
   new Configuration({
@@ -116,7 +116,7 @@ Products with `ui.highlighted: true` display a "Most Popular" badge:
 ### Complete Example
 
 ```tsx title="app/(dashboard)/subscriptions/page.tsx"
-import { Configuration, createClient } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/sdk';
 import { PricingTable } from '@omnibase/shadcn';
 import { redirect } from 'next/navigation';
 
@@ -185,7 +185,7 @@ export default async function SubscriptionsPage() {
 
 ## Data Types
 
-The PricingTable component uses types from `@omnibase/core-js`:
+The PricingTable component uses types from `@omnibase/sdk`:
 
 ### Product
 
@@ -409,7 +409,7 @@ The `TenantCreator` component includes billing-related functionality for initial
 
 ```tsx
 import { TenantCreator } from '@omnibase/shadcn';
-import { Configuration, createClient } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/sdk';
 
 export function OnboardingPage() {
   return (
@@ -487,7 +487,7 @@ For deeper customization, you can import and modify the component source from `@
 View component variations in Storybook:
 
 ```bash
-cd public/sdk/component/shadcn
+cd components/shadcn
 bun run storybook
 ```
 

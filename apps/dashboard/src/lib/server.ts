@@ -1,4 +1,4 @@
-import { Configuration } from "@omnibase/core-js";
+import { Configuration } from "@omnibase/sdk";
 import { PostgrestClient } from "@supabase/postgrest-js";
 import { cookies } from "next/headers";
 import type { Project } from "@/app/(dashboard)/(project)/projects/[project_id]/[project_branch]/dashboard/project-provisioning-dashboard";

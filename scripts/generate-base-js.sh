@@ -10,6 +10,6 @@ npx @openapitools/openapi-generator-cli generate \
   -i "$spec" \
   -g typescript-fetch \
   -o "$out" \
-  --additional-properties=supportsES6=true,npmName=@omnibase/core-js \
+  --additional-properties=supportsES6=true,npmName=@omnibase/sdk \
   --git-user-id=PhoenixSolutionsGroup \
   --git-repo-id=omnibase

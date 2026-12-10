@@ -15,7 +15,7 @@ import (
 	"api/internal/server"
 	"api/tests/helpers"
 
-	sdk "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go"
+	sdk "github.com/phoenixsolutionsgroup/omnibase/sdk/go"
 	"github.com/stretchr/testify/require"
 )
 

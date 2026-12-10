@@ -4,7 +4,7 @@ import {
 	RolesApi,
 	TenantsApi,
 	type UserResponse,
-} from "@omnibase/core-js";
+} from "@omnibase/sdk";
 import { UserViewer } from "@omnibase/shadcn";
 import { getOmnibaseConfiguration } from "@/lib/server";
 import { listAPIKeys } from "./actions";

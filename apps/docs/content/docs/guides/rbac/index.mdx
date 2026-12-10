@@ -111,7 +111,7 @@ await omnibase.permissions.createRelationship({
 <Tab value="TypeScript">
 
 ```typescript
-import { createClient } from '@omnibase/core-js';
+import { createClient } from '@omnibase/sdk';
 
 const omnibase = createClient(config);
 
@@ -133,8 +133,8 @@ if (allowed) {
 
 ```go
 import (
-    omnibase "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go"
-    "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go/facade"
+    omnibase "github.com/phoenixsolutionsgroup/omnibase/sdk/go"
+    "github.com/phoenixsolutionsgroup/omnibase/sdk/go/facade"
 )
 
 client := facade.NewClient(&omnibase.Configuration{

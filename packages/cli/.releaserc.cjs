@@ -29,7 +29,7 @@ module.exports = {
 			{
 				prepareCmd:
 					// biome-ignore lint/suspicious/noTemplateCurlyInString: semantic-release expands this placeholder
-					"npm pkg set version=${nextRelease.version} && ../../scripts/stamp-core-js-version.sh && bun run build",
+					"npm pkg set version=${nextRelease.version} && ../../scripts/stamp-sdk-version.sh && bun run build",
 				publishCmd:
 					'find dist -name "*.d.ts" | grep -q . || (echo "ERROR: No .d.ts files" && exit 1) && bun pm pack && npm publish *.tgz --access public && rm *.tgz',
 			},

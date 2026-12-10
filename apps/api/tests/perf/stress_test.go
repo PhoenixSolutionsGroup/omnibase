@@ -7,7 +7,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	sdk "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go"
+	sdk "github.com/phoenixsolutionsgroup/omnibase/sdk/go"
 	"github.com/stretchr/testify/require"
 	vegeta "github.com/tsenart/vegeta/v12/lib"
 

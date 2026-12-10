@@ -1,6 +1,6 @@
 "use client";
 
-import type { NamespaceDefinitionResponse } from "@omnibase/core-js";
+import type { NamespaceDefinitionResponse } from "@omnibase/sdk";
 import { PermissionsSelectorTree } from "@omnibase/shadcn";
 import { Check, Copy, Loader2, Plus } from "lucide-react";
 import { useMemo, useState } from "react";

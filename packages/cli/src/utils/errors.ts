@@ -1,4 +1,4 @@
-import { ResponseError } from "@omnibase/core-js";
+import { ResponseError } from "@omnibase/sdk";
 import axios from "axios";
 import { logger } from "./logger";
 

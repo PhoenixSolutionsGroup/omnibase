@@ -301,7 +301,7 @@ After authentication, users often need to create or join an organization. Use th
 ```tsx title="FlowRouter onboarding handler"
 import { protectedRoute } from '@omnibase/nextjs/auth';
 import { TenantCreator } from '@omnibase/shadcn';
-import { Configuration, createClient } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/sdk';
 import { redirect } from 'next/navigation';
 
 // Inside FlowRouter flowMap:

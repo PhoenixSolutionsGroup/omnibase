@@ -61,7 +61,7 @@ fi
 echo "OpenAPI spec changed; regenerating SDK..."
 ./scripts/generate-sdk.sh
 
-DRIFT=$(git status --porcelain -- sdk/core ':!sdk/core/js/dist' apps/api/docs/openapi.json)
+DRIFT=$(git status --porcelain -- sdk/js sdk/go ':!sdk/js/dist' apps/api/docs/openapi.json)
 if [ -n "$DRIFT" ]; then
   printf '%s\n' "$DRIFT"
   echo "SDK is out of sync with the OpenAPI spec. Run 'bun run generate:sdk' and commit the spec and generated SDK."

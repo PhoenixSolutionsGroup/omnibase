@@ -2,7 +2,7 @@ module api
 
 go 1.25.5
 
-replace github.com/phoenixsolutionsgroup/omnibase/sdk/core/go => ../../sdk/core/go
+replace github.com/phoenixsolutionsgroup/omnibase/sdk/go => ../../sdk/go
 
 require (
 	github.com/aws/aws-sdk-go-v2 v1.41.4
@@ -17,7 +17,7 @@ require (
 	github.com/jackc/pgx/v5 v5.7.5
 	github.com/joho/godotenv v1.5.1
 	github.com/ory/kratos-client-go v1.3.8
-	github.com/phoenixsolutionsgroup/omnibase/sdk/core/go v0.0.0-00010101000000-000000000000
+	github.com/phoenixsolutionsgroup/omnibase/sdk/go v0.0.0-00010101000000-000000000000
 	github.com/stretchr/testify v1.11.1
 	github.com/stripe/stripe-go/v82 v82.5.1
 	github.com/testcontainers/testcontainers-go v0.43.0

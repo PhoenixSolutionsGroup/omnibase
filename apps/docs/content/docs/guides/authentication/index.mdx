@@ -257,7 +257,7 @@ Features:
 **Best for:** Custom implementations, non-React frameworks, server-to-server
 
 ```typescript
-import { Configuration, createClient } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/sdk';
 
 const omnibase = createClient(
   new Configuration({
@@ -298,7 +298,7 @@ All components are built with shadcn/ui and can be customized via CSS variables 
 For backend operations (admin scripts, migrations, webhooks), create users directly via the API:
 
 ```typescript
-import { Configuration, createClient } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/sdk';
 
 const omnibase = createClient(
   new Configuration({

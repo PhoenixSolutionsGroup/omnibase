@@ -337,7 +337,7 @@ Admin endpoints require `X-Service-Key` (or `Authorization: Bearer`):
 The request body for update, validate, and status is `StripeConfigRequest`: the merged config with `version` and `products`. Schema errors return `422`; business-rule failures return `400`.
 
 ```ts
-import { Configuration, createClient } from "@omnibase/core-js";
+import { Configuration, createClient } from "@omnibase/sdk";
 
 const omnibase = createClient(
   new Configuration({

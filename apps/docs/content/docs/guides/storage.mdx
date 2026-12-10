@@ -77,7 +77,7 @@ When you upload a file, Omnibase automatically creates an `owner` relation in Ke
 ### Step 1: Request Upload URL
 
 ```typescript
-import { Configuration, createClient } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/sdk';
 
 const omnibase = createClient(
   new Configuration({
@@ -179,7 +179,7 @@ By default, only the file owner can read, delete, or make a file public. To gran
 ### Grant Read Access
 
 ```typescript
-import { createClient } from '@omnibase/core-js';
+import { createClient } from '@omnibase/sdk';
 
 const omnibase = createClient(config);
 
@@ -433,7 +433,7 @@ Metadata is stored as JSONB in PostgreSQL.
 ## Complete Example
 
 ```typescript
-import { Configuration, createClient } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/sdk';
 
 async function uploadAndShare(file: File, tenantId: string, userId: string, shareWithUserId: string) {
   const omnibase = createClient(

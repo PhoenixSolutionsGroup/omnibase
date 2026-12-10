@@ -13,7 +13,7 @@ services:
       - ENABLE_PPROF=true
     volumes:
       - ../../../apps/api:/app:z
-      - ../../../sdk/core/go:/sdk/core/go:z
+      - ../../../sdk/go:/sdk/go:z
 
   db-migrate:
     image: ""
@@ -23,7 +23,7 @@ services:
     entrypoint: ["go", "run", "./cmd/migrate"]
     volumes:
       - ../../../apps/api:/app:z
-      - ../../../sdk/core/go:/sdk/core/go:z
+      - ../../../sdk/go:/sdk/go:z
 
 volumes:
   postgres_data:

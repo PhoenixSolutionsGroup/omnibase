@@ -1,4 +1,4 @@
-import { Configuration } from "@omnibase/core-js";
+import { Configuration } from "@omnibase/sdk";
 
 export type OmnibaseOptions = {
 	basePath: string;

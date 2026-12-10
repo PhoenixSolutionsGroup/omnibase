@@ -244,7 +244,7 @@ When a user has an active tenant, the session includes tenant information:
 
 ```tsx title="app/dashboard/page.tsx"
 import { getServerSession, getSessionConfiguration } from '@omnibase/nextjs/auth';
-import { createClient } from '@omnibase/core-js';
+import { createClient } from '@omnibase/sdk';
 
 export default async function DashboardPage() {
   const session = await getServerSession();

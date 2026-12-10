@@ -10,10 +10,10 @@ fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-CORE_JS_DIR="$PROJECT_ROOT/sdk/core/js"
-PACKAGE="@omnibase/core-js"
+SDK_DIR="$PROJECT_ROOT/sdk/js"
+PACKAGE="@omnibase/sdk"
 IMAGE="phoenixsolutionsgroup/omnibase-api"
-GO_TAG="sdk/core/go/v$VERSION"
+GO_TAG="sdk/go/v$VERSION"
 
 cd "$PROJECT_ROOT"
 
@@ -22,11 +22,11 @@ echo "Publishing API release v$VERSION"
 echo "========================================"
 
 dry_run() {
-  jq --arg v "$VERSION" '.version = $v' "$CORE_JS_DIR/package.json" > "$CORE_JS_DIR/package.json.tmp"
-  mv "$CORE_JS_DIR/package.json.tmp" "$CORE_JS_DIR/package.json"
+  jq --arg v "$VERSION" '.version = $v' "$SDK_DIR/package.json" > "$SDK_DIR/package.json.tmp"
+  mv "$SDK_DIR/package.json.tmp" "$SDK_DIR/package.json"
 
   echo "DRY_RUN: validating npm publish of $PACKAGE@$VERSION"
-  (cd "$CORE_JS_DIR" && npm publish --dry-run --tag dryrun --access public)
+  (cd "$SDK_DIR" && npm publish --dry-run --tag dryrun --access public)
 
   echo "DRY_RUN: validating docker build of $IMAGE:$VERSION"
   docker buildx build --call=check --platform linux/amd64,linux/arm64 --file apps/api/Dockerfile .
@@ -39,8 +39,8 @@ npm_published() {
 }
 
 publish_npm() {
-  jq --arg v "$VERSION" '.version = $v' "$CORE_JS_DIR/package.json" > "$CORE_JS_DIR/package.json.tmp"
-  mv "$CORE_JS_DIR/package.json.tmp" "$CORE_JS_DIR/package.json"
+  jq --arg v "$VERSION" '.version = $v' "$SDK_DIR/package.json" > "$SDK_DIR/package.json.tmp"
+  mv "$SDK_DIR/package.json.tmp" "$SDK_DIR/package.json"
 
   if npm_published; then
     echo "$PACKAGE@$VERSION already exists on npm, skipping"
@@ -52,7 +52,7 @@ publish_npm() {
   log=$(mktemp)
 
   set +e
-  (cd "$CORE_JS_DIR" && npm publish --access public) 2>&1 | tee "$log"
+  (cd "$SDK_DIR" && npm publish --access public) 2>&1 | tee "$log"
   status=${PIPESTATUS[0]}
   set -e
 
@@ -71,7 +71,7 @@ publish_npm() {
   if grep -q "TLOG_CREATE_ENTRY_ERROR" "$log"; then
     echo "Transparency log already has an entry for $PACKAGE@$VERSION, retrying without provenance"
     rm -f "$log"
-    (cd "$CORE_JS_DIR" && npm publish --access public --provenance=false)
+    (cd "$SDK_DIR" && npm publish --access public --provenance=false)
     echo "Published $PACKAGE@$VERSION without provenance"
     return
   fi
@@ -128,5 +128,5 @@ echo "========================================"
 echo ""
 echo "Published:"
 echo "  - npm: $PACKAGE@$VERSION"
-echo "  - Go:  github.com/phoenixsolutionsgroup/omnibase/sdk/core/go@v$VERSION"
+echo "  - Go:  github.com/phoenixsolutionsgroup/omnibase/sdk/go@v$VERSION"
 echo "  - Docker: $IMAGE:$VERSION"

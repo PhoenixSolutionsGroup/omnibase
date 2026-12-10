@@ -32,10 +32,10 @@ fi
 has() { printf '%s\n' "$CHANGED" | grep -qE "$1"; }
 
 PLAN=""
-if has '^sdk/core/js/'; then PLAN="$PLAN sdk/core/js"; fi
-if has '^sdk/framework/react/'; then PLAN="$PLAN sdk/framework/react"; fi
-if has '^sdk/framework/nextjs/'; then PLAN="$PLAN sdk/framework/nextjs"; fi
-if has '^sdk/component/shadcn/'; then PLAN="$PLAN sdk/component/shadcn"; fi
+if has '^sdk/js/'; then PLAN="$PLAN sdk/js"; fi
+if has '^sdk/react/'; then PLAN="$PLAN sdk/react"; fi
+if has '^sdk/nextjs/'; then PLAN="$PLAN sdk/nextjs"; fi
+if has '^components/shadcn/'; then PLAN="$PLAN components/shadcn"; fi
 if has '^packages/cli/'; then PLAN="$PLAN packages/cli"; fi
 
 if [ -z "$PLAN" ]; then

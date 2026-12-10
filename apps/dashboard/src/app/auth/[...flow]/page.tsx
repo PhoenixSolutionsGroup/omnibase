@@ -1,5 +1,5 @@
-import { InvitesApi, TenantsApi } from "@omnibase/core-js";
 import { FlowRouter, protectedRoute } from "@omnibase/nextjs/auth";
+import { InvitesApi, TenantsApi } from "@omnibase/sdk";
 import {
 	ErrorForm,
 	// - TODO: uncomment and add - Need to release shadcn package first,
