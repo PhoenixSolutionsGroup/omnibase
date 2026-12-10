@@ -1,6 +1,4 @@
 {
-  "title": "Config",
-  "pages": [
-    "push"
-  ]
+	"title": "Config",
+	"pages": ["push"]
 }

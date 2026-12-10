@@ -1,23 +1,23 @@
 {
-  "title": "0.15",
-  "root": "cli",
-  "pages": [
-    "index",
-    "init",
-    "start",
-    "stop",
-    "permissions",
-    "auth",
-    "stripe",
-    "email",
-    "migrate",
-    "policy",
-    "typegen",
-    "branch",
-    "config",
-    "workers",
-    "domains",
-    "sync",
-    "docs"
-  ]
+	"title": "0.15",
+	"root": "cli",
+	"pages": [
+		"index",
+		"init",
+		"start",
+		"stop",
+		"permissions",
+		"auth",
+		"stripe",
+		"email",
+		"migrate",
+		"policy",
+		"typegen",
+		"branch",
+		"config",
+		"workers",
+		"domains",
+		"sync",
+		"docs"
+	]
 }
