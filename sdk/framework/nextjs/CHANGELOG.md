@@ -1,3 +1,15 @@
+# [0.11.0](https://github.com/PhoenixSolutionsGroup/omnibase/compare/nextjs-v0.10.0...nextjs-v0.11.0) (2026-12-10)
+
+
+### Bug Fixes
+
+* update urls to localhost:8080 ([1acd089](https://github.com/PhoenixSolutionsGroup/omnibase/commit/1acd0894884a8c98391f26202774430b1e830a21)), closes [#275](https://github.com/PhoenixSolutionsGroup/omnibase/issues/275)
+
+
+### Features
+
+* rename openapi tags ([#295](https://github.com/PhoenixSolutionsGroup/omnibase/issues/295)) ([41d820d](https://github.com/PhoenixSolutionsGroup/omnibase/commit/41d820d98b63d2401de385690973853b1ee1c934))
+
 # [0.10.0](https://github.com/PhoenixSolutionsGroup/omnibase/compare/nextjs-v0.9.1...nextjs-v0.10.0) (2026-11-27)
 
 ### Bug Fixes
