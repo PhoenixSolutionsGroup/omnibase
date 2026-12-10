@@ -2,16 +2,16 @@
 
 ## Properties
 
-| Name           | Type                                                     | Description | Notes      |
-| -------------- | -------------------------------------------------------- | ----------- | ---------- |
-| **Applied**    | [**[]AppliedMigration**](AppliedMigration.md)            |             |
-| **Baseline**   | Pointer to **string**                                    |             | [optional] |
-| **Current**    | Pointer to **string**                                    |             | [optional] |
-| **Error**      | Pointer to **string**                                    |             | [optional] |
-| **Next**       | Pointer to **string**                                    |             | [optional] |
-| **OutOfOrder** | Pointer to [**[]PendingMigration**](PendingMigration.md) |             | [optional] |
-| **Pending**    | [**[]PendingMigration**](PendingMigration.md)            |             |
-| **Status**     | **string**                                               |             |
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**Applied** | [**[]AppliedMigration**](AppliedMigration.md) |  | 
+**Baseline** | Pointer to **string** |  | [optional] 
+**Current** | Pointer to **string** |  | [optional] 
+**Error** | Pointer to **string** |  | [optional] 
+**Next** | Pointer to **string** |  | [optional] 
+**OutOfOrder** | Pointer to [**[]PendingMigration**](PendingMigration.md) |  | [optional] 
+**Pending** | [**[]PendingMigration**](PendingMigration.md) |  | 
+**Status** | **string** |  | 
 
 ## Methods
 
@@ -51,18 +51,17 @@ and a boolean to check if the value has been set.
 
 SetApplied sets Applied field to given value.
 
+
 ### SetAppliedNil
 
 `func (o *StatusResult) SetAppliedNil(b bool)`
 
-SetAppliedNil sets the value for Applied to be an explicit nil
+ SetAppliedNil sets the value for Applied to be an explicit nil
 
 ### UnsetApplied
-
 `func (o *StatusResult) UnsetApplied()`
 
 UnsetApplied ensures that no value is present for Applied, not even an explicit nil
-
 ### GetBaseline
 
 `func (o *StatusResult) GetBaseline() string`
@@ -192,14 +191,12 @@ HasOutOfOrder returns a boolean if a field has been set.
 
 `func (o *StatusResult) SetOutOfOrderNil(b bool)`
 
-SetOutOfOrderNil sets the value for OutOfOrder to be an explicit nil
+ SetOutOfOrderNil sets the value for OutOfOrder to be an explicit nil
 
 ### UnsetOutOfOrder
-
 `func (o *StatusResult) UnsetOutOfOrder()`
 
 UnsetOutOfOrder ensures that no value is present for OutOfOrder, not even an explicit nil
-
 ### GetPending
 
 `func (o *StatusResult) GetPending() []PendingMigration`
@@ -219,18 +216,17 @@ and a boolean to check if the value has been set.
 
 SetPending sets Pending field to given value.
 
+
 ### SetPendingNil
 
 `func (o *StatusResult) SetPendingNil(b bool)`
 
-SetPendingNil sets the value for Pending to be an explicit nil
+ SetPendingNil sets the value for Pending to be an explicit nil
 
 ### UnsetPending
-
 `func (o *StatusResult) UnsetPending()`
 
 UnsetPending ensures that no value is present for Pending, not even an explicit nil
-
 ### GetStatus
 
 `func (o *StatusResult) GetStatus() string`
@@ -250,4 +246,8 @@ and a boolean to check if the value has been set.
 
 SetStatus sets Status field to given value.
 
+
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

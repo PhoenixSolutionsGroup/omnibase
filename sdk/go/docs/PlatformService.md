@@ -2,17 +2,17 @@
 
 ## Properties
 
-| Name                  | Type                                                   | Description | Notes      |
-| --------------------- | ------------------------------------------------------ | ----------- | ---------- |
-| **AnonRole**          | Pointer to **string**                                  |             | [optional] |
-| **AuthenticatedRole** | Pointer to **string**                                  |             | [optional] |
-| **Extensions**        | Pointer to **[]string**                                |             | [optional] |
-| **Identity**          | Pointer to [**PlatformIdentity**](PlatformIdentity.md) |             | [optional] |
-| **Image**             | **string**                                             |             |
-| **Roles**             | Pointer to **[]string**                                |             | [optional] |
-| **ServiceRole**       | Pointer to **string**                                  |             | [optional] |
-| **Settings**          | Pointer to **map[string]string**                       |             | [optional] |
-| **Version**           | **string**                                             |             |
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**AnonRole** | Pointer to **string** |  | [optional] 
+**AuthenticatedRole** | Pointer to **string** |  | [optional] 
+**Extensions** | Pointer to **[]string** |  | [optional] 
+**Identity** | Pointer to [**PlatformIdentity**](PlatformIdentity.md) |  | [optional] 
+**Image** | **string** |  | 
+**Roles** | Pointer to **[]string** |  | [optional] 
+**ServiceRole** | Pointer to **string** |  | [optional] 
+**Settings** | Pointer to **map[string]string** |  | [optional] 
+**Version** | **string** |  | 
 
 ## Methods
 
@@ -112,14 +112,12 @@ HasExtensions returns a boolean if a field has been set.
 
 `func (o *PlatformService) SetExtensionsNil(b bool)`
 
-SetExtensionsNil sets the value for Extensions to be an explicit nil
+ SetExtensionsNil sets the value for Extensions to be an explicit nil
 
 ### UnsetExtensions
-
 `func (o *PlatformService) UnsetExtensions()`
 
 UnsetExtensions ensures that no value is present for Extensions, not even an explicit nil
-
 ### GetIdentity
 
 `func (o *PlatformService) GetIdentity() PlatformIdentity`
@@ -164,6 +162,7 @@ and a boolean to check if the value has been set.
 
 SetImage sets Image field to given value.
 
+
 ### GetRoles
 
 `func (o *PlatformService) GetRoles() []string`
@@ -193,14 +192,12 @@ HasRoles returns a boolean if a field has been set.
 
 `func (o *PlatformService) SetRolesNil(b bool)`
 
-SetRolesNil sets the value for Roles to be an explicit nil
+ SetRolesNil sets the value for Roles to be an explicit nil
 
 ### UnsetRoles
-
 `func (o *PlatformService) UnsetRoles()`
 
 UnsetRoles ensures that no value is present for Roles, not even an explicit nil
-
 ### GetServiceRole
 
 `func (o *PlatformService) GetServiceRole() string`
@@ -270,4 +267,8 @@ and a boolean to check if the value has been set.
 
 SetVersion sets Version field to given value.
 
+
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

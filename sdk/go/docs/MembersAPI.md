@@ -1,12 +1,14 @@
 # \MembersAPI
 
-All URIs are relative to _https://api.omnibase.tech_
+All URIs are relative to *https://api.omnibase.tech*
 
-| Method                                                         | HTTP request                     | Description                     |
-| -------------------------------------------------------------- | -------------------------------- | ------------------------------- |
-| [**ListTenantUsers**](MembersAPI.md#ListTenantUsers)           | **Get** /api/v1/tenants/users    | List users in the tenant        |
-| [**RemoveTenantUser**](MembersAPI.md#RemoveTenantUser)         | **Delete** /api/v1/tenants/users | Remove a user from the tenant   |
-| [**UpdateTenantUserRole**](MembersAPI.md#UpdateTenantUserRole) | **Put** /api/v1/tenants/users    | Update a tenant user&#39;s role |
+Method | HTTP request | Description
+------------- | ------------- | -------------
+[**ListTenantUsers**](MembersAPI.md#ListTenantUsers) | **Get** /api/v1/tenants/users | List users in the tenant
+[**RemoveTenantUser**](MembersAPI.md#RemoveTenantUser) | **Delete** /api/v1/tenants/users | Remove a user from the tenant
+[**UpdateTenantUserRole**](MembersAPI.md#UpdateTenantUserRole) | **Put** /api/v1/tenants/users | Update a tenant user&#39;s role
+
+
 
 ## ListTenantUsers
 
@@ -48,6 +50,7 @@ This endpoint does not need any parameter.
 
 Other parameters are passed through a pointer to a apiListTenantUsersRequest struct via the builder pattern
 
+
 ### Return type
 
 [**[]UserResponse**](UserResponse.md)
@@ -64,6 +67,7 @@ Other parameters are passed through a pointer to a apiListTenantUsersRequest str
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## RemoveTenantUser
 
@@ -100,13 +104,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiRemoveTenantUserRequest struct via the builder pattern
 
-| Name              | Type                                  | Description | Notes |
-| ----------------- | ------------------------------------- | ----------- | ----- |
-| **deleteRequest** | [**DeleteRequest**](DeleteRequest.md) |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **deleteRequest** | [**DeleteRequest**](DeleteRequest.md) |  | 
 
 ### Return type
 
@@ -124,6 +131,7 @@ Other parameters are passed through a pointer to a apiRemoveTenantUserRequest st
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## UpdateTenantUserRole
 
@@ -160,13 +168,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateTenantUserRoleRequest struct via the builder pattern
 
-| Name                      | Type                                                  | Description | Notes |
-| ------------------------- | ----------------------------------------------------- | ----------- | ----- |
-| **updateUserRoleRequest** | [**UpdateUserRoleRequest**](UpdateUserRoleRequest.md) |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateUserRoleRequest** | [**UpdateUserRoleRequest**](UpdateUserRoleRequest.md) |  | 
 
 ### Return type
 
@@ -184,3 +195,4 @@ Other parameters are passed through a pointer to a apiUpdateTenantUserRoleReques
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+

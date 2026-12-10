@@ -1,14 +1,16 @@
 # \PermissionsAPI
 
-All URIs are relative to _https://api.omnibase.tech_
+All URIs are relative to *https://api.omnibase.tech*
 
-| Method                                                                         | HTTP request                                 | Description                          |
-| ------------------------------------------------------------------------------ | -------------------------------------------- | ------------------------------------ |
-| [**CheckPermission**](PermissionsAPI.md#CheckPermission)                       | **Post** /api/v1/permissions/check           | Check permission                     |
-| [**CreateRelationship**](PermissionsAPI.md#CreateRelationship)                 | **Post** /api/v1/permissions/relationships   | Create relationship                  |
-| [**DeleteRelationship**](PermissionsAPI.md#DeleteRelationship)                 | **Delete** /api/v1/permissions/relationships | Delete relationship                  |
-| [**DeployPermissionNamespaces**](PermissionsAPI.md#DeployPermissionNamespaces) | **Post** /api/v1/permissions/namespaces      | Deploy Keto namespace configurations |
-| [**GetPermissionRequirements**](PermissionsAPI.md#GetPermissionRequirements)   | **Get** /api/v1/permissions/requirements     | Get required permission namespaces   |
+Method | HTTP request | Description
+------------- | ------------- | -------------
+[**CheckPermission**](PermissionsAPI.md#CheckPermission) | **Post** /api/v1/permissions/check | Check permission
+[**CreateRelationship**](PermissionsAPI.md#CreateRelationship) | **Post** /api/v1/permissions/relationships | Create relationship
+[**DeleteRelationship**](PermissionsAPI.md#DeleteRelationship) | **Delete** /api/v1/permissions/relationships | Delete relationship
+[**DeployPermissionNamespaces**](PermissionsAPI.md#DeployPermissionNamespaces) | **Post** /api/v1/permissions/namespaces | Deploy Keto namespace configurations
+[**GetPermissionRequirements**](PermissionsAPI.md#GetPermissionRequirements) | **Get** /api/v1/permissions/requirements | Get required permission namespaces
+
+
 
 ## CheckPermission
 
@@ -45,13 +47,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCheckPermissionRequest struct via the builder pattern
 
-| Name             | Type                                | Description | Notes |
-| ---------------- | ----------------------------------- | ----------- | ----- |
-| **checkRequest** | [**CheckRequest**](CheckRequest.md) |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **checkRequest** | [**CheckRequest**](CheckRequest.md) |  | 
 
 ### Return type
 
@@ -69,6 +74,7 @@ Other parameters are passed through a pointer to a apiCheckPermissionRequest str
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## CreateRelationship
 
@@ -105,13 +111,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateRelationshipRequest struct via the builder pattern
 
-| Name                          | Type                                                          | Description | Notes |
-| ----------------------------- | ------------------------------------------------------------- | ----------- | ----- |
-| **createRelationshipRequest** | [**CreateRelationshipRequest**](CreateRelationshipRequest.md) |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createRelationshipRequest** | [**CreateRelationshipRequest**](CreateRelationshipRequest.md) |  | 
 
 ### Return type
 
@@ -129,6 +138,7 @@ Other parameters are passed through a pointer to a apiCreateRelationshipRequest 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## DeleteRelationship
 
@@ -165,13 +175,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiDeleteRelationshipRequest struct via the builder pattern
 
-| Name                          | Type                                                          | Description | Notes |
-| ----------------------------- | ------------------------------------------------------------- | ----------- | ----- |
-| **deleteRelationshipRequest** | [**DeleteRelationshipRequest**](DeleteRelationshipRequest.md) |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **deleteRelationshipRequest** | [**DeleteRelationshipRequest**](DeleteRelationshipRequest.md) |  | 
 
 ### Return type
 
@@ -189,6 +202,7 @@ Other parameters are passed through a pointer to a apiDeleteRelationshipRequest 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## DeployPermissionNamespaces
 
@@ -225,13 +239,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiDeployPermissionNamespacesRequest struct via the builder pattern
 
-| Name           | Type         | Description | Notes |
-| -------------- | ------------ | ----------- | ----- |
-| **namespaces** | ***os.File** |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **namespaces** | ***os.File** |  | 
 
 ### Return type
 
@@ -249,6 +266,7 @@ Other parameters are passed through a pointer to a apiDeployPermissionNamespaces
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## GetPermissionRequirements
 
@@ -290,6 +308,7 @@ This endpoint does not need any parameter.
 
 Other parameters are passed through a pointer to a apiGetPermissionRequirementsRequest struct via the builder pattern
 
+
 ### Return type
 
 [**Requirements**](Requirements.md)
@@ -306,3 +325,4 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+

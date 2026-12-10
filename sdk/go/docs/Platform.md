@@ -2,9 +2,9 @@
 
 ## Properties
 
-| Name         | Type                                                 | Description | Notes |
-| ------------ | ---------------------------------------------------- | ----------- | ----- |
-| **Services** | [**map[string]PlatformService**](PlatformService.md) |             |
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**Services** | [**map[string]PlatformService**](PlatformService.md) |  | 
 
 ## Methods
 
@@ -44,4 +44,8 @@ and a boolean to check if the value has been set.
 
 SetServices sets Services field to given value.
 
+
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

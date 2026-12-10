@@ -1,14 +1,16 @@
 # \DatabaseAPI
 
-All URIs are relative to _https://api.omnibase.tech_
+All URIs are relative to *https://api.omnibase.tech*
 
-| Method                                                                      | HTTP request                                 | Description                                       |
-| --------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------- |
-| [**GenerateDatabaseTypes**](DatabaseAPI.md#GenerateDatabaseTypes)           | **Get** /api/v1/database/typegen             | Generate type definitions for the database schema |
-| [**GetDatabaseMigrationStatus**](DatabaseAPI.md#GetDatabaseMigrationStatus) | **Post** /api/v1/database/migrations/status  | Get applied and pending migrations                |
-| [**GetPlatformMigrations**](DatabaseAPI.md#GetPlatformMigrations)           | **Get** /api/v1/database/migrations/platform | Download the embedded platform migrations         |
-| [**RollbackDatabaseMigrations**](DatabaseAPI.md#RollbackDatabaseMigrations) | **Post** /api/v1/database/migrations/down    | Roll back database migrations                     |
-| [**UploadDatabaseMigrations**](DatabaseAPI.md#UploadDatabaseMigrations)     | **Post** /api/v1/database/migrations         | Apply database migrations                         |
+Method | HTTP request | Description
+------------- | ------------- | -------------
+[**GenerateDatabaseTypes**](DatabaseAPI.md#GenerateDatabaseTypes) | **Get** /api/v1/database/typegen | Generate type definitions for the database schema
+[**GetDatabaseMigrationStatus**](DatabaseAPI.md#GetDatabaseMigrationStatus) | **Post** /api/v1/database/migrations/status | Get applied and pending migrations
+[**GetPlatformMigrations**](DatabaseAPI.md#GetPlatformMigrations) | **Get** /api/v1/database/migrations/platform | Download the embedded platform migrations
+[**RollbackDatabaseMigrations**](DatabaseAPI.md#RollbackDatabaseMigrations) | **Post** /api/v1/database/migrations/down | Roll back database migrations
+[**UploadDatabaseMigrations**](DatabaseAPI.md#UploadDatabaseMigrations) | **Post** /api/v1/database/migrations | Apply database migrations
+
+
 
 ## GenerateDatabaseTypes
 
@@ -46,14 +48,17 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGenerateDatabaseTypesRequest struct via the builder pattern
 
-| Name         | Type       | Description | Notes                               |
-| ------------ | ---------- | ----------- | ----------------------------------- |
-| **language** | **string** |             | [default to &quot;typescript&quot;] |
-| **schemas**  | **string** |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **language** | **string** |  | [default to &quot;typescript&quot;]
+ **schemas** | **string** |  | 
 
 ### Return type
 
@@ -71,6 +76,7 @@ Other parameters are passed through a pointer to a apiGenerateDatabaseTypesReque
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## GetDatabaseMigrationStatus
 
@@ -107,13 +113,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetDatabaseMigrationStatusRequest struct via the builder pattern
 
-| Name           | Type         | Description | Notes |
-| -------------- | ------------ | ----------- | ----- |
-| **migrations** | ***os.File** |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **migrations** | ***os.File** |  | 
 
 ### Return type
 
@@ -132,11 +141,14 @@ Other parameters are passed through a pointer to a apiGetDatabaseMigrationStatus
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
 
+
 ## GetPlatformMigrations
 
 > PlatformMigrationsResponse GetPlatformMigrations(ctx).Execute()
 
 Download the embedded platform migrations
+
+
 
 ### Example
 
@@ -172,6 +184,7 @@ This endpoint does not need any parameter.
 
 Other parameters are passed through a pointer to a apiGetPlatformMigrationsRequest struct via the builder pattern
 
+
 ### Return type
 
 [**PlatformMigrationsResponse**](PlatformMigrationsResponse.md)
@@ -188,6 +201,7 @@ Other parameters are passed through a pointer to a apiGetPlatformMigrationsReque
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## RollbackDatabaseMigrations
 
@@ -225,14 +239,17 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiRollbackDatabaseMigrationsRequest struct via the builder pattern
 
-| Name           | Type         | Description | Notes |
-| -------------- | ------------ | ----------- | ----- |
-| **migrations** | ***os.File** |             |
-| **steps**      | **string**   |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **migrations** | ***os.File** |  | 
+ **steps** | **string** |  | 
 
 ### Return type
 
@@ -251,11 +268,14 @@ Other parameters are passed through a pointer to a apiRollbackDatabaseMigrations
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
 
+
 ## UploadDatabaseMigrations
 
 > ApplyMigrationsResponse UploadDatabaseMigrations(ctx).Migrations(migrations).Execute()
 
 Apply database migrations
+
+
 
 ### Example
 
@@ -286,13 +306,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUploadDatabaseMigrationsRequest struct via the builder pattern
 
-| Name           | Type         | Description | Notes |
-| -------------- | ------------ | ----------- | ----- |
-| **migrations** | ***os.File** |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **migrations** | ***os.File** |  | 
 
 ### Return type
 
@@ -310,3 +333,4 @@ Other parameters are passed through a pointer to a apiUploadDatabaseMigrationsRe
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+

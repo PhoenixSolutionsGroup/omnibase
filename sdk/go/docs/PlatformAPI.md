@@ -1,10 +1,12 @@
 # \PlatformAPI
 
-All URIs are relative to _https://api.omnibase.tech_
+All URIs are relative to *https://api.omnibase.tech*
 
-| Method                                                                | HTTP request                 | Description                       |
-| --------------------------------------------------------------------- | ---------------------------- | --------------------------------- |
-| [**GetPlatformRequirements**](PlatformAPI.md#GetPlatformRequirements) | **Get** /api/v1/requirements | Get platform service requirements |
+Method | HTTP request | Description
+------------- | ------------- | -------------
+[**GetPlatformRequirements**](PlatformAPI.md#GetPlatformRequirements) | **Get** /api/v1/requirements | Get platform service requirements
+
+
 
 ## GetPlatformRequirements
 
@@ -46,6 +48,7 @@ This endpoint does not need any parameter.
 
 Other parameters are passed through a pointer to a apiGetPlatformRequirementsRequest struct via the builder pattern
 
+
 ### Return type
 
 [**PlatformRequirements**](PlatformRequirements.md)
@@ -62,3 +65,4 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+

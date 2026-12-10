@@ -2,10 +2,10 @@
 
 ## Properties
 
-| Name        | Type       | Description | Notes |
-| ----------- | ---------- | ----------- | ----- |
-| **Content** | **string** |             |
-| **Name**    | **string** |             |
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**Content** | **string** |  | 
+**Name** | **string** |  | 
 
 ## Methods
 
@@ -45,6 +45,7 @@ and a boolean to check if the value has been set.
 
 SetContent sets Content field to given value.
 
+
 ### GetName
 
 `func (o *PlatformMigrationFile) GetName() string`
@@ -64,4 +65,8 @@ and a boolean to check if the value has been set.
 
 SetName sets Name field to given value.
 
+
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

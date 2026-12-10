@@ -2,9 +2,9 @@
 
 ## Properties
 
-| Name      | Type                                                    | Description | Notes |
-| --------- | ------------------------------------------------------- | ----------- | ----- |
-| **Files** | [**[]PlatformMigrationFile**](PlatformMigrationFile.md) |             |
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**Files** | [**[]PlatformMigrationFile**](PlatformMigrationFile.md) |  | 
 
 ## Methods
 
@@ -44,16 +44,18 @@ and a boolean to check if the value has been set.
 
 SetFiles sets Files field to given value.
 
+
 ### SetFilesNil
 
 `func (o *PlatformMigrationsResponse) SetFilesNil(b bool)`
 
-SetFilesNil sets the value for Files to be an explicit nil
+ SetFilesNil sets the value for Files to be an explicit nil
 
 ### UnsetFiles
-
 `func (o *PlatformMigrationsResponse) UnsetFiles()`
 
 UnsetFiles ensures that no value is present for Files, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

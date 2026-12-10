@@ -1,14 +1,16 @@
 # \TenantsAPI
 
-All URIs are relative to _https://api.omnibase.tech_
+All URIs are relative to *https://api.omnibase.tech*
 
-| Method                                                                       | HTTP request                                                    | Description                      |
-| ---------------------------------------------------------------------------- | --------------------------------------------------------------- | -------------------------------- |
-| [**CreateTenant**](TenantsAPI.md#CreateTenant)                               | **Post** /api/v1/tenants                                        | Create a tenant                  |
-| [**DeleteTenant**](TenantsAPI.md#DeleteTenant)                               | **Delete** /api/v1/tenants                                      | Delete the current tenant        |
-| [**GetTenantByID**](TenantsAPI.md#GetTenantByID)                             | **Get** /api/v1/tenants/by-id/{tenant_id}                       | Get tenant by ID                 |
-| [**GetTenantByStripeCustomerID**](TenantsAPI.md#GetTenantByStripeCustomerID) | **Get** /api/v1/tenants/by-stripe-customer/{stripe_customer_id} | Get tenant by Stripe customer ID |
-| [**SwitchActiveTenant**](TenantsAPI.md#SwitchActiveTenant)                   | **Put** /api/v1/tenants/switch-active                           | Switch the active tenant         |
+Method | HTTP request | Description
+------------- | ------------- | -------------
+[**CreateTenant**](TenantsAPI.md#CreateTenant) | **Post** /api/v1/tenants | Create a tenant
+[**DeleteTenant**](TenantsAPI.md#DeleteTenant) | **Delete** /api/v1/tenants | Delete the current tenant
+[**GetTenantByID**](TenantsAPI.md#GetTenantByID) | **Get** /api/v1/tenants/by-id/{tenant_id} | Get tenant by ID
+[**GetTenantByStripeCustomerID**](TenantsAPI.md#GetTenantByStripeCustomerID) | **Get** /api/v1/tenants/by-stripe-customer/{stripe_customer_id} | Get tenant by Stripe customer ID
+[**SwitchActiveTenant**](TenantsAPI.md#SwitchActiveTenant) | **Put** /api/v1/tenants/switch-active | Switch the active tenant
+
+
 
 ## CreateTenant
 
@@ -45,13 +47,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateTenantRequest struct via the builder pattern
 
-| Name                    | Type                                              | Description | Notes |
-| ----------------------- | ------------------------------------------------- | ----------- | ----- |
-| **createTenantRequest** | [**CreateTenantRequest**](CreateTenantRequest.md) |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTenantRequest** | [**CreateTenantRequest**](CreateTenantRequest.md) |  | 
 
 ### Return type
 
@@ -69,6 +74,7 @@ Other parameters are passed through a pointer to a apiCreateTenantRequest struct
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## DeleteTenant
 
@@ -110,6 +116,7 @@ This endpoint does not need any parameter.
 
 Other parameters are passed through a pointer to a apiDeleteTenantRequest struct via the builder pattern
 
+
 ### Return type
 
 [**DeleteTenantResponse**](DeleteTenantResponse.md)
@@ -126,6 +133,7 @@ Other parameters are passed through a pointer to a apiDeleteTenantRequest struct
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## GetTenantByID
 
@@ -162,17 +170,20 @@ func main() {
 
 ### Path Parameters
 
-| Name         | Type                | Description                                                                 | Notes |
-| ------------ | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**      | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **tenantId** | **string**          |                                                                             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**tenantId** | **string** |  | 
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetTenantByIDRequest struct via the builder pattern
 
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
 
 ### Return type
 
@@ -190,6 +201,7 @@ Other parameters are passed through a pointer to a apiGetTenantByIDRequest struc
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## GetTenantByStripeCustomerID
 
@@ -226,17 +238,20 @@ func main() {
 
 ### Path Parameters
 
-| Name                 | Type                | Description                                                                 | Notes |
-| -------------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**              | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **stripeCustomerId** | **string**          |                                                                             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**stripeCustomerId** | **string** |  | 
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetTenantByStripeCustomerIDRequest struct via the builder pattern
 
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
 
 ### Return type
 
@@ -254,6 +269,7 @@ Other parameters are passed through a pointer to a apiGetTenantByStripeCustomerI
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## SwitchActiveTenant
 
@@ -290,13 +306,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiSwitchActiveTenantRequest struct via the builder pattern
 
-| Name                    | Type                                              | Description | Notes |
-| ----------------------- | ------------------------------------------------- | ----------- | ----- |
-| **switchActiveRequest** | [**SwitchActiveRequest**](SwitchActiveRequest.md) |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **switchActiveRequest** | [**SwitchActiveRequest**](SwitchActiveRequest.md) |  | 
 
 ### Return type
 
@@ -314,3 +333,4 @@ Other parameters are passed through a pointer to a apiSwitchActiveTenantRequest 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+

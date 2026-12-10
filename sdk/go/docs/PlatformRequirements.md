@@ -2,10 +2,10 @@
 
 ## Properties
 
-| Name            | Type                                | Description | Notes |
-| --------------- | ----------------------------------- | ----------- | ----- |
-| **Permissions** | [**Requirements**](Requirements.md) |             |
-| **Platform**    | [**Platform**](Platform.md)         |             |
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**Permissions** | [**Requirements**](Requirements.md) |  | 
+**Platform** | [**Platform**](Platform.md) |  | 
 
 ## Methods
 
@@ -45,6 +45,7 @@ and a boolean to check if the value has been set.
 
 SetPermissions sets Permissions field to given value.
 
+
 ### GetPlatform
 
 `func (o *PlatformRequirements) GetPlatform() Platform`
@@ -64,4 +65,8 @@ and a boolean to check if the value has been set.
 
 SetPlatform sets Platform field to given value.
 
+
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

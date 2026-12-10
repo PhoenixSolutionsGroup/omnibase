@@ -2,10 +2,10 @@
 
 ## Properties
 
-| Name            | Type       | Description | Notes |
-| --------------- | ---------- | ----------- | ----- |
-| **Description** | **string** |             |
-| **Version**     | **string** |             |
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**Description** | **string** |  | 
+**Version** | **string** |  | 
 
 ## Methods
 
@@ -45,6 +45,7 @@ and a boolean to check if the value has been set.
 
 SetDescription sets Description field to given value.
 
+
 ### GetVersion
 
 `func (o *PendingMigration) GetVersion() string`
@@ -64,4 +65,8 @@ and a boolean to check if the value has been set.
 
 SetVersion sets Version field to given value.
 
+
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

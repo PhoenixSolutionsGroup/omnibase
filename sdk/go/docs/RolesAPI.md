@@ -1,14 +1,16 @@
 # \RolesAPI
 
-All URIs are relative to _https://api.omnibase.tech_
+All URIs are relative to *https://api.omnibase.tech*
 
-| Method                                                     | HTTP request                               | Description               |
-| ---------------------------------------------------------- | ------------------------------------------ | ------------------------- |
-| [**CreateRole**](RolesAPI.md#CreateRole)                   | **Post** /api/v1/tenants/roles             | Create a role             |
-| [**DeleteRole**](RolesAPI.md#DeleteRole)                   | **Delete** /api/v1/tenants/roles/{role_id} | Delete a role             |
-| [**ListRoleDefinitions**](RolesAPI.md#ListRoleDefinitions) | **Get** /api/v1/tenants/roles/definitions  | List role definitions     |
-| [**ListRoles**](RolesAPI.md#ListRoles)                     | **Get** /api/v1/tenants/roles              | List roles for the tenant |
-| [**UpdateRole**](RolesAPI.md#UpdateRole)                   | **Put** /api/v1/tenants/roles/{role_id}    | Update a role             |
+Method | HTTP request | Description
+------------- | ------------- | -------------
+[**CreateRole**](RolesAPI.md#CreateRole) | **Post** /api/v1/tenants/roles | Create a role
+[**DeleteRole**](RolesAPI.md#DeleteRole) | **Delete** /api/v1/tenants/roles/{role_id} | Delete a role
+[**ListRoleDefinitions**](RolesAPI.md#ListRoleDefinitions) | **Get** /api/v1/tenants/roles/definitions | List role definitions
+[**ListRoles**](RolesAPI.md#ListRoles) | **Get** /api/v1/tenants/roles | List roles for the tenant
+[**UpdateRole**](RolesAPI.md#UpdateRole) | **Put** /api/v1/tenants/roles/{role_id} | Update a role
+
+
 
 ## CreateRole
 
@@ -45,13 +47,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateRoleRequest struct via the builder pattern
 
-| Name                  | Type                                          | Description | Notes |
-| --------------------- | --------------------------------------------- | ----------- | ----- |
-| **createRoleRequest** | [**CreateRoleRequest**](CreateRoleRequest.md) |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createRoleRequest** | [**CreateRoleRequest**](CreateRoleRequest.md) |  | 
 
 ### Return type
 
@@ -69,6 +74,7 @@ Other parameters are passed through a pointer to a apiCreateRoleRequest struct v
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## DeleteRole
 
@@ -105,17 +111,20 @@ func main() {
 
 ### Path Parameters
 
-| Name       | Type                | Description                                                                 | Notes |
-| ---------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**    | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **roleId** | **string**          |                                                                             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**roleId** | **string** |  | 
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiDeleteRoleRequest struct via the builder pattern
 
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
 
 ### Return type
 
@@ -133,6 +142,7 @@ Other parameters are passed through a pointer to a apiDeleteRoleRequest struct v
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## ListRoleDefinitions
 
@@ -169,13 +179,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListRoleDefinitionsRequest struct via the builder pattern
 
-| Name        | Type       | Description | Notes |
-| ----------- | ---------- | ----------- | ----- |
-| **subject** | **string** |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subject** | **string** |  | 
 
 ### Return type
 
@@ -193,6 +206,7 @@ Other parameters are passed through a pointer to a apiListRoleDefinitionsRequest
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## ListRoles
 
@@ -234,6 +248,7 @@ This endpoint does not need any parameter.
 
 Other parameters are passed through a pointer to a apiListRolesRequest struct via the builder pattern
 
+
 ### Return type
 
 [**[]ListRolesByTenantRow**](ListRolesByTenantRow.md)
@@ -250,6 +265,7 @@ Other parameters are passed through a pointer to a apiListRolesRequest struct vi
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## UpdateRole
 
@@ -287,19 +303,21 @@ func main() {
 
 ### Path Parameters
 
-| Name       | Type                | Description                                                                 | Notes |
-| ---------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**    | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **roleId** | **string**          |                                                                             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**roleId** | **string** |  | 
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateRoleRequest struct via the builder pattern
 
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
 
-**updateRoleRequest** | [**UpdateRoleRequest**](UpdateRoleRequest.md) | |
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **updateRoleRequest** | [**UpdateRoleRequest**](UpdateRoleRequest.md) |  | 
 
 ### Return type
 
@@ -317,3 +335,4 @@ Other parameters are passed through a pointer to a apiUpdateRoleRequest struct v
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+

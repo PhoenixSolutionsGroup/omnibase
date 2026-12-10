@@ -2,15 +2,15 @@
 
 ## Properties
 
-| Name            | Type                     | Description | Notes      |
-| --------------- | ------------------------ | ----------- | ---------- |
-| **Applied**     | **int64**                |             |
-| **Description** | **string**               |             |
-| **Error**       | Pointer to **string**    |             | [optional] |
-| **ExecutedAt**  | Pointer to **time.Time** |             | [optional] |
-| **Total**       | **int64**                |             |
-| **Type**        | **string**               |             |
-| **Version**     | **string**               |             |
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**Applied** | **int64** |  | 
+**Description** | **string** |  | 
+**Error** | Pointer to **string** |  | [optional] 
+**ExecutedAt** | Pointer to **time.Time** |  | [optional] 
+**Total** | **int64** |  | 
+**Type** | **string** |  | 
+**Version** | **string** |  | 
 
 ## Methods
 
@@ -50,6 +50,7 @@ and a boolean to check if the value has been set.
 
 SetApplied sets Applied field to given value.
 
+
 ### GetDescription
 
 `func (o *AppliedMigration) GetDescription() string`
@@ -68,6 +69,7 @@ and a boolean to check if the value has been set.
 `func (o *AppliedMigration) SetDescription(v string)`
 
 SetDescription sets Description field to given value.
+
 
 ### GetError
 
@@ -138,6 +140,7 @@ and a boolean to check if the value has been set.
 
 SetTotal sets Total field to given value.
 
+
 ### GetType
 
 `func (o *AppliedMigration) GetType() string`
@@ -156,6 +159,7 @@ and a boolean to check if the value has been set.
 `func (o *AppliedMigration) SetType(v string)`
 
 SetType sets Type field to given value.
+
 
 ### GetVersion
 
@@ -176,4 +180,8 @@ and a boolean to check if the value has been set.
 
 SetVersion sets Version field to given value.
 
+
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

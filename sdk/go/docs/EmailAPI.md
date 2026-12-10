@@ -1,19 +1,21 @@
 # \EmailAPI
 
-All URIs are relative to _https://api.omnibase.tech_
+All URIs are relative to *https://api.omnibase.tech*
 
-| Method                                                                                 | HTTP request                                           | Description                              |
-| -------------------------------------------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------- |
-| [**CreateOrUpdateEmailTemplate**](EmailAPI.md#CreateOrUpdateEmailTemplate)             | **Post** /api/v1/email/templates                       | Create or update email template          |
-| [**CreateOrUpdateSystemEmailTemplate**](EmailAPI.md#CreateOrUpdateSystemEmailTemplate) | **Post** /api/v1/email/system-templates                | Create or update a system email template |
-| [**DeleteEmailTemplate**](EmailAPI.md#DeleteEmailTemplate)                             | **Delete** /api/v1/email/templates/{type}              | Delete email template                    |
-| [**DeleteSystemEmailTemplate**](EmailAPI.md#DeleteSystemEmailTemplate)                 | **Delete** /api/v1/email/system-templates/{name}       | Delete a system email template           |
-| [**GetEmailTemplates**](EmailAPI.md#GetEmailTemplates)                                 | **Get** /api/v1/email/templates                        | Get all email templates                  |
-| [**GetSystemEmailTemplates**](EmailAPI.md#GetSystemEmailTemplates)                     | **Get** /api/v1/email/system-templates                 | Get all system email templates           |
-| [**SendEmail**](EmailAPI.md#SendEmail)                                                 | **Post** /api/v1/email/send                            | Send an email using an app template      |
-| [**SendEmailHTML**](EmailAPI.md#SendEmailHTML)                                         | **Post** /api/v1/email/send/html                       | Send a raw HTML email                    |
-| [**ServeEmailTemplate**](EmailAPI.md#ServeEmailTemplate)                               | **Get** /api/v1/email/templates/{template_name}/{type} | Serve an email template file             |
-| [**ServeSystemEmailTemplate**](EmailAPI.md#ServeSystemEmailTemplate)                   | **Get** /api/v1/email/system-templates/{name}/{type}   | Serve a system email template file       |
+Method | HTTP request | Description
+------------- | ------------- | -------------
+[**CreateOrUpdateEmailTemplate**](EmailAPI.md#CreateOrUpdateEmailTemplate) | **Post** /api/v1/email/templates | Create or update email template
+[**CreateOrUpdateSystemEmailTemplate**](EmailAPI.md#CreateOrUpdateSystemEmailTemplate) | **Post** /api/v1/email/system-templates | Create or update a system email template
+[**DeleteEmailTemplate**](EmailAPI.md#DeleteEmailTemplate) | **Delete** /api/v1/email/templates/{type} | Delete email template
+[**DeleteSystemEmailTemplate**](EmailAPI.md#DeleteSystemEmailTemplate) | **Delete** /api/v1/email/system-templates/{name} | Delete a system email template
+[**GetEmailTemplates**](EmailAPI.md#GetEmailTemplates) | **Get** /api/v1/email/templates | Get all email templates
+[**GetSystemEmailTemplates**](EmailAPI.md#GetSystemEmailTemplates) | **Get** /api/v1/email/system-templates | Get all system email templates
+[**SendEmail**](EmailAPI.md#SendEmail) | **Post** /api/v1/email/send | Send an email using an app template
+[**SendEmailHTML**](EmailAPI.md#SendEmailHTML) | **Post** /api/v1/email/send/html | Send a raw HTML email
+[**ServeEmailTemplate**](EmailAPI.md#ServeEmailTemplate) | **Get** /api/v1/email/templates/{template_name}/{type} | Serve an email template file
+[**ServeSystemEmailTemplate**](EmailAPI.md#ServeSystemEmailTemplate) | **Get** /api/v1/email/system-templates/{name}/{type} | Serve a system email template file
+
+
 
 ## CreateOrUpdateEmailTemplate
 
@@ -50,13 +52,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateOrUpdateEmailTemplateRequest struct via the builder pattern
 
-| Name                      | Type                                                  | Description | Notes |
-| ------------------------- | ----------------------------------------------------- | ----------- | ----- |
-| **upsertTemplateRequest** | [**UpsertTemplateRequest**](UpsertTemplateRequest.md) |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **upsertTemplateRequest** | [**UpsertTemplateRequest**](UpsertTemplateRequest.md) |  | 
 
 ### Return type
 
@@ -74,6 +79,7 @@ Other parameters are passed through a pointer to a apiCreateOrUpdateEmailTemplat
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## CreateOrUpdateSystemEmailTemplate
 
@@ -110,13 +116,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateOrUpdateSystemEmailTemplateRequest struct via the builder pattern
 
-| Name                            | Type                                                              | Description | Notes |
-| ------------------------------- | ----------------------------------------------------------------- | ----------- | ----- |
-| **upsertSystemTemplateRequest** | [**UpsertSystemTemplateRequest**](UpsertSystemTemplateRequest.md) |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **upsertSystemTemplateRequest** | [**UpsertSystemTemplateRequest**](UpsertSystemTemplateRequest.md) |  | 
 
 ### Return type
 
@@ -134,6 +143,7 @@ Other parameters are passed through a pointer to a apiCreateOrUpdateSystemEmailT
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## DeleteEmailTemplate
 
@@ -170,17 +180,20 @@ func main() {
 
 ### Path Parameters
 
-| Name      | Type                | Description                                                                 | Notes |
-| --------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**   | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **type_** | **string**          |                                                                             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**type_** | **string** |  | 
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiDeleteEmailTemplateRequest struct via the builder pattern
 
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
 
 ### Return type
 
@@ -198,6 +211,7 @@ Other parameters are passed through a pointer to a apiDeleteEmailTemplateRequest
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## DeleteSystemEmailTemplate
 
@@ -234,17 +248,20 @@ func main() {
 
 ### Path Parameters
 
-| Name     | Type                | Description                                                                 | Notes |
-| -------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**  | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **name** | **string**          |                                                                             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**name** | **string** |  | 
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiDeleteSystemEmailTemplateRequest struct via the builder pattern
 
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
 
 ### Return type
 
@@ -262,6 +279,7 @@ Other parameters are passed through a pointer to a apiDeleteSystemEmailTemplateR
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## GetEmailTemplates
 
@@ -303,6 +321,7 @@ This endpoint does not need any parameter.
 
 Other parameters are passed through a pointer to a apiGetEmailTemplatesRequest struct via the builder pattern
 
+
 ### Return type
 
 [**ListTemplatesResponse**](ListTemplatesResponse.md)
@@ -319,6 +338,7 @@ Other parameters are passed through a pointer to a apiGetEmailTemplatesRequest s
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## GetSystemEmailTemplates
 
@@ -360,6 +380,7 @@ This endpoint does not need any parameter.
 
 Other parameters are passed through a pointer to a apiGetSystemEmailTemplatesRequest struct via the builder pattern
 
+
 ### Return type
 
 [**ListSystemTemplatesResponse**](ListSystemTemplatesResponse.md)
@@ -376,6 +397,7 @@ Other parameters are passed through a pointer to a apiGetSystemEmailTemplatesReq
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## SendEmail
 
@@ -412,13 +434,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiSendEmailRequest struct via the builder pattern
 
-| Name                    | Type                                              | Description | Notes |
-| ----------------------- | ------------------------------------------------- | ----------- | ----- |
-| **sendTemplateRequest** | [**SendTemplateRequest**](SendTemplateRequest.md) |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **sendTemplateRequest** | [**SendTemplateRequest**](SendTemplateRequest.md) |  | 
 
 ### Return type
 
@@ -436,6 +461,7 @@ Other parameters are passed through a pointer to a apiSendEmailRequest struct vi
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## SendEmailHTML
 
@@ -472,13 +498,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiSendEmailHTMLRequest struct via the builder pattern
 
-| Name                | Type                                      | Description | Notes |
-| ------------------- | ----------------------------------------- | ----------- | ----- |
-| **sendHTMLRequest** | [**SendHTMLRequest**](SendHTMLRequest.md) |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **sendHTMLRequest** | [**SendHTMLRequest**](SendHTMLRequest.md) |  | 
 
 ### Return type
 
@@ -496,6 +525,7 @@ Other parameters are passed through a pointer to a apiSendEmailHTMLRequest struc
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## ServeEmailTemplate
 
@@ -533,18 +563,22 @@ func main() {
 
 ### Path Parameters
 
-| Name             | Type                | Description                                                                 | Notes |
-| ---------------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**          | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **templateName** | **string**          |                                                                             |
-| **type_**        | **string**          |                                                                             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**templateName** | **string** |  | 
+**type_** | **string** |  | 
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiServeEmailTemplateRequest struct via the builder pattern
 
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
 
 ### Return type
 
@@ -562,6 +596,7 @@ Other parameters are passed through a pointer to a apiServeEmailTemplateRequest 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## ServeSystemEmailTemplate
 
@@ -599,18 +634,22 @@ func main() {
 
 ### Path Parameters
 
-| Name      | Type                | Description                                                                 | Notes |
-| --------- | ------------------- | --------------------------------------------------------------------------- | ----- |
-| **ctx**   | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc. |
-| **name**  | **string**          |                                                                             |
-| **type_** | **string**          |                                                                             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**name** | **string** |  | 
+**type_** | **string** |  | 
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiServeSystemEmailTemplateRequest struct via the builder pattern
 
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
 
 ### Return type
 
@@ -628,3 +667,4 @@ Other parameters are passed through a pointer to a apiServeSystemEmailTemplateRe
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+

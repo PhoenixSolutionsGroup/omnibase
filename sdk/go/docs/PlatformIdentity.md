@@ -2,10 +2,10 @@
 
 ## Properties
 
-| Name               | Type         | Description | Notes |
-| ------------------ | ------------ | ----------- | ----- |
-| **RequiredTraits** | **[]string** |             |
-| **SchemaId**       | **string**   |             |
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**RequiredTraits** | **[]string** |  | 
+**SchemaId** | **string** |  | 
 
 ## Methods
 
@@ -45,18 +45,17 @@ and a boolean to check if the value has been set.
 
 SetRequiredTraits sets RequiredTraits field to given value.
 
+
 ### SetRequiredTraitsNil
 
 `func (o *PlatformIdentity) SetRequiredTraitsNil(b bool)`
 
-SetRequiredTraitsNil sets the value for RequiredTraits to be an explicit nil
+ SetRequiredTraitsNil sets the value for RequiredTraits to be an explicit nil
 
 ### UnsetRequiredTraits
-
 `func (o *PlatformIdentity) UnsetRequiredTraits()`
 
 UnsetRequiredTraits ensures that no value is present for RequiredTraits, not even an explicit nil
-
 ### GetSchemaId
 
 `func (o *PlatformIdentity) GetSchemaId() string`
@@ -76,4 +75,8 @@ and a boolean to check if the value has been set.
 
 SetSchemaId sets SchemaId field to given value.
 
+
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

@@ -1,15 +1,17 @@
 # \StripeConfigAPI
 
-All URIs are relative to _https://api.omnibase.tech_
+All URIs are relative to *https://api.omnibase.tech*
 
-| Method                                                                  | HTTP request                                     | Description               |
-| ----------------------------------------------------------------------- | ------------------------------------------------ | ------------------------- |
-| [**ArchiveAllStripeConfig**](StripeConfigAPI.md#ArchiveAllStripeConfig) | **Post** /api/v1/stripe/admin/config/archive-all | Archive all Stripe config |
-| [**GetStripeConfigHistory**](StripeConfigAPI.md#GetStripeConfigHistory) | **Get** /api/v1/stripe/admin/config/history      | Get config history        |
-| [**GetStripeConfigStatus**](StripeConfigAPI.md#GetStripeConfigStatus)   | **Post** /api/v1/stripe/admin/config/status      | Get Stripe config status  |
-| [**PullStripeConfig**](StripeConfigAPI.md#PullStripeConfig)             | **Get** /api/v1/stripe/admin/config/pull         | Pull config from Stripe   |
-| [**UpdateStripeConfig**](StripeConfigAPI.md#UpdateStripeConfig)         | **Post** /api/v1/stripe/admin/config             | Update Stripe config      |
-| [**ValidateStripeConfig**](StripeConfigAPI.md#ValidateStripeConfig)     | **Post** /api/v1/stripe/admin/config/validate    | Validate Stripe config    |
+Method | HTTP request | Description
+------------- | ------------- | -------------
+[**ArchiveAllStripeConfig**](StripeConfigAPI.md#ArchiveAllStripeConfig) | **Post** /api/v1/stripe/admin/config/archive-all | Archive all Stripe config
+[**GetStripeConfigHistory**](StripeConfigAPI.md#GetStripeConfigHistory) | **Get** /api/v1/stripe/admin/config/history | Get config history
+[**GetStripeConfigStatus**](StripeConfigAPI.md#GetStripeConfigStatus) | **Post** /api/v1/stripe/admin/config/status | Get Stripe config status
+[**PullStripeConfig**](StripeConfigAPI.md#PullStripeConfig) | **Get** /api/v1/stripe/admin/config/pull | Pull config from Stripe
+[**UpdateStripeConfig**](StripeConfigAPI.md#UpdateStripeConfig) | **Post** /api/v1/stripe/admin/config | Update Stripe config
+[**ValidateStripeConfig**](StripeConfigAPI.md#ValidateStripeConfig) | **Post** /api/v1/stripe/admin/config/validate | Validate Stripe config
+
+
 
 ## ArchiveAllStripeConfig
 
@@ -46,13 +48,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiArchiveAllStripeConfigRequest struct via the builder pattern
 
-| Name                    | Type                                              | Description | Notes |
-| ----------------------- | ------------------------------------------------- | ----------- | ----- |
-| **archiveAllInputBody** | [**ArchiveAllInputBody**](ArchiveAllInputBody.md) |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **archiveAllInputBody** | [**ArchiveAllInputBody**](ArchiveAllInputBody.md) |  | 
 
 ### Return type
 
@@ -70,6 +75,7 @@ Other parameters are passed through a pointer to a apiArchiveAllStripeConfigRequ
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## GetStripeConfigHistory
 
@@ -107,14 +113,17 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetStripeConfigHistoryRequest struct via the builder pattern
 
-| Name       | Type      | Description | Notes           |
-| ---------- | --------- | ----------- | --------------- |
-| **limit**  | **int64** |             | [default to 10] |
-| **offset** | **int64** |             | [default to 0]  |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **int64** |  | [default to 10]
+ **offset** | **int64** |  | [default to 0]
 
 ### Return type
 
@@ -132,6 +141,7 @@ Other parameters are passed through a pointer to a apiGetStripeConfigHistoryRequ
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## GetStripeConfigStatus
 
@@ -168,13 +178,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetStripeConfigStatusRequest struct via the builder pattern
 
-| Name                    | Type                                              | Description | Notes |
-| ----------------------- | ------------------------------------------------- | ----------- | ----- |
-| **stripeConfigRequest** | [**StripeConfigRequest**](StripeConfigRequest.md) |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **stripeConfigRequest** | [**StripeConfigRequest**](StripeConfigRequest.md) |  | 
 
 ### Return type
 
@@ -192,6 +205,7 @@ Other parameters are passed through a pointer to a apiGetStripeConfigStatusReque
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## PullStripeConfig
 
@@ -233,6 +247,7 @@ This endpoint does not need any parameter.
 
 Other parameters are passed through a pointer to a apiPullStripeConfigRequest struct via the builder pattern
 
+
 ### Return type
 
 [**StripeConfiguration**](StripeConfiguration.md)
@@ -249,6 +264,7 @@ Other parameters are passed through a pointer to a apiPullStripeConfigRequest st
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## UpdateStripeConfig
 
@@ -285,13 +301,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateStripeConfigRequest struct via the builder pattern
 
-| Name                    | Type                                              | Description | Notes |
-| ----------------------- | ------------------------------------------------- | ----------- | ----- |
-| **stripeConfigRequest** | [**StripeConfigRequest**](StripeConfigRequest.md) |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **stripeConfigRequest** | [**StripeConfigRequest**](StripeConfigRequest.md) |  | 
 
 ### Return type
 
@@ -309,6 +328,7 @@ Other parameters are passed through a pointer to a apiUpdateStripeConfigRequest 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
 
 ## ValidateStripeConfig
 
@@ -345,13 +365,16 @@ func main() {
 
 ### Path Parameters
 
+
+
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiValidateStripeConfigRequest struct via the builder pattern
 
-| Name                    | Type                                              | Description | Notes |
-| ----------------------- | ------------------------------------------------- | ----------- | ----- |
-| **stripeConfigRequest** | [**StripeConfigRequest**](StripeConfigRequest.md) |             |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **stripeConfigRequest** | [**StripeConfigRequest**](StripeConfigRequest.md) |  | 
 
 ### Return type
 
@@ -369,3 +392,4 @@ Other parameters are passed through a pointer to a apiValidateStripeConfigReques
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
+
