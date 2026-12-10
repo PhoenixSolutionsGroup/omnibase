@@ -30,7 +30,7 @@ import (
 )
 
 func main() {
-	archiveAllInputBody := *openapiclient.NewArchiveAllInputBody() // ArchiveAllInputBody |
+	archiveAllInputBody := *openapiclient.NewArchiveAllInputBody() // ArchiveAllInputBody | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -152,7 +152,7 @@ import (
 )
 
 func main() {
-	stripeConfigRequest := *openapiclient.NewStripeConfigRequest([]openapiclient.Product{*openapiclient.NewProduct("Id_example", "Name_example", []openapiclient.Price{*openapiclient.NewPrice("Currency_example", "Id_example")})}, "Version_example") // StripeConfigRequest |
+	stripeConfigRequest := *openapiclient.NewStripeConfigRequest([]openapiclient.Product{*openapiclient.NewProduct("Id_example", "Name_example", []openapiclient.Price{*openapiclient.NewPrice("Currency_example", "Id_example")})}, "Version_example") // StripeConfigRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -269,7 +269,7 @@ import (
 )
 
 func main() {
-	stripeConfigRequest := *openapiclient.NewStripeConfigRequest([]openapiclient.Product{*openapiclient.NewProduct("Id_example", "Name_example", []openapiclient.Price{*openapiclient.NewPrice("Currency_example", "Id_example")})}, "Version_example") // StripeConfigRequest |
+	stripeConfigRequest := *openapiclient.NewStripeConfigRequest([]openapiclient.Product{*openapiclient.NewProduct("Id_example", "Name_example", []openapiclient.Price{*openapiclient.NewPrice("Currency_example", "Id_example")})}, "Version_example") // StripeConfigRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -329,7 +329,7 @@ import (
 )
 
 func main() {
-	stripeConfigRequest := *openapiclient.NewStripeConfigRequest([]openapiclient.Product{*openapiclient.NewProduct("Id_example", "Name_example", []openapiclient.Price{*openapiclient.NewPrice("Currency_example", "Id_example")})}, "Version_example") // StripeConfigRequest |
+	stripeConfigRequest := *openapiclient.NewStripeConfigRequest([]openapiclient.Product{*openapiclient.NewProduct("Id_example", "Name_example", []openapiclient.Price{*openapiclient.NewPrice("Currency_example", "Id_example")})}, "Version_example") // StripeConfigRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

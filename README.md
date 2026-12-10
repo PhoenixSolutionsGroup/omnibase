@@ -36,18 +36,18 @@ Most backends hand you a database and auth, then leave tenancy, roles, and billi
 
 ## Features
 
-| Area | What you get |
-| --- | --- |
-| **Auth** | Email/password, one-time codes, and OIDC social login via Ory Kratos. Sessions, identities, API keys, and logout. Every Kratos setting is configurable from `omnibase.toml`. |
-| **Multi-tenancy** | Tenants, invitations, members, and tenant switching. Each tenant gets a Stripe customer when created with a billing email. |
-| **Permissions** | Role-based access with custom roles per tenant, on top of relationship-based policies in Ory Keto. Namespaces are written in TypeScript and deployed with the CLI. |
-| **Database** | PostgreSQL with a Prisma schema, Atlas-managed migrations, RLS policies written in TypeScript with `definePolicy`, generated types, and a PostgREST data API at `/api/v1/rest`. |
-| **Storage** | Presigned uploads and downloads, public objects, and short-lived S3 credentials. RustFS locally, Cloudflare R2 on managed hosting. |
-| **Payments** | Stripe configuration as code with validation, drift detection, and change history. Usage-based billing through meters. A Stripe proxy that works with the official Stripe SDKs. |
-| **Email** | App and system templates, a send API, and per-tenant send permissions. Mailpit catches mail locally. |
-| **Workers** | Deploy any Wrangler project (Hono, Next.js via OpenNext, plain fetch handlers) as a Cloudflare Worker with branch-scoped env vars. |
-| **Managed hosting** | Projects, branches, custom domains, environment config, logs, usage, and a table editor at [dashboard.omnibase.tech](https://dashboard.omnibase.tech). |
-| **SDKs** | Typed TypeScript and Go clients generated from the OpenAPI spec, with a namespaced facade (`omnibase.tenants.invites.createInvite(...)`). |
+| Area                | What you get                                                                                                                                                                    |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Auth**            | Email/password, one-time codes, and OIDC social login via Ory Kratos. Sessions, identities, API keys, and logout. Every Kratos setting is configurable from `omnibase.toml`.    |
+| **Multi-tenancy**   | Tenants, invitations, members, and tenant switching. Each tenant gets a Stripe customer when created with a billing email.                                                      |
+| **Permissions**     | Role-based access with custom roles per tenant, on top of relationship-based policies in Ory Keto. Namespaces are written in TypeScript and deployed with the CLI.              |
+| **Database**        | PostgreSQL with a Prisma schema, Atlas-managed migrations, RLS policies written in TypeScript with `definePolicy`, generated types, and a PostgREST data API at `/api/v1/rest`. |
+| **Storage**         | Presigned uploads and downloads, public objects, and short-lived S3 credentials. RustFS locally, Cloudflare R2 on managed hosting.                                              |
+| **Payments**        | Stripe configuration as code with validation, drift detection, and change history. Usage-based billing through meters. A Stripe proxy that works with the official Stripe SDKs. |
+| **Email**           | App and system templates, a send API, and per-tenant send permissions. Mailpit catches mail locally.                                                                            |
+| **Workers**         | Deploy any Wrangler project (Hono, Next.js via OpenNext, plain fetch handlers) as a Cloudflare Worker with branch-scoped env vars.                                              |
+| **Managed hosting** | Projects, branches, custom domains, environment config, logs, usage, and a table editor at [dashboard.omnibase.tech](https://dashboard.omnibase.tech).                          |
+| **SDKs**            | Typed TypeScript and Go clients generated from the OpenAPI spec, with a namespaced facade (`omnibase.tenants.invites.createInvite(...)`).                                       |
 
 ## Architecture
 
@@ -118,15 +118,15 @@ The [quickstart guide](https://docs.omnibase.tech/guides/quickstart) continues f
 
 Everything that defines your backend is a file you can review in a pull request:
 
-| Path | What it defines | Applied with |
-| --- | --- | --- |
-| `omnibase/omnibase.toml` | Deployments, pinned versions, and every Kratos auth setting | `omnibase start`, `omnibase config push` |
-| `omnibase/db/schema/*.prisma` | Tables and columns | `omnibase migrate generate`, `omnibase migrate push` |
-| `omnibase/db/policies/*.ts` | Row-level security policies | `omnibase migrate generate` |
-| `omnibase/permissions/*.ts` | Keto namespaces and tenant roles | `omnibase permissions push` |
-| `omnibase/email/` | Auth and app email templates | `omnibase email push` |
-| `omnibase/stripe/*.config.json` | Products, prices, meters, coupons, promo codes, webhooks | `omnibase stripe push` |
-| `omnibase/.env.<env>` | Secrets per environment, gitignored | read by every command |
+| Path                            | What it defines                                             | Applied with                                         |
+| ------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------- |
+| `omnibase/omnibase.toml`        | Deployments, pinned versions, and every Kratos auth setting | `omnibase start`, `omnibase config push`             |
+| `omnibase/db/schema/*.prisma`   | Tables and columns                                          | `omnibase migrate generate`, `omnibase migrate push` |
+| `omnibase/db/policies/*.ts`     | Row-level security policies                                 | `omnibase migrate generate`                          |
+| `omnibase/permissions/*.ts`     | Keto namespaces and tenant roles                            | `omnibase permissions push`                          |
+| `omnibase/email/`               | Auth and app email templates                                | `omnibase email push`                                |
+| `omnibase/stripe/*.config.json` | Products, prices, meters, coupons, promo codes, webhooks    | `omnibase stripe push`                               |
+| `omnibase/.env.<env>`           | Secrets per environment, gitignored                         | read by every command                                |
 
 An RLS policy, for example, compiles to SQL migrations:
 
@@ -135,13 +135,13 @@ import { definePolicy } from "@omnibase/cli/db/policies";
 import type { Prisma } from "./generated";
 
 definePolicy<Prisma.Projects>("projects", {
-  select: {
-    anon: { published: true },
-    auth: (a) => ({ tenant_id: a.tenantId }),
-  },
-  insert: { anon: false, auth: (a) => ({ tenant_id: a.tenantId }) },
-  update: { anon: false, auth: (a) => ({ tenant_id: a.tenantId }) },
-  delete: { anon: false, auth: true },
+	select: {
+		anon: { published: true },
+		auth: (a) => ({ tenant_id: a.tenantId }),
+	},
+	insert: { anon: false, auth: (a) => ({ tenant_id: a.tenantId }) },
+	update: { anon: false, auth: (a) => ({ tenant_id: a.tenantId }) },
+	delete: { anon: false, auth: true },
 });
 ```
 
@@ -155,27 +155,27 @@ npm install @omnibase/core-js
 import { Configuration, createClient } from "@omnibase/core-js";
 
 const omnibase = createClient(
-  new Configuration({
-    basePath: process.env.OMNIBASE_API_URL,
-    apiKey: (header) => (header === "X-Session-Token" ? sessionToken : ""),
-  }),
+	new Configuration({
+		basePath: process.env.OMNIBASE_API_URL,
+		apiKey: (header) => (header === "X-Session-Token" ? sessionToken : ""),
+	}),
 );
 
 const { tenant } = await omnibase.tenants.createTenant({
-  name: "Acme Inc.",
-  billingEmail: "billing@acme.com",
+	name: "Acme Inc.",
+	billingEmail: "billing@acme.com",
 });
 
 await omnibase.tenants.switchActiveTenant({ tenantId: tenant.id });
 
 await omnibase.tenants.invites.createInvite({
-  email: "teammate@acme.com",
-  role: "member",
-  inviteUrl: "https://app.acme.com/invite",
+	email: "teammate@acme.com",
+	role: "member",
+	inviteUrl: "https://app.acme.com/invite",
 });
 
 const { uploadUrl } = await omnibase.storage.uploadFile({
-  path: `${tenant.id}/logos/acme.png`,
+	path: `${tenant.id}/logos/acme.png`,
 });
 ```
 
@@ -212,22 +212,22 @@ The docs are also available as [`llms.txt`](https://docs.omnibase.tech/llms.txt)
 
 ## Packages
 
-| Package | Path | Description |
-| --- | --- | --- |
-| [`@omnibase/cli`](https://www.npmjs.com/package/@omnibase/cli) | [`packages/cli`](packages/cli) | Local stack, migrations, config sync, and managed-hosting commands |
-| [`@omnibase/core-js`](https://www.npmjs.com/package/@omnibase/core-js) | [`sdk/core/js`](sdk/core/js) | TypeScript client generated from the OpenAPI spec |
-| Go SDK | [`sdk/core/go`](sdk/core/go) | Go client generated from the OpenAPI spec |
-| [`@omnibase/nextjs`](https://www.npmjs.com/package/@omnibase/nextjs) | [`sdk/framework/nextjs`](sdk/framework/nextjs) | Next.js auth flows, session handling, and middleware (being replaced, see [roadmap](#roadmap)) |
-| [`@omnibase/react`](https://www.npmjs.com/package/@omnibase/react) | [`sdk/framework/react`](sdk/framework/react) | React hooks and context (being replaced, see [roadmap](#roadmap)) |
-| [`@omnibase/shadcn`](https://www.npmjs.com/package/@omnibase/shadcn) | [`sdk/component/shadcn`](sdk/component/shadcn) | shadcn/ui auth, tenant, and pricing components (being replaced, see [roadmap](#roadmap)) |
-| `openapi-facade` | [`packages/openapi-facade`](packages/openapi-facade) | Generator for the namespaced SDK facades |
+| Package                                                                | Path                                                 | Description                                                                                    |
+| ---------------------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [`@omnibase/cli`](https://www.npmjs.com/package/@omnibase/cli)         | [`packages/cli`](packages/cli)                       | Local stack, migrations, config sync, and managed-hosting commands                             |
+| [`@omnibase/core-js`](https://www.npmjs.com/package/@omnibase/core-js) | [`sdk/core/js`](sdk/core/js)                         | TypeScript client generated from the OpenAPI spec                                              |
+| Go SDK                                                                 | [`sdk/core/go`](sdk/core/go)                         | Go client generated from the OpenAPI spec                                                      |
+| [`@omnibase/nextjs`](https://www.npmjs.com/package/@omnibase/nextjs)   | [`sdk/framework/nextjs`](sdk/framework/nextjs)       | Next.js auth flows, session handling, and middleware (being replaced, see [roadmap](#roadmap)) |
+| [`@omnibase/react`](https://www.npmjs.com/package/@omnibase/react)     | [`sdk/framework/react`](sdk/framework/react)         | React hooks and context (being replaced, see [roadmap](#roadmap))                              |
+| [`@omnibase/shadcn`](https://www.npmjs.com/package/@omnibase/shadcn)   | [`sdk/component/shadcn`](sdk/component/shadcn)       | shadcn/ui auth, tenant, and pricing components (being replaced, see [roadmap](#roadmap))       |
+| `openapi-facade`                                                       | [`packages/openapi-facade`](packages/openapi-facade) | Generator for the namespaced SDK facades                                                       |
 
-| App | Path | Description |
-| --- | --- | --- |
-| API | [`apps/api`](apps/api) | Go REST API, published as [`phoenixsolutionsgroup/omnibase-api`](https://hub.docker.com/r/phoenixsolutionsgroup/omnibase-api) |
-| Dashboard | [`apps/dashboard`](apps/dashboard) | Managed-hosting console (Next.js) |
-| Docs | [`apps/docs`](apps/docs) | [docs.omnibase.tech](https://docs.omnibase.tech) (Fumadocs) |
-| Website | [`apps/website`](apps/website) | [omnibase.tech](https://omnibase.tech) |
+| App       | Path                               | Description                                                                                                                   |
+| --------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| API       | [`apps/api`](apps/api)             | Go REST API, published as [`phoenixsolutionsgroup/omnibase-api`](https://hub.docker.com/r/phoenixsolutionsgroup/omnibase-api) |
+| Dashboard | [`apps/dashboard`](apps/dashboard) | Managed-hosting console (Next.js)                                                                                             |
+| Docs      | [`apps/docs`](apps/docs)           | [docs.omnibase.tech](https://docs.omnibase.tech) (Fumadocs)                                                                   |
+| Website   | [`apps/website`](apps/website)     | [omnibase.tech](https://omnibase.tech)                                                                                        |
 
 ## Roadmap
 
