@@ -1,3 +1,10 @@
+# [0.27.0](https://github.com/omnibase-tech/omnibase/compare/api-v0.26.0...api-v0.27.0) (2026-12-10)
+
+
+### Features
+
+* rename sdk ([#302](https://github.com/omnibase-tech/omnibase/issues/302)) ([21712e8](https://github.com/omnibase-tech/omnibase/commit/21712e8448337c053ae59848341dfdad56bcee1c))
+
 # [0.26.0](https://github.com/PhoenixSolutionsGroup/omnibase/compare/api-v0.25.2...api-v0.26.0) (2026-12-10)
 
 ### Bug Fixes
