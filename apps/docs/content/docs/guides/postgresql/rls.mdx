@@ -21,11 +21,28 @@ Omnibase provides helper functions for use in RLS policies:
 auth.active_tenant_id()                    -- current tenant UUID (from JWT)
 auth.user_id()                             -- current user UUID (from JWT)
 auth.active_user_role()                    -- user's role name (DB lookup from permissions.roles)
+auth.user_tenant_ids()                     -- all tenant IDs the user belongs to (text[])
 auth.has_relation(ns, obj, rel)            -- true if user has this relation (Keto lookup)
 auth.has_any_relation(ns, obj, rels[])     -- true if user has ANY of the relations (Keto lookup)
 ```
 
 `active_tenant_id()` and `user_id()` read from JWT claims. `active_user_role()` queries `permissions.roles` directly and `has_relation()` / `has_any_relation()` query Keto relation tuples, so permission changes take effect immediately without requiring a new JWT.
+
+`user_tenant_ids()` queries `auth.tenant_users` for every tenant the authenticated user belongs to, independent of the active tenant. Use it when a policy should span memberships — for example, listing all tenants a user can switch to:
+
+```sql
+-- Any tenant the user is a member of, not just the active one
+CREATE POLICY tenant_members_read ON auth.tenants
+  FOR SELECT TO anon_user
+  USING (id = ANY(auth.user_tenant_ids()));
+
+-- Shared rows visible across all of the user's tenants
+CREATE POLICY shared_projects_read ON projects
+  FOR SELECT TO anon_user
+  USING (tenant_id = ANY(auth.user_tenant_ids()));
+```
+
+For normal tenant isolation, prefer `auth.active_tenant_id()`. It scopes reads and writes to the tenant selected in the request; `user_tenant_ids()` intentionally widens access to every membership.
 
 ```sql
 -- has_relation: does this user have 'delete_tenant' on this Tenant?

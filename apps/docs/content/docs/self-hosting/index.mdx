@@ -1,19 +1,298 @@
 ---
 title: Self-Hosting
-description: Deploy Omnibase on your infrastructure
+description: Run the Omnibase control plane on your own infrastructure
 ---
+
+import { Callout } from 'fumadocs-ui/components/callout';
 
 # Self-Hosting
 
+You can run the entire Omnibase control plane on your own infrastructure. The same Docker Compose stack used by `omnibase start` is the supported single-host path: Postgres, the API, Ory Kratos, Ory Keto, PostgREST, email, and storage. Managed hosting is optional — the core API, auth, permissions, database, data API, and SDKs all work without it.
+
+This page covers a production-oriented single-host deployment. If you only want a local development environment, start with the [Quickstart](/guides/quickstart).
+
 <Callout type="info">
-**Coming Soon**
-
-Comprehensive self-hosting documentation is in progress. Check back soon for detailed guides on:
-
-- Docker Compose setup
-- Environment configuration
-- Production deployment options
-- Scaling and high availability
+**What "self-hosting" means here:** you operate the control plane (API, auth, permissions, database, PostgREST, storage, SMTP). You do not need the Omnibase managed-hosting control plane for auth, tenancy, RLS, email, or the data API.
 </Callout>
 
-In the meantime, Omnibase is designed to be self-hostable from day one.
+---
+
+## Architecture
+
+| Service | Image | Role | Expose publicly |
+|---------|-------|------|-----------------|
+| `rest-api` | `phoenixsolutionsgroup/omnibase-api` | Single API entrypoint; proxies auth, permissions, PostgREST, Stripe | Yes, behind TLS |
+| `db-migrate` | `phoenixsolutionsgroup/omnibase-api` | Applies platform database migrations | No (one-shot) |
+| `postgres` | `postgres:17` | Application database, RLS, tenant data | No |
+| `pgbouncer` | `edoburu/pgbouncer` | Connection pooler | No |
+| `auth` | `oryd/kratos` | Identity, sessions, OIDC | Yes, or via API only |
+| `permissions` | `oryd/keto` | Relationship-based authorization (ReBAC) | No |
+| `postgrest` | `postgrest/postgrest` | Data API, proxied by the API | No |
+| `postgres-type-gen` | `supabase/postgres-meta` | Type generation for `db typegen` | No |
+| SMTP provider | your provider | Transactional email | N/A |
+| S3 provider | your provider | Object storage | Only the public object endpoint |
+
+The API is the only public entrypoint. It authenticates every request, resolves the active tenant, checks permissions, and forwards to the internal service that handles the call. PostgREST runs as `anon_user` / `authenticated` / `super_user` and relies on the RLS policies you define.
+
+Local development also includes Mailpit, RustFS, and Adminer. Replace those with real SMTP, S3, and database access in production; do not expose them.
+
+---
+
+## Prerequisites
+
+- A Linux host (or VM) with Docker Engine and Compose v2
+- A DNS name for the API and, if you run the auth service directly, auth
+- TLS termination (a reverse proxy such as Caddy, nginx, or a cloud load balancer)
+- PostgreSQL 17 and an S3-compatible bucket — either bundled or external
+- SMTP credentials from your email provider
+- The Omnibase CLI:
+
+```bash
+npm i -g @omnibase/cli
+omnibase --version
+```
+
+<Callout type="warn">
+Pin the platform version in `omnibase/omnibase.toml` and review its release notes before upgrading. `api` selects the compatible Kratos, Keto, PostgREST, and Postgres versions.
+</Callout>
+
+---
+
+## Quick start
+
+### 1. Create the project
+
+```bash
+mkdir omnibase-prod && cd omnibase-prod
+omnibase init
+```
+
+Edit `omnibase/omnibase.toml`:
+
+```toml
+project_id = "your-project-id"
+
+[[deployments]]
+name = "app"
+path = "../apps/app"
+
+[auth.selfservice]
+default_browser_return_url = "https://app.example.com"
+allowed_return_urls = ["https://app.example.com"]
+
+[auth.serve.public]
+base_url = "https://auth.example.com"
+
+[auth.serve.admin]
+base_url = "https://auth-admin.example.com"
+
+[versions]
+api = "0.25.2"
+```
+
+`[auth]` is passed to Kratos. Keep the public and admin URLs on separate hostnames and expose the admin listener only on a private network.
+
+### 2. Configure the environment
+
+Put real values in `omnibase/.env.local` (or `omnibase/.env.production`, selected with `--env production`). The CLI uses this file both for Docker Compose and for deployment dev servers.
+
+```bash
+# --- Public URLs ---
+OMNIBASE_API_URL=https://api.example.com
+NEXT_PUBLIC_OMNIBASE_API_URL=https://api.example.com
+WEBSITE_URL=https://app.example.com
+NEXT_PUBLIC_WEBSITE_URL=https://app.example.com
+CORS_ALLOWED_ORIGINS=https://app.example.com
+INVITE_ALLOWED_ORIGINS=https://app.example.com
+
+# --- Service key (CLI -> API) and API key (API expects) ---
+# These must be the same value.
+OMNIBASE_SERVICE_KEY=replace-with-a-long-random-secret
+API_SERVICE_KEY=replace-with-a-long-random-secret
+
+# --- Core secrets ---
+JWT_SECRET=replace-with-a-long-random-secret
+JWT_SIGNING_KEY=replace-with-a-long-random-secret
+ENCRYPTION_MASTER_KEY=replace-with-a-32-byte-key
+COOKIE_SECRET=replace-with-a-long-random-secret
+CIPHER_SECRET=replace-with-a-32-character-secret
+
+# --- Email ---
+SMTP_CONNECTION_URI=smtps://user:password@smtp.example.com:465
+SMTP_FROM_EMAIL=no-reply@example.com
+EMAIL_SEND_LIMIT=100
+EMAIL_SEND_WINDOW=1h
+EMAIL_MONTHLY_CAP=0
+
+# --- Object storage ---
+S3_ENDPOINT=https://s3.example.com
+S3_PUBLIC_ENDPOINT=https://cdn.example.com
+S3_ACCESS_KEY=replace-me
+S3_SECRET_KEY=replace-me
+S3_BUCKET_NAME=omnibase
+S3_REGION=us-east-1
+S3_USE_SSL=true
+S3_FORCE_PATH_STYLE=false
+
+# --- Database (PgBouncer for the app, direct Postgres for migrations) ---
+DB_HOST=pgbouncer
+DB_PORT=6432
+DB_USER=postgres
+DB_PASSWORD=replace-me
+DB_NAME=db
+DB_DIRECT_HOST=postgres
+DB_DIRECT_PORT=5432
+
+# --- Optional ---
+# STRIPE_SECRET_KEY=
+# STRIPE_PUBLISHABLE_KEY=
+# STRIPE_WEBHOOK_SECRET=
+```
+
+`JWT_SIGNING_KEY` is shared: the API uses it to mint PostgREST tokens and PostgREST uses it to verify them. `DB_DIRECT_HOST` / `DB_DIRECT_PORT` must point at Postgres, not PgBouncer — Atlas migrations use advisory locks that PgBouncer transaction pooling breaks.
+
+Do **not** set `MANAGED_HOSTING_API_URL` unless you are intentionally connecting to the hosted control plane. The core stack does not need it.
+
+### 3. Start the stack
+
+```bash
+omnibase start -d
+```
+
+This pulls the pinned images, runs `db-migrate`, `auth-migrate`, and `permissions-migrate`, then starts the API and supporting services. It also spawns `bun run dev` for each `[[deployments]]` entry — set those to your production build or run them separately.
+
+Verify readiness:
+
+```bash
+curl https://api.example.com/health
+curl https://api.example.com/health/ready
+```
+
+`/health/ready` reports database, auth, permissions, PostgREST, and storage readiness.
+
+### 4. Apply your project configuration
+
+```bash
+omnibase sync all
+```
+
+This pushes permissions, database migrations, email templates, and Stripe configuration through the API. To apply pieces individually:
+
+```bash
+omnibase db migrate push
+omnibase permissions push
+omnibase email push
+omnibase stripe push
+```
+
+### 5. Put TLS in front
+
+Terminate TLS at your proxy and forward to the API. With Caddy:
+
+```caddyfile
+api.example.com {
+  reverse_proxy 127.0.0.1:8080
+}
+
+auth.example.com {
+  reverse_proxy 127.0.0.1:4433
+}
+```
+
+Only proxy the API (`:8080`) and, if users hit Kratos directly, auth (`:4433`). Do not proxy Postgres (`5432`), PgBouncer (`6432`), PostgREST (`8001`), Kratos admin (`4434`), Keto, Adminer (`8081`), Mailpit (`8025`), or the storage console (`9001`).
+
+If you use the bundled RustFS, browser uploads use presigned URLs, so `S3_PUBLIC_ENDPOINT` must be reachable by clients. With external S3 or R2, use the provider's public endpoint or a CDN.
+
+---
+
+## Required configuration
+
+| Variable | Purpose |
+|----------|---------|
+| `API_SERVICE_KEY` / `OMNIBASE_SERVICE_KEY` | Service-to-service authentication. Must match. |
+| `JWT_SECRET` | API-issued JWT secret. |
+| `JWT_SIGNING_KEY` | Signs PostgREST JWTs and is used by the database; API and PostgREST must share it. |
+| `ENCRYPTION_MASTER_KEY` | Encrypts stored third-party credentials. |
+| `COOKIE_SECRET` / `CIPHER_SECRET` | Kratos cookie signing and encryption secrets. |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | Application database connection (through PgBouncer). |
+| `DB_DIRECT_HOST`, `DB_DIRECT_PORT` | Direct Postgres connection for migrations. |
+| `S3_ENDPOINT`, `S3_PUBLIC_ENDPOINT`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`, `S3_BUCKET_NAME` | Object storage. |
+| `SMTP_CONNECTION_URI`, `SMTP_FROM_EMAIL` | Transactional email. |
+| `WEBSITE_URL`, `CORS_ALLOWED_ORIGINS`, `INVITE_ALLOWED_ORIGINS` | Browser origins, auth redirects, and invite validation. |
+| `EMAIL_SEND_LIMIT`, `EMAIL_SEND_WINDOW`, `EMAIL_MONTHLY_CAP` | Email limits. |
+| `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET` | Optional billing. |
+
+See [Project Configuration](/guides/configuration) for the `omnibase.toml` sections and [Environment Variables](/guides/deployments/environment-variables) for deployment-time interpolation.
+
+---
+
+## Production checklist
+
+- **Rotate every development default.** The compose file ships working local defaults for the database password, RustFS credentials, `API_SERVICE_KEY`, `JWT_SIGNING_KEY`, and Kratos secrets. Replace all of them.
+- **Use external Postgres for durability.** Enable automated backups and point-in-time recovery. Persist the database volume if you run Postgres in Compose.
+- **Use real SMTP and S3.** Mailpit and RustFS are local conveniences. Configure `SMTP_CONNECTION_URI` and your S3 provider for production.
+- **Keep internal ports private.** Only the API (and optionally Kratos public) should be reachable from the internet.
+- **Set invite origins.** If `INVITE_ALLOWED_ORIGINS`, `FRONTEND_URL`, and `WEBSITE_URL` are all empty, tenant invitations are rejected.
+- **Keep `DB_DIRECT_*` direct.** Do not route migration traffic through a transaction-pooling PgBouncer.
+- **Pin versions.** Set `[versions] api` and upgrade deliberately. `auth`, `perm`, `postgrest`, and `postgres` resolve from the API release unless overridden.
+- **Monitor health.** Use `/health` for liveness and `/health/ready` for readiness. Send logs to your aggregator; set `LOG_FORMAT=json` for structured logs.
+- **Protect secrets at rest.** `omnibase/.env.*` is gitignored. Restrict file permissions and inject secrets through your orchestrator or secret manager where possible.
+
+---
+
+## Backups and scaling
+
+Back up two things:
+
+1. **Postgres** — tenants, users, roles, permissions, email history, and your application data. Use provider snapshots or `pg_dump` with a tested restore procedure.
+2. **Object storage** — user uploads. Enable bucket versioning or replicate the bucket.
+
+The API, PostgREST, Kratos, and Keto are stateless enough to scale horizontally behind a load balancer. Keep sessions and relations in Postgres, use PgBouncer for connection pooling, and size Postgres for your workload. Email burst limits are counted from `email.history`, and the monthly cap is stored in `email.monthly_usage`, so multiple API instances enforce the same counters.
+
+---
+
+## Upgrades
+
+1. Back up Postgres and object storage.
+2. Review the release notes for the target API version.
+3. Change `[versions] api` in `omnibase/omnibase.toml`.
+4. Run `omnibase start -d`. The migration containers run before the API serves traffic.
+5. Apply your own migrations with `omnibase db migrate push`.
+6. Check `/health/ready` and the logs.
+
+The CLI version does not select service versions — the pinned API release does.
+
+---
+
+## What is managed-only
+
+The following features depend on the Omnibase managed-hosting control plane and are not part of the self-hosted core:
+
+- Git-branch environments, preview domains, and managed domain attachment
+- `omnibase workers deploy` and managed worker hosting
+- `omnibase config push` and managed environment configuration
+- Project and branch management pages in the bundled dashboard
+
+Auth, tenants, RBAC, RLS, the Data API, storage, email, Stripe sync, and the SDKs work self-hosted. Use your own app or the SDKs in place of the managed dashboard pages.
+
+---
+
+## Troubleshooting
+
+| Symptom | Check |
+|---------|-------|
+| `/health/ready` reports a service down | Its container logs; Postgres health and credentials |
+| Migrations fail | `DB_DIRECT_*` points at Postgres, not PgBouncer; the role can create databases for `migrate generate` |
+| `401 Unauthorized` from the CLI | `OMNIBASE_SERVICE_KEY` matches `API_SERVICE_KEY` |
+| Invites return `400 Invite URL is not allowed` | `INVITE_ALLOWED_ORIGINS` includes the exact invite origin |
+| Data API returns `42501` | Table grants, schema `USAGE`, and RLS policies |
+| Users cannot sign in | `[auth.serve.public].base_url`, `WEBSITE_URL`, and `allowed_return_urls` agree with the public origin |
+
+---
+
+## Related
+
+- [Project Configuration](/guides/configuration) — `omnibase.toml` and environment files
+- [Database](/guides/database) — Migrations and RLS policies
+- [Data API](/guides/data-api) — PostgREST behind the API
+- [Authentication](/guides/authentication) — Sessions, API keys, and OIDC

@@ -165,6 +165,34 @@ Omnibase automatically sends an invitation email to the invitee when you create 
 
 The invitation email template can be customized. See the [Email Templates](/guides/configuration#auth) guide for details.
 
+### Invite link origins
+
+The API rejects an invite whose `invite_url` origin is not allowlisted. Configure the allowed origins in the environment file for the deployment (`omnibase/.env.local` locally, `omnibase/.env.<env>` for a branch):
+
+```bash
+# Preferred: comma-separated list of allowed origins
+INVITE_ALLOWED_ORIGINS=https://app.example.com,https://admin.example.com
+
+# Fallbacks used when INVITE_ALLOWED_ORIGINS is unset
+FRONTEND_URL=https://app.example.com
+WEBSITE_URL=https://app.example.com
+```
+
+Resolution order for the allowlist:
+
+1. `INVITE_ALLOWED_ORIGINS` — comma-separated origins.
+2. `FRONTEND_URL` — a single origin.
+3. `WEBSITE_URL` — a single origin.
+4. `CORS_ALLOWED_ORIGINS` — comma-separated, excluding `*`.
+
+Matching is by **origin only** — scheme plus host. `https://app.example.com/invite` passes for an allowed `https://app.example.com`, and paths are preserved when the token is appended. The comparison is case-insensitive, but ports matter. Wildcards and `*` do **not** authorize invite links.
+
+<Callout type="warn">
+If the resolved allowlist is empty, invite creation fails with `400 Invite URL is not allowed`. This is common when `WEBSITE_URL` is unset in a non-local environment. Set `INVITE_ALLOWED_ORIGINS` explicitly for production.
+</Callout>
+
+`WEBSITE_URL` is also the value used by `[auth.selfservice]` in `omnibase.toml` for auth redirects. Keep it aligned with the origin users actually visit, or set `INVITE_ALLOWED_ORIGINS` separately when invites are accepted on a different host.
+
 ---
 
 ## Accepting Invitations
