@@ -20,7 +20,8 @@
 			"!sdk/**/.openapi-generator-ignore",
 			"!sdk/**/.npmignore",
 			"!sdk/**/.gitignore",
-			"!sdk/js/dist"
+			"!sdk/js/dist",
+			"!sdk/go"
 		]
 	},
 	"formatter": {
