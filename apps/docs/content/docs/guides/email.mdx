@@ -1,0 +1,202 @@
+---
+title: Email
+description: Manage HTML templates, send transactional email, and understand send limits
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+# Email
+
+Omnibase ships a transactional email service backed by SMTP. Templates live in your project, are uploaded to the API, and can be rendered with per-send data. Every send is recorded in `email.history`, and tenant sends are rate limited.
+
+The local stack includes **Mailpit**, so you can test end to end without a real SMTP provider:
+
+| Service | URL |
+|---------|-----|
+| Email API | `http://localhost:8080/api/v1/email` |
+| Mailpit UI | `http://localhost:8025` |
+
+---
+
+## Templates
+
+Project templates are plain HTML files in `omnibase/email/`:
+
+```
+omnibase/
+└── email/
+    ├── tenant-user-invite.html
+    ├── welcome.html
+    └── password-changed.html
+```
+
+The **file name is the template type**. `welcome.html` becomes `welcome`; `tenant-user-invite.html` becomes `tenant-user-invite`. Types must match `[A-Za-z0-9_-]{1,100}`.
+
+The CLI derives a subject from the file name — `welcome.html` becomes `Welcome` and `tenant-user-invite.html` becomes `Tenant User Invite`. To set a custom subject, use the API directly (see [Template API](#template-api)).
+
+Template bodies use Go's [`html/template`](https://pkg.go.dev/html/template) syntax. Data passed to a send is available as fields:
+
+```html
+<!-- omnibase/email/welcome.html -->
+<h1>Welcome, {{ .Name }}</h1>
+<p>Your workspace is ready: {{ .WorkspaceURL }}</p>
+```
+
+<Callout type="info">
+Use PascalCase data keys (`Name`, `WorkspaceURL`) so templates can reference them as `{{ .Name }}`.
+</Callout>
+
+Templates can be **app-wide** or **tenant-scoped**. When a tenant has a template with the same type, it overrides the app-wide template for sends made in that tenant. Files pushed with the CLI become app-wide templates.
+
+### Push templates
+
+```bash
+omnibase email list          # list local *.html files
+omnibase email push          # upload every template (upsert)
+omnibase email push welcome  # upload one template
+omnibase email push --env dev
+```
+
+`omnibase email push` reads `omnibase/email/`, resolves the selected environment, and upserts each template through `POST /api/v1/email/templates`. The API must be running, and the environment needs `OMNIBASE_API_URL` and `OMNIBASE_SERVICE_KEY`.
+
+`omnibase sync email` does the same as part of a full sync.
+
+### Template API
+
+| Method | Endpoint | Auth | Purpose |
+|--------|----------|------|---------|
+| `POST` | `/api/v1/email/templates` | Session, app key, or service key | Create or update a template |
+| `GET` | `/api/v1/email/templates` | Session, app key, or service key | List templates visible to the caller |
+| `DELETE` | `/api/v1/email/templates/{type}` | Session, app key, or service key | Delete a template |
+| `GET` | `/api/v1/email/templates/{template_name}/{type}` | Session, app key, or service key | Read `body`, `subject`, or `plaintext` |
+| `POST` | `/api/v1/email/system-templates` | Service key | Create or update a system template |
+| `GET` | `/api/v1/email/system-templates` | Service key | List system templates |
+| `DELETE` | `/api/v1/email/system-templates/{name}` | Service key | Delete a system template |
+| `GET` | `/api/v1/email/system-templates/{name}/{type}` | Service key | Read a system template or its built-in default |
+
+A template upsert takes the full body:
+
+```bash
+curl -X POST http://localhost:8080/api/v1/email/templates \
+  -H "X-Service-Key: $OMNIBASE_SERVICE_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "type": "welcome",
+    "subject": "Welcome to {{ .WorkspaceName }}",
+    "html_body": "<h1>Welcome, {{ .Name }}</h1>"
+  }'
+```
+
+<Callout type="warn">
+`type` and `html_body` are required. `subject` is required too, but it can also contain template syntax and is rendered per send.
+</Callout>
+
+**App-wide vs tenant templates.** A request authenticated as a regular user or app key writes a tenant-scoped template. A request using only `X-Service-Key` writes an app-wide template, which is what the CLI does. Tenant templates are useful when customers customize their own branding.
+
+**System templates** are reserved for platform email (for example auth flows). They support a subject, HTML body, and plaintext body, and fall back to built-in files under `apps/api/internal/static/templates/` when no database override exists.
+
+---
+
+## Send email
+
+Both send endpoints require the `send_email` tenant permission (session or app key). Service-key requests skip the permission check.
+
+### Send using a template
+
+```bash
+curl -X POST http://localhost:8080/api/v1/email/send \
+  -H "X-Service-Key: $OMNIBASE_SERVICE_KEY" \
+  -H "X-User-Id: $USER_ID" \
+  -H "X-Tenant-Id: $TENANT_ID" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "to": "jane@example.com",
+    "template_type": "welcome",
+    "data": {
+      "Name": "Jane",
+      "WorkspaceName": "Acme",
+      "WorkspaceURL": "http://localhost:3000"
+    }
+  }'
+```
+
+Response:
+
+```json
+{ "message": "Email sent successfully" }
+```
+
+The API looks up the tenant template first, then the app-wide template, renders `html_body` and `subject` with `data`, sends the message, and records it in history. A missing template returns `404`.
+
+### Send raw HTML
+
+```bash
+curl -X POST http://localhost:8080/api/v1/email/send/html \
+  -H "X-Service-Key: $OMNIBASE_SERVICE_KEY" \
+  -H "X-User-Id: $USER_ID" \
+  -H "X-Tenant-Id: $TENANT_ID" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "to": "jane@example.com",
+    "subject": "Welcome",
+    "body": "<h1>Hello Jane</h1>",
+    "plain": "Hello Jane"
+  }'
+```
+
+`plain` is optional. When present, the message is sent as `multipart/alternative`; otherwise it is HTML only.
+
+### Local verification
+
+1. Start the stack with `omnibase start`.
+2. Push a template with `omnibase email push`.
+3. Send with one of the requests above.
+4. Open `http://localhost:8025` and confirm the message in Mailpit.
+
+Without `X-User-Id` and `X-Tenant-Id`, a service-key send is recorded without tenant scope and is not subject to the per-tenant rate limit.
+
+---
+
+## Send limits
+
+Two independent limits apply:
+
+| Limit | Environment variable | Default | Scope |
+|-------|----------------------|---------|-------|
+| Burst rate | `EMAIL_SEND_LIMIT` + `EMAIL_SEND_WINDOW` | `100` per hour | Per tenant |
+| Monthly cap | `EMAIL_MONTHLY_CAP` | `0` (unlimited) | Per deployment |
+
+- The burst limit counts rows in `email.history` for the tenant in the window. Exceeding it returns `429 Email send rate limit exceeded`.
+- The monthly cap is enforced atomically with `email.monthly_usage` before SMTP delivery. Exceeding it returns `429 Email monthly limit reached`. Managed hosting injects the cap for each branch.
+- A failed SMTP send releases the reserved monthly slot.
+- `EMAIL_SEND_LIMIT=0` disables the burst limit; `EMAIL_MONTHLY_CAP=0` disables the monthly cap.
+
+Configure limits in `omnibase/.env.local` (or the environment file for the target deployment):
+
+```bash
+EMAIL_SEND_LIMIT=100
+EMAIL_SEND_WINDOW=1h
+EMAIL_MONTHLY_CAP=0
+```
+
+### Delivery history
+
+Every successful send is written to `email.history` with the tenant, recipient, subject, rendered HTML, plaintext body, template type, template data, and timestamp. Use it for auditing and support:
+
+```sql
+SELECT to_email, subject, template_type, created_at
+FROM email.history
+WHERE tenant_id = 'your-tenant-id'
+ORDER BY created_at DESC
+LIMIT 50;
+```
+
+Monthly counters live in `email.monthly_usage`, keyed by UTC month.
+
+---
+
+## Related
+
+- [Project Configuration](/guides/configuration) — environment files and SMTP settings
+- [Authentication](/guides/authentication) — sessions, API keys, and tenant context
+- [Email API reference](/api/configuration/sendEmail)

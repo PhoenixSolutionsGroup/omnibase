@@ -1,0 +1,299 @@
+---
+title: Database
+description: Prisma schema, Atlas migrations, TypeScript RLS policies, and generated types
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+# Database
+
+Omnibase manages a PostgreSQL database with a Prisma schema, Atlas migrations, and row-level security (RLS) policies written in TypeScript. The CLI turns your schema and policy files into SQL migrations, applies them through the API, and generates typed clients from the live schema.
+
+Project layout after `omnibase init`:
+
+```
+omnibase/db/
+├── schema/
+│   └── schema.prisma        # Your Prisma schema
+├── policies/
+│   ├── index.ts             # Loads Prisma metadata for policy compilation
+│   ├── example.ts
+│   └── generated/           # Prisma client used by policy types
+├── migrations/
+│   └── <timestamp>_<name>/
+│       ├── migration.sql
+│       └── down.sql
+└── types/                   # Output from `omnibase db typegen`
+```
+
+The database is available at `postgresql://postgres:postgres@localhost:5432` in the local stack. Start the stack before running migration or type generation commands:
+
+```bash
+omnibase start -d
+curl http://localhost:8080/health/ready
+```
+
+---
+
+## The workflow
+
+The primary path is:
+
+```
+schema.prisma → db migrate generate → db migrate push
+```
+
+`migrate generate` diffs your Prisma schema against the applied migration history using a shadow database, then appends RLS changes compiled from your policy files. `migrate push` uploads the migration directory to the API, where Atlas hashes and applies it.
+
+### 1. Edit the Prisma schema
+
+```prisma
+// omnibase/db/schema/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+  output   = "../policies/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  schemas  = ["public"]
+}
+
+model Project {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenant_id   String   @db.Uuid
+  name        String
+  is_public   Boolean  @default(false)
+  created_at  DateTime @default(now()) @db.Timestamptz(6)
+
+  @@map("projects")
+  @@index([tenant_id, created_at])
+}
+```
+
+Use `@map`/`@@map` when the database table or column name differs from the Prisma model name. Omnibase resolves the real table name from Prisma metadata when it compiles policies.
+
+<Callout type="warn">
+Every tenant-owned table should have a `tenant_id` column with `ON DELETE CASCADE` to `auth.tenants`, and `tenant_id` should lead your indexes. If your Prisma schema does not model the platform `auth` tables, add the foreign key in a manual migration.
+</Callout>
+
+### 2. Generate the migration
+
+```bash
+omnibase db migrate generate --name add_projects
+```
+
+What happens:
+
+1. The CLI loads the platform baseline migrations from the running API.
+2. A temporary shadow database is created, the platform migrations and your existing `omnibase/db/migrations/` history are replayed into it.
+3. Prisma computes the `up` diff from the replayed history to your schema, and the `down` diff in reverse.
+4. Every policy file in `omnibase/db/policies/` is imported, and the compiled RLS SQL is appended to the new migration.
+5. `migration.sql` and `down.sql` are written under `omnibase/db/migrations/<timestamp>_<name>/`.
+
+<Callout type="info">
+Generation needs a Postgres role with `CREATEDB` for the shadow database. The default local `postgres` user has it. If you pass `--db-url`, that role needs it too.
+</Callout>
+
+Options:
+
+```bash
+omnibase db migrate generate \
+  --name add_projects \
+  --db-url postgresql://postgres:postgres@localhost:5432 \
+  --schema-dir omnibase/db/schema \
+  --policy-dir omnibase/db/policies \
+  --dir omnibase/db/migrations
+```
+
+### 3. Review and apply
+
+Inspect `migration.sql` before applying it. The API normalizes the directory to an Atlas layout, validates checksums, detects out-of-order files, and applies pending migrations.
+
+```bash
+omnibase db migrate status
+omnibase db migrate push
+```
+
+`omnibase db migrate push --env dev` applies the same files to another environment. "Pending" means the file version is not in the target environment's migration history. Existing golang-migrate histories are baselined automatically on the first Atlas push, so already-applied migrations are not run twice.
+
+### Manual migrations
+
+Use `migrate new` for SQL that does not come from the Prisma schema — data backfills, extensions, or hand-written DDL:
+
+```bash
+omnibase db migrate new --name backfill_project_slugs
+```
+
+Edit the generated `migration.sql` and `down.sql`, then run `omnibase db migrate push`.
+
+### Roll back
+
+```bash
+omnibase db migrate down --steps 1
+omnibase db migrate down --name 1729507200_add_projects
+```
+
+`down` applies `down.sql` files in reverse order through the API. `migrate reset --yes` is local-only and destructive: it drops and recreates the database, reapplies the platform migrations, and then pushes your migrations.
+
+---
+
+## RLS policies in TypeScript
+
+Policies are TypeScript files in `omnibase/db/policies/`. Create one per table:
+
+```bash
+omnibase db policy new --table Project
+# or run without --table for an interactive picker of models
+# that do not have a policy file yet
+
+omnibase db policy typegen   # regenerate the Prisma client used by policy types
+```
+
+A policy declares behavior per operation (`select`, `insert`, `update`, `delete`) and per role (`anon`, `auth`). Each role supplies the clauses that operation supports:
+
+- `select` and `delete` use `using`.
+- `insert` uses `check`.
+- `update` uses `using` and `check`.
+
+```ts
+// omnibase/db/policies/Project.ts
+import { definePolicy } from "@omnibase/cli/db/policies";
+import type { Prisma } from "./generated";
+
+definePolicy<Prisma.ProjectWhereInput>("Project", {
+  select: {
+    anon: { using: { is_public: true } },
+    auth: { using: (a) => ({ tenant_id: a.tenantId }) },
+  },
+  insert: {
+    anon: { check: false },
+    auth: { check: (a) => ({ tenant_id: a.tenantId }) },
+  },
+  update: {
+    anon: { using: false, check: false },
+    auth: {
+      using: (a) => ({ tenant_id: a.tenantId }),
+      check: (a) => ({ tenant_id: a.tenantId }),
+    },
+  },
+  delete: {
+    anon: { using: false },
+    auth: { using: (a) => ({ tenant_id: a.tenantId }) },
+  },
+});
+```
+
+How values are interpreted:
+
+| Value | Meaning |
+|-------|---------|
+| `false` | Deny the operation for that role |
+| `true` | Allow, guarded by a logged-in user for `auth` |
+| Static object | A Prisma-style filter, e.g. `{ is_public: true }` |
+| Function | Receives `{ userId, tenantId, role }`, returns a filter |
+| Relation filter | Traverse relations with `some`, `none`, `every`, `is`, `isNot` |
+
+`auth: { using: true }` compiles to `auth.user_id() IS NOT NULL`. `auth` filters are always combined with a logged-in-user guard.
+
+Every operation must declare at least one of `anon` or `auth`; use `anon: { using: false }` to deny anonymous access explicitly.
+
+### What gets generated
+
+Policies are compiled only when you run `migrate generate`. For each model with a policy, the generated SQL:
+
+- Runs `ALTER TABLE ... ENABLE ROW LEVEL SECURITY`.
+- Creates policies named `<table>_<operation>_<role>`, for example `projects_select_anon`.
+- Grants the operations that have policies to `anon_user`.
+
+```sql
+ALTER TABLE projects ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "projects_select_anon" ON projects
+  FOR SELECT
+  USING (is_public = true);
+
+CREATE POLICY "projects_select_auth" ON projects
+  FOR SELECT
+  USING (auth.user_id() IS NOT NULL AND projects.tenant_id::text = auth.active_tenant_id());
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON projects TO anon_user;
+```
+
+`authenticated` inherits `anon_user`, so the same policies cover logged-in users; the role-specific policies narrow behavior. See [Row-Level Security](/guides/postgresql/rls) for the database roles and helper functions.
+
+### Policy index
+
+`omnibase/db/policies/index.ts` must load the Prisma DMMF so relation predicates can resolve foreign keys:
+
+```ts
+export * from "./generated";
+
+import { loadSchema } from "@omnibase/cli/db/rls-policies";
+import { Prisma } from "./generated";
+
+loadSchema(Prisma.dmmf);
+```
+
+If this file is missing or does not call `loadSchema`, policies that traverse relations fail during generation. `omnibase db policy typegen` regenerates the Prisma client in `omnibase/db/policies/generated/`.
+
+---
+
+## Generated types
+
+Two different type generators exist:
+
+### Policy types (Prisma client)
+
+```bash
+omnibase db policy typegen
+```
+
+Generates the Prisma client used by `definePolicy<Prisma.XWhereInput>(...)`. Run it after changing the Prisma schema so policy files keep their types.
+
+### Database row types
+
+```bash
+omnibase db typegen --language typescript --schema public
+omnibase db typegen -l go --schema public,analytics
+omnibase db typegen -l swift
+```
+
+`db typegen` calls `GET /api/v1/database/typegen`, which reads the live database schema and returns a typed client. Output is written to `omnibase/db/types/`:
+
+| Language | Output |
+|----------|--------|
+| `typescript` | `omnibase/db/types/omnibase.ts` |
+| `go` | `omnibase/db/types/omnibase.go` |
+| `swift` | `omnibase/db/types/Omnibase.swift` |
+
+Use `--schema` (comma-separated) to include additional Postgres schemas. If you add a custom schema, also expose it through PostgREST — see the [Data API](/guides/data-api).
+
+<Callout type="info">
+`db typegen` reflects the database, not the Prisma file. Run migrations first, otherwise generated types will be missing new columns or tables.
+</Callout>
+
+---
+
+## Command reference
+
+| Command | Purpose |
+|---------|---------|
+| `omnibase db migrate generate` | Diff Prisma schema and append RLS SQL |
+| `omnibase db migrate push` | Apply pending migrations to an environment |
+| `omnibase db migrate status` | Show applied, pending, and out-of-order migrations |
+| `omnibase db migrate new` | Scaffold a blank manual migration |
+| `omnibase db migrate down` | Roll back applied migrations |
+| `omnibase db migrate reset` | Drop and re-apply everything (local only) |
+| `omnibase db policy new` | Scaffold a policy file for a table |
+| `omnibase db policy typegen` | Regenerate Prisma types for policies |
+| `omnibase db typegen` | Generate TypeScript, Go, or Swift database types |
+
+---
+
+## Related
+
+- [Row-Level Security](/guides/postgresql/rls) — RLS helpers, roles, and common policy patterns
+- [Data API](/guides/data-api) — Query tables over PostgREST
+- [Database API reference](/api/database/uploadDatabaseMigrations)

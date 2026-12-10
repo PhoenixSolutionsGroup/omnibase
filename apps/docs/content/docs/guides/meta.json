@@ -11,6 +11,9 @@
 		"rbac",
 		"stripe",
 		"postgresql",
+		"database",
+		"data-api",
+		"email",
 		"deployments",
 		"workers",
 		"storage"

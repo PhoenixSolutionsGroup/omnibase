@@ -1,0 +1,226 @@
+---
+title: Data API
+description: Query and mutate tables over PostgREST at /api/v1/rest
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+# Data API
+
+Omnibase exposes your PostgreSQL tables through [PostgREST](https://postgrest.org). The API proxies it at `/api/v1/rest`, authenticates the caller, mints a short-lived PostgREST JWT, and forwards the request. RLS policies are the authorization layer, so the same policies you write for the database apply here.
+
+| Endpoint | Local URL |
+|----------|-----------|
+| Omnibase proxy (recommended) | `http://localhost:8080/api/v1/rest` |
+| PostgREST directly (local only) | `http://localhost:8001` |
+
+Use the proxy. It handles authentication, tenant context, CORS, and retries. The direct PostgREST port is useful for debugging but does not have your Omnibase credentials.
+
+---
+
+## Authentication
+
+The proxy accepts the same credentials as the rest of the API:
+
+| Credential | PostgREST role | JWT claims |
+|------------|----------------|------------|
+| None | `anon_user` | none |
+| `X-Session-Token` or `omnibase_session_token` cookie | `authenticated` | `user_id`, `tenant_id` |
+| `X-App-Key` + `X-User-Id` + `X-Tenant-Id` | `authenticated` | `user_id`, `tenant_id` |
+| `X-Service-Key` (optionally `X-User-Id`, `X-Tenant-Id`) | `super_user` | supplied IDs |
+
+The proxy **strips client `Authorization`, `Cookie`, `apikey`, and session headers**, then sets its own `Authorization: Bearer <jwt>`. Do not send a PostgREST API key or your own JWT; send an Omnibase session, app key, or service key.
+
+Minted tokens live for 60 seconds. `Prefer`, `Range`, `Accept-Profile`, and `Content-Profile` are forwarded.
+
+```bash
+# Anonymous request (public rows only)
+curl "http://localhost:8080/api/v1/rest/projects?select=id,name&limit=10"
+
+# Authenticated session
+curl "http://localhost:8080/api/v1/rest/projects?select=id,name" \
+  -H "X-Session-Token: $SESSION_TOKEN"
+
+# App key acting as a tenant member
+curl "http://localhost:8080/api/v1/rest/projects?select=id,name" \
+  -H "X-App-Key: $OMNIBASE_SERVICE_KEY" \
+  -H "X-User-Id: $USER_ID" \
+  -H "X-Tenant-Id: $TENANT_ID"
+
+# Service key (trusted; bypasses tenant permission checks)
+curl "http://localhost:8080/api/v1/rest/projects?select=id,name" \
+  -H "X-Service-Key: $OMNIBASE_SERVICE_KEY"
+```
+
+`anon_user` and `authenticated` are subject to RLS. `super_user` is the service role used for trusted backend work. See [Row-Level Security](/guides/postgresql/rls) for the role model and helper functions such as `auth.active_tenant_id()`.
+
+<Callout type="warn">
+Anonymous access still reaches the database as `anon_user`. If a table has no RLS enabled or no policy, do not assume it is private. Enable RLS and grant only the operations you intend.
+</Callout>
+
+---
+
+## Exposed schemas
+
+PostgREST serves a fixed list of Postgres schemas. Configure it in `omnibase/omnibase.toml`:
+
+```toml
+[postgrest]
+schemas = ["public", "auth", "storage"]
+```
+
+The default is `public,auth,storage`. The CLI maps this list to PostgREST's `PGRST_DB_SCHEMAS` when it renders the local stack. To expose an application schema:
+
+```toml
+[postgrest]
+schemas = ["public", "auth", "storage", "my_app"]
+```
+
+Adding a schema here only makes it **visible** to PostgREST. The schema must also exist (create it in a migration), the roles need privileges on its tables, and RLS policies must allow the rows. For a table in `my_app`:
+
+```sql
+CREATE SCHEMA IF NOT EXISTS my_app;
+
+CREATE TABLE my_app.projects (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  tenant_id UUID NOT NULL REFERENCES auth.tenants(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  is_public BOOLEAN NOT NULL DEFAULT false,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE my_app.projects ENABLE ROW LEVEL SECURITY;
+GRANT USAGE ON SCHEMA my_app TO anon_user, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON my_app.projects TO anon_user, authenticated;
+```
+
+Restart the stack after changing `[postgrest]` so the container picks up the new schema list. If you generate types for this schema, include it too:
+
+```bash
+omnibase db typegen --language typescript --schema public,my_app
+```
+
+---
+
+## Querying
+
+PostgREST maps query parameters to SQL. Use `select`, filters, ordering, and pagination:
+
+```bash
+# Columns, a filter, ordering, and a limit
+curl "http://localhost:8080/api/v1/rest/projects?select=id,name,created_at&is_public=eq.true&order=created_at.desc&limit=25&offset=0"
+
+# Single row by primary key
+curl "http://localhost:8080/api/v1/rest/projects?id=eq.$PROJECT_ID&select=*"
+
+# Nested relation
+curl "http://localhost:8080/api/v1/rest/projects?select=id,name,tenant:tenants(name)"
+```
+
+Common operators: `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `like`, `ilike`, `in`, `is`, `not`. Combine with `and` / `or`:
+
+```bash
+curl "http://localhost:8080/api/v1/rest/projects?or=(is_public.eq.true,name.ilike.*demo*)"
+```
+
+### Insert
+
+```bash
+curl -X POST "http://localhost:8080/api/v1/rest/projects" \
+  -H "X-App-Key: $OMNIBASE_SERVICE_KEY" \
+  -H "X-User-Id: $USER_ID" \
+  -H "X-Tenant-Id: $TENANT_ID" \
+  -H "Content-Type: application/json" \
+  -H "Prefer: return=representation" \
+  -d '{"tenant_id":"'"$TENANT_ID"'","name":"Website","is_public":false}'
+```
+
+### Update and delete
+
+```bash
+curl -X PATCH "http://localhost:8080/api/v1/rest/projects?id=eq.$PROJECT_ID" \
+  -H "X-App-Key: $OMNIBASE_SERVICE_KEY" \
+  -H "X-User-Id: $USER_ID" \
+  -H "X-Tenant-Id: $TENANT_ID" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Marketing site"}'
+
+curl -X DELETE "http://localhost:8080/api/v1/rest/projects?id=eq.$PROJECT_ID" \
+  -H "X-App-Key: $OMNIBASE_SERVICE_KEY" \
+  -H "X-User-Id: $USER_ID" \
+  -H "X-Tenant-Id: $TENANT_ID"
+```
+
+`Prefer: return=representation` returns the affected rows; without it, PostgREST returns `204 No Content`. RLS `WITH CHECK` clauses validate inserted and updated rows, and `USING` clauses filter which rows can be read or changed.
+
+### Custom schema
+
+Select a non-default schema with profile headers:
+
+```bash
+# Read from my_app
+curl "http://localhost:8080/api/v1/rest/projects?select=*" \
+  -H "Accept-Profile: my_app"
+
+# Write to my_app
+curl -X POST "http://localhost:8080/api/v1/rest/projects" \
+  -H "Content-Profile: my_app" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Example"}'
+```
+
+Without `Accept-Profile`, PostgREST resolves unqualified table names from its default schema (`public`).
+
+### Functions
+
+Any function exposed by PostgREST is available at `/rpc/<name>`:
+
+```bash
+curl -X POST "http://localhost:8080/api/v1/rest/rpc/my_function" \
+  -H "Content-Type: application/json" \
+  -d '{"arg_one":"value"}'
+```
+
+Function execution also runs under the caller's PostgREST role, so use `SECURITY INVOKER` unless you explicitly need elevated privileges.
+
+---
+
+## Discover the API
+
+PostgREST publishes its schema as OpenAPI. Read it through the proxy:
+
+```bash
+curl -s "http://localhost:8080/api/v1/rest/" \
+  -H "Accept: application/openapi+json" | jq
+```
+
+The document lists every exposed table, column, and function for the schemas in `[postgrest]`. Treat it as the source of truth for field names and available filters.
+
+<Callout type="info">
+The OpenAPI root is filtered by the same role and schema configuration as normal requests. If a table is missing from the document, check `[postgrest] schemas`, grants, and RLS.
+</Callout>
+
+---
+
+## Troubleshooting
+
+| Symptom | Likely cause |
+|---------|--------------|
+| `404` with "relation does not exist" | Schema not in `[postgrest] schemas`, or table name is wrong |
+| Empty array for a logged-in user | RLS `USING` clause filters every row |
+| `401` on every request | Invalid session; the proxy does not forward invalid credentials |
+| `403` from the proxy | App key tenant is not an active membership |
+| `42501` permission denied | Missing `GRANT` on the table or `USAGE` on the schema |
+| Write succeeds but returns no rows | Add `Prefer: return=representation` |
+| Custom schema returns `404` | Missing `Accept-Profile` / `Content-Profile` |
+
+The local stack also exposes PostgREST directly at `http://localhost:8001`. If a request works directly but fails through `/api/v1/rest`, check the Omnibase credential headers rather than PostgREST.
+
+---
+
+## Related
+
+- [Database](/guides/database) — Schema, migrations, and generated types
+- [Row-Level Security](/guides/postgresql/rls) — Policies that control Data API access
+- [Data Isolation](/guides/multi-tenancy/isolation) — JWT claims and tenant isolation
+- [API Keys](/guides/authentication/api-keys) — Service, app, and session authentication
