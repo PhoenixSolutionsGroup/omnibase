@@ -11,5 +11,5 @@ npx @openapitools/openapi-generator-cli generate \
   -g go \
   -o "$out" \
   --additional-properties=packageName=omnibase \
-  --git-user-id=phoenixsolutionsgroup \
+  --git-user-id=omnibase-tech \
   --git-repo-id=omnibase/sdk/go

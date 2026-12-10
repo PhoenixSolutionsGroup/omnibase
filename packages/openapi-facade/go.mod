@@ -1,4 +1,4 @@
-module github.com/PhoenixSolutionsGroup/openapi-facade
+module github.com/omnibase-tech/openapi-facade
 
 go 1.27.4
 

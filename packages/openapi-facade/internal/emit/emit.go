@@ -1,7 +1,7 @@
 package emit
 
 import (
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/ir"
+	"github.com/omnibase-tech/openapi-facade/internal/ir"
 )
 
 type File struct {

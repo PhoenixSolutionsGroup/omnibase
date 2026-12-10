@@ -4,7 +4,7 @@ package facade
 
 import (
 	"context"
-	omnibase "github.com/phoenixsolutionsgroup/omnibase/sdk/go"
+	omnibase "github.com/omnibase-tech/omnibase/sdk/go"
 )
 
 type Client struct {

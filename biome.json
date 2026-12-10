@@ -21,7 +21,8 @@
 			"!sdk/**/.npmignore",
 			"!sdk/**/.gitignore",
 			"!sdk/js/dist",
-			"!sdk/go"
+			"!sdk/go",
+			"!**/CHANGELOG.md"
 		]
 	},
 	"formatter": {

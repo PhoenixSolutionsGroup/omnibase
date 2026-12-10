@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/emit"
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/ir"
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/testutil"
+	"github.com/omnibase-tech/openapi-facade/internal/emit"
+	"github.com/omnibase-tech/openapi-facade/internal/ir"
+	"github.com/omnibase-tech/openapi-facade/internal/testutil"
 )
 
 func TestEmitFacade(t *testing.T) {

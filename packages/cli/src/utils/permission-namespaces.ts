@@ -28,7 +28,7 @@ export interface NamespaceComparison {
 }
 
 const API_PATHS = "/api/v1/permissions/requirements";
-const REPOSITORY = "PhoenixSolutionsGroup/omnibase";
+const REPOSITORY = "omnibase-tech/omnibase";
 const PERMISSIONS_SOURCE = "apps/api/permissions";
 
 type FetchFn = (url: string, init?: RequestInit) => Promise<Response>;

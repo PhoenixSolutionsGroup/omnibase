@@ -1,6 +1,6 @@
 package testutil
 
-import "github.com/PhoenixSolutionsGroup/openapi-facade/internal/spec"
+import "github.com/omnibase-tech/openapi-facade/internal/spec"
 
 const SpecJSON = `{
   "openapi": "3.0.0",

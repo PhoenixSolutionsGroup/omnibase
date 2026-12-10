@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
-const REPO_URL = "https://github.com/PhoenixSolutionsGroup/omnibase";
+const REPO_URL = "https://github.com/omnibase-tech/omnibase";
 
 export interface ChangelogPackage {
 	id: string;

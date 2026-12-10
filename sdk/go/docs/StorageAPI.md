@@ -29,7 +29,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/phoenixsolutionsgroup/omnibase/sdk/go"
+	openapiclient "github.com/omnibase-tech/omnibase/sdk/go"
 )
 
 func main() {
@@ -95,7 +95,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/phoenixsolutionsgroup/omnibase/sdk/go"
+	openapiclient "github.com/omnibase-tech/omnibase/sdk/go"
 )
 
 func main() {
@@ -161,7 +161,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/phoenixsolutionsgroup/omnibase/sdk/go"
+	openapiclient "github.com/omnibase-tech/omnibase/sdk/go"
 )
 
 func main() {
@@ -222,7 +222,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/phoenixsolutionsgroup/omnibase/sdk/go"
+	openapiclient "github.com/omnibase-tech/omnibase/sdk/go"
 )
 
 func main() {
@@ -288,7 +288,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/phoenixsolutionsgroup/omnibase/sdk/go"
+	openapiclient "github.com/omnibase-tech/omnibase/sdk/go"
 )
 
 func main() {

@@ -4,8 +4,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/spec"
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/testutil"
+	"github.com/omnibase-tech/openapi-facade/internal/spec"
+	"github.com/omnibase-tech/openapi-facade/internal/testutil"
 )
 
 func TestBuildNamespaces(t *testing.T) {

@@ -21,8 +21,8 @@ This page covers a production-oriented single-host deployment. If you only want 
 
 | Service | Image | Role | Expose publicly |
 |---------|-------|------|-----------------|
-| `rest-api` | `phoenixsolutionsgroup/omnibase-api` | Single API entrypoint; proxies auth, permissions, PostgREST, Stripe | Yes, behind TLS |
-| `db-migrate` | `phoenixsolutionsgroup/omnibase-api` | Applies platform database migrations | No (one-shot) |
+| `rest-api` | `ghcr.io/omnibase-tech/api` | Single API entrypoint; proxies auth, permissions, PostgREST, Stripe | Yes, behind TLS |
+| `db-migrate` | `ghcr.io/omnibase-tech/api` | Applies platform database migrations | No (one-shot) |
 | `postgres` | `postgres:17` | Application database, RLS, tenant data | No |
 | `pgbouncer` | `edoburu/pgbouncer` | Connection pooler | No |
 | `auth` | `oryd/kratos` | Identity, sessions, OIDC | Yes, or via API only |

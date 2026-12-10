@@ -98,7 +98,7 @@ test("fetchPlatformRequirements reads the manifest for the API release tag", asy
 
 	const requirements = await fetchPlatformRequirements("0.24.0", fakeFetch);
 	expect(requested).toContain(
-		"/PhoenixSolutionsGroup/omnibase/api-v0.24.0/apps/api/requirements/platform.json",
+		"/omnibase-tech/omnibase/api-v0.24.0/apps/api/requirements/platform.json",
 	);
 	expect(requirements?.services.auth.version).toBe("v25.4.0");
 });

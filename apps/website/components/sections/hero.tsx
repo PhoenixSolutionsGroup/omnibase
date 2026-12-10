@@ -37,7 +37,7 @@ export function HeroSection() {
 						</Button>
 						<Button size="lg" variant="outline" asChild>
 							<Link
-								href="https://github.com/PhoenixSolutionsGroup/omnibase"
+								href="https://github.com/omnibase-tech/omnibase"
 								target="_blank"
 								rel="noopener noreferrer"
 							>

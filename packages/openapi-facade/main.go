@@ -8,12 +8,12 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/emit"
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/emit/golang"
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/emit/typescript"
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/ir"
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/pipeline"
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/spec"
+	"github.com/omnibase-tech/openapi-facade/internal/emit"
+	"github.com/omnibase-tech/openapi-facade/internal/emit/golang"
+	"github.com/omnibase-tech/openapi-facade/internal/emit/typescript"
+	"github.com/omnibase-tech/openapi-facade/internal/ir"
+	"github.com/omnibase-tech/openapi-facade/internal/pipeline"
+	"github.com/omnibase-tech/openapi-facade/internal/spec"
 )
 
 func main() {

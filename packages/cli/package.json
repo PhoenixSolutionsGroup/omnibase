@@ -4,7 +4,7 @@
 	"description": "OmniBase CLI - Manage Docker Compose services and environment configuration",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/PhoenixSolutionsGroup/omnibase"
+		"url": "https://github.com/omnibase-tech/omnibase"
 	},
 	"main": "dist/index.js",
 	"exports": {

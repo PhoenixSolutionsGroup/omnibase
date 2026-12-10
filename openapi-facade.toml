@@ -36,7 +36,7 @@ language = "go"
 out = "sdk/go"
 facade_out = "sdk/go/facade"
 go_package = "facade"
-types_import = "github.com/phoenixsolutionsgroup/omnibase/sdk/go"
+types_import = "github.com/omnibase-tech/omnibase/sdk/go"
 clean = ["{{out}}/*.go", "{{out}}/api", "{{out}}/docs", "{{out}}/test", "{{out}}/facade"]
 
 [[target.base]]

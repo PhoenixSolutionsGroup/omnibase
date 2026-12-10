@@ -15,7 +15,7 @@ Run it on your own machine with a single command, or use our cloud platform.
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![CLI](https://img.shields.io/npm/v/@omnibase/cli?label=%40omnibase%2Fcli)](https://www.npmjs.com/package/@omnibase/cli)
 [![sdk](https://img.shields.io/npm/v/@omnibase/sdk?label=%40omnibase%2Fsdk)](https://www.npmjs.com/package/@omnibase/sdk)
-[![API image](https://img.shields.io/docker/v/phoenixsolutionsgroup/omnibase-api?label=api%20image&sort=semver)](https://hub.docker.com/r/phoenixsolutionsgroup/omnibase-api)
+[![API image](https://img.shields.io/badge/ghcr.io-omnibase--tech%2Fapi-blue)](https://github.com/orgs/omnibase-tech/packages/container/package/api)
 ![Status: Alpha](https://img.shields.io/badge/status-alpha-orange)
 
 [Website](https://omnibase.tech) · [Docs](https://docs.omnibase.tech) · [Quickstart](https://docs.omnibase.tech/guides/quickstart) · [Dashboard](https://dashboard.omnibase.tech) · [Roadmap](#roadmap)
@@ -181,7 +181,7 @@ const { uploadUrl } = await omnibase.storage.uploadFile({
 
 Server-side code can authenticate with a service key (`X-Service-Key`) instead of a user session. For checkout, subscriptions, and invoices, point the official Stripe SDK at `{OMNIBASE_API_URL}/stripe`; see the [Stripe guide](https://docs.omnibase.tech/guides/stripe).
 
-The Go client is at `github.com/phoenixsolutionsgroup/omnibase/sdk/go` and exposes the same operations.
+The Go client is at `github.com/omnibase-tech/omnibase/sdk/go` and exposes the same operations.
 
 ## Managed hosting
 
@@ -224,7 +224,7 @@ The docs are also available as [`llms.txt`](https://docs.omnibase.tech/llms.txt)
 
 | App       | Path                               | Description                                                                                                                   |
 | --------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| API       | [`apps/api`](apps/api)             | Go REST API, published as [`phoenixsolutionsgroup/omnibase-api`](https://hub.docker.com/r/phoenixsolutionsgroup/omnibase-api) |
+| API       | [`apps/api`](apps/api)             | Go REST API, published as [`ghcr.io/omnibase-tech/api`](https://github.com/orgs/omnibase-tech/packages/container/package/api) |
 | Dashboard | [`apps/dashboard`](apps/dashboard) | Managed-hosting console (Next.js)                                                                                             |
 | Docs      | [`apps/docs`](apps/docs)           | [docs.omnibase.tech](https://docs.omnibase.tech) (Fumadocs)                                                                   |
 | Website   | [`apps/website`](apps/website)     | [omnibase.tech](https://omnibase.tech)                                                                                        |
@@ -245,25 +245,25 @@ OmniBase is in **alpha** and working toward its first beta. APIs may still chang
 - Typed TypeScript and Go SDKs with namespaced facades
 - Managed hosting: branches, workers deploys, custom domains, environment config, usage and logs
 
-**Beta release** ([milestone](https://github.com/PhoenixSolutionsGroup/omnibase/milestone/3))
+**Beta release** ([milestone](https://github.com/omnibase-tech/omnibase/milestone/3))
 
-- Quickstart and guide examples updated for the SDK facade ([#277](https://github.com/PhoenixSolutionsGroup/omnibase/issues/277), [#278](https://github.com/PhoenixSolutionsGroup/omnibase/issues/278))
-- Email, database workflow, and data API guides ([#283](https://github.com/PhoenixSolutionsGroup/omnibase/issues/283))
-- Docs link checking and cleanup ([#282](https://github.com/PhoenixSolutionsGroup/omnibase/issues/282), [#284](https://github.com/PhoenixSolutionsGroup/omnibase/issues/284))
+- Quickstart and guide examples updated for the SDK facade ([#277](https://github.com/omnibase-tech/omnibase/issues/277), [#278](https://github.com/omnibase-tech/omnibase/issues/278))
+- Email, database workflow, and data API guides ([#283](https://github.com/omnibase-tech/omnibase/issues/283))
+- Docs link checking and cleanup ([#282](https://github.com/omnibase-tech/omnibase/issues/282), [#284](https://github.com/omnibase-tech/omnibase/issues/284))
 
-**Framework-agnostic auth and components** ([#285](https://github.com/PhoenixSolutionsGroup/omnibase/issues/285))
+**Framework-agnostic auth and components** ([#285](https://github.com/omnibase-tech/omnibase/issues/285))
 
-- Auth flow routes and session token exchange in the API, so any framework or language can log users in with the core SDK ([#286](https://github.com/PhoenixSolutionsGroup/omnibase/issues/286), [#287](https://github.com/PhoenixSolutionsGroup/omnibase/issues/287))
-- A component library written once in Mitosis and generated for React, Vue, Svelte, Solid, Angular, and more ([#256](https://github.com/PhoenixSolutionsGroup/omnibase/issues/256))
+- Auth flow routes and session token exchange in the API, so any framework or language can log users in with the core SDK ([#286](https://github.com/omnibase-tech/omnibase/issues/286), [#287](https://github.com/omnibase-tech/omnibase/issues/287))
+- A component library written once in Mitosis and generated for React, Vue, Svelte, Solid, Angular, and more ([#256](https://github.com/omnibase-tech/omnibase/issues/256))
 - `@omnibase/nextjs`, `@omnibase/react`, and `@omnibase/shadcn` deprecated in favor of the above
 
 **Planned**
 
-- Cron triggers and queues for workers ([#280](https://github.com/PhoenixSolutionsGroup/omnibase/issues/280))
-- Realtime database events ([#56](https://github.com/PhoenixSolutionsGroup/omnibase/issues/56))
-- Keto relationships usable inside RLS policies ([#157](https://github.com/PhoenixSolutionsGroup/omnibase/issues/157))
-- SQL editor, storage viewer, and email template studio in the dashboard ([#226](https://github.com/PhoenixSolutionsGroup/omnibase/issues/226), [#23](https://github.com/PhoenixSolutionsGroup/omnibase/issues/23), [#26](https://github.com/PhoenixSolutionsGroup/omnibase/issues/26))
-- Stripe Connect in local development ([#250](https://github.com/PhoenixSolutionsGroup/omnibase/issues/250))
+- Cron triggers and queues for workers ([#280](https://github.com/omnibase-tech/omnibase/issues/280))
+- Realtime database events ([#56](https://github.com/omnibase-tech/omnibase/issues/56))
+- Keto relationships usable inside RLS policies ([#157](https://github.com/omnibase-tech/omnibase/issues/157))
+- SQL editor, storage viewer, and email template studio in the dashboard ([#226](https://github.com/omnibase-tech/omnibase/issues/226), [#23](https://github.com/omnibase-tech/omnibase/issues/23), [#26](https://github.com/omnibase-tech/omnibase/issues/26))
+- Stripe Connect in local development ([#250](https://github.com/omnibase-tech/omnibase/issues/250))
 
 ## Contributing
 

@@ -26,15 +26,16 @@ test("latestSemverTag accepts v-prefixed tags", () => {
 	expect(latestSemverTag(["latest", "v25.3.0", "v25.4.0"])).toBe("v25.4.0");
 });
 
-test("fetchLatestVersions resolves the API image from Docker Hub tags", async () => {
+test("fetchLatestVersions resolves the API image from GHCR tags", async () => {
 	const tags: Record<string, string[]> = {
-		"phoenixsolutionsgroup/omnibase-api": ["0.21.0", "latest"],
+		"omnibase-tech/api": ["0.21.0", "latest"],
 	};
 	const fakeFetch = async (url: string) => {
-		const repo = url.split("/repositories/")[1].split("/tags")[0];
-		return new Response(
-			JSON.stringify({ results: tags[repo].map((name) => ({ name })) }),
-		);
+		if (url.startsWith("https://ghcr.io/token")) {
+			return new Response(JSON.stringify({ token: "test-token" }));
+		}
+		const imagePath = url.split("/v2/")[1].split("/tags/list")[0];
+		return new Response(JSON.stringify({ tags: tags[imagePath] }));
 	};
 
 	expect(await fetchLatestVersions(fakeFetch)).toEqual({
@@ -44,8 +45,8 @@ test("fetchLatestVersions resolves the API image from Docker Hub tags", async ()
 
 test("fetchLatestVersions omits services that fail to resolve", async () => {
 	const fakeFetch = async (url: string) => {
-		if (url.includes("omnibase-api")) throw new Error("offline");
-		return new Response(JSON.stringify({ results: [{ name: "v25.4.0" }] }));
+		if (url.startsWith("https://ghcr.io/")) throw new Error("offline");
+		return new Response(JSON.stringify({ tags: [] }));
 	};
 
 	expect(await fetchLatestVersions(fakeFetch)).toEqual({});

@@ -160,6 +160,7 @@ jobs:
       sdk_version: ${{ steps.sdk.outputs.version }}
     permissions:
       contents: write
+      packages: write
       id-token: write
       issues: write
       pull-requests: write
@@ -218,8 +219,9 @@ jobs:
       - uses: docker/login-action@v3
         if: steps.changes.outputs.has_changes == 'true'
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Configure git
         if: steps.changes.outputs.has_changes == 'true'
@@ -240,8 +242,6 @@ jobs:
         working-directory: apps/api
         env:
           GITHUB_TOKEN: ${{ secrets.GH_PAT }}
-          DOCKER_REGISTRY_USER: ${{ secrets.DOCKERHUB_USERNAME }}
-          DOCKER_REGISTRY_PASSWORD: ${{ secrets.DOCKERHUB_TOKEN }}
         run: npx semantic-release
 
       - name: Read published SDK version
@@ -255,6 +255,9 @@ jobs:
   release-docker:
     name: Release ${{ matrix.name }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     needs: [check-tests, select, release-api, dry-run]
     if: |
       !cancelled() &&
@@ -313,8 +316,9 @@ jobs:
       - uses: docker/login-action@v3
         if: steps.changes.outputs.has_changes == 'true'
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Configure git
         if: steps.changes.outputs.has_changes == 'true'

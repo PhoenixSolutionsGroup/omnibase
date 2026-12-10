@@ -21,10 +21,10 @@ test("builds override compose pinning the declared images", () => {
 		expect(body).toContain("  auth:\n    image: oryd/kratos:v25.4.0");
 		expect(body).toContain("  auth-migrate:\n    image: oryd/kratos:v25.4.0");
 		expect(body).toContain(
-			"  rest-api:\n    image: phoenixsolutionsgroup/omnibase-api:0.20.3",
+			"  rest-api:\n    image: ghcr.io/omnibase-tech/api:0.20.3",
 		);
 		expect(body).toContain(
-			"  db-migrate:\n    image: phoenixsolutionsgroup/omnibase-api:0.20.3",
+			"  db-migrate:\n    image: ghcr.io/omnibase-tech/api:0.20.3",
 		);
 		expect(body).toContain("  permissions:\n    image: oryd/keto:v25.4.0");
 		expect(body).toContain(
