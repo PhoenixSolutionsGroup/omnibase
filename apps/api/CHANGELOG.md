@@ -1,3 +1,21 @@
+# [0.26.0](https://github.com/PhoenixSolutionsGroup/omnibase/compare/api-v0.25.2...api-v0.26.0) (2026-12-10)
+
+
+### Bug Fixes
+
+* handle stripe prefixes ([#298](https://github.com/PhoenixSolutionsGroup/omnibase/issues/298)) ([8fdd917](https://github.com/PhoenixSolutionsGroup/omnibase/commit/8fdd9176296bc9b0907b12d7ee9e7890b890e4d4))
+* remove the `free` id special case for stripe ([df800fa](https://github.com/PhoenixSolutionsGroup/omnibase/commit/df800faea0c04ad326d89905c8af51fbd0e270cb)), closes [#299](https://github.com/PhoenixSolutionsGroup/omnibase/issues/299)
+* type stripe config request bodies ([197a849](https://github.com/PhoenixSolutionsGroup/omnibase/commit/197a849bbe969056b30ecaa81939af4b823d5840))
+
+
+### Features
+
+* add email caps and limiters ([#261](https://github.com/PhoenixSolutionsGroup/omnibase/issues/261)) ([0603a6a](https://github.com/PhoenixSolutionsGroup/omnibase/commit/0603a6ac360fa6b0eaf792e7cdcd4f9b26abfd45))
+* implement openapi facade package ([#296](https://github.com/PhoenixSolutionsGroup/omnibase/issues/296)) ([93527be](https://github.com/PhoenixSolutionsGroup/omnibase/commit/93527be215744afd479d2f95023d32d1e9c37e0e))
+* move migrations to api ([#294](https://github.com/PhoenixSolutionsGroup/omnibase/issues/294)) ([1c3f3db](https://github.com/PhoenixSolutionsGroup/omnibase/commit/1c3f3dbef1267f45577713a303f70bc782bce3bd))
+* rename openapi tags ([#295](https://github.com/PhoenixSolutionsGroup/omnibase/issues/295)) ([41d820d](https://github.com/PhoenixSolutionsGroup/omnibase/commit/41d820d98b63d2401de385690973853b1ee1c934))
+* support base stripe sdk ([#297](https://github.com/PhoenixSolutionsGroup/omnibase/issues/297)) ([27c6c50](https://github.com/PhoenixSolutionsGroup/omnibase/commit/27c6c50b3fffc1a69bd71b0bde04c5ef31d596ca))
+
 ## [0.25.2](https://github.com/PhoenixSolutionsGroup/omnibase/compare/api-v0.25.1...api-v0.25.2) (2026-12-04)
 
 ### Bug Fixes
