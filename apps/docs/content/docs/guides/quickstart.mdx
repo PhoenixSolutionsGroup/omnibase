@@ -184,22 +184,22 @@ This syncs:
 
 Omnibase ships **typed SDKs generated from the OpenAPI spec** in several languages, so you can use whichever fits your stack:
 
-- **JavaScript / TypeScript** — `@omnibase/core-js`
-- **Go** — `github.com/phoenixsolutionsgroup/omnibase/sdk/core/go`
+- **JavaScript / TypeScript** — `@omnibase/sdk`
+- **Go** — `github.com/phoenixsolutionsgroup/omnibase/sdk/go`
 - **Framework SDKs** — `@omnibase/nextjs`, `@omnibase/react`, and shadcn/ui components
 
 Every SDK exposes the same API surface. For this demo we'll use the JavaScript SDK:
 
 ```bash
-npm install @omnibase/core-js
+npm install @omnibase/sdk
 # or
-bun add @omnibase/core-js
+bun add @omnibase/sdk
 ```
 
 Create a user and tenant programmatically:
 
 ```typescript
-import { Configuration, createClient } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/sdk';
 
 const baseConfig = {
   basePath: process.env.OMNIBASE_API_URL ?? 'http://localhost:8080',

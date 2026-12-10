@@ -1,22 +1,20 @@
 # [0.15.0](https://github.com/PhoenixSolutionsGroup/omnibase/compare/cli-v0.14.0...cli-v0.15.0) (2026-12-10)
 
-
 ### Bug Fixes
 
-* add warning for queue and cron config ([b87ecda](https://github.com/PhoenixSolutionsGroup/omnibase/commit/b87ecda0296b0b1921e9ae91a23e1b3051b2454a)), closes [#279](https://github.com/PhoenixSolutionsGroup/omnibase/issues/279) [#280](https://github.com/PhoenixSolutionsGroup/omnibase/issues/280)
-* handle stripe prefixes ([#298](https://github.com/PhoenixSolutionsGroup/omnibase/issues/298)) ([8fdd917](https://github.com/PhoenixSolutionsGroup/omnibase/commit/8fdd9176296bc9b0907b12d7ee9e7890b890e4d4))
-* permissions prefill on init ([4c0080d](https://github.com/PhoenixSolutionsGroup/omnibase/commit/4c0080dfe719add83131f236357185de54920a69))
-* remove options from branch deployments ([9fff7f2](https://github.com/PhoenixSolutionsGroup/omnibase/commit/9fff7f264c5c76e13e8d1fd0126494a0aa2f1753))
-* resolve requirements for latest api tag ([e04bc64](https://github.com/PhoenixSolutionsGroup/omnibase/commit/e04bc6414d7fee6373ac3284329110ff680f9ae9)), closes [#274](https://github.com/PhoenixSolutionsGroup/omnibase/issues/274)
-* type stripe config request bodies ([197a849](https://github.com/PhoenixSolutionsGroup/omnibase/commit/197a849bbe969056b30ecaa81939af4b823d5840))
-
+- add warning for queue and cron config ([b87ecda](https://github.com/PhoenixSolutionsGroup/omnibase/commit/b87ecda0296b0b1921e9ae91a23e1b3051b2454a)), closes [#279](https://github.com/PhoenixSolutionsGroup/omnibase/issues/279) [#280](https://github.com/PhoenixSolutionsGroup/omnibase/issues/280)
+- handle stripe prefixes ([#298](https://github.com/PhoenixSolutionsGroup/omnibase/issues/298)) ([8fdd917](https://github.com/PhoenixSolutionsGroup/omnibase/commit/8fdd9176296bc9b0907b12d7ee9e7890b890e4d4))
+- permissions prefill on init ([4c0080d](https://github.com/PhoenixSolutionsGroup/omnibase/commit/4c0080dfe719add83131f236357185de54920a69))
+- remove options from branch deployments ([9fff7f2](https://github.com/PhoenixSolutionsGroup/omnibase/commit/9fff7f264c5c76e13e8d1fd0126494a0aa2f1753))
+- resolve requirements for latest api tag ([e04bc64](https://github.com/PhoenixSolutionsGroup/omnibase/commit/e04bc6414d7fee6373ac3284329110ff680f9ae9)), closes [#274](https://github.com/PhoenixSolutionsGroup/omnibase/issues/274)
+- type stripe config request bodies ([197a849](https://github.com/PhoenixSolutionsGroup/omnibase/commit/197a849bbe969056b30ecaa81939af4b823d5840))
 
 ### Features
 
-* add email caps and limiters ([#261](https://github.com/PhoenixSolutionsGroup/omnibase/issues/261)) ([0603a6a](https://github.com/PhoenixSolutionsGroup/omnibase/commit/0603a6ac360fa6b0eaf792e7cdcd4f9b26abfd45))
-* move migrations to api ([#294](https://github.com/PhoenixSolutionsGroup/omnibase/issues/294)) ([1c3f3db](https://github.com/PhoenixSolutionsGroup/omnibase/commit/1c3f3dbef1267f45577713a303f70bc782bce3bd))
-* rename openapi tags ([#295](https://github.com/PhoenixSolutionsGroup/omnibase/issues/295)) ([41d820d](https://github.com/PhoenixSolutionsGroup/omnibase/commit/41d820d98b63d2401de385690973853b1ee1c934))
-* restructure cli commands ([#293](https://github.com/PhoenixSolutionsGroup/omnibase/issues/293)) ([f23ec02](https://github.com/PhoenixSolutionsGroup/omnibase/commit/f23ec02e4cd4fbe6a6c63a43213fc306e374e456))
+- add email caps and limiters ([#261](https://github.com/PhoenixSolutionsGroup/omnibase/issues/261)) ([0603a6a](https://github.com/PhoenixSolutionsGroup/omnibase/commit/0603a6ac360fa6b0eaf792e7cdcd4f9b26abfd45))
+- move migrations to api ([#294](https://github.com/PhoenixSolutionsGroup/omnibase/issues/294)) ([1c3f3db](https://github.com/PhoenixSolutionsGroup/omnibase/commit/1c3f3dbef1267f45577713a303f70bc782bce3bd))
+- rename openapi tags ([#295](https://github.com/PhoenixSolutionsGroup/omnibase/issues/295)) ([41d820d](https://github.com/PhoenixSolutionsGroup/omnibase/commit/41d820d98b63d2401de385690973853b1ee1c934))
+- restructure cli commands ([#293](https://github.com/PhoenixSolutionsGroup/omnibase/issues/293)) ([f23ec02](https://github.com/PhoenixSolutionsGroup/omnibase/commit/f23ec02e4cd4fbe6a6c63a43213fc306e374e456))
 
 # [0.14.0](https://github.com/PhoenixSolutionsGroup/omnibase/compare/cli-v0.13.0...cli-v0.14.0) (2026-12-02)
 

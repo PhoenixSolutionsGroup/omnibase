@@ -7,8 +7,8 @@ command = ["bun", "run", "generate:openapi"]
 
 [[target]]
 language = "typescript"
-out = "sdk/core/js"
-facade_out = "sdk/core/js/facade"
+out = "sdk/js"
+facade_out = "sdk/js/facade"
 types_import = "../generated"
 clean = ["{{out}}/generated", "{{out}}/facade", "{{out}}/src", "{{out}}/docs"]
 
@@ -33,10 +33,10 @@ template_file = "sdk/templates/js/tsconfig.esm.json.tmpl"
 
 [[target]]
 language = "go"
-out = "sdk/core/go"
-facade_out = "sdk/core/go/facade"
+out = "sdk/go"
+facade_out = "sdk/go/facade"
 go_package = "facade"
-types_import = "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go"
+types_import = "github.com/phoenixsolutionsgroup/omnibase/sdk/go"
 clean = ["{{out}}/*.go", "{{out}}/api", "{{out}}/docs", "{{out}}/test", "{{out}}/facade"]
 
 [[target.base]]
@@ -47,10 +47,10 @@ from = "{{tmp}}/base"
 to = "{{out}}"
 
 [[post]]
-command = ["bunx", "biome", "format", "--write", "sdk/core"]
+command = ["bunx", "biome", "format", "--write", "sdk/js"]
 
 [[post]]
-command = ["gofmt", "-w", "sdk/core/go"]
+command = ["gofmt", "-w", "sdk/go"]
 
 [[post]]
-command = ["bun", "run", "--cwd", "sdk/core/js", "build"]
+command = ["bun", "run", "--cwd", "sdk/js", "build"]

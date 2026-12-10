@@ -55,8 +55,8 @@ command = ["bun", "run", "generate:openapi"]
 
 [[target]]
 language = "typescript"
-out = "sdk/core/js"
-facade_out = "sdk/core/js/facade"
+out = "sdk/js"
+facade_out = "sdk/js/facade"
 types_import = "../generated"
 clean = ["{{out}}/generated", "{{out}}/facade"]
 
@@ -76,7 +76,7 @@ path = "{{out}}/tsconfig.json"
 template_file = "sdk/templates/js/tsconfig.json.tmpl"
 
 [[post]]
-command = ["bunx", "biome", "format", "--write", "sdk/core"]
+command = ["bunx", "biome", "format", "--write", "sdk/js"]
 ```
 
 `render` writes files from `template_file` (or an inline `template`) with the same placeholders. Use it for barrels and build config that depend on the generated layout.
@@ -113,7 +113,7 @@ If a tag has no `x-namespace`, the generator splits its PascalCase name into low
 TypeScript:
 
 ```ts
-import { Configuration, createClient } from "@omnibase/core-js";
+import { Configuration, createClient } from "@omnibase/sdk";
 
 const client = createClient(
 	new Configuration({

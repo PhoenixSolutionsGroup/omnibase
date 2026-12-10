@@ -6,7 +6,7 @@ COPY --from=atlas --chmod=0755 /atlas /usr/local/bin/atlas
 
 WORKDIR /app
 
-COPY sdk/core/go /sdk/core/go
+COPY sdk/go /sdk/go
 
 COPY apps/api/go.mod apps/api/go.sum ./
 

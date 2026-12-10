@@ -1,4 +1,4 @@
-import { type CreateRequest, InvitesApi, RolesApi } from "@omnibase/core-js";
+import { type CreateRequest, InvitesApi, RolesApi } from "@omnibase/sdk";
 import { RoleCreator, UserInvite } from "@omnibase/shadcn";
 import { getOmnibaseConfiguration } from "@/lib/server";
 import { getAllProjects } from "@/utils/get-project";

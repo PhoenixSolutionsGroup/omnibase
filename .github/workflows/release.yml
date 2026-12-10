@@ -46,7 +46,7 @@ jobs:
           [ -z "$SEL" ] && SEL=all
 
           DOCKER='[]'
-          NPM='[{"package":"sdk/framework/react","name":"react"},{"package":"sdk/framework/nextjs","name":"nextjs"},{"package":"sdk/component/shadcn","name":"shadcn"},{"package":"packages/cli","name":"cli"}]'
+          NPM='[{"package":"sdk/react","name":"react"},{"package":"sdk/nextjs","name":"nextjs"},{"package":"components/shadcn","name":"shadcn"},{"package":"packages/cli","name":"cli"}]'
           KNOWN="api react nextjs shadcn cli"
 
           if [ "$SEL" != "all" ]; then
@@ -140,7 +140,7 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          bun run --cwd "$GITHUB_WORKSPACE/sdk/core/js" build
+          bun run --cwd "$GITHUB_WORKSPACE/sdk/js" build
           npm pkg set version=0.0.0-dryrun
           bun run build
           bun pm pack --dry-run
@@ -157,7 +157,7 @@ jobs:
       (needs.dry-run.result == 'success' || needs.dry-run.result == 'skipped') &&
       needs.select.outputs.api == 'true'
     outputs:
-      core_js_version: ${{ steps.corejs.outputs.version }}
+      sdk_version: ${{ steps.sdk.outputs.version }}
     permissions:
       contents: write
       id-token: write
@@ -244,10 +244,10 @@ jobs:
           DOCKER_REGISTRY_PASSWORD: ${{ secrets.DOCKERHUB_TOKEN }}
         run: npx semantic-release
 
-      - name: Read published core-js version
-        id: corejs
+      - name: Read published SDK version
+        id: sdk
         if: always()
-        run: echo "version=$(jq -r .version sdk/core/js/package.json)" >> $GITHUB_OUTPUT
+        run: echo "version=$(jq -r .version sdk/js/package.json)" >> $GITHUB_OUTPUT
 
   # ============================================
   # Release Docker images (independent versions)
@@ -413,9 +413,9 @@ jobs:
         if: steps.changes.outputs.has_changes == 'true'
         run: git pull --rebase --autostash origin main
 
-      - name: Build core-js
+      - name: Build SDK
         if: steps.changes.outputs.has_changes == 'true'
-        run: bun run --cwd sdk/core/js build
+        run: bun run --cwd sdk/js build
 
       - name: Build package
         if: steps.changes.outputs.has_changes == 'true'
@@ -428,5 +428,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GH_PAT }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          CORE_JS_VERSION: ${{ needs.release-api.outputs.core_js_version }}
+          SDK_VERSION: ${{ needs.release-api.outputs.sdk_version }}
         run: npx semantic-release

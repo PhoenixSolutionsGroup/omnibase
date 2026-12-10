@@ -15,7 +15,7 @@ import {
 	StripeApi,
 	StripeConfigApi,
 	type WebhookEndpointConfig,
-} from "@omnibase/core-js";
+} from "@omnibase/sdk";
 import type { Command } from "commander";
 import { createOmnibaseSDKConfig } from "../utils/api-client";
 import { loadSecretsMap } from "../utils/config";

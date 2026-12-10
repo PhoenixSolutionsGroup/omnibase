@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	sdk "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go"
+	sdk "github.com/phoenixsolutionsgroup/omnibase/sdk/go"
 
 	"api/tests/helpers"
 	"api/tests/testenv"

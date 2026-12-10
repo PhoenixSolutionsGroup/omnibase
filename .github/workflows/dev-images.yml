@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - apps/api/**
-      - sdk/core/go/**
+      - sdk/go/**
       - .github/workflows/dev-images.yml
   workflow_dispatch:
 

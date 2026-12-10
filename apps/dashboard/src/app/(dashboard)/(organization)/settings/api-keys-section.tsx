@@ -1,6 +1,6 @@
 "use client";
 
-import type { NamespaceDefinitionResponse } from "@omnibase/core-js";
+import type { NamespaceDefinitionResponse } from "@omnibase/sdk";
 import { Copy, MoreHorizontal, Trash } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";

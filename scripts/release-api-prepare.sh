@@ -29,7 +29,7 @@ echo "Regenerating SDKs (placeholder version)..."
 # Note: glob patterns with ../../ don't work in @semantic-release/git,
 # so we stage these files explicitly here
 echo "Staging SDK + spec for commit..."
-git add -f sdk/core/ apps/api/docs/openapi.json
+git add -f sdk/js/ sdk/go/ apps/api/docs/openapi.json
 
 echo "========================================"
 echo "Prepare complete!"

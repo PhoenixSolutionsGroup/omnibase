@@ -1,4 +1,4 @@
-import { Configuration } from "@omnibase/core-js";
+import { Configuration } from "@omnibase/sdk";
 import axios, { type AxiosInstance } from "axios";
 import { getActiveProfile } from "./credentials";
 import type { EnvironmentConfig } from "./environment";

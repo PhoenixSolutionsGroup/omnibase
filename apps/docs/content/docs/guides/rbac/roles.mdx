@@ -179,7 +179,7 @@ Create a new role for the current tenant:
 <Tab value="TypeScript">
 
 ```typescript
-import { createClient } from '@omnibase/core-js';
+import { createClient } from '@omnibase/sdk';
 
 const omnibase = createClient(config);
 
@@ -200,8 +200,8 @@ console.log('Created role:', role.id);
 
 ```go
 import (
-    omnibase "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go"
-    "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go/facade"
+    omnibase "github.com/phoenixsolutionsgroup/omnibase/sdk/go"
+    "github.com/phoenixsolutionsgroup/omnibase/sdk/go/facade"
 )
 
 client := facade.NewClient(&omnibase.Configuration{
@@ -512,7 +512,7 @@ When a new tenant is created, you might want to set up default roles:
 <Tab value="TypeScript">
 
 ```typescript
-import { type Client } from '@omnibase/core-js';
+import { type Client } from '@omnibase/sdk';
 
 async function setupTenantRoles(omnibase: Client) {
   // Owner role is created automatically

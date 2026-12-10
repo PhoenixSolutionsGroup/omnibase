@@ -14,7 +14,7 @@ Run it on your own machine with a single command, or use our cloud platform.
 
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![CLI](https://img.shields.io/npm/v/@omnibase/cli?label=%40omnibase%2Fcli)](https://www.npmjs.com/package/@omnibase/cli)
-[![core-js](https://img.shields.io/npm/v/@omnibase/core-js?label=%40omnibase%2Fcore-js)](https://www.npmjs.com/package/@omnibase/core-js)
+[![sdk](https://img.shields.io/npm/v/@omnibase/sdk?label=%40omnibase%2Fsdk)](https://www.npmjs.com/package/@omnibase/sdk)
 [![API image](https://img.shields.io/docker/v/phoenixsolutionsgroup/omnibase-api?label=api%20image&sort=semver)](https://hub.docker.com/r/phoenixsolutionsgroup/omnibase-api)
 ![Status: Alpha](https://img.shields.io/badge/status-alpha-orange)
 
@@ -148,11 +148,11 @@ definePolicy<Prisma.Projects>("projects", {
 ## Using the SDK
 
 ```bash
-npm install @omnibase/core-js
+npm install @omnibase/sdk
 ```
 
 ```ts
-import { Configuration, createClient } from "@omnibase/core-js";
+import { Configuration, createClient } from "@omnibase/sdk";
 
 const omnibase = createClient(
 	new Configuration({
@@ -181,7 +181,7 @@ const { uploadUrl } = await omnibase.storage.uploadFile({
 
 Server-side code can authenticate with a service key (`X-Service-Key`) instead of a user session. For checkout, subscriptions, and invoices, point the official Stripe SDK at `{OMNIBASE_API_URL}/stripe`; see the [Stripe guide](https://docs.omnibase.tech/guides/stripe).
 
-The Go client is at `github.com/phoenixsolutionsgroup/omnibase/sdk/core/go` and exposes the same operations.
+The Go client is at `github.com/phoenixsolutionsgroup/omnibase/sdk/go` and exposes the same operations.
 
 ## Managed hosting
 
@@ -212,15 +212,15 @@ The docs are also available as [`llms.txt`](https://docs.omnibase.tech/llms.txt)
 
 ## Packages
 
-| Package                                                                | Path                                                 | Description                                                                                    |
-| ---------------------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| [`@omnibase/cli`](https://www.npmjs.com/package/@omnibase/cli)         | [`packages/cli`](packages/cli)                       | Local stack, migrations, config sync, and managed-hosting commands                             |
-| [`@omnibase/core-js`](https://www.npmjs.com/package/@omnibase/core-js) | [`sdk/core/js`](sdk/core/js)                         | TypeScript client generated from the OpenAPI spec                                              |
-| Go SDK                                                                 | [`sdk/core/go`](sdk/core/go)                         | Go client generated from the OpenAPI spec                                                      |
-| [`@omnibase/nextjs`](https://www.npmjs.com/package/@omnibase/nextjs)   | [`sdk/framework/nextjs`](sdk/framework/nextjs)       | Next.js auth flows, session handling, and middleware (being replaced, see [roadmap](#roadmap)) |
-| [`@omnibase/react`](https://www.npmjs.com/package/@omnibase/react)     | [`sdk/framework/react`](sdk/framework/react)         | React hooks and context (being replaced, see [roadmap](#roadmap))                              |
-| [`@omnibase/shadcn`](https://www.npmjs.com/package/@omnibase/shadcn)   | [`sdk/component/shadcn`](sdk/component/shadcn)       | shadcn/ui auth, tenant, and pricing components (being replaced, see [roadmap](#roadmap))       |
-| `openapi-facade`                                                       | [`packages/openapi-facade`](packages/openapi-facade) | Generator for the namespaced SDK facades                                                       |
+| Package                                                              | Path                                                 | Description                                                                                    |
+| -------------------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [`@omnibase/cli`](https://www.npmjs.com/package/@omnibase/cli)       | [`packages/cli`](packages/cli)                       | Local stack, migrations, config sync, and managed-hosting commands                             |
+| [`@omnibase/sdk`](https://www.npmjs.com/package/@omnibase/sdk)       | [`sdk/js`](sdk/js)                                   | TypeScript client generated from the OpenAPI spec                                              |
+| Go SDK                                                               | [`sdk/go`](sdk/go)                                   | Go client generated from the OpenAPI spec                                                      |
+| [`@omnibase/nextjs`](https://www.npmjs.com/package/@omnibase/nextjs) | [`sdk/nextjs`](sdk/nextjs)                           | Next.js auth flows, session handling, and middleware (being replaced, see [roadmap](#roadmap)) |
+| [`@omnibase/react`](https://www.npmjs.com/package/@omnibase/react)   | [`sdk/react`](sdk/react)                             | React hooks and context (being replaced, see [roadmap](#roadmap))                              |
+| [`@omnibase/shadcn`](https://www.npmjs.com/package/@omnibase/shadcn) | [`components/shadcn`](components/shadcn)             | shadcn/ui auth, tenant, and pricing components (being replaced, see [roadmap](#roadmap))       |
+| `openapi-facade`                                                     | [`packages/openapi-facade`](packages/openapi-facade) | Generator for the namespaced SDK facades                                                       |
 
 | App       | Path                               | Description                                                                                                                   |
 | --------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |

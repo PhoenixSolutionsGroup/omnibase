@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	sdk "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go"
+	sdk "github.com/phoenixsolutionsgroup/omnibase/sdk/go"
 	"github.com/stretchr/testify/require"
 
 	"api/tests/helpers"

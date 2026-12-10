@@ -328,7 +328,7 @@ The API returns all permission metadata including JSDoc annotations:
 <Tab value="TypeScript">
 
 ```typescript
-import { createClient } from '@omnibase/core-js';
+import { createClient } from '@omnibase/sdk';
 
 const omnibase = createClient(config);
 const definitions = await omnibase.tenants.roles.listRoleDefinitions({
@@ -351,8 +351,8 @@ for (const namespace of definitions) {
 
 ```go
 import (
-    omnibase "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go"
-    "github.com/phoenixsolutionsgroup/omnibase/sdk/core/go/facade"
+    omnibase "github.com/phoenixsolutionsgroup/omnibase/sdk/go"
+    "github.com/phoenixsolutionsgroup/omnibase/sdk/go/facade"
 )
 
 client := facade.NewClient(&omnibase.Configuration{

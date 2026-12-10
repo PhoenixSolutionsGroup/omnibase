@@ -13,7 +13,7 @@ RUN apk add --no-cache git ca-certificates tzdata
 
 WORKDIR /build
 
-COPY sdk/core/go /sdk/core/go
+COPY sdk/go /sdk/go
 
 COPY apps/api/go.mod apps/api/go.sum ./
 RUN go mod download

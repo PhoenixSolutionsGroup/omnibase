@@ -1,6 +1,6 @@
 "use server";
 
-import { TenantsApi } from "@omnibase/core-js";
+import { TenantsApi } from "@omnibase/sdk";
 import { revalidatePath } from "next/cache";
 import { getOmnibaseConfiguration } from "@/lib/server";
 

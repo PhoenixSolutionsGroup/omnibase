@@ -1,4 +1,4 @@
-import { AuthApi } from "@omnibase/core-js";
+import { AuthApi } from "@omnibase/sdk";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";

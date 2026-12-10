@@ -107,7 +107,7 @@ When you create a tenant, Omnibase automatically:
 ### Basic Creation
 
 ```typescript
-import { Configuration, createClient } from '@omnibase/core-js';
+import { Configuration, createClient } from '@omnibase/sdk';
 
 const omnibase = createClient(
   new Configuration({
@@ -132,7 +132,7 @@ console.log('Stripe Customer:', tenant.stripeCustomerId);
 Users can belong to multiple tenants. List all tenants for the current user:
 
 ```typescript
-import { createClient } from '@omnibase/core-js';
+import { createClient } from '@omnibase/sdk';
 
 const omnibase = createClient(config);
 
@@ -184,7 +184,7 @@ console.log('Active Tenant:', tenant?.name);
 // app/actions.ts
 'use server';
 
-import { createClient } from '@omnibase/core-js';
+import { createClient } from '@omnibase/sdk';
 import { getSessionConfiguration } from '@omnibase/nextjs/auth';
 import { revalidatePath } from 'next/cache';
 

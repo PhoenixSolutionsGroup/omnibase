@@ -1,6 +1,6 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { EmailApi, ResponseError } from "@omnibase/core-js";
+import { EmailApi, ResponseError } from "@omnibase/sdk";
 import type { Command } from "commander";
 import { createOmnibaseSDKConfig } from "../utils/api-client";
 import { findOmnibaseRoot, selectEnvironment } from "../utils/environment";

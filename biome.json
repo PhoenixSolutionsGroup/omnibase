@@ -12,14 +12,16 @@
 			"**",
 			"!apps/docs/**/*.md",
 			"!apps/docs/**/*.mdx",
-			"!sdk/core/**/*.go",
-			"!sdk/core/**/*.mod",
-			"!sdk/core/**/*.sum",
-			"!sdk/core/**/*.sh",
-			"!sdk/core/**/.openapi-generator",
-			"!sdk/core/**/.openapi-generator-ignore",
-			"!sdk/core/**/.npmignore",
-			"!sdk/core/**/.gitignore"
+			"!sdk/**/*.go",
+			"!sdk/**/*.mod",
+			"!sdk/**/*.sum",
+			"!sdk/**/*.sh",
+			"!sdk/**/.openapi-generator",
+			"!sdk/**/.openapi-generator-ignore",
+			"!sdk/**/.npmignore",
+			"!sdk/**/.gitignore",
+			"!sdk/js/dist",
+			"!sdk/go"
 		]
 	},
 	"formatter": {
@@ -59,7 +61,7 @@
 	},
 	"overrides": [
 		{
-			"includes": ["sdk/core/**"],
+			"includes": ["sdk/js/**"],
 			"linter": {
 				"enabled": false
 			},

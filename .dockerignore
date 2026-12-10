@@ -3,6 +3,5 @@
 !apps/api/
 !apps/api/**
 !sdk/
-!sdk/core/
-!sdk/core/go/
-!sdk/core/go/**
+!sdk/go/
+!sdk/go/**

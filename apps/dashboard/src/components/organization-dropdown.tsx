@@ -1,6 +1,6 @@
 "use client";
 
-import type { AuthTenant as Tenant } from "@omnibase/core-js";
+import type { AuthTenant as Tenant } from "@omnibase/sdk";
 import { SwitchActiveTenant } from "@omnibase/shadcn";
 
 interface OrganizationDropdownProps {

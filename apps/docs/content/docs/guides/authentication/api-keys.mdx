@@ -22,7 +22,7 @@ The admin key and app key are the **same value** (`API_SERVICE_KEY`). Do not cre
 Use `X-Service-Key` for infrastructure, CI, migrations, Stripe admin, archive-all, and cleanup jobs. This mode is trusted: it does not require tenant headers, and any `X-User-Id`/`X-Tenant-Id` you send are taken at face value.
 
 ```ts
-import { Configuration } from '@omnibase/core-js';
+import { Configuration } from '@omnibase/sdk';
 
 const admin = new Configuration({
   basePath: process.env.OMNIBASE_API_URL,

@@ -1,6 +1,6 @@
 import * as fs from "node:fs";
 import path from "node:path";
-import { DatabaseApi } from "@omnibase/core-js";
+import { DatabaseApi } from "@omnibase/sdk";
 import { createConfig } from "../../lib/omnibase";
 import {
 	type EnvironmentConfig,
