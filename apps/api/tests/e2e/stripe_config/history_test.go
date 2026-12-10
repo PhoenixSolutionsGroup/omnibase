@@ -24,7 +24,7 @@ func pushVariant(t *testing.T, sb *testenv.Sandbox, version string) {
 	body["version"] = version
 
 	_, resp, err := sb.Client.StripeConfigAPI.UpdateStripeConfig(context.Background()).
-		Body(body).
+		StripeConfigRequest(testenv.ToStripeConfigRequest(t, body)).
 		Execute()
 	require.NoError(t, err)
 	require.Equal(t, http.StatusOK, resp.StatusCode)

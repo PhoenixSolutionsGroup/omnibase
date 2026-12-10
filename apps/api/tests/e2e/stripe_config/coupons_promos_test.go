@@ -37,7 +37,7 @@ func TestStripeConfigCouponsAndPromos(t *testing.T) {
 	postConfig := func(t *testing.T, cfg map[string]interface{}) *sdk.ConfigResponse {
 		t.Helper()
 		out, resp, err := sb.Client.StripeConfigAPI.UpdateStripeConfig(context.Background()).
-			Body(cfg).
+			StripeConfigRequest(testenv.ToStripeConfigRequest(t, cfg)).
 			Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, resp.StatusCode)

@@ -161,17 +161,31 @@ func StripeConfigFixturePath(t *testing.T, name string) string {
 	return filepath.Join(filepath.Dir(thisFile), "..", "fixtures", "stripe", name)
 }
 
+// ToStripeConfigRequest converts a dynamic Stripe config object into the
+// generated request model used by the public SDK.
+func ToStripeConfigRequest(t *testing.T, body map[string]interface{}) sdk.StripeConfigRequest {
+	t.Helper()
+
+	data, err := json.Marshal(body)
+	require.NoError(t, err, "encode stripe config")
+
+	var req sdk.StripeConfigRequest
+	require.NoError(t, json.Unmarshal(data, &req), "decode stripe config")
+
+	return req
+}
+
 func EnsureStripeConfig(t *testing.T, client *sdk.APIClient, fixtureName string) {
 	t.Helper()
 
 	data, err := os.ReadFile(StripeConfigFixturePath(t, fixtureName))
 	require.NoError(t, err, "read fixture")
 
-	var req map[string]interface{}
-	require.NoError(t, json.Unmarshal(data, &req), "parse fixture")
+	var body map[string]interface{}
+	require.NoError(t, json.Unmarshal(data, &body), "parse fixture")
 
 	out, httpResp, err := client.StripeConfigAPI.UpdateStripeConfig(context.Background()).
-		Body(req).
+		StripeConfigRequest(ToStripeConfigRequest(t, body)).
 		Execute()
 	require.NoError(t, err, "update stripe config")
 	require.NotNil(t, httpResp)

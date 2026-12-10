@@ -71,7 +71,7 @@ func TestStripeConfigCRUD(t *testing.T) {
 			},
 		}
 		out, resp, err := sb.Client.StripeConfigAPI.UpdateStripeConfig(context.Background()).
-			Body(configAsMap(t, cfg)).
+			StripeConfigRequest(testenv.ToStripeConfigRequest(t, configAsMap(t, cfg))).
 			Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, resp.StatusCode)
@@ -144,7 +144,7 @@ func TestStripeConfigCRUD(t *testing.T) {
 			},
 		}
 		_, resp, err := sb.Client.StripeConfigAPI.UpdateStripeConfig(context.Background()).
-			Body(configAsMap(t, cfg)).
+			StripeConfigRequest(testenv.ToStripeConfigRequest(t, configAsMap(t, cfg))).
 			Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, resp.StatusCode)

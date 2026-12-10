@@ -106,7 +106,7 @@ func TestStripeConfigTieredPricing(t *testing.T) {
 		})
 
 		out, resp, err := sb.Client.StripeConfigAPI.UpdateStripeConfig(context.Background()).
-			Body(cfg).
+			StripeConfigRequest(testenv.ToStripeConfigRequest(t, cfg)).
 			Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, resp.StatusCode)
@@ -149,7 +149,7 @@ func TestStripeConfigTieredPricing(t *testing.T) {
 		})
 
 		out, resp, err := sb.Client.StripeConfigAPI.UpdateStripeConfig(context.Background()).
-			Body(cfg).
+			StripeConfigRequest(testenv.ToStripeConfigRequest(t, cfg)).
 			Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, resp.StatusCode)
@@ -185,7 +185,7 @@ func TestStripeConfigTieredPricing(t *testing.T) {
 		})
 
 		_, resp, err := sb.Client.StripeConfigAPI.UpdateStripeConfig(context.Background()).
-			Body(cfg).
+			StripeConfigRequest(testenv.ToStripeConfigRequest(t, cfg)).
 			Execute()
 		require.NoError(t, err)
 		require.Equal(t, http.StatusOK, resp.StatusCode)
