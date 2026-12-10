@@ -1,0 +1,19 @@
+{
+  "title": "0.26",
+  "root": "api",
+  "pages": [
+    "index",
+    "auth",
+    "tenants",
+    "members",
+    "invites",
+    "roles",
+    "permissions",
+    "platform",
+    "storage",
+    "database",
+    "stripe",
+    "stripeconfig",
+    "email"
+  ]
+}

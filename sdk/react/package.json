@@ -1,6 +1,6 @@
 {
 	"name": "@omnibase/react",
-	"version": "0.3.7",
+	"version": "0.3.8",
 	"description": "OmniBase React 19+ SDK",
 	"repository": {
 		"type": "git",

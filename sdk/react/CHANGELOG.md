@@ -1,3 +1,10 @@
+## [0.3.8](https://github.com/PhoenixSolutionsGroup/omnibase/compare/react-v0.3.7...react-v0.3.8) (2026-12-10)
+
+
+### Bug Fixes
+
+* update urls to localhost:8080 ([1acd089](https://github.com/PhoenixSolutionsGroup/omnibase/commit/1acd0894884a8c98391f26202774430b1e830a21)), closes [#275](https://github.com/PhoenixSolutionsGroup/omnibase/issues/275)
+
 ## [0.3.7](https://github.com/PhoenixSolutionsGroup/omnibase/compare/react-v0.3.6...react-v0.3.7) (2026-10-29)
 
 ### Bug Fixes

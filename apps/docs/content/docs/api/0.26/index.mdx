@@ -1,0 +1,64 @@
+---
+title: API Reference
+description: HTTP API reference for version 0.26.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Card, Cards } from 'fumadocs-ui/components/card';
+import { Box, Building2, Database, HardDrive, KeyRound, Layers, Mail, Settings, Shield, UserCog, UserPlus, Users } from 'lucide-react';
+
+<Callout type="info" title="Version 0.26">
+This reference is generated from the OpenAPI spec. Endpoints and schemas on this page match this version.
+</Callout>
+
+## Base URL
+
+All endpoints are rooted at `/api/v1`.
+
+```bash
+curl "$OMNIBASE_URL/api/v1/tenants" \
+  -H "Authorization: Bearer $OMNIBASE_TOKEN"
+```
+
+Authenticated requests use `Authorization: Bearer <token>`. Tenant-scoped requests can use the tenant JWT returned when a tenant is created.
+
+## Resources
+
+<Cards>
+  <Card href="./auth" title="Auth" icon={<KeyRound />}>
+    Sessions, identities, and tenant switching
+  </Card>
+  <Card href="./tenants" title="Tenants" icon={<Building2 />}>
+    Tenant lifecycle and active tenant
+  </Card>
+  <Card href="./members" title="Members" icon={<Users />}>
+    Tenant members and their assigned roles
+  </Card>
+  <Card href="./invites" title="Invites" icon={<UserPlus />}>
+    Tenant invitations and acceptance
+  </Card>
+  <Card href="./roles" title="Roles" icon={<UserCog />}>
+    Tenant role definitions and assignments
+  </Card>
+  <Card href="./permissions" title="Permissions" icon={<Shield />}>
+    Relationship-based access control checks
+  </Card>
+  <Card href="./platform" title="Platform" icon={<Settings />}>
+    Platform service requirements
+  </Card>
+  <Card href="./storage" title="Storage" icon={<HardDrive />}>
+    File uploads, downloads, and object visibility
+  </Card>
+  <Card href="./database" title="Database" icon={<Database />}>
+    Migration status and database type generation
+  </Card>
+  <Card href="./stripe" title="Stripe" icon={<Layers />}>
+    Products, prices, meters, and webhook configuration
+  </Card>
+  <Card href="./stripeconfig" title="StripeConfig" icon={<Settings />}>
+    Stripe configuration management and history
+  </Card>
+  <Card href="./email" title="Email" icon={<Mail />}>
+    Email templates and sending
+  </Card>
+</Cards>

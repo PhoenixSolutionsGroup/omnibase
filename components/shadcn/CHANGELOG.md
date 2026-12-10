@@ -1,3 +1,10 @@
+## [0.10.2](https://github.com/PhoenixSolutionsGroup/omnibase/compare/shadcn-v0.10.1...shadcn-v0.10.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* read proper url param for auto-filled invite tokens ([d9111ca](https://github.com/PhoenixSolutionsGroup/omnibase/commit/d9111caa7e806d7e57a95f93278512797ba83f2d))
+
 ## [0.10.1](https://github.com/PhoenixSolutionsGroup/omnibase/compare/shadcn-v0.10.0...shadcn-v0.10.1) (2026-12-03)
 
 ### Bug Fixes
