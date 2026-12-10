@@ -6,8 +6,8 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/emit"
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/ir"
+	"github.com/omnibase-tech/openapi-facade/internal/emit"
+	"github.com/omnibase-tech/openapi-facade/internal/ir"
 )
 
 type Emitter struct{}

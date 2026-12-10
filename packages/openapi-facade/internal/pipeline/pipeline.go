@@ -10,12 +10,12 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/config"
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/emit"
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/emit/golang"
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/emit/typescript"
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/ir"
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/spec"
+	"github.com/omnibase-tech/openapi-facade/internal/config"
+	"github.com/omnibase-tech/openapi-facade/internal/emit"
+	"github.com/omnibase-tech/openapi-facade/internal/emit/golang"
+	"github.com/omnibase-tech/openapi-facade/internal/emit/typescript"
+	"github.com/omnibase-tech/openapi-facade/internal/ir"
+	"github.com/omnibase-tech/openapi-facade/internal/spec"
 )
 
 type Options struct {

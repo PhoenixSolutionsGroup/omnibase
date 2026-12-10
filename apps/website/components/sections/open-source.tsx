@@ -23,7 +23,7 @@ export function OpenSourceSection() {
 						<div className="mt-8 flex flex-wrap items-center justify-center gap-4">
 							<Button size="lg" variant="outline" asChild>
 								<Link
-									href="https://github.com/PhoenixSolutionsGroup/omnibase"
+									href="https://github.com/omnibase-tech/omnibase"
 									target="_blank"
 									rel="noopener noreferrer"
 								>

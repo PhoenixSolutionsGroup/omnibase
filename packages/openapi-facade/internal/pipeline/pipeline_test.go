@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/config"
+	"github.com/omnibase-tech/openapi-facade/internal/config"
 )
 
 func TestRenderStepFromFile(t *testing.T) {

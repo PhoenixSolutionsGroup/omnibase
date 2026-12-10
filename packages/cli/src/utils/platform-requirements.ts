@@ -36,7 +36,7 @@ export interface ResolvedPlatform {
 	versions: EffectiveVersions;
 }
 
-export const GITHUB_REPO = "PhoenixSolutionsGroup/omnibase";
+export const GITHUB_REPO = "omnibase-tech/omnibase";
 export const PLATFORM_REQUIREMENTS_PATH = "apps/api/requirements/platform.json";
 const API_TAGS_PATH = "git/matching-refs/tags/api-v";
 const API_TAG = /^refs\/tags\/api-v(.+)$/;

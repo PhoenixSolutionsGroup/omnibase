@@ -11,7 +11,7 @@ package omnibase
 
 import (
 	"context"
-	openapiclient "github.com/phoenixsolutionsgroup/omnibase/sdk/go"
+	openapiclient "github.com/omnibase-tech/omnibase/sdk/go"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"

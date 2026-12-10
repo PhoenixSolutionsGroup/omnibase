@@ -16,7 +16,7 @@ import (
 	"api/internal/config"
 	"api/internal/server"
 
-	sdk "github.com/phoenixsolutionsgroup/omnibase/sdk/go"
+	sdk "github.com/omnibase-tech/omnibase/sdk/go"
 	"github.com/stretchr/testify/require"
 	"github.com/stripe/stripe-go/v82"
 )

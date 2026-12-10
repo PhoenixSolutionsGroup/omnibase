@@ -12,7 +12,7 @@ const footerLinks = {
 	Compare: [{ href: "/compare/supabase", label: "Supabase" }],
 	Community: [
 		{
-			href: "https://github.com/PhoenixSolutionsGroup/omnibase",
+			href: "https://github.com/omnibase-tech/omnibase",
 			label: "GitHub",
 		},
 	],

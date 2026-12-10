@@ -43,7 +43,7 @@ services:
       retries: 10
 
   db-migrate:
-    image: phoenixsolutionsgroup/omnibase-api:latest
+    image: ghcr.io/omnibase-tech/api:latest
     entrypoint: ["/migrate"]
     command: ["apply"]
     environment:
@@ -180,7 +180,7 @@ services:
 
   # REST API Service
   rest-api:
-    image: phoenixsolutionsgroup/omnibase-api:latest
+    image: ghcr.io/omnibase-tech/api:latest
     ports:
       - "8080:8080"
     depends_on:

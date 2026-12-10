@@ -1,4 +1,4 @@
-module github.com/phoenixsolutionsgroup/omnibase/sdk/go
+module github.com/omnibase-tech/omnibase/sdk/go
 
 go 1.23
 

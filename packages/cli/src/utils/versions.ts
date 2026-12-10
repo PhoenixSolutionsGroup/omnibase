@@ -1,4 +1,4 @@
-export const API_IMAGE = "phoenixsolutionsgroup/omnibase-api";
+export const API_IMAGE = "ghcr.io/omnibase-tech/api";
 
 export const VERSION_REPOS: Record<string, string> = {
 	api: API_IMAGE,
@@ -37,19 +37,46 @@ function compare(a: number[], b: number[]): number {
 
 type FetchFn = (url: string, init?: RequestInit) => Promise<Response>;
 
+const GHCR_PREFIX = "ghcr.io/";
+
+async function fetchImageTags(
+	repo: string,
+	fetchFn: FetchFn,
+): Promise<string[]> {
+	if (repo.startsWith(GHCR_PREFIX)) {
+		const imagePath = repo.slice(GHCR_PREFIX.length);
+		const tokenRes = await fetchFn(
+			`https://ghcr.io/token?service=ghcr.io&scope=repository:${imagePath}:pull`,
+			{ signal: AbortSignal.timeout(10_000) },
+		);
+		if (!tokenRes.ok) return [];
+		const { token } = (await tokenRes.json()) as { token?: string };
+		if (!token) return [];
+		const res = await fetchFn(`https://ghcr.io/v2/${imagePath}/tags/list`, {
+			headers: { Authorization: `Bearer ${token}` },
+			signal: AbortSignal.timeout(10_000),
+		});
+		if (!res.ok) return [];
+		const body = (await res.json()) as { tags?: string[] };
+		return body.tags ?? [];
+	}
+
+	const res = await fetchFn(
+		`https://hub.docker.com/v2/repositories/${repo}/tags?page_size=100&ordering=last_updated`,
+		{ signal: AbortSignal.timeout(10_000) },
+	);
+	if (!res.ok) return [];
+	const body = (await res.json()) as { results?: { name: string }[] };
+	return (body.results ?? []).map((r) => r.name);
+}
+
 export async function fetchLatestVersions(
 	fetchFn: FetchFn = fetch,
 ): Promise<Record<string, string>> {
 	const entries = await Promise.all(
 		Object.entries(VERSION_REPOS).map(async ([svc, repo]) => {
 			try {
-				const res = await fetchFn(
-					`https://hub.docker.com/v2/repositories/${repo}/tags?page_size=100&ordering=last_updated`,
-					{ signal: AbortSignal.timeout(10_000) },
-				);
-				if (!res.ok) return null;
-				const body = (await res.json()) as { results?: { name: string }[] };
-				const tag = latestSemverTag((body.results ?? []).map((r) => r.name));
+				const tag = latestSemverTag(await fetchImageTags(repo, fetchFn));
 				return tag ? ([svc, tag] as const) : null;
 			} catch {
 				return null;

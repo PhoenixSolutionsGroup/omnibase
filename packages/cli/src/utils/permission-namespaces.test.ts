@@ -189,7 +189,7 @@ describe("fetchBaseNamespaceFiles", () => {
 			}
 			if (
 				url ===
-				"https://raw.githubusercontent.com/PhoenixSolutionsGroup/omnibase/api-v0.25.2/apps/api/permissions/types.ts"
+				"https://raw.githubusercontent.com/omnibase-tech/omnibase/api-v0.25.2/apps/api/permissions/types.ts"
 			) {
 				return new Response("types source");
 			}

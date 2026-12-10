@@ -11,5 +11,5 @@ npx @openapitools/openapi-generator-cli generate \
   -g typescript-fetch \
   -o "$out" \
   --additional-properties=supportsES6=true,npmName=@omnibase/sdk \
-  --git-user-id=PhoenixSolutionsGroup \
+  --git-user-id=omnibase-tech \
   --git-repo-id=omnibase

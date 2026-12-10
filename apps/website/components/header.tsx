@@ -110,7 +110,7 @@ export function Header() {
 					</Button>
 					<Button variant="ghost" size="icon" asChild>
 						<Link
-							href="https://github.com/PhoenixSolutionsGroup/omnibase"
+							href="https://github.com/omnibase-tech/omnibase"
 							target="_blank"
 							rel="noopener noreferrer"
 						>
@@ -221,7 +221,7 @@ export function Header() {
 								</Button>
 								<Button variant="ghost" size="icon" asChild>
 									<Link
-										href="https://github.com/PhoenixSolutionsGroup/omnibase"
+										href="https://github.com/omnibase-tech/omnibase"
 										target="_blank"
 										rel="noopener noreferrer"
 										onClick={() => setOpen(false)}

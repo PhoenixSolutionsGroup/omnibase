@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/PhoenixSolutionsGroup/openapi-facade/internal/spec"
+	"github.com/omnibase-tech/openapi-facade/internal/spec"
 )
 
 type Kind string

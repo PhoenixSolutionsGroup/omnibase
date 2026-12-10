@@ -23,26 +23,26 @@ const serviceOnly = {
 	tagPrefix: "service",
 };
 
-const sample = `# [0.12.0](https://github.com/PhoenixSolutionsGroup/omnibase/compare/cli-v0.11.0...cli-v0.12.0) (2026-10-29)
+const sample = `# [0.12.0](https://github.com/omnibase-tech/omnibase/compare/cli-v0.11.0...cli-v0.12.0) (2026-10-29)
 
 
 ### Bug Fixes
 
-* **cli:** restart permissions ([64b799e](https://github.com/PhoenixSolutionsGroup/omnibase/commit/64b799eec257c243a0bd6e5e14757d67b47f0b09))
-* **cli:** sync auth docker image to 0.4.4 [skip ci] ([4fac94c](https://github.com/PhoenixSolutionsGroup/omnibase/commit/4fac94c95f9b771309ee6135deaee010189285b3))
+* **cli:** restart permissions ([64b799e](https://github.com/omnibase-tech/omnibase/commit/64b799eec257c243a0bd6e5e14757d67b47f0b09))
+* **cli:** sync auth docker image to 0.4.4 [skip ci] ([4fac94c](https://github.com/omnibase-tech/omnibase/commit/4fac94c95f9b771309ee6135deaee010189285b3))
 
 
 ### Features
 
-* **cli:** sync api docker image to 0.21.0 [skip ci] ([edd306c](https://github.com/PhoenixSolutionsGroup/omnibase/commit/edd306c043309a917d776f49243ad4a8240140cb))
+* **cli:** sync api docker image to 0.21.0 [skip ci] ([edd306c](https://github.com/omnibase-tech/omnibase/commit/edd306c043309a917d776f49243ad4a8240140cb))
 
-## [0.11.1](https://github.com/PhoenixSolutionsGroup/omnibase/compare/cli-v0.11.0...cli-v0.11.1) (2026-10-20)
+## [0.11.1](https://github.com/omnibase-tech/omnibase/compare/cli-v0.11.0...cli-v0.11.1) (2026-10-20)
 
 ### Bug Fixes
 
-* handle \`Record<string, T>\` and <Tags> in {braces} [skip ci] ([aaaaaaa](https://github.com/PhoenixSolutionsGroup/omnibase/commit/aaaaaaabbbbbbbccccccc))
+* handle \`Record<string, T>\` and <Tags> in {braces} [skip ci] ([aaaaaaa](https://github.com/omnibase-tech/omnibase/commit/aaaaaaabbbbbbbccccccc))
 
-## [0.11.1](https://github.com/PhoenixSolutionsGroup/omnibase/compare/cli-v0.11.0...cli-v0.11.1) (2026-10-20)
+## [0.11.1](https://github.com/omnibase-tech/omnibase/compare/cli-v0.11.0...cli-v0.11.1) (2026-10-20)
 
 ### Bug Fixes
 
@@ -93,7 +93,7 @@ describe("cleanBody", () => {
 	test("shortens commit links and strips [skip ci]", () => {
 		const body = cleanBody(parseChangelog(sample)[1].body);
 		expect(body).toContain(
-			"[aaaaaaa](https://github.com/PhoenixSolutionsGroup/omnibase/commit/aaaaaaabbbbbbbccccccc)",
+			"[aaaaaaa](https://github.com/omnibase-tech/omnibase/commit/aaaaaaabbbbbbbccccccc)",
 		);
 		expect(body).not.toContain("([aaaaaaa]");
 		expect(body).not.toContain("skip ci");
@@ -117,13 +117,13 @@ describe("versionUrl", () => {
 
 	test("links to the GitHub release when the docs are gone", () => {
 		expect(versionUrl(cli, older, docsExist)).toBe(
-			"https://github.com/PhoenixSolutionsGroup/omnibase/releases/tag/cli-v0.11.1",
+			"https://github.com/omnibase-tech/omnibase/releases/tag/cli-v0.11.1",
 		);
 	});
 
 	test("links to the changelog file for untagged legacy releases", () => {
 		expect(versionUrl(cli, legacy, docsExist)).toBe(
-			"https://github.com/PhoenixSolutionsGroup/omnibase/blob/main/packages/cli/CHANGELOG.md",
+			"https://github.com/omnibase-tech/omnibase/blob/main/packages/cli/CHANGELOG.md",
 		);
 	});
 
@@ -131,7 +131,7 @@ describe("versionUrl", () => {
 		expect(
 			versionUrl(serviceOnly, { ...latest, compareUrl: undefined }, () => true),
 		).toBe(
-			"https://github.com/PhoenixSolutionsGroup/omnibase/releases/tag/service-v0.12.0",
+			"https://github.com/omnibase-tech/omnibase/releases/tag/service-v0.12.0",
 		);
 	});
 });
@@ -171,7 +171,7 @@ describe("renderCombinedPage", () => {
 			version: "0.4.4",
 			date: "2026-10-25",
 			compareUrl:
-				"https://github.com/PhoenixSolutionsGroup/omnibase/compare/service-v0.4.3...service-v0.4.4",
+				"https://github.com/omnibase-tech/omnibase/compare/service-v0.4.3...service-v0.4.4",
 			body: "* fix",
 		};
 		const [latest, older] = parseChangelog(sample);
